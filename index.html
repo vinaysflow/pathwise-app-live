@@ -20,6 +20,11 @@
             background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
             min-height: 100vh;
             padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f1e 100%);
         }
         
             .container {
@@ -31,6 +36,56 @@
                 border-radius: 20px;
                 padding: 40px;
                 box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+                transition: all 0.3s ease;
+            }
+            
+            .container.dark-mode {
+                background: rgba(30, 30, 46, 0.95);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            }
+            
+            /* Dark mode text colors */
+            .dark-mode h1, .dark-mode h2, .dark-mode h3, .dark-mode h4, .dark-mode h5, .dark-mode h6 {
+                color: #e0e0e0 !important;
+            }
+            
+            .dark-mode p, .dark-mode span, .dark-mode div {
+                color: #f0f0f0 !important;
+            }
+            
+            .dark-mode .text-gray-600, .dark-mode .text-gray-800 {
+                color: #c0c0c0 !important;
+            }
+            
+            .dark-mode .text-gray-700 {
+                color: #d0d0d0 !important;
+            }
+            
+            /* Dark mode form elements */
+            .dark-mode input, .dark-mode select, .dark-mode textarea {
+                background-color: rgba(40, 40, 60, 0.8) !important;
+                border-color: rgba(255, 255, 255, 0.2) !important;
+                color: #f0f0f0 !important;
+            }
+            
+            .dark-mode input:focus, .dark-mode select:focus, .dark-mode textarea:focus {
+                border-color: #10b981 !important;
+                box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
+            }
+            
+            /* Dark mode buttons */
+            .dark-mode button {
+                color: #f0f0f0 !important;
+            }
+            
+            /* Dark mode cards */
+            .dark-mode .bg-white {
+                background-color: rgba(40, 40, 60, 0.8) !important;
+            }
+            
+            .dark-mode .border-gray-200 {
+                border-color: rgba(255, 255, 255, 0.1) !important;
             }
             
             @keyframes spin {
@@ -2313,6 +2368,25 @@
             );
         }
 
+        // Dark Mode Toggle Component
+        function DarkModeToggle({ darkMode, setDarkMode }) {
+            return (
+                <div className="flex gap-2 items-center">
+                    <label className="text-sm text-gray-600">Theme:</label>
+                    <button
+                        onClick={() => setDarkMode(!darkMode)}
+                        className={`px-3 py-1 rounded border text-sm flex items-center gap-2 transition-colors ${
+                            darkMode 
+                                ? 'bg-gray-800 text-white border-gray-600' 
+                                : 'bg-white text-gray-800 border-gray-300'
+                        }`}
+                    >
+                        {darkMode ? '🌙' : '☀️'} {darkMode ? 'Dark' : 'Light'}
+                    </button>
+                </div>
+            );
+        }
+
         // Mobile Navigation Component
         function MobileNav({ showMenu, setShowMenu, userRole, xp, level, onToggleRole }) {
             return (
@@ -2423,6 +2497,7 @@
             const [showResults, setShowResults] = useState(false);
             const [showPlanningFlow, setShowPlanningFlow] = useState(false);
             const [loading, setLoading] = useState(false);
+            const [darkMode, setDarkMode] = useState(false);
 
             const handleInputChange = (field, value) => {
                 setFormData(prev => ({
@@ -2437,6 +2512,15 @@
                 window.addEventListener('resize', handleResize);
                 return () => window.removeEventListener('resize', handleResize);
             }, []);
+
+            // Dark mode effect
+            useEffect(() => {
+                if (darkMode) {
+                    document.body.classList.add('dark-mode');
+                } else {
+                    document.body.classList.remove('dark-mode');
+                }
+            }, [darkMode]);
 
             // Load data from localStorage on component mount
             useEffect(() => {
@@ -2454,6 +2538,7 @@
                         if (data.currentStep) setCurrentStep(data.currentStep);
                         if (data.currentEssay) setCurrentEssay(data.currentEssay);
                         if (data.selectedPrompt) setSelectedPrompt(data.selectedPrompt);
+                        if (data.darkMode !== undefined) setDarkMode(data.darkMode);
                     } catch (error) {
                         console.error('Error loading saved data:', error);
                     }
@@ -2472,10 +2557,11 @@
                     userRole,
                     currentStep,
                     currentEssay,
-                    selectedPrompt
+                    selectedPrompt,
+                    darkMode
                 };
                 localStorage.setItem('pathwiseData', JSON.stringify(dataToSave));
-            }, [formData, selectedSchools, applications, comparisonSchools, xp, level, userRole, currentStep, currentEssay, selectedPrompt]);
+            }, [formData, selectedSchools, applications, comparisonSchools, xp, level, userRole, currentStep, currentEssay, selectedPrompt, darkMode]);
 
             // Clear all data function
             const clearAllData = () => {
@@ -2574,7 +2660,12 @@
                         setCounselorStudents(MOCK_STUDENTS);
                     }
                 } else {
+                    // Reset student-specific states when returning to student view
                     setUserRole('student');
+                    setShowPlanningFlow(false);
+                    setShowResults(false);
+                    setCurrentStep(1);
+                    setError('');
                 }
             };
 
@@ -2891,7 +2982,7 @@
                 );
 
                 return (
-                    <div className="container">
+                    <div className={`container ${darkMode ? 'dark-mode' : ''}`}>
                         <h1 className="text-4xl font-bold text-center text-gray-800 mb-4">🎓 PathWise</h1>
                         <p className="text-center text-gray-600 mb-10 text-xl">11-Step College Planning Journey</p>
                         
@@ -2934,7 +3025,7 @@
 
             if (userRole === 'parent') {
                 return (
-                    <div className="container">
+                    <div className={`container ${darkMode ? 'dark-mode' : ''}`}>
                         <div className="flex justify-between items-center mb-6">
                             <h1 className="text-4xl font-bold text-gray-800">{COPY.heading.professional}</h1>
                             <div className="flex items-center gap-4">
@@ -2942,6 +3033,10 @@
                                     currentTone={tone}
                                     setTone={setTone}
                                     userRole={userRole}
+                                />
+                                <DarkModeToggle 
+                                    darkMode={darkMode}
+                                    setDarkMode={setDarkMode}
                                 />
                                 <div className="text-right">
                                     <div className="text-sm text-gray-600">Level {level}</div>
@@ -2964,7 +3059,7 @@
 
             if (userRole === 'counselor') {
                 return (
-                    <div className="container">
+                    <div className={`container ${darkMode ? 'dark-mode' : ''}`}>
                         <div className="flex justify-between items-center mb-6">
                             <h1 className="text-4xl font-bold text-gray-800">{COPY.heading.professional}</h1>
                             <div className="flex items-center gap-4">
@@ -2972,6 +3067,10 @@
                                     currentTone={tone}
                                     setTone={setTone}
                                     userRole={userRole}
+                                />
+                                <DarkModeToggle 
+                                    darkMode={darkMode}
+                                    setDarkMode={setDarkMode}
                                 />
                                 <div className="text-right">
                                     <div className="text-sm text-gray-600">Counselor Portal</div>
@@ -2996,7 +3095,7 @@
             }
 
             return (
-                <div className="container">
+                <div className={`container ${darkMode ? 'dark-mode' : ''}`}>
                     {isMobile ? (
                         <MobileNav 
                             showMenu={showMobileMenu}
@@ -3014,6 +3113,10 @@
                                     currentTone={tone}
                                     setTone={setTone}
                                     userRole={userRole}
+                                />
+                                <DarkModeToggle 
+                                    darkMode={darkMode}
+                                    setDarkMode={setDarkMode}
                                 />
                                 <div className="text-right">
                                     <div className="text-sm text-gray-600">Level {level} ⭐</div>
