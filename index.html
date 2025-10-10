@@ -1,0 +1,3321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PathWise - College Planning Platform</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'SF Pro Display', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+            .container {
+                max-width: 800px;
+                margin: 0 auto;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                border-radius: 20px;
+                padding: 40px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            }
+            
+            @keyframes spin {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+            
+            .animate-spin {
+                animation: spin 1s linear infinite;
+            }
+            
+            /* Mobile-specific optimizations */
+            @media (max-width: 768px) {
+                .container {
+                    padding: 20px 15px;
+                    margin: 10px;
+                }
+                
+                /* Larger touch targets for mobile */
+                button, input, select {
+                    min-height: 48px;
+                    font-size: 16px; /* Prevents zoom on iOS */
+                }
+                
+                /* Mobile-friendly spacing */
+                .space-y-6 > * + * {
+                    margin-top: 1.5rem;
+                }
+                
+                /* Prevent horizontal scroll */
+                body {
+                    overflow-x: hidden;
+                }
+                
+                /* Mobile navigation */
+                .mobile-menu {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(0, 0, 0, 0.5);
+                    z-index: 1000;
+                }
+                
+                /* Sticky bottom buttons for mobile */
+                .mobile-sticky {
+                    position: sticky;
+                    bottom: 0;
+                    background: white;
+                    padding: 15px;
+                    border-top: 1px solid #e5e7eb;
+                    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+                }
+            }
+            
+            /* Gen Alpha Design Elements */
+            .glass-card {
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            }
+            
+            /* Enhanced animations */
+            @keyframes pulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+            }
+            
+            @keyframes bounce {
+                0%, 20%, 53%, 80%, 100% { transform: translate3d(0,0,0); }
+                40%, 43% { transform: translate3d(0, -8px, 0); }
+                70% { transform: translate3d(0, -4px, 0); }
+                90% { transform: translate3d(0, -2px, 0); }
+            }
+            
+            @keyframes confetti {
+                0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+            }
+            
+            .animate-pulse { animation: pulse 2s infinite; }
+            .animate-bounce { animation: bounce 1s infinite; }
+            
+            /* Progress ring animation */
+            .progress-ring {
+                transform: rotate(-90deg);
+            }
+            
+            .progress-ring-circle {
+                stroke-dasharray: 251.2;
+                stroke-dashoffset: 251.2;
+                transition: stroke-dashoffset 0.5s ease-in-out;
+            }
+            
+            /* Celebration effects */
+            .celebration {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                z-index: 1000;
+            }
+            
+            .confetti {
+                position: absolute;
+                width: 10px;
+                height: 10px;
+                background: #f093fb;
+                animation: confetti 3s linear infinite;
+            }
+            
+            /* Enhanced button styles */
+            .btn-glow {
+                box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+                transition: all 0.3s ease;
+            }
+            
+            .btn-glow:hover {
+                box-shadow: 0 0 30px rgba(16, 185, 129, 0.6);
+                transform: translateY(-2px);
+            }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 1.1em;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+        
+        button {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            width: 100%;
+            transition: transform 0.2s ease;
+            font-weight: 600;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .results {
+            margin-top: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .results h3 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .school {
+            background: white;
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #4CAF50;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+        
+        .school:hover {
+            transform: translateY(-2px);
+        }
+        
+        .school h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .school p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .no-matches {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 20px;
+        }
+        
+        .error {
+            color: #e74c3c;
+            background: #fdf2f2;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            display: none;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Common App Essay Prompts
+        const COMMON_APP_PROMPTS = [
+            {
+                id: 1,
+                prompt: "Some students have a background, identity, interest, or talent that is so meaningful they believe their application would be incomplete without it. If this sounds like you, then please share your story.",
+                wordLimit: 650
+            },
+            {
+                id: 2,
+                prompt: "The lessons we take from obstacles we encounter can be fundamental to later success. Recount a time when you faced a challenge, setback, or failure. How did it affect you, and what did you learn from the experience?",
+                wordLimit: 650
+            },
+            {
+                id: 3,
+                prompt: "Reflect on a time when you questioned or challenged a belief or idea. What prompted your thinking? What was the outcome?",
+                wordLimit: 650
+            },
+            {
+                id: 4,
+                prompt: "Describe a problem you've solved or a problem you'd like to solve. It can be an intellectual challenge, a research query, an ethical dilemma - anything that is of personal importance, no matter the scale. Explain its significance to you and what steps you took or could be taken to identify a solution.",
+                wordLimit: 650
+            },
+            {
+                id: 5,
+                prompt: "Discuss an accomplishment, event, or realization that sparked a period of personal growth and a new understanding of yourself or others.",
+                wordLimit: 650
+            },
+            {
+                id: 6,
+                prompt: "Describe a topic, idea, or concept you find so engaging that it makes you lose all track of time. Why does it captivate you? What or who do you turn to when you want to learn more?",
+                wordLimit: 650
+            },
+            {
+                id: 7,
+                prompt: "Share an essay on any topic of your choice. It can be one you've already written, one that responds to a different prompt, or one of your own design.",
+                wordLimit: 650
+            }
+        ];
+
+        // Mock Counselor Data
+        const MOCK_STUDENTS = [
+            { 
+                id: 1, 
+                name: 'Alex Johnson', 
+                gpa: 3.8, 
+                satScore: 1350,
+                applications: 5, 
+                progress: 60,
+                majorInterest: ['Engineering', 'Computer Science'],
+                dreamSchool: 'MIT',
+                applications: [
+                    { id: 1, school: 'MIT', status: 'In Progress', deadline: '2025-01-01', progress: 80 },
+                    { id: 2, school: 'Stanford', status: 'In Progress', deadline: '2025-01-02', progress: 60 },
+                    { id: 3, school: 'UC Berkeley', status: 'Not Started', deadline: '2025-01-15', progress: 20 }
+                ],
+                notes: [
+                    { id: 1, date: '2024-12-01', content: 'Strong in math and science. Recommend focusing on engineering programs.', author: 'Counselor' },
+                    { id: 2, date: '2024-12-15', content: 'Needs to improve essay writing. Schedule essay workshop.', author: 'Counselor' }
+                ]
+            },
+            { 
+                id: 2, 
+                name: 'Maria Garcia', 
+                gpa: 3.9, 
+                satScore: 1420,
+                applications: 8, 
+                progress: 75,
+                majorInterest: ['Medicine', 'Biology'],
+                dreamSchool: 'Harvard',
+                applications: [
+                    { id: 1, school: 'Harvard', status: 'In Progress', deadline: '2025-01-01', progress: 90 },
+                    { id: 2, school: 'Johns Hopkins', status: 'In Progress', deadline: '2025-01-02', progress: 70 },
+                    { id: 3, school: 'Duke', status: 'Submitted', deadline: '2024-12-15', progress: 100 }
+                ],
+                notes: [
+                    { id: 1, date: '2024-11-20', content: 'Excellent student with strong leadership. Pre-med track recommended.', author: 'Counselor' }
+                ]
+            },
+            { 
+                id: 3, 
+                name: 'Jordan Smith', 
+                gpa: 3.6, 
+                satScore: 1280,
+                applications: 6, 
+                progress: 45,
+                majorInterest: ['Business', 'Economics'],
+                dreamSchool: 'Wharton',
+                applications: [
+                    { id: 1, school: 'UPenn', status: 'In Progress', deadline: '2025-01-01', progress: 50 },
+                    { id: 2, school: 'NYU', status: 'Not Started', deadline: '2025-01-15', progress: 10 }
+                ],
+                notes: [
+                    { id: 1, date: '2024-12-10', content: 'Good business sense. Consider adding more safety schools.', author: 'Counselor' }
+                ]
+            },
+            { 
+                id: 4, 
+                name: 'Taylor Chen', 
+                gpa: 3.7, 
+                satScore: 1320,
+                applications: 7, 
+                progress: 55,
+                majorInterest: ['Arts', 'Design'],
+                dreamSchool: 'RISD',
+                applications: [
+                    { id: 1, school: 'RISD', status: 'In Progress', deadline: '2025-01-01', progress: 60 },
+                    { id: 2, school: 'Parsons', status: 'In Progress', deadline: '2025-01-15', progress: 40 }
+                ],
+                notes: [
+                    { id: 1, date: '2024-12-05', content: 'Strong portfolio. Portfolio review scheduled.', author: 'Counselor' }
+                ]
+            },
+            { 
+                id: 5, 
+                name: 'Sam Wilson', 
+                gpa: 3.5, 
+                satScore: 1200,
+                applications: 4, 
+                progress: 30,
+                majorInterest: ['Education', 'Psychology'],
+                dreamSchool: 'Teachers College',
+                applications: [
+                    { id: 1, school: 'Teachers College', status: 'Not Started', deadline: '2025-01-01', progress: 20 },
+                    { id: 2, school: 'UCLA', status: 'Not Started', deadline: '2025-01-15', progress: 10 }
+                ],
+                notes: [
+                    { id: 1, date: '2024-12-20', content: 'Needs to focus on application completion. Set up weekly check-ins.', author: 'Counselor' }
+                ]
+            }
+        ];
+
+        // Copy Dictionary for Tone Variations
+        const COPY = {
+            heading: {
+                casual: '🎓 Find Your Dream School',
+                professional: 'College Planning Platform',
+                auto: '🎓 PathWise'
+            },
+            cta: {
+                casual: "Let's Go! 🚀",
+                professional: 'Begin Planning Process',
+                auto: 'Start Planning'
+            },
+            progress: {
+                casual: "You're crushing it! Keep going! 💪",
+                professional: 'Profile completion in progress',
+                auto: 'Great progress!'
+            },
+            welcome: {
+                casual: "Hey there! Ready to find your perfect college? Let's do this! 🎉",
+                professional: 'Welcome to PathWise. Please complete your profile to begin.',
+                auto: 'Welcome to PathWise!'
+            },
+            stepComplete: {
+                casual: "Nice! You're one step closer! 🎯",
+                professional: 'Step completed successfully.',
+                auto: 'Step completed!'
+            },
+            matchFound: {
+                casual: "Boom! We found some amazing matches for you! 🎉",
+                professional: 'College matches have been identified based on your profile.',
+                auto: 'Great matches found!'
+            },
+            button: {
+                next: {
+                    casual: 'Next Step →',
+                    professional: 'Continue',
+                    auto: 'Next'
+                },
+                previous: {
+                    casual: '← Go Back',
+                    professional: 'Previous',
+                    auto: 'Back'
+                },
+                complete: {
+                    casual: 'Complete & Find Matches! 🎯',
+                    professional: 'Complete Profile and Generate Matches',
+                    auto: 'Complete & Find Matches'
+                }
+            },
+            role: {
+                student: {
+                    casual: 'Student Mode 🎓',
+                    professional: 'Student View',
+                    auto: 'Student'
+                },
+                parent: {
+                    casual: 'Parent Mode 👨‍👩‍👧‍👦',
+                    professional: 'Parent Dashboard',
+                    auto: 'Parent'
+                },
+                counselor: {
+                    casual: 'Counselor Mode 👨‍🏫',
+                    professional: 'Counselor Portal',
+                    auto: 'Counselor'
+                }
+            }
+        };
+
+        // Achievements System
+        const ACHIEVEMENTS = [
+            { id: 'first-match', name: 'First Match', icon: '🎯', description: 'Found your first college match', xp: 50 },
+            { id: 'profile-complete', name: 'Profile Pro', icon: '✨', description: 'Completed your full profile', xp: 100 },
+            { id: '5-applications', name: 'Go Getter', icon: '🚀', description: 'Started 5 applications', xp: 150 },
+            { id: '7-day-streak', name: 'Consistent', icon: '🔥', description: '7 day activity streak', xp: 200 },
+            { id: 'level-5', name: 'Rising Star', icon: '⭐', description: 'Reached level 5', xp: 100 },
+            { id: 'essay-master', name: 'Essay Master', icon: '📝', description: 'Completed 3 essays', xp: 75 },
+            { id: 'scholarship-hunter', name: 'Scholarship Hunter', icon: '💰', description: 'Found 10 scholarships', xp: 125 },
+            { id: 'comparison-pro', name: 'Comparison Pro', icon: '⚖️', description: 'Compared 5 schools', xp: 50 },
+            { id: 'counselor-favorite', name: 'Counselor Favorite', icon: '👨‍🏫', description: 'Got counselor recommendation', xp: 100 },
+            { id: 'college-ready', name: 'College Ready', icon: '🎓', description: 'Completed all planning steps', xp: 300 }
+        ];
+
+        // Scholarship Database
+        const SCHOLARSHIPS = [
+            {
+                name: "Gates Millennium Scholars Program",
+                amount: "Full tuition, room, board, books, and fees",
+                deadline: "January 15, 2026",
+                requirements: "African American, American Indian/Alaska Native, Asian Pacific Islander American, or Hispanic American; minimum 3.3 GPA; demonstrated leadership abilities",
+                link: "https://www.gmsp.org"
+            },
+            {
+                name: "Coca-Cola Scholars Foundation",
+                amount: "$20,000",
+                deadline: "October 31, 2025",
+                requirements: "High school senior; minimum 3.0 GPA; demonstrated leadership and service",
+                link: "https://www.coca-colascholarsfoundation.org"
+            },
+            {
+                name: "Dell Scholars Program",
+                amount: "$20,000 + laptop + textbook credits",
+                deadline: "January 15, 2026",
+                requirements: "Graduating high school senior; minimum 2.4 GPA; demonstrated financial need; participated in college readiness program",
+                link: "https://www.dellscholars.org"
+            },
+            {
+                name: "QuestBridge National College Match",
+                amount: "Full four-year scholarship",
+                deadline: "September 26, 2025",
+                requirements: "High school senior; demonstrated financial need; strong academic record; first-generation college student preferred",
+                link: "https://www.questbridge.org"
+            },
+            {
+                name: "Posse Foundation",
+                amount: "Full tuition scholarship",
+                deadline: "October 15, 2025",
+                requirements: "High school senior; demonstrated leadership potential; diverse background; strong academic record",
+                link: "https://www.possefoundation.org"
+            }
+        ];
+
+        // PROACTIVE QA: Validate all data structures first
+        const schools = [
+            // Ivy League (8 schools)
+            { name: "Harvard University", gpa: 4.0, sat: 1500, cost: 70000, acceptance: 3.4, type: "Reach", location: "Cambridge, MA", ranking: 1, region: "Northeast", size: "Small", category: "Ivy League", website: "https://www.harvard.edu", admissionsUrl: "https://college.harvard.edu/admissions", virtualTourUrl: "https://www.harvard.edu/visit", usNewsRank: 3, usNewsRankYear: 2025, nicheGrade: "A+", testOptionalPolicy: "Required", averageAid: 55000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "Yale University", gpa: 4.0, sat: 1500, cost: 70000, acceptance: 4.6, type: "Reach", location: "New Haven, CT", ranking: 2, region: "Northeast", size: "Small", category: "Ivy League", website: "https://www.yale.edu", admissionsUrl: "https://admissions.yale.edu", virtualTourUrl: "https://www.yale.edu/admissions/visit", usNewsRank: 5, usNewsRankYear: 2025, nicheGrade: "A+", testOptionalPolicy: "Optional", averageAid: 52000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "Princeton University", gpa: 4.0, sat: 1500, cost: 70000, acceptance: 4.0, type: "Reach", location: "Princeton, NJ", ranking: 3, region: "Northeast", size: "Small", category: "Ivy League", website: "https://www.princeton.edu", admissionsUrl: "https://admission.princeton.edu", virtualTourUrl: "https://www.princeton.edu/admission/visit", usNewsRank: 1, usNewsRankYear: 2025, nicheGrade: "A+", testOptionalPolicy: "Required", averageAid: 58000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "Columbia University", gpa: 3.9, sat: 1480, cost: 70000, acceptance: 3.7, type: "Reach", location: "New York, NY", ranking: 4, region: "Northeast", size: "Medium", category: "Ivy League", website: "https://www.columbia.edu", admissionsUrl: "https://undergrad.admissions.columbia.edu", virtualTourUrl: "https://www.columbia.edu/admissions/visit", usNewsRank: 12, usNewsRankYear: 2025, nicheGrade: "A+", testOptionalPolicy: "Optional", averageAid: 50000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "University of Pennsylvania", gpa: 3.9, sat: 1470, cost: 70000, acceptance: 5.9, type: "Reach", location: "Philadelphia, PA", ranking: 5, region: "Northeast", size: "Medium", category: "Ivy League", website: "https://www.upenn.edu", admissionsUrl: "https://admissions.upenn.edu", virtualTourUrl: "https://www.upenn.edu/admissions/visit", usNewsRank: 6, usNewsRankYear: 2025, nicheGrade: "A+", testOptionalPolicy: "Optional", averageAid: 48000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "Dartmouth College", gpa: 3.8, sat: 1450, cost: 70000, acceptance: 6.2, type: "Reach", location: "Hanover, NH", ranking: 6, region: "Northeast", size: "Small", category: "Ivy League", website: "https://www.dartmouth.edu", admissionsUrl: "https://admissions.dartmouth.edu", virtualTourUrl: "https://www.dartmouth.edu/admissions/visit", usNewsRank: 18, usNewsRankYear: 2025, nicheGrade: "A+", testOptionalPolicy: "Optional", averageAid: 45000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "Brown University", gpa: 3.8, sat: 1450, cost: 70000, acceptance: 5.0, type: "Reach", location: "Providence, RI", ranking: 7, region: "Northeast", size: "Small", category: "Ivy League", website: "https://www.brown.edu", admissionsUrl: "https://admission.brown.edu", virtualTourUrl: "https://www.brown.edu/admission/visit", usNewsRank: 9, usNewsRankYear: 2025, nicheGrade: "A+", testOptionalPolicy: "Optional", averageAid: 47000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "Cornell University", gpa: 3.7, sat: 1420, cost: 70000, acceptance: 8.7, type: "Reach", location: "Ithaca, NY", ranking: 8, region: "Northeast", size: "Large", category: "Ivy League", website: "https://www.cornell.edu", admissionsUrl: "https://admissions.cornell.edu", virtualTourUrl: "https://www.cornell.edu/admissions/visit", usNewsRank: 17, usNewsRankYear: 2025, nicheGrade: "A+", testOptionalPolicy: "Optional", averageAid: 42000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            
+            // Top Private Universities (7 schools)
+            { name: "MIT", gpa: 4.0, sat: 1500, cost: 70000, acceptance: 4.1, type: "Reach", location: "Cambridge, MA", ranking: 9, region: "Northeast", size: "Small", category: "Private", website: "https://www.mit.edu", admissionsUrl: "https://admissions.mit.edu", virtualTourUrl: "https://www.mit.edu/admissions/visit", usNewsRank: 2, usNewsRankYear: 2025, nicheGrade: "A+", testOptionalPolicy: "Required", averageAid: 60000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "Stanford University", gpa: 3.9, sat: 1450, cost: 70000, acceptance: 3.9, type: "Reach", location: "Stanford, CA", ranking: 10, region: "West", size: "Medium", category: "Private", website: "https://www.stanford.edu", admissionsUrl: "https://admission.stanford.edu", virtualTourUrl: "https://www.stanford.edu/admission/visit", usNewsRank: 4, usNewsRankYear: 2025, nicheGrade: "A+", testOptionalPolicy: "Optional", averageAid: 55000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "University of Chicago", gpa: 3.8, sat: 1440, cost: 70000, acceptance: 5.4, type: "Reach", location: "Chicago, IL", ranking: 11, region: "Midwest", size: "Medium", category: "Private", website: "https://www.uchicago.edu", admissionsUrl: "https://admissions.uchicago.edu", virtualTourUrl: "https://www.uchicago.edu/admissions/visit", usNewsRank: 7, usNewsRankYear: 2025, nicheGrade: "A+", testOptionalPolicy: "Optional", averageAid: 50000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "Northwestern University", gpa: 3.8, sat: 1430, cost: 70000, acceptance: 6.8, type: "Reach", location: "Evanston, IL", ranking: 12, region: "Midwest", size: "Medium", category: "Private", website: "https://www.northwestern.edu", admissionsUrl: "https://admissions.northwestern.edu", virtualTourUrl: "https://www.northwestern.edu/admissions/visit", usNewsRank: 10, usNewsRankYear: 2025, nicheGrade: "A+", testOptionalPolicy: "Optional", averageAid: 48000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "Duke University", gpa: 3.7, sat: 1420, cost: 70000, acceptance: 6.2, type: "Reach", location: "Durham, NC", ranking: 13, region: "South", size: "Medium", category: "Private", website: "https://www.duke.edu", admissionsUrl: "https://admissions.duke.edu", virtualTourUrl: "https://www.duke.edu/admissions/visit", usNewsRank: 8, usNewsRankYear: 2025, nicheGrade: "A+", testOptionalPolicy: "Optional", averageAid: 52000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "Johns Hopkins University", gpa: 3.7, sat: 1410, cost: 70000, acceptance: 7.3, type: "Reach", location: "Baltimore, MD", ranking: 14, region: "Northeast", size: "Medium", category: "Private", website: "https://www.jhu.edu", admissionsUrl: "https://admissions.jhu.edu", virtualTourUrl: "https://www.jhu.edu/admissions/visit", usNewsRank: 11, usNewsRankYear: 2025, nicheGrade: "A+", testOptionalPolicy: "Optional", averageAid: 45000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "Vanderbilt University", gpa: 3.6, sat: 1400, cost: 70000, acceptance: 6.7, type: "Reach", location: "Nashville, TN", ranking: 15, region: "South", size: "Medium", category: "Private", website: "https://www.vanderbilt.edu", admissionsUrl: "https://admissions.vanderbilt.edu", virtualTourUrl: "https://www.vanderbilt.edu/admissions/visit", usNewsRank: 13, usNewsRankYear: 2025, nicheGrade: "A+", testOptionalPolicy: "Optional", averageAid: 43000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            
+            // UC System (6 schools)
+            { name: "UC Berkeley", gpa: 3.8, sat: 1400, cost: 40000, acceptance: 11.4, type: "Target", location: "Berkeley, CA", ranking: 16, region: "West", size: "Large", category: "Public", website: "https://www.berkeley.edu", admissionsUrl: "https://admissions.berkeley.edu", virtualTourUrl: "https://www.berkeley.edu/admissions/visit", usNewsRank: 20, usNewsRankYear: 2025, nicheGrade: "A+", testOptionalPolicy: "Optional", averageAid: 15000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "UCLA", gpa: 3.7, sat: 1350, cost: 40000, acceptance: 8.6, type: "Target", location: "Los Angeles, CA", ranking: 17, region: "West", size: "Large", category: "Public", website: "https://www.ucla.edu", admissionsUrl: "https://admission.ucla.edu", virtualTourUrl: "https://www.ucla.edu/admission/visit", usNewsRank: 15, usNewsRankYear: 2025, nicheGrade: "A+", testOptionalPolicy: "Optional", averageAid: 18000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "UC San Diego", gpa: 3.6, sat: 1300, cost: 40000, acceptance: 23.7, type: "Safety", location: "San Diego, CA", ranking: 18, region: "West", size: "Large", category: "Public", website: "https://www.ucsd.edu", admissionsUrl: "https://admissions.ucsd.edu", virtualTourUrl: "https://www.ucsd.edu/admissions/visit", usNewsRank: 28, usNewsRankYear: 2025, nicheGrade: "A", testOptionalPolicy: "Optional", averageAid: 12000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "UC Irvine", gpa: 3.5, sat: 1250, cost: 40000, acceptance: 21.2, type: "Safety", location: "Irvine, CA", ranking: 19, region: "West", size: "Large", category: "Public", website: "https://www.uci.edu", admissionsUrl: "https://admissions.uci.edu", virtualTourUrl: "https://www.uci.edu/admissions/visit", usNewsRank: 33, usNewsRankYear: 2025, nicheGrade: "A", testOptionalPolicy: "Optional", averageAid: 10000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "UC Davis", gpa: 3.4, sat: 1200, cost: 40000, acceptance: 37.5, type: "Safety", location: "Davis, CA", ranking: 20, region: "West", size: "Large", category: "Public", website: "https://www.ucdavis.edu", admissionsUrl: "https://admissions.ucdavis.edu", virtualTourUrl: "https://www.ucdavis.edu/admissions/visit", usNewsRank: 38, usNewsRankYear: 2025, nicheGrade: "A", testOptionalPolicy: "Optional", averageAid: 8000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            { name: "UC Santa Barbara", gpa: 3.3, sat: 1180, cost: 40000, acceptance: 25.9, type: "Safety", location: "Santa Barbara, CA", ranking: 21, region: "West", size: "Large", category: "Public", website: "https://www.ucsb.edu", admissionsUrl: "https://admissions.ucsb.edu", virtualTourUrl: "https://www.ucsb.edu/admissions/visit", usNewsRank: 32, usNewsRankYear: 2025, nicheGrade: "A", testOptionalPolicy: "Optional", averageAid: 9000, acceptanceFactors: { gpa: 40, test: 25, eca: 20, essays: 10, other: 5 } },
+            
+            // Top Public Universities (10+ schools)
+            { name: "University of Michigan", gpa: 3.6, sat: 1350, cost: 50000, acceptance: 18.0, type: "Target", location: "Ann Arbor, MI", ranking: 22, region: "Midwest", size: "Large", category: "Public" },
+            { name: "University of Virginia", gpa: 3.5, sat: 1320, cost: 50000, acceptance: 20.6, type: "Target", location: "Charlottesville, VA", ranking: 23, region: "South", size: "Large", category: "Public" },
+            { name: "University of North Carolina", gpa: 3.4, sat: 1300, cost: 45000, acceptance: 19.2, type: "Target", location: "Chapel Hill, NC", ranking: 24, region: "South", size: "Large", category: "Public" },
+            { name: "Georgia Institute of Technology", gpa: 3.3, sat: 1280, cost: 45000, acceptance: 16.0, type: "Target", location: "Atlanta, GA", ranking: 25, region: "South", size: "Large", category: "Public" },
+            { name: "University of Florida", gpa: 3.2, sat: 1250, cost: 40000, acceptance: 30.1, type: "Safety", location: "Gainesville, FL", ranking: 26, region: "South", size: "Large", category: "Public" },
+            { name: "University of Texas at Austin", gpa: 3.1, sat: 1230, cost: 45000, acceptance: 31.8, type: "Safety", location: "Austin, TX", ranking: 27, region: "South", size: "Large", category: "Public" },
+            { name: "University of Wisconsin", gpa: 3.0, sat: 1200, cost: 40000, acceptance: 49.0, type: "Safety", location: "Madison, WI", ranking: 28, region: "Midwest", size: "Large", category: "Public" },
+            { name: "University of Illinois", gpa: 2.9, sat: 1180, cost: 40000, acceptance: 60.0, type: "Safety", location: "Urbana-Champaign, IL", ranking: 29, region: "Midwest", size: "Large", category: "Public" },
+            { name: "Penn State University", gpa: 2.8, sat: 1150, cost: 45000, acceptance: 54.0, type: "Safety", location: "State College, PA", ranking: 30, region: "Northeast", size: "Large", category: "Public" },
+            { name: "Ohio State University", gpa: 2.7, sat: 1120, cost: 40000, acceptance: 68.0, type: "Safety", location: "Columbus, OH", ranking: 31, region: "Midwest", size: "Large", category: "Public" },
+            
+            // Additional Top Schools (8 schools)
+            { name: "Rice University", gpa: 3.6, sat: 1400, cost: 65000, acceptance: 8.7, type: "Reach", location: "Houston, TX", ranking: 32, region: "South", size: "Small", category: "Private" },
+            { name: "Washington University in St. Louis", gpa: 3.5, sat: 1380, cost: 65000, acceptance: 11.0, type: "Reach", location: "St. Louis, MO", ranking: 33, region: "Midwest", size: "Medium", category: "Private" },
+            { name: "Emory University", gpa: 3.4, sat: 1350, cost: 65000, acceptance: 11.0, type: "Target", location: "Atlanta, GA", ranking: 34, region: "South", size: "Medium", category: "Private" },
+            { name: "Georgetown University", gpa: 3.3, sat: 1320, cost: 65000, acceptance: 12.0, type: "Target", location: "Washington, DC", ranking: 35, region: "Northeast", size: "Medium", category: "Private" },
+            { name: "Carnegie Mellon University", gpa: 3.2, sat: 1300, cost: 65000, acceptance: 15.0, type: "Target", location: "Pittsburgh, PA", ranking: 36, region: "Northeast", size: "Medium", category: "Private" },
+            { name: "University of Southern California", gpa: 3.1, sat: 1280, cost: 65000, acceptance: 12.0, type: "Target", location: "Los Angeles, CA", ranking: 37, region: "West", size: "Large", category: "Private" },
+            { name: "New York University", gpa: 3.0, sat: 1250, cost: 65000, acceptance: 12.8, type: "Target", location: "New York, NY", ranking: 38, region: "Northeast", size: "Large", category: "Private" },
+            { name: "Boston University", gpa: 2.9, sat: 1220, cost: 65000, acceptance: 14.0, type: "Safety", location: "Boston, MA", ranking: 39, region: "Northeast", size: "Large", category: "Private" }
+        ];
+
+        // PROACTIVE QA: Super Intelligent Matching Algorithm
+        function findMatches(gpa, sat, budget, profile = {}) {
+            return schools.map(school => {
+                const matchScore = calculateMatchScore(school, { gpa, sat, budget, ...profile });
+                return { ...school, matchScore };
+            })
+            .filter(school => school.matchScore >= 30) // Minimum 30% match
+            .sort((a, b) => b.matchScore - a.matchScore)
+            .slice(0, 15); // Return top 15 matches
+        }
+
+        // Comprehensive match scoring algorithm
+        function calculateMatchScore(school, profile) {
+            let score = 0;
+            let maxScore = 100;
+            
+            // Academic fit (40 points)
+            const gpaScore = calculateGPAScore(school, profile);
+            const testScore = calculateTestScore(school, profile);
+            score += (gpaScore * 0.4) + (testScore * 0.25);
+            
+            // Holistic factors (35 points)
+            score += calculateECAScore(school, profile) * 0.2;
+            score += calculateLeadershipScore(profile) * 0.1;
+            score += calculateDiversityBoost(school, profile) * 0.05;
+            
+            // Financial fit (15 points)
+            score += calculateFinancialFit(school, profile) * 0.15;
+            
+            // Other factors (10 points)
+            score += calculateDemonstratedInterest(school, profile) * 0.05;
+            score += calculateCourseRigor(profile) * 0.05;
+            
+            return Math.min(score, 100);
+        }
+
+        // Supporting calculation functions
+        function calculateGPAScore(school, profile) {
+            const gpaDiff = Math.abs(school.gpa - profile.gpa);
+            let score = Math.max(0, 100 - (gpaDiff * 50)); // 50 points per GPA difference
+            
+            // GPA trend bonus
+            if (profile.gpaTrend === 'Improving') score += 10;
+            else if (profile.gpaTrend === 'Declining') score -= 15;
+            
+            return Math.min(score, 100);
+        }
+
+        function calculateTestScore(school, profile) {
+            if (profile.testOptional && school.testOptionalPolicy === 'Optional') {
+                return 85; // High score for test-optional match
+            }
+            
+            const satDiff = Math.abs(school.sat - profile.sat);
+            let score = Math.max(0, 100 - (satDiff * 0.1)); // 0.1 points per SAT difference
+            
+            // Test-optional bonus
+            if (profile.testOptional && school.testOptionalPolicy === 'Optional') {
+                score += 15;
+            }
+            
+            return Math.min(score, 100);
+        }
+
+        function calculateECAScore(school, profile) {
+            let score = 0;
+            const ecaText = profile.extracurriculars?.toLowerCase() || '';
+            
+            // Depth scoring (leadership roles)
+            const leadershipRoles = ['president', 'captain', 'leader', 'founder', 'director'];
+            const leadershipCount = leadershipRoles.filter(role => ecaText.includes(role)).length;
+            score += leadershipCount * 15;
+            
+            // Breadth scoring (variety of activities)
+            const activityTypes = ['sports', 'music', 'volunteer', 'academic', 'art', 'debate', 'theater'];
+            const activityCount = activityTypes.filter(type => ecaText.includes(type)).length;
+            score += activityCount * 8;
+            
+            // Community service hours
+            score += Math.min(profile.communityService || 0, 200) * 0.1;
+            
+            return Math.min(score, 100);
+        }
+
+        function calculateLeadershipScore(profile) {
+            let score = 0;
+            const leadershipRoles = profile.leadership || [];
+            
+            // Leadership role weighting
+            const roleWeights = {
+                'President': 20,
+                'Captain': 18,
+                'Vice President': 15,
+                'Secretary': 10,
+                'Treasurer': 10,
+                'Member': 5
+            };
+            
+            leadershipRoles.forEach(role => {
+                score += roleWeights[role] || 5;
+            });
+            
+            return Math.min(score, 100);
+        }
+
+        function calculateDiversityBoost(school, profile) {
+            let score = 0;
+            
+            // First-generation college student boost
+            if (profile.firstGen) score += 15;
+            
+            // Underrepresented minority boost
+            if (profile.underrepMinority) score += 10;
+            
+            // Legacy connection boost
+            if (profile.legacySchools?.includes(school.name)) score += 20;
+            
+            return Math.min(score, 100);
+        }
+
+        function calculateFinancialFit(school, profile) {
+            const budget = profile.budget || 50000;
+            const cost = school.cost;
+            const aid = school.averageAid || 0;
+            const netCost = cost - aid;
+            
+            if (netCost <= budget) return 100;
+            if (netCost <= budget * 1.2) return 80;
+            if (netCost <= budget * 1.5) return 60;
+            return 30;
+        }
+
+        function calculateDemonstratedInterest(school, profile) {
+            const interest = profile.demonstratedInterest || {};
+            let score = 0;
+            
+            // School visits
+            if (interest[school.name]?.visited) score += 20;
+            
+            // Contact with admissions
+            if (interest[school.name]?.contacted) score += 15;
+            
+            // Information sessions attended
+            if (interest[school.name]?.infoSession) score += 10;
+            
+            return Math.min(score, 100);
+        }
+
+        function calculateCourseRigor(profile) {
+            let score = 0;
+            
+            // AP/IB course count
+            const apCount = profile.apCourses || 0;
+            score += Math.min(apCount * 8, 40);
+            
+            // Course rigor level
+            const rigorWeights = {
+                'AP/IB': 30,
+                'Honors': 20,
+                'Regular': 10
+            };
+            score += rigorWeights[profile.courseRigor] || 10;
+            
+            return Math.min(score, 100);
+        }
+
+        // PROACTIVE QA: Validate input data
+        function validateInputs(gpa, sat, budget) {
+            if (isNaN(gpa) || gpa < 0 || gpa > 4.0) {
+                return 'Please enter a valid GPA between 0 and 4.0';
+            }
+            if (isNaN(sat) || sat < 400 || sat > 1600) {
+                return 'Please enter a valid SAT score between 400 and 1600';
+            }
+            if (isNaN(budget) || budget < 0) {
+                return 'Please select a valid budget';
+            }
+            return null;
+        }
+
+        // Celebration Component
+        function Celebration({ show, onComplete }) {
+            useEffect(() => {
+                if (show) {
+                    const timer = setTimeout(() => {
+                        setShowCelebration(false);
+                        onComplete();
+                    }, 3000);
+                    return () => clearTimeout(timer);
+                }
+            }, [show, onComplete]);
+
+            if (!show) return null;
+
+            return (
+                <div className="celebration">
+                    {[...Array(50)].map((_, i) => (
+                        <div
+                            key={i}
+                            className="confetti"
+                            style={{
+                                left: `${Math.random() * 100}%`,
+                                animationDelay: `${Math.random() * 3}s`,
+                                backgroundColor: ['#f093fb', '#667eea', '#764ba2', '#10b981', '#f59e0b'][Math.floor(Math.random() * 5)]
+                            }}
+                        />
+                    ))}
+                </div>
+            );
+        }
+
+        // Achievement Badge Component
+        function AchievementBadge({ achievement, earned, onClick }) {
+            return (
+                <div 
+                    className={`p-3 rounded-lg border-2 cursor-pointer transition-all ${
+                        earned 
+                            ? 'border-green-500 bg-green-50 animate-pulse' 
+                            : 'border-gray-200 bg-gray-50'
+                    }`}
+                    onClick={onClick}
+                >
+                    <div className="flex items-center gap-3">
+                        <span className="text-2xl">{achievement.icon}</span>
+                        <div>
+                            <h4 className="font-semibold">{achievement.name}</h4>
+                            <p className="text-sm text-gray-600">{achievement.description}</p>
+                            <p className="text-xs text-green-600">+{achievement.xp} XP</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Enhanced School Card Component
+        function SchoolCard({ school, onAddToComparison, onAddToApplications }) {
+            return (
+                <Card className="border-l-4 border-green-500 transform hover:-translate-y-1 transition-all duration-200">
+                    <div className="flex justify-between items-start mb-3">
+                        <div>
+                            <h4 className="text-xl font-bold text-gray-800">{school.name}</h4>
+                            <div className="flex gap-2 items-center mt-2">
+                                <Badge variant="info">US News #{school.usNewsRank}</Badge>
+                                <Badge variant="success">Niche: {school.nicheGrade}</Badge>
+                                {school.matchScore && (
+                                    <Badge variant="success">
+                                        {Math.round(school.matchScore)}% Match
+                                    </Badge>
+                                )}
+                            </div>
+                        </div>
+                        <div className="flex flex-col gap-2">
+                            <a 
+                                href={school.website} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="text-blue-600 hover:underline flex items-center gap-1 text-sm"
+                            >
+                                <ExternalLinkIcon />
+                                Visit Website
+                            </a>
+                            {school.virtualTourUrl && (
+                                <a 
+                                    href={school.virtualTourUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-green-600 hover:underline flex items-center gap-1 text-sm"
+                                >
+                                    <VideoIcon />
+                                    Virtual Tour
+                                </a>
+                            )}
+                            {school.admissionsUrl && (
+                                <a 
+                                    href={school.admissionsUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-purple-600 hover:underline flex items-center gap-1 text-sm"
+                                >
+                                    <SchoolIcon />
+                                    Admissions
+                                </a>
+                            )}
+                        </div>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p className="text-gray-600 mb-1">
+                                <span className="font-semibold">Acceptance Rate:</span> {school.acceptance}%
+                            </p>
+                            <p className="text-gray-600 mb-1">
+                                <span className="font-semibold">Cost:</span> ${school.cost.toLocaleString()}/year
+                            </p>
+                            <p className="text-gray-600">
+                                <span className="font-semibold">Location:</span> {school.location}
+                            </p>
+                        </div>
+                        <div>
+                            <p className="text-gray-600 mb-1">
+                                <span className="font-semibold">Region:</span> {school.region}
+                            </p>
+                            <p className="text-gray-600 mb-1">
+                                <span className="font-semibold">Size:</span> {school.size}
+                            </p>
+                            <p className="text-gray-600">
+                                <span className="font-semibold">Category:</span> {school.category}
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div className="flex gap-2">
+                        <Button variant="outline" size="sm" onClick={() => onAddToComparison(school)}>
+                            Compare
+                        </Button>
+                        <Button variant="outline" size="sm" onClick={() => onAddToApplications(school)}>
+                            Add to Applications
+                        </Button>
+                    </div>
+                    
+                    <div className="text-xs text-gray-500 mt-4">
+                        Rankings from US News & World Report {school.usNewsRankYear} Best Colleges
+                    </div>
+                </Card>
+            );
+        }
+
+        // External Link Icons
+        function ExternalLinkIcon() {
+            return (
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
+                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+            );
+        }
+
+        function VideoIcon() {
+            return (
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
+                        d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+            );
+        }
+
+        function SchoolIcon() {
+            return (
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
+                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+            );
+        }
+
+        // Mobile Swipe Gesture Hook
+        function useSwipeGesture(onSwipeLeft, onSwipeRight) {
+            useEffect(() => {
+                let startX = 0;
+                let startY = 0;
+                let endX = 0;
+                let endY = 0;
+
+                const handleTouchStart = (e) => {
+                    startX = e.touches[0].clientX;
+                    startY = e.touches[0].clientY;
+                };
+
+                const handleTouchEnd = (e) => {
+                    endX = e.changedTouches[0].clientX;
+                    endY = e.changedTouches[0].clientY;
+                    
+                    const deltaX = endX - startX;
+                    const deltaY = endY - startY;
+                    
+                    // Only trigger if horizontal swipe is greater than vertical
+                    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
+                        if (deltaX > 0) {
+                            onSwipeRight();
+                        } else {
+                            onSwipeLeft();
+                        }
+                    }
+                };
+
+                document.addEventListener('touchstart', handleTouchStart, { passive: true });
+                document.addEventListener('touchend', handleTouchEnd, { passive: true });
+
+                return () => {
+                    document.removeEventListener('touchstart', handleTouchStart);
+                    document.removeEventListener('touchend', handleTouchEnd);
+                };
+            }, [onSwipeLeft, onSwipeRight]);
+        }
+
+        // Loading Spinner Component
+        function LoadingSpinner() {
+            return (
+                <div className="inline-flex items-center">
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                    Loading...
+                </div>
+            );
+        }
+
+        // Reusable UI Components
+        function Button({ children, variant = "primary", onClick, type = "button", className = "", disabled = false, size = "default", ...props }) {
+            const baseClasses = "rounded-lg font-semibold transition-all duration-200 focus:outline-none focus:ring-4";
+            
+            // Mobile-optimized sizing
+            const sizeClasses = size === "sm" 
+                ? "px-4 py-2 text-sm min-h-[44px]" // iOS recommended minimum
+                : size === "lg"
+                ? "px-8 py-4 text-lg min-h-[56px]"
+                : "px-6 py-3 text-base min-h-[48px]"; // Default with mobile touch target
+            
+            const variants = {
+                primary: "bg-gradient-to-r from-green-500 to-green-600 text-white hover:from-green-600 hover:to-green-700 focus:ring-green-200",
+                secondary: "bg-gray-200 text-gray-800 hover:bg-gray-300 focus:ring-gray-200",
+                outline: "border-2 border-green-500 text-green-600 hover:bg-green-50 focus:ring-green-200"
+            };
+            
+            const disabledClasses = disabled ? "opacity-50 cursor-not-allowed" : "";
+            
+            return (
+                <button
+                    type={type}
+                    onClick={onClick}
+                    disabled={disabled}
+                    className={`${baseClasses} ${sizeClasses} ${variants[variant]} ${disabledClasses} ${className}`}
+                    {...props}
+                >
+                    {children}
+                </button>
+            );
+        }
+
+        function Input({ label, id, type = "text", value, onChange, placeholder, required = false, className = "", ...props }) {
+            // Mobile-optimized input attributes
+            const mobileProps = type === "number" ? { inputMode: "numeric", pattern: "[0-9]*" } : {};
+            
+            return (
+                <div>
+                    {label && (
+                        <label htmlFor={id} className="block text-sm font-semibold text-gray-700 mb-2">
+                            {label}
+                        </label>
+                    )}
+                    <input
+                        type={type}
+                        id={id}
+                        value={value}
+                        onChange={onChange}
+                        placeholder={placeholder}
+                        required={required}
+                        className={`w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-200 transition-colors min-h-[48px] text-base ${className}`}
+                        {...mobileProps}
+                        {...props}
+                    />
+                </div>
+            );
+        }
+
+        function Card({ children, className = "", glass = false, ...props }) {
+            return (
+                <div className={`${glass ? 'glass-card' : 'bg-white'} p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 ${className}`} {...props}>
+                    {children}
+                </div>
+            );
+        }
+
+        function Badge({ children, variant = "default", className = "", ...props }) {
+            const variants = {
+                default: "bg-gray-100 text-gray-800",
+                success: "bg-green-100 text-green-800",
+                warning: "bg-yellow-100 text-yellow-800",
+                danger: "bg-red-100 text-red-800",
+                info: "bg-blue-100 text-blue-800"
+            };
+            
+            return (
+                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${variants[variant]} ${className}`} {...props}>
+                    {children}
+                </span>
+            );
+        }
+
+        // Step Components
+        function StepIndicator({ currentStep, totalSteps }) {
+            return (
+                <div className="flex justify-center mb-8">
+                    <div className="flex items-center space-x-4">
+                        {Array.from({ length: totalSteps }, (_, i) => i + 1).map((step) => (
+                            <div key={step} className="flex items-center">
+                                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
+                                    step <= currentStep 
+                                        ? 'bg-green-500 text-white' 
+                                        : 'bg-gray-200 text-gray-600'
+                                }`}>
+                                    {step}
+                                </div>
+                                {step < totalSteps && (
+                                    <div className={`w-8 h-1 mx-2 ${
+                                        step < currentStep ? 'bg-green-500' : 'bg-gray-200'
+                                    }`} />
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        function Step1({ formData, handleInputChange }) {
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">Let's get to know you!</h2>
+                    <Input
+                        label="What's your name?"
+                        id="name"
+                        value={formData.name}
+                        onChange={(e) => handleInputChange('name', e.target.value)}
+                        placeholder="Enter your full name"
+                        required
+                    />
+                </div>
+            );
+        }
+
+        function Step2({ formData, handleInputChange }) {
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">Academic Performance</h2>
+                    <Input
+                        label="What's your current GPA?"
+                        id="gpa"
+                        type="number"
+                        step="0.1"
+                        min="0"
+                        max="4.0"
+                        value={formData.gpa}
+                        onChange={(e) => handleInputChange('gpa', e.target.value)}
+                        placeholder="e.g., 3.5"
+                        required
+                    />
+                </div>
+            );
+        }
+
+        function Step3({ formData, handleInputChange }) {
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">Test Scores & Academic Rigor</h2>
+                    <p className="text-center text-gray-600">Enter at least one test score and tell us about your course rigor</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <Input
+                            label="SAT Score (optional)"
+                            id="satScore"
+                            type="number"
+                            min="400"
+                            max="1600"
+                            value={formData.satScore}
+                            onChange={(e) => handleInputChange('satScore', e.target.value)}
+                            placeholder="e.g., 1200"
+                        />
+                        <Input
+                            label="ACT Score (optional)"
+                            id="actScore"
+                            type="number"
+                            min="1"
+                            max="36"
+                            value={formData.actScore}
+                            onChange={(e) => handleInputChange('actScore', e.target.value)}
+                            placeholder="e.g., 28"
+                        />
+                    </div>
+                    
+                    <div className="space-y-4">
+                        <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                Are you considering test-optional schools?
+                            </label>
+                            <div className="flex gap-4">
+                                <label className="flex items-center">
+                                    <input
+                                        type="radio"
+                                        name="testOptional"
+                                        checked={formData.testOptional === true}
+                                        onChange={() => handleInputChange('testOptional', true)}
+                                        className="mr-2"
+                                    />
+                                    Yes, I prefer test-optional
+                                </label>
+                                <label className="flex items-center">
+                                    <input
+                                        type="radio"
+                                        name="testOptional"
+                                        checked={formData.testOptional === false}
+                                        onChange={() => handleInputChange('testOptional', false)}
+                                        className="mr-2"
+                                    />
+                                    No, I'll submit test scores
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                Course Rigor Level
+                            </label>
+                            <select
+                                value={formData.courseRigor}
+                                onChange={(e) => handleInputChange('courseRigor', e.target.value)}
+                                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-200 transition-colors"
+                            >
+                                <option value="">Select course rigor</option>
+                                <option value="Regular">Regular courses</option>
+                                <option value="Honors">Honors courses</option>
+                                <option value="AP/IB">AP/IB courses</option>
+                            </select>
+                        </div>
+                        
+                        {formData.courseRigor === 'AP/IB' && (
+                            <Input
+                                label="Number of AP/IB courses taken"
+                                id="apCourses"
+                                type="number"
+                                min="0"
+                                max="20"
+                                value={formData.apCourses}
+                                onChange={(e) => handleInputChange('apCourses', parseInt(e.target.value) || 0)}
+                                placeholder="e.g., 5"
+                            />
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        function Step4({ formData, handleInputChange }) {
+            const majors = [
+                'Engineering', 'Business', 'Medicine', 'Law', 'Arts & Humanities',
+                'Sciences', 'Computer Science', 'Education', 'Social Sciences',
+                'Architecture', 'Agriculture', 'Communications'
+            ];
+
+            const toggleMajor = (major) => {
+                const current = formData.majorInterest;
+                const updated = current.includes(major)
+                    ? current.filter(m => m !== major)
+                    : [...current, major];
+                handleInputChange('majorInterest', updated);
+            };
+
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">Academic Interests</h2>
+                    <p className="text-center text-gray-600">Select all that interest you</p>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        {majors.map((major) => (
+                            <button
+                                key={major}
+                                onClick={() => toggleMajor(major)}
+                                className={`p-3 rounded-lg border-2 transition-all ${
+                                    formData.majorInterest.includes(major)
+                                        ? 'border-green-500 bg-green-50 text-green-700'
+                                        : 'border-gray-200 hover:border-gray-300'
+                                }`}
+                            >
+                                {major}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        function Step5({ formData, handleInputChange }) {
+            const sizes = [
+                { value: 'Small', label: 'Small (< 5,000 students)' },
+                { value: 'Medium', label: 'Medium (5,000 - 15,000 students)' },
+                { value: 'Large', label: 'Large (> 15,000 students)' }
+            ];
+
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">School Size Preference</h2>
+                    <div className="space-y-3">
+                        {sizes.map((size) => (
+                            <label key={size.value} className="flex items-center p-4 border-2 rounded-lg cursor-pointer hover:bg-gray-50">
+                                <input
+                                    type="radio"
+                                    name="schoolSize"
+                                    value={size.value}
+                                    checked={formData.schoolSize === size.value}
+                                    onChange={(e) => handleInputChange('schoolSize', e.target.value)}
+                                    className="mr-3"
+                                />
+                                <span className="text-lg">{size.label}</span>
+                            </label>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        function Step6({ formData, handleInputChange }) {
+            const regions = [
+                'Northeast', 'South', 'Midwest', 'West', 'International'
+            ];
+
+            const toggleLocation = (region) => {
+                const current = formData.location;
+                const updated = current.includes(region)
+                    ? current.filter(l => l !== region)
+                    : [...current, region];
+                handleInputChange('location', updated);
+            };
+
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">Location Preferences</h2>
+                    <p className="text-center text-gray-600">Select all that apply</p>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        {regions.map((region) => (
+                            <button
+                                key={region}
+                                onClick={() => toggleLocation(region)}
+                                className={`p-3 rounded-lg border-2 transition-all ${
+                                    formData.location.includes(region)
+                                        ? 'border-green-500 bg-green-50 text-green-700'
+                                        : 'border-gray-200 hover:border-gray-300'
+                                }`}
+                            >
+                                {region}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        function Step7({ formData, handleInputChange }) {
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">Budget Planning</h2>
+                    <div>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                            Annual Budget: ${formData.budget.toLocaleString()}
+                        </label>
+                        <input
+                            type="range"
+                            min="20000"
+                            max="100000"
+                            step="5000"
+                            value={formData.budget}
+                            onChange={(e) => handleInputChange('budget', parseInt(e.target.value))}
+                            className="w-full"
+                        />
+                        <div className="flex justify-between text-sm text-gray-600 mt-2">
+                            <span>$20,000</span>
+                            <span>$100,000</span>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function Step8({ formData, handleInputChange }) {
+            const leadershipOptions = [
+                'President', 'Vice President', 'Secretary', 'Treasurer', 
+                'Captain', 'Editor-in-Chief', 'Founder', 'Director', 'Member'
+            ];
+
+            const toggleLeadership = (role) => {
+                const current = formData.leadership || [];
+                const updated = current.includes(role)
+                    ? current.filter(l => l !== role)
+                    : [...current, role];
+                handleInputChange('leadership', updated);
+            };
+
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">Extracurricular Activities & Leadership</h2>
+                    
+                    <div>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                            Tell us about your activities and interests
+                        </label>
+                        <textarea
+                            value={formData.extracurriculars}
+                            onChange={(e) => handleInputChange('extracurriculars', e.target.value)}
+                            placeholder="e.g., Student Council President, Varsity Soccer, Debate Team, Volunteer at local hospital..."
+                            className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-200 transition-colors h-32 resize-none"
+                            required
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                            Leadership Roles (select all that apply)
+                        </label>
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                            {leadershipOptions.map((role) => (
+                                <label key={role} className="flex items-center p-2 border rounded cursor-pointer hover:bg-gray-50">
+                                    <input
+                                        type="checkbox"
+                                        checked={formData.leadership?.includes(role) || false}
+                                        onChange={() => toggleLeadership(role)}
+                                        className="mr-2"
+                                    />
+                                    <span className="text-sm">{role}</span>
+                                </label>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <Input
+                            label="Community Service Hours"
+                            id="communityService"
+                            type="number"
+                            min="0"
+                            max="1000"
+                            value={formData.communityService}
+                            onChange={(e) => handleInputChange('communityService', parseInt(e.target.value) || 0)}
+                            placeholder="e.g., 150"
+                        />
+                        
+                        <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                Work Experience
+                            </label>
+                            <textarea
+                                value={formData.workExperience}
+                                onChange={(e) => handleInputChange('workExperience', e.target.value)}
+                                placeholder="e.g., Part-time job at local restaurant, Summer internship at tech company..."
+                                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-200 transition-colors h-20 resize-none"
+                            />
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function Step9({ formData, handleInputChange }) {
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">Background & Demographics</h2>
+                    <p className="text-center text-gray-600">This information helps us find schools that value your unique background</p>
+                    
+                    <div className="space-y-4">
+                        <div>
+                            <label className="flex items-center p-4 border-2 rounded-lg cursor-pointer hover:bg-gray-50">
+                                <input
+                                    type="checkbox"
+                                    checked={formData.firstGen}
+                                    onChange={(e) => handleInputChange('firstGen', e.target.checked)}
+                                    className="mr-3"
+                                />
+                                <div>
+                                    <span className="text-lg font-semibold">First-generation college student</span>
+                                    <p className="text-sm text-gray-600">Neither parent has a bachelor's degree</p>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div>
+                            <label className="flex items-center p-4 border-2 rounded-lg cursor-pointer hover:bg-gray-50">
+                                <input
+                                    type="checkbox"
+                                    checked={formData.underrepMinority}
+                                    onChange={(e) => handleInputChange('underrepMinority', e.target.checked)}
+                                    className="mr-3"
+                                />
+                                <div>
+                                    <span className="text-lg font-semibold">Underrepresented minority</span>
+                                    <p className="text-sm text-gray-600">African American, Hispanic, Native American, or Pacific Islander</p>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                Legacy Connections (optional)
+                            </label>
+                            <input
+                                type="text"
+                                value={formData.legacySchools?.join(', ') || ''}
+                                onChange={(e) => handleInputChange('legacySchools', e.target.value.split(',').map(s => s.trim()).filter(s => s))}
+                                placeholder="e.g., Harvard University, Stanford University"
+                                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-200 transition-colors"
+                            />
+                            <p className="text-xs text-gray-500 mt-1">Schools where family members attended</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function Step10({ formData, handleInputChange }) {
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">Dream School</h2>
+                    <Input
+                        label="What's your dream school?"
+                        id="dreamSchool"
+                        value={formData.dreamSchool}
+                        onChange={(e) => handleInputChange('dreamSchool', e.target.value)}
+                        placeholder="e.g., Harvard University"
+                        required
+                    />
+                </div>
+            );
+        }
+
+        function Step11({ formData }) {
+            return (
+                <div className="space-y-6 text-center">
+                    <h2 className="text-2xl font-bold text-gray-800">Profile Complete! 🎉</h2>
+                    <div className="bg-green-50 p-6 rounded-lg">
+                        <h3 className="text-lg font-semibold text-green-800 mb-4">Your Profile Summary</h3>
+                        <div className="text-left space-y-2 text-green-700">
+                            <p><strong>Name:</strong> {formData.name}</p>
+                            <p><strong>GPA:</strong> {formData.gpa}</p>
+                            <p><strong>Test Scores:</strong> {formData.satScore ? `SAT: ${formData.satScore}` : ''} {formData.actScore ? `ACT: ${formData.actScore}` : ''}</p>
+                            <p><strong>Interests:</strong> {formData.majorInterest.join(', ')}</p>
+                            <p><strong>School Size:</strong> {formData.schoolSize}</p>
+                            <p><strong>Locations:</strong> {formData.location.join(', ')}</p>
+                            <p><strong>Budget:</strong> ${formData.budget.toLocaleString()}/year</p>
+                            <p><strong>Dream School:</strong> {formData.dreamSchool}</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function ApplicationTracker({ applications, updateApplicationStatus, updateApplicationProgress }) {
+            const getStatusColor = (status) => {
+                switch (status) {
+                    case 'Not Started': return 'danger';
+                    case 'In Progress': return 'warning';
+                    case 'Submitted': return 'success';
+                    default: return 'default';
+                }
+            };
+
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">Application Tracker</h2>
+                    
+                    {applications.length === 0 ? (
+                        <Card className="text-center py-8">
+                            <p className="text-gray-600 mb-4">No applications started yet.</p>
+                            <p className="text-sm text-gray-500">Add schools to your list and start applications!</p>
+                        </Card>
+                    ) : (
+                        <div className="space-y-4">
+                            {applications.map((app) => (
+                                <Card key={app.id} className="border-l-4 border-blue-500">
+                                    <div className="flex justify-between items-start mb-4">
+                                        <div>
+                                            <h3 className="text-lg font-semibold text-gray-800">{app.schoolName}</h3>
+                                            <p className="text-sm text-gray-600">Deadline: {app.deadline}</p>
+                                        </div>
+                                        <div className="flex gap-2">
+                                            <Badge variant={getStatusColor(app.status)}>
+                                                {app.status}
+                                            </Badge>
+                                            <select
+                                                value={app.status}
+                                                onChange={(e) => updateApplicationStatus(app.id, e.target.value)}
+                                                className="text-sm border rounded px-2 py-1"
+                                            >
+                                                <option value="Not Started">Not Started</option>
+                                                <option value="In Progress">In Progress</option>
+                                                <option value="Submitted">Submitted</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                        <div>
+                                            <h4 className="font-semibold text-gray-700 mb-2">Requirements</h4>
+                                            <ul className="text-sm space-y-1">
+                                                <li>Essays: {app.requirements.essays}</li>
+                                                <li>Application Fee: ${app.requirements.fees}</li>
+                                                <li>Recommendation Letters: {app.requirements.recLetters}</li>
+                                                <li>Transcripts: {app.requirements.transcripts ? 'Required' : 'Not Required'}</li>
+                                            </ul>
+                                        </div>
+                                        
+                                        <div>
+                                            <h4 className="font-semibold text-gray-700 mb-2">Progress</h4>
+                                            <div className="space-y-2">
+                                                <div className="flex justify-between">
+                                                    <span className="text-sm">Essays:</span>
+                                                    <span className="text-sm">{app.progress.essaysCompleted}/{app.requirements.essays}</span>
+                                                </div>
+                                                <div className="flex justify-between">
+                                                    <span className="text-sm">Fees Paid:</span>
+                                                    <span className="text-sm">{app.progress.feesPaid ? 'Yes' : 'No'}</span>
+                                                </div>
+                                                <div className="flex justify-between">
+                                                    <span className="text-sm">Rec Letters:</span>
+                                                    <span className="text-sm">{app.progress.recLettersSubmitted}/{app.requirements.recLetters}</span>
+                                                </div>
+                                                <div className="flex justify-between">
+                                                    <span className="text-sm">Transcripts:</span>
+                                                    <span className="text-sm">{app.progress.transcriptsSubmitted ? 'Yes' : 'No'}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="flex gap-2">
+                                        <Button 
+                                            variant="outline" 
+                                            size="sm"
+                                            onClick={() => updateApplicationProgress(app.id, 'essaysCompleted', app.progress.essaysCompleted + 1)}
+                                        >
+                                            Complete Essay
+                                        </Button>
+                                        <Button 
+                                            variant="outline" 
+                                            size="sm"
+                                            onClick={() => updateApplicationProgress(app.id, 'feesPaid', !app.progress.feesPaid)}
+                                        >
+                                            {app.progress.feesPaid ? 'Mark Unpaid' : 'Mark Paid'}
+                                        </Button>
+                                    </div>
+                                </Card>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        function Timeline({ applications }) {
+            const upcomingDeadlines = applications
+                .filter(app => app.status !== 'Submitted')
+                .sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">Application Timeline</h2>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <Card>
+                            <h3 className="text-lg font-semibold text-gray-800 mb-4">Upcoming Deadlines</h3>
+                            {upcomingDeadlines.length === 0 ? (
+                                <p className="text-gray-600 text-sm">No upcoming deadlines</p>
+                            ) : (
+                                <div className="space-y-3">
+                                    {upcomingDeadlines.slice(0, 5).map((app, index) => (
+                                        <div key={index} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                            <div>
+                                                <h4 className="font-semibold text-sm">{app.schoolName}</h4>
+                                                <p className="text-xs text-gray-600">{app.deadline}</p>
+                                            </div>
+                                            <Badge variant={app.status === 'Not Started' ? 'danger' : 'warning'}>
+                                                {app.status}
+                                            </Badge>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                        </Card>
+
+                        <Card>
+                            <h3 className="text-lg font-semibold text-gray-800 mb-4">Application Stats</h3>
+                            <div className="space-y-2">
+                                <div className="flex justify-between">
+                                    <span className="text-sm">Total Applications:</span>
+                                    <span className="text-sm font-semibold">{applications.length}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span className="text-sm">Not Started:</span>
+                                    <span className="text-sm">{applications.filter(app => app.status === 'Not Started').length}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span className="text-sm">In Progress:</span>
+                                    <span className="text-sm">{applications.filter(app => app.status === 'In Progress').length}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span className="text-sm">Submitted:</span>
+                                    <span className="text-sm">{applications.filter(app => app.status === 'Submitted').length}</span>
+                                </div>
+                            </div>
+                        </Card>
+
+                        <Card>
+                            <h3 className="text-lg font-semibold text-gray-800 mb-4">Quick Actions</h3>
+                            <div className="space-y-2">
+                                <Button variant="outline" size="sm" className="w-full">
+                                    View All Applications
+                                </Button>
+                                <Button variant="outline" size="sm" className="w-full">
+                                    Export Timeline
+                                </Button>
+                                <Button variant="outline" size="sm" className="w-full">
+                                    Set Reminders
+                                </Button>
+                            </div>
+                        </Card>
+                    </div>
+                </div>
+            );
+        }
+
+        function EssayAssistant({ prompts, currentEssay, setCurrentEssay, selectedPrompt, setSelectedPrompt }) {
+            const wordCount = currentEssay.trim().split(/\s+/).filter(word => word.length > 0).length;
+            const selectedPromptData = prompts.find(p => p.id === selectedPrompt);
+
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">Essay Assistant</h2>
+                    
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <Card>
+                            <h3 className="text-lg font-semibold text-gray-800 mb-4">Select a Prompt</h3>
+                            <div className="space-y-3">
+                                {prompts.map((prompt) => (
+                                    <button
+                                        key={prompt.id}
+                                        onClick={() => setSelectedPrompt(prompt.id)}
+                                        className={`w-full p-3 text-left border-2 rounded-lg transition-all ${
+                                            selectedPrompt === prompt.id
+                                                ? 'border-green-500 bg-green-50 text-green-700'
+                                                : 'border-gray-200 hover:border-gray-300'
+                                        }`}
+                                    >
+                                        <div className="font-semibold">Prompt {prompt.id}</div>
+                                        <div className="text-sm text-gray-600 mt-1">
+                                            {prompt.prompt.substring(0, 100)}...
+                                        </div>
+                                    </button>
+                                ))}
+                            </div>
+                        </Card>
+
+                        <Card>
+                            <h3 className="text-lg font-semibold text-gray-800 mb-4">Write Your Essay</h3>
+                            {selectedPromptData && (
+                                <div className="mb-4 p-3 bg-blue-50 rounded-lg">
+                                    <h4 className="font-semibold text-blue-800">Selected Prompt:</h4>
+                                    <p className="text-sm text-blue-700 mt-1">{selectedPromptData.prompt}</p>
+                                    <p className="text-xs text-blue-600 mt-2">Word limit: {selectedPromptData.wordLimit}</p>
+                                </div>
+                            )}
+                            
+                            <div className="space-y-4">
+                                <div>
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                        Your Essay ({wordCount} words)
+                                    </label>
+                                    <textarea
+                                        value={currentEssay}
+                                        onChange={(e) => setCurrentEssay(e.target.value)}
+                                        placeholder="Start writing your essay here..."
+                                        className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-200 transition-colors h-64 resize-none"
+                                    />
+                                </div>
+                                
+                                <div className="flex justify-between items-center">
+                                    <div className="text-sm text-gray-600">
+                                        {selectedPromptData && wordCount > selectedPromptData.wordLimit && (
+                                            <span className="text-red-600">
+                                                {wordCount - selectedPromptData.wordLimit} words over limit
+                                            </span>
+                                        )}
+                                    </div>
+                                    <div className="flex gap-2">
+                                        <Button variant="outline" size="sm">
+                                            Save Draft
+                                        </Button>
+                                        <Button variant="outline" size="sm">
+                                            AI Assistant (Coming Soon)
+                                        </Button>
+                                    </div>
+                                </div>
+                            </div>
+                        </Card>
+                    </div>
+                </div>
+            );
+        }
+
+        function ScholarshipDatabase({ scholarships }) {
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">Scholarship Database</h2>
+                    
+                    <div className="grid gap-4">
+                        {scholarships.map((scholarship, index) => (
+                            <Card key={index} className="border-l-4 border-blue-500">
+                                <div className="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h3 className="text-lg font-semibold text-gray-800">{scholarship.name}</h3>
+                                        <p className="text-sm text-gray-600">Deadline: {scholarship.deadline}</p>
+                                    </div>
+                                    <Badge variant="info">{scholarship.amount}</Badge>
+                                </div>
+                                
+                                <div className="mb-4">
+                                    <h4 className="font-semibold text-gray-700 mb-2">Requirements:</h4>
+                                    <p className="text-sm text-gray-600">{scholarship.requirements}</p>
+                                </div>
+                                
+                                <div className="flex gap-2">
+                                    <Button 
+                                        variant="outline" 
+                                        size="sm"
+                                        onClick={() => window.open(scholarship.link, '_blank')}
+                                    >
+                                        Apply Now
+                                    </Button>
+                                    <Button variant="secondary" size="sm">
+                                        Save to List
+                                    </Button>
+                                </div>
+                            </Card>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        function CostCalculator({ schools, calculateNetPrice }) {
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">Cost Calculator</h2>
+                    
+                    <div className="grid gap-4">
+                        {schools.slice(0, 6).map((school, index) => {
+                            const costBreakdown = calculateNetPrice(school);
+                            return (
+                                <Card key={index} className="border-l-4 border-green-500">
+                                    <div className="flex justify-between items-start mb-4">
+                                        <div>
+                                            <h3 className="text-lg font-semibold text-gray-800">{school.name}</h3>
+                                            <p className="text-sm text-gray-600">{school.location}</p>
+                                        </div>
+                                        <Badge variant="info">#{school.ranking}</Badge>
+                                    </div>
+                                    
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <h4 className="font-semibold text-gray-700 mb-2">Cost Breakdown</h4>
+                                            <div className="space-y-1 text-sm">
+                                                <div className="flex justify-between">
+                                                    <span>Sticker Price:</span>
+                                                    <span>${costBreakdown.stickerPrice.toLocaleString()}</span>
+                                                </div>
+                                                <div className="flex justify-between">
+                                                    <span>Merit Aid:</span>
+                                                    <span className="text-green-600">-${costBreakdown.meritAid.toLocaleString()}</span>
+                                                </div>
+                                                <div className="flex justify-between">
+                                                    <span>Need-Based Aid:</span>
+                                                    <span className="text-green-600">-${costBreakdown.needAid.toLocaleString()}</span>
+                                                </div>
+                                                <div className="flex justify-between font-semibold border-t pt-1">
+                                                    <span>Net Price:</span>
+                                                    <span className="text-blue-600">${costBreakdown.netPrice.toLocaleString()}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <h4 className="font-semibold text-gray-700 mb-2">Savings</h4>
+                                            <div className="space-y-1 text-sm">
+                                                <div className="flex justify-between">
+                                                    <span>Total Aid:</span>
+                                                    <span className="text-green-600">${costBreakdown.totalAid.toLocaleString()}</span>
+                                                </div>
+                                                <div className="flex justify-between">
+                                                    <span>Savings %:</span>
+                                                    <span className="text-green-600">
+                                                        {((costBreakdown.totalAid / costBreakdown.stickerPrice) * 100).toFixed(1)}%
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </Card>
+                            );
+                        })}
+                    </div>
+                </div>
+            );
+        }
+
+        function SchoolComparison({ comparisonSchools, removeFromComparison }) {
+            if (comparisonSchools.length === 0) {
+                return (
+                    <div className="space-y-6">
+                        <h2 className="text-2xl font-bold text-center text-gray-800">School Comparison</h2>
+                        <Card className="text-center py-8">
+                            <p className="text-gray-600 mb-4">No schools selected for comparison.</p>
+                            <p className="text-sm text-gray-500">Add schools from your matches to compare them side by side.</p>
+                        </Card>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">School Comparison</h2>
+                    
+                    <div className="overflow-x-auto">
+                        <table className="w-full border-collapse">
+                            <thead>
+                                <tr className="border-b">
+                                    <th className="text-left p-3 font-semibold">School</th>
+                                    <th className="text-left p-3 font-semibold">Type</th>
+                                    <th className="text-left p-3 font-semibold">Acceptance Rate</th>
+                                    <th className="text-left p-3 font-semibold">GPA Req.</th>
+                                    <th className="text-left p-3 font-semibold">SAT Req.</th>
+                                    <th className="text-left p-3 font-semibold">Cost</th>
+                                    <th className="text-left p-3 font-semibold">Location</th>
+                                    <th className="text-left p-3 font-semibold">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {comparisonSchools.map((school, index) => (
+                                    <tr key={index} className="border-b hover:bg-gray-50">
+                                        <td className="p-3">
+                                            <div className="font-semibold">{school.name}</div>
+                                            <div className="text-sm text-gray-600">#{school.ranking}</div>
+                                        </td>
+                                        <td className="p-3">
+                                            <Badge variant={school.type === 'Reach' ? 'danger' : school.type === 'Target' ? 'warning' : 'success'}>
+                                                {school.type}
+                                            </Badge>
+                                        </td>
+                                        <td className="p-3">{school.acceptance}%</td>
+                                        <td className="p-3">{school.gpa}</td>
+                                        <td className="p-3">{school.sat}</td>
+                                        <td className="p-3">${school.cost.toLocaleString()}</td>
+                                        <td className="p-3">{school.location}</td>
+                                        <td className="p-3">
+                                            <Button 
+                                                variant="outline" 
+                                                size="sm"
+                                                onClick={() => removeFromComparison(school.name)}
+                                            >
+                                                Remove
+                                            </Button>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            );
+        }
+
+        function FeedbackForm({ feedbackData, setFeedbackData, onSubmit, submitted }) {
+            if (submitted) {
+                return (
+                    <div className="text-center py-8">
+                        <div className="text-green-600 text-6xl mb-4">✓</div>
+                        <h3 className="text-xl font-semibold text-gray-800 mb-2">Thank you for your feedback!</h3>
+                        <p className="text-gray-600">Your input helps us improve PathWise.</p>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">Help Us Improve PathWise</h2>
+                    
+                    <form onSubmit={(e) => { e.preventDefault(); onSubmit(feedbackData); }} className="space-y-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <Input
+                                label="Your Name"
+                                id="feedbackName"
+                                value={feedbackData.name}
+                                onChange={(e) => setFeedbackData(prev => ({ ...prev, name: e.target.value }))}
+                                placeholder="Enter your name"
+                                required
+                            />
+                            
+                            <Input
+                                label="Email (optional)"
+                                id="feedbackEmail"
+                                type="email"
+                                value={feedbackData.email}
+                                onChange={(e) => setFeedbackData(prev => ({ ...prev, email: e.target.value }))}
+                                placeholder="your@email.com"
+                            />
+                        </div>
+                        
+                        <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                How would you rate PathWise? ({feedbackData.rating}/5)
+                            </label>
+                            <input
+                                type="range"
+                                min="1"
+                                max="5"
+                                value={feedbackData.rating}
+                                onChange={(e) => setFeedbackData(prev => ({ ...prev, rating: parseInt(e.target.value) }))}
+                                className="w-full"
+                            />
+                            <div className="flex justify-between text-sm text-gray-600 mt-1">
+                                <span>Poor</span>
+                                <span>Excellent</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                Your Feedback
+                            </label>
+                            <textarea
+                                value={feedbackData.feedback}
+                                onChange={(e) => setFeedbackData(prev => ({ ...prev, feedback: e.target.value }))}
+                                placeholder="Tell us what you think about PathWise, what features you'd like to see, or any issues you encountered..."
+                                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-200 transition-colors h-32 resize-none"
+                                required
+                            />
+                        </div>
+                        
+                        <div className="text-center">
+                            <Button type="submit" className="w-full md:w-auto" disabled={loading}>
+                                {loading ? <LoadingSpinner /> : 'Submit Feedback'}
+                            </Button>
+                        </div>
+                    </form>
+                </div>
+            );
+        }
+
+        function ParentDashboard({ formData, selectedSchools, matches }) {
+            const totalCost = selectedSchools.reduce((sum, school) => sum + school.cost, 0);
+            const averageCost = selectedSchools.length > 0 ? totalCost / selectedSchools.length : 0;
+            const potentialAid = selectedSchools.reduce((sum, school) => {
+                // Estimate potential aid based on GPA and school type
+                const aidRate = formData.gpa >= 3.5 ? 0.3 : formData.gpa >= 3.0 ? 0.2 : 0.1;
+                return sum + (school.cost * aidRate);
+            }, 0);
+
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">Parent Dashboard</h2>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <Card>
+                            <h3 className="text-lg font-semibold text-gray-800 mb-4">Student Progress</h3>
+                            <div className="space-y-2">
+                                <p><strong>Name:</strong> {formData.name}</p>
+                                <p><strong>GPA:</strong> {formData.gpa}</p>
+                                <p><strong>Test Scores:</strong> {formData.satScore ? `SAT: ${formData.satScore}` : ''} {formData.actScore ? `ACT: ${formData.actScore}` : ''}</p>
+                                <p><strong>Interests:</strong> {formData.majorInterest.join(', ')}</p>
+                            </div>
+                        </Card>
+
+                        <Card>
+                            <h3 className="text-lg font-semibold text-gray-800 mb-4">Financial Overview</h3>
+                            <div className="space-y-2">
+                                <p><strong>Budget:</strong> ${formData.budget.toLocaleString()}/year</p>
+                                <p><strong>Selected Schools:</strong> {selectedSchools.length}</p>
+                                <p><strong>Average Cost:</strong> ${averageCost.toLocaleString()}/year</p>
+                                <p><strong>Potential Aid:</strong> ${potentialAid.toLocaleString()}/year</p>
+                            </div>
+                        </Card>
+                    </div>
+
+                    {selectedSchools.length > 0 && (
+                        <Card>
+                            <h3 className="text-lg font-semibold text-gray-800 mb-4">Selected Schools</h3>
+                            <div className="space-y-3">
+                                {selectedSchools.map((school, index) => (
+                                    <div key={index} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                        <div>
+                                            <h4 className="font-semibold">{school.name}</h4>
+                                            <p className="text-sm text-gray-600">${school.cost.toLocaleString()}/year</p>
+                                        </div>
+                                        <Badge variant={school.type === 'Reach' ? 'danger' : school.type === 'Target' ? 'warning' : 'success'}>
+                                            {school.type}
+                                        </Badge>
+                                    </div>
+                                ))}
+                            </div>
+                        </Card>
+                    )}
+
+                    {matches.length > 0 && (
+                        <Card>
+                            <h3 className="text-lg font-semibold text-gray-800 mb-4">Recommended Schools</h3>
+                            <div className="space-y-3">
+                                {matches.slice(0, 5).map((school, index) => (
+                                    <div key={index} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                        <div>
+                                            <h4 className="font-semibold">{school.name}</h4>
+                                            <p className="text-sm text-gray-600">Acceptance: {school.acceptance}% | Cost: ${school.cost.toLocaleString()}/year</p>
+                                        </div>
+                                        <Button 
+                                            variant="outline" 
+                                            size="sm"
+                                            onClick={() => addSchoolToList(school)}
+                                        >
+                                            Add to List
+                                        </Button>
+                                    </div>
+                                ))}
+                            </div>
+                        </Card>
+                    )}
+                </div>
+            );
+        }
+
+        function CounselorDashboard({ students, selectedStudent, onSelectStudent, onAddNote, onRecommendSchool, onSetDeadline }) {
+            const [newNote, setNewNote] = useState('');
+            const [searchTerm, setSearchTerm] = useState('');
+            const [filterStatus, setFilterStatus] = useState('all');
+
+            const filteredStudents = students.filter(student => {
+                const matchesSearch = student.name.toLowerCase().includes(searchTerm.toLowerCase());
+                const matchesFilter = filterStatus === 'all' || 
+                    (filterStatus === 'behind' && student.progress < 50) ||
+                    (filterStatus === 'on-track' && student.progress >= 50 && student.progress < 80) ||
+                    (filterStatus === 'ahead' && student.progress >= 80);
+                return matchesSearch && matchesFilter;
+            });
+
+            const addNote = (studentId, note) => {
+                onAddNote(studentId, note);
+                setNewNote('');
+            };
+
+            return (
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-center text-gray-800">Counselor Portal</h2>
+                    
+                    {/* Search and Filter */}
+                    <Card>
+                        <div className={`grid gap-4 mb-4 ${isMobile ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'}`}>
+                            <Input
+                                label="Search Students"
+                                id="searchStudents"
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                                placeholder="Search by name..."
+                            />
+                            <div>
+                                <label className="block text-sm font-semibold text-gray-700 mb-2">Filter by Progress</label>
+                                <select
+                                    value={filterStatus}
+                                    onChange={(e) => setFilterStatus(e.target.value)}
+                                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-200 transition-colors"
+                                >
+                                    <option value="all">All Students</option>
+                                    <option value="behind">Behind (0-49%)</option>
+                                    <option value="on-track">On Track (50-79%)</option>
+                                    <option value="ahead">Ahead (80-100%)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </Card>
+
+                    {/* Student List */}
+                    <Card>
+                        <h3 className="text-lg font-semibold mb-4">My Students ({filteredStudents.length})</h3>
+                        <div className="space-y-3">
+                            {filteredStudents.map(student => (
+                                <div 
+                                    key={student.id} 
+                                    className={`p-4 border-2 rounded-lg cursor-pointer transition-all ${
+                                        selectedStudent?.id === student.id 
+                                            ? 'border-green-500 bg-green-50' 
+                                            : 'border-gray-200 hover:border-gray-300'
+                                    }`}
+                                    onClick={() => onSelectStudent(student)}
+                                >
+                                    <div className="flex justify-between items-start">
+                                        <div>
+                                            <h4 className="font-semibold text-lg">{student.name}</h4>
+                                            <p className="text-sm text-gray-600">GPA: {student.gpa} | SAT: {student.satScore}</p>
+                                            <p className="text-sm text-gray-600">Interests: {student.majorInterest.join(', ')}</p>
+                                        </div>
+                                        <div className="text-right">
+                                            <div className="text-sm text-gray-600">{student.applications.length} applications</div>
+                                            <div className="text-sm font-semibold text-green-600">{student.progress}% complete</div>
+                                            <div className="w-20 bg-gray-200 rounded-full h-2 mt-1">
+                                                <div 
+                                                    className="bg-green-500 h-2 rounded-full" 
+                                                    style={{ width: `${student.progress}%` }}
+                                                ></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </Card>
+
+                    {/* Selected Student Details */}
+                    {selectedStudent && (
+                        <div className={`grid gap-6 ${isMobile ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-2'}`}>
+                            {/* Student Progress */}
+                            <Card>
+                                <h3 className="text-lg font-semibold text-gray-800 mb-4">Student Progress</h3>
+                                <div className="space-y-3">
+                                    <div>
+                                        <h4 className="font-semibold">Academic Profile</h4>
+                                        <p className="text-sm text-gray-600">GPA: {selectedStudent.gpa} | SAT: {selectedStudent.satScore}</p>
+                                        <p className="text-sm text-gray-600">Dream School: {selectedStudent.dreamSchool}</p>
+                                    </div>
+                                    <div>
+                                        <h4 className="font-semibold">Application Status</h4>
+                                        <p className="text-sm text-gray-600">{selectedStudent.applications.length} applications in progress</p>
+                                        <p className="text-sm text-gray-600">Overall Progress: {selectedStudent.progress}%</p>
+                                    </div>
+                                </div>
+                            </Card>
+
+                            {/* Application Tracking */}
+                            <Card>
+                                <h3 className="text-lg font-semibold text-gray-800 mb-4">Applications</h3>
+                                <div className="space-y-2">
+                                    {selectedStudent.applications.map(app => (
+                                        <div key={app.id} className="p-3 bg-gray-50 rounded-lg">
+                                            <div className="flex justify-between items-start">
+                                                <div>
+                                                    <h5 className="font-semibold">{app.school}</h5>
+                                                    <p className="text-sm text-gray-600">Deadline: {app.deadline}</p>
+                                                </div>
+                                                <div className="text-right">
+                                                    <Badge variant={app.status === 'Submitted' ? 'success' : app.status === 'In Progress' ? 'warning' : 'danger'}>
+                                                        {app.status}
+                                                    </Badge>
+                                                    <div className="text-xs text-gray-500 mt-1">{app.progress}%</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </Card>
+
+                            {/* Counselor Notes */}
+                            <Card>
+                                <h3 className="text-lg font-semibold text-gray-800 mb-4">Counselor Notes</h3>
+                                <div className="space-y-3">
+                                    {selectedStudent.notes.map(note => (
+                                        <div key={note.id} className="p-3 bg-blue-50 rounded-lg">
+                                            <div className="flex justify-between items-start mb-2">
+                                                <span className="text-sm font-semibold text-blue-800">{note.author}</span>
+                                                <span className="text-xs text-blue-600">{note.date}</span>
+                                            </div>
+                                            <p className="text-sm text-blue-700">{note.content}</p>
+                                        </div>
+                                    ))}
+                                    
+                                    <div className="border-t pt-3">
+                                        <div className="flex gap-2">
+                                            <input
+                                                type="text"
+                                                value={newNote}
+                                                onChange={(e) => setNewNote(e.target.value)}
+                                                placeholder="Add a note..."
+                                                className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:border-green-500 focus:outline-none"
+                                            />
+                                            <Button 
+                                                size="sm"
+                                                onClick={() => addNote(selectedStudent.id, newNote)}
+                                                disabled={!newNote.trim()}
+                                            >
+                                                Add
+                                            </Button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </Card>
+
+                            {/* School Recommendations */}
+                            <Card>
+                                <h3 className="text-lg font-semibold text-gray-800 mb-4">School Recommendations</h3>
+                                <div className="space-y-2">
+                                    <p className="text-sm text-gray-600">Based on {selectedStudent.name}'s profile:</p>
+                                    <div className="grid grid-cols-1 gap-2">
+                                        <Button variant="outline" size="sm">Add Reach School</Button>
+                                        <Button variant="outline" size="sm">Add Target School</Button>
+                                        <Button variant="outline" size="sm">Add Safety School</Button>
+                                    </div>
+                                </div>
+                            </Card>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        // Tone Toggle Component
+        function ToneToggle({ currentTone, setTone, userRole }) {
+            return (
+                <div className="flex gap-2 items-center">
+                    <label className="text-sm text-gray-600">Tone:</label>
+                    <select 
+                        value={currentTone} 
+                        onChange={(e) => setTone(e.target.value)}
+                        className="px-3 py-1 rounded border text-sm"
+                    >
+                        <option value="auto">Auto ({userRole === 'student' ? 'Casual' : 'Professional'})</option>
+                        <option value="casual">Casual</option>
+                        <option value="professional">Professional</option>
+                    </select>
+                </div>
+            );
+        }
+
+        // Mobile Navigation Component
+        function MobileNav({ showMenu, setShowMenu, userRole, xp, level, onToggleRole }) {
+            return (
+                <div className="relative">
+                    {/* Mobile Header */}
+                    <div className="flex justify-between items-center mb-6">
+                        <h1 className="text-2xl font-bold text-gray-800">🎓 PathWise</h1>
+                        <button
+                            onClick={() => setShowMenu(!showMenu)}
+                            className="p-2 rounded-lg bg-gray-100 hover:bg-gray-200"
+                        >
+                            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    {/* Mobile Menu */}
+                    {showMenu && (
+                        <div className="absolute top-full left-0 right-0 bg-white border border-gray-200 rounded-lg shadow-lg z-50 p-4">
+                            <div className="space-y-4">
+                                <div className="text-center">
+                                    <div className="text-sm text-gray-600">Level {level}</div>
+                                    <div className="text-sm text-gray-600">{xp} XP</div>
+                                </div>
+                                <Button 
+                                    variant="outline" 
+                                    onClick={onToggleRole}
+                                    className="w-full"
+                                >
+                                    {userRole === 'student' ? 'Switch to Parent View' : userRole === 'parent' ? 'Switch to Counselor View' : 'Switch to Student View'}
+                                </Button>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        function PathWiseApp() {
+            const [currentStep, setCurrentStep] = useState(1);
+            const [userRole, setUserRole] = useState('student');
+            const [counselorStudents, setCounselorStudents] = useState([]);
+            const [selectedStudent, setSelectedStudent] = useState(null);
+            const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+            const [showMobileMenu, setShowMobileMenu] = useState(false);
+            const [achievements, setAchievements] = useState([]);
+            const [streak, setStreak] = useState(0);
+            const [lastActive, setLastActive] = useState(new Date());
+            const [showCelebration, setShowCelebration] = useState(false);
+            const [tone, setTone] = useState('auto'); // 'casual', 'professional', 'auto'
+            const [xp, setXp] = useState(0);
+
+            // Auto-detect tone based on role
+            const effectiveTone = React.useMemo(() => {
+                if (tone === 'auto') {
+                    return userRole === 'student' ? 'casual' : 'professional';
+                }
+                return tone;
+            }, [tone, userRole]);
+            const [level, setLevel] = useState(1);
+            const [formData, setFormData] = useState({
+                name: '',
+                gpa: '',
+                satScore: '',
+                actScore: '',
+                majorInterest: [],
+                schoolSize: '',
+                location: [],
+                budget: 50000,
+                dreamSchool: '',
+                extracurriculars: '',
+                // New intelligent matching fields
+                testOptional: false,
+                courseRigor: '',
+                apCourses: 0,
+                gpaWeighted: '',
+                gpaTrend: '',
+                leadership: [],
+                communityService: 0,
+                workExperience: '',
+                firstGen: false,
+                underrepMinority: false,
+                legacySchools: [],
+                demonstratedInterest: {}
+            });
+            const [matches, setMatches] = useState([]);
+            const [selectedSchools, setSelectedSchools] = useState([]);
+            const [applications, setApplications] = useState([]);
+            const [showApplicationTracker, setShowApplicationTracker] = useState(false);
+            const [showTimeline, setShowTimeline] = useState(false);
+            const [showEssayAssistant, setShowEssayAssistant] = useState(false);
+            const [showScholarships, setShowScholarships] = useState(false);
+            const [showCostCalculator, setShowCostCalculator] = useState(false);
+            const [showSchoolComparison, setShowSchoolComparison] = useState(false);
+            const [showFeedback, setShowFeedback] = useState(false);
+            const [currentEssay, setCurrentEssay] = useState('');
+            const [selectedPrompt, setSelectedPrompt] = useState('');
+            const [comparisonSchools, setComparisonSchools] = useState([]);
+            const [feedbackData, setFeedbackData] = useState({
+                name: '',
+                email: '',
+                rating: 5,
+                feedback: ''
+            });
+            const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
+            const [error, setError] = useState('');
+            const [showResults, setShowResults] = useState(false);
+            const [showPlanningFlow, setShowPlanningFlow] = useState(false);
+            const [loading, setLoading] = useState(false);
+
+            const handleInputChange = (field, value) => {
+                setFormData(prev => ({
+                    ...prev,
+                    [field]: value
+                }));
+            };
+
+            // Mobile detection and responsive handling
+            useEffect(() => {
+                const handleResize = () => setIsMobile(window.innerWidth < 768);
+                window.addEventListener('resize', handleResize);
+                return () => window.removeEventListener('resize', handleResize);
+            }, []);
+
+            // Load data from localStorage on component mount
+            useEffect(() => {
+                const savedData = localStorage.getItem('pathwiseData');
+                if (savedData) {
+                    try {
+                        const data = JSON.parse(savedData);
+                        if (data.formData) setFormData(data.formData);
+                        if (data.selectedSchools) setSelectedSchools(data.selectedSchools);
+                        if (data.applications) setApplications(data.applications);
+                        if (data.comparisonSchools) setComparisonSchools(data.comparisonSchools);
+                        if (data.xp !== undefined) setXp(data.xp);
+                        if (data.level !== undefined) setLevel(data.level);
+                        if (data.userRole) setUserRole(data.userRole);
+                        if (data.currentStep) setCurrentStep(data.currentStep);
+                        if (data.currentEssay) setCurrentEssay(data.currentEssay);
+                        if (data.selectedPrompt) setSelectedPrompt(data.selectedPrompt);
+                    } catch (error) {
+                        console.error('Error loading saved data:', error);
+                    }
+                }
+            }, []);
+
+            // Save data to localStorage whenever state changes
+            useEffect(() => {
+                const dataToSave = {
+                    formData,
+                    selectedSchools,
+                    applications,
+                    comparisonSchools,
+                    xp,
+                    level,
+                    userRole,
+                    currentStep,
+                    currentEssay,
+                    selectedPrompt
+                };
+                localStorage.setItem('pathwiseData', JSON.stringify(dataToSave));
+            }, [formData, selectedSchools, applications, comparisonSchools, xp, level, userRole, currentStep, currentEssay, selectedPrompt]);
+
+            // Clear all data function
+            const clearAllData = () => {
+                localStorage.removeItem('pathwiseData');
+                localStorage.removeItem('feedbackHistory');
+                setFormData({
+                    name: '',
+                    gpa: '',
+                    satScore: '',
+                    actScore: '',
+                    majorInterest: [],
+                    schoolSize: '',
+                    location: [],
+                    budget: 50000,
+                    dreamSchool: '',
+                    extracurriculars: ''
+                });
+                setSelectedSchools([]);
+                setApplications([]);
+                setComparisonSchools([]);
+                setApplications([]);
+                setXp(0);
+                setLevel(1);
+                setUserRole('student');
+                setCurrentStep(1);
+                setCurrentEssay('');
+                setSelectedPrompt('');
+                setShowResults(false);
+                setShowPlanningFlow(false);
+                addXP(0); // Reset XP
+            };
+
+            const addXP = (points) => {
+                setXp(prev => {
+                    const newXP = prev + points;
+                    const newLevel = Math.floor(newXP / 100) + 1;
+                    setLevel(newLevel);
+                    
+                    // Check for level-based achievements
+                    checkAchievements();
+                    
+                    return newXP;
+                });
+            };
+
+            const checkAchievements = () => {
+                const newAchievements = [];
+                
+                // Check various achievement conditions
+                if (matches.length > 0 && !achievements.includes('first-match')) {
+                    newAchievements.push('first-match');
+                }
+                
+                if (currentStep === 11 && !achievements.includes('profile-complete')) {
+                    newAchievements.push('profile-complete');
+                }
+                
+                if (applications.length >= 5 && !achievements.includes('5-applications')) {
+                    newAchievements.push('5-applications');
+                }
+                
+                if (level >= 5 && !achievements.includes('level-5')) {
+                    newAchievements.push('level-5');
+                }
+                
+                if (comparisonSchools.length >= 5 && !achievements.includes('comparison-pro')) {
+                    newAchievements.push('comparison-pro');
+                }
+                
+                if (currentStep === 11 && !achievements.includes('college-ready')) {
+                    newAchievements.push('college-ready');
+                }
+                
+                // Add new achievements and trigger celebration
+                if (newAchievements.length > 0) {
+                    setAchievements(prev => [...prev, ...newAchievements]);
+                    setShowCelebration(true);
+                    
+                    // Award XP for achievements
+                    newAchievements.forEach(achievementId => {
+                        const achievement = ACHIEVEMENTS.find(a => a.id === achievementId);
+                        if (achievement) {
+                            addXP(achievement.xp);
+                        }
+                    });
+                }
+            };
+
+            const toggleRole = () => {
+                if (userRole === 'student') {
+                    setUserRole('parent');
+                } else if (userRole === 'parent') {
+                    setUserRole('counselor');
+                    // Initialize counselor students when switching to counselor role
+                    if (counselorStudents.length === 0) {
+                        setCounselorStudents(MOCK_STUDENTS);
+                    }
+                } else {
+                    setUserRole('student');
+                }
+            };
+
+            const handleCounselorAddNote = (studentId, note) => {
+                setCounselorStudents(prev => prev.map(student => 
+                    student.id === studentId 
+                        ? {
+                            ...student,
+                            notes: [...student.notes, {
+                                id: Date.now(),
+                                date: new Date().toISOString().split('T')[0],
+                                content: note,
+                                author: 'Counselor'
+                            }]
+                        }
+                        : student
+                ));
+            };
+
+            const handleCounselorRecommendSchool = (studentId, schoolType) => {
+                // This would integrate with the school matching system
+                console.log(`Recommend ${schoolType} school for student ${studentId}`);
+            };
+
+            const handleCounselorSetDeadline = (studentId, applicationId, newDeadline) => {
+                setCounselorStudents(prev => prev.map(student => 
+                    student.id === studentId 
+                        ? {
+                            ...student,
+                            applications: student.applications.map(app =>
+                                app.id === applicationId 
+                                    ? { ...app, deadline: newDeadline }
+                                    : app
+                            )
+                        }
+                        : student
+                ));
+            };
+
+            const addSchoolToList = (school) => {
+                if (!selectedSchools.find(s => s.name === school.name)) {
+                    setSelectedSchools(prev => [...prev, school]);
+                    addApplication(school); // This will also add XP
+                }
+            };
+
+            const removeSchoolFromList = (schoolName) => {
+                setSelectedSchools(prev => prev.filter(s => s.name !== schoolName));
+            };
+
+            const addApplication = (school) => {
+                const newApplication = {
+                    id: Date.now(),
+                    schoolName: school.name,
+                    deadline: '2026-01-01',
+                    status: 'Not Started',
+                    requirements: {
+                        essays: school.type === 'Reach' ? 3 : school.type === 'Target' ? 2 : 1,
+                        fees: school.cost > 50000 ? 100 : 75,
+                        recLetters: 2,
+                        transcripts: true
+                    },
+                    progress: {
+                        essaysCompleted: 0,
+                        feesPaid: false,
+                        recLettersSubmitted: 0,
+                        transcriptsSubmitted: false
+                    }
+                };
+                setApplications(prev => [...prev, newApplication]);
+                addXP(20); // 20 XP for starting an application
+            };
+
+            const updateApplicationStatus = (applicationId, status) => {
+                setApplications(prev => prev.map(app => 
+                    app.id === applicationId ? { ...app, status } : app
+                ));
+                if (status === 'Submitted') {
+                    addXP(50); // 50 XP for submitting an application
+                }
+            };
+
+            const updateApplicationProgress = (applicationId, field, value) => {
+                setApplications(prev => prev.map(app => 
+                    app.id === applicationId 
+                        ? { 
+                            ...app, 
+                            progress: { ...app.progress, [field]: value }
+                        } 
+                        : app
+                ));
+            };
+
+            const calculateNetPrice = (school) => {
+                const stickerPrice = school.cost;
+                const gpa = parseFloat(formData.gpa) || 0;
+                
+                // Merit aid estimation based on GPA
+                let meritAid = 0;
+                if (gpa >= 3.8) {
+                    meritAid = stickerPrice * 0.3; // 30% merit aid for high GPA
+                } else if (gpa >= 3.5) {
+                    meritAid = stickerPrice * 0.2; // 20% merit aid
+                } else if (gpa >= 3.0) {
+                    meritAid = stickerPrice * 0.1; // 10% merit aid
+                }
+                
+                // Need-based aid estimation (simplified)
+                const familyIncome = formData.budget * 4; // Rough estimate
+                let needAid = 0;
+                if (familyIncome < 50000) {
+                    needAid = stickerPrice * 0.4; // 40% need-based aid
+                } else if (familyIncome < 80000) {
+                    needAid = stickerPrice * 0.2; // 20% need-based aid
+                }
+                
+                const totalAid = Math.max(meritAid, needAid);
+                const netPrice = Math.max(0, stickerPrice - totalAid);
+                
+                return {
+                    stickerPrice,
+                    meritAid,
+                    needAid,
+                    totalAid,
+                    netPrice
+                };
+            };
+
+            const addToComparison = (school) => {
+                if (comparisonSchools.length < 4 && !comparisonSchools.find(s => s.name === school.name)) {
+                    setComparisonSchools(prev => [...prev, school]);
+                    addXP(5); // 5 XP for adding to comparison
+                }
+            };
+
+            const removeFromComparison = (schoolName) => {
+                setComparisonSchools(prev => prev.filter(s => s.name !== schoolName));
+            };
+
+            const submitFeedback = async (feedbackData) => {
+                setLoading(true);
+                try {
+                    // Google Apps Script Web App URL (placeholder - user needs to set this up)
+                    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
+                    
+                    const response = await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            name: feedbackData.name,
+                            email: feedbackData.email,
+                            rating: feedbackData.rating,
+                            feedback: feedbackData.feedback,
+                            timestamp: new Date().toISOString()
+                        })
+                    });
+                    
+                    // Store feedback locally as backup
+                    const feedbackHistory = JSON.parse(localStorage.getItem('feedbackHistory') || '[]');
+                    feedbackHistory.push({
+                        ...feedbackData,
+                        timestamp: new Date().toISOString()
+                    });
+                    localStorage.setItem('feedbackHistory', JSON.stringify(feedbackHistory));
+                    
+                    setFeedbackSubmitted(true);
+                    addXP(25); // 25 XP for submitting feedback
+                    
+                    // Reset form after 3 seconds
+                    setTimeout(() => {
+                        setFeedbackSubmitted(false);
+                        setFeedbackData({
+                            name: '',
+                            email: '',
+                            rating: 5,
+                            feedback: ''
+                        });
+                    }, 3000);
+                    
+                } catch (error) {
+                    console.error('Feedback submission error:', error);
+                    // Fallback: store locally only
+                    const feedbackHistory = JSON.parse(localStorage.getItem('feedbackHistory') || '[]');
+                    feedbackHistory.push({
+                        ...feedbackData,
+                        timestamp: new Date().toISOString()
+                    });
+                    localStorage.setItem('feedbackHistory', JSON.stringify(feedbackHistory));
+                    
+                    setFeedbackSubmitted(true);
+                    addXP(25);
+                    
+                    setTimeout(() => {
+                        setFeedbackSubmitted(false);
+                        setFeedbackData({
+                            name: '',
+                            email: '',
+                            rating: 5,
+                            feedback: ''
+                        });
+                    }, 3000);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const validateStep = (step) => {
+                switch (step) {
+                    case 1: return formData.name.trim() !== '';
+                    case 2: return formData.gpa !== '' && formData.gpa >= 0 && formData.gpa <= 4.0;
+                    case 3: return formData.satScore !== '' || formData.actScore !== '';
+                    case 4: return formData.majorInterest.length > 0;
+                    case 5: return formData.schoolSize !== '';
+                    case 6: return formData.location.length > 0;
+                    case 7: return formData.budget > 0;
+                    case 8: return formData.extracurriculars.trim() !== '';
+                    case 9: return true; // Demographics step (optional)
+                    case 10: return formData.dreamSchool.trim() !== '';
+                    case 11: return true; // Completion step
+                    default: return false;
+                }
+            };
+
+            const nextStep = () => {
+                if (validateStep(currentStep) && currentStep < 11) {
+                    addXP(10); // 10 XP per step completion
+                    setCurrentStep(prev => prev + 1);
+                    setError('');
+                } else if (!validateStep(currentStep)) {
+                    setError('Please complete all required fields before proceeding.');
+                }
+            };
+
+            const prevStep = () => {
+                if (currentStep > 1) {
+                    setCurrentStep(prev => prev - 1);
+                    setError('');
+                }
+            };
+
+            const startPlanningFlow = () => {
+                setShowPlanningFlow(true);
+                setCurrentStep(1);
+            };
+
+            const completePlanning = () => {
+                setLoading(true);
+                addXP(100); // 100 XP for completing the entire planning flow
+                
+                // Simulate processing delay
+                setTimeout(() => {
+                    setShowPlanningFlow(false);
+                    setShowResults(true);
+                    // Find matches based on completed profile with intelligent algorithm
+                    const foundMatches = findMatches(parseFloat(formData.gpa), parseInt(formData.satScore), formData.budget, formData);
+                    setMatches(foundMatches);
+                    setLoading(false);
+                }, 1000);
+            };
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                setLoading(true);
+                
+                const gpa = parseFloat(formData.gpa);
+                const sat = parseInt(formData.sat);
+                const budget = parseInt(formData.budget);
+                
+                // Validate inputs
+                const validationError = validateInputs(gpa, sat, budget);
+                if (validationError) {
+                    setError(validationError);
+                    setTimeout(() => setError(''), 5000);
+                    setLoading(false);
+                    return;
+                }
+                
+                // Simulate API call delay for better UX
+                setTimeout(() => {
+                    // Find matches with intelligent algorithm
+                    const foundMatches = findMatches(gpa, sat, budget, formData);
+                    setMatches(foundMatches);
+                    setShowResults(true);
+                    setError('');
+                    setLoading(false);
+                }, 1000);
+            };
+
+            const renderStep = () => {
+                switch (currentStep) {
+                    case 1: return <Step1 formData={formData} handleInputChange={handleInputChange} />;
+                    case 2: return <Step2 formData={formData} handleInputChange={handleInputChange} />;
+                    case 3: return <Step3 formData={formData} handleInputChange={handleInputChange} />;
+                    case 4: return <Step4 formData={formData} handleInputChange={handleInputChange} />;
+                    case 5: return <Step5 formData={formData} handleInputChange={handleInputChange} />;
+                    case 6: return <Step6 formData={formData} handleInputChange={handleInputChange} />;
+                    case 7: return <Step7 formData={formData} handleInputChange={handleInputChange} />;
+                    case 8: return <Step8 formData={formData} handleInputChange={handleInputChange} />;
+                    case 9: return <Step9 formData={formData} handleInputChange={handleInputChange} />;
+                    case 10: return <Step10 formData={formData} handleInputChange={handleInputChange} />;
+                    case 11: return <Step11 formData={formData} />;
+                    default: return <Step1 formData={formData} handleInputChange={handleInputChange} />;
+                }
+            };
+
+            if (showPlanningFlow) {
+                // Add swipe gesture support for mobile
+                useSwipeGesture(
+                    () => nextStep(), // Swipe left = next step
+                    () => prevStep()  // Swipe right = previous step
+                );
+
+                return (
+                    <div className="container">
+                        <h1 className="text-4xl font-bold text-center text-gray-800 mb-4">🎓 PathWise</h1>
+                        <p className="text-center text-gray-600 mb-10 text-xl">11-Step College Planning Journey</p>
+                        
+                        <StepIndicator currentStep={currentStep} totalSteps={11} />
+                        
+                        <Card className="mb-8">
+                            {renderStep()}
+                        </Card>
+                        
+                        {error && (
+                            <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
+                                {error}
+                            </div>
+                        )}
+                        
+                        <div className={`flex justify-between ${isMobile ? 'mobile-sticky' : ''}`}>
+                            <Button 
+                                variant="secondary" 
+                                onClick={prevStep}
+                                disabled={currentStep === 1}
+                                className={currentStep === 1 ? 'opacity-50 cursor-not-allowed' : ''}
+                                size={isMobile ? 'lg' : 'default'}
+                            >
+                                {COPY.button.previous[effectiveTone]}
+                            </Button>
+                            
+                            {currentStep < 11 ? (
+                                <Button onClick={nextStep} size={isMobile ? 'lg' : 'default'}>
+                                    {COPY.button.next[effectiveTone]}
+                                </Button>
+                            ) : (
+                                <Button onClick={completePlanning} disabled={loading} size={isMobile ? 'lg' : 'default'}>
+                                    {loading ? <LoadingSpinner /> : COPY.button.complete[effectiveTone]}
+                                </Button>
+                            )}
+                        </div>
+                    </div>
+                );
+            }
+
+            if (userRole === 'parent') {
+                return (
+                    <div className="container">
+                        <div className="flex justify-between items-center mb-6">
+                            <h1 className="text-4xl font-bold text-gray-800">{COPY.heading.professional}</h1>
+                            <div className="flex items-center gap-4">
+                                <ToneToggle 
+                                    currentTone={tone}
+                                    setTone={setTone}
+                                    userRole={userRole}
+                                />
+                                <div className="text-right">
+                                    <div className="text-sm text-gray-600">Level {level}</div>
+                                    <div className="text-sm text-gray-600">{xp} XP</div>
+                                </div>
+                                <Button variant="outline" onClick={toggleRole}>
+                                    Switch to Student View
+                                </Button>
+                            </div>
+                        </div>
+                        
+                        <ParentDashboard 
+                            formData={formData} 
+                            selectedSchools={selectedSchools} 
+                            matches={matches} 
+                        />
+                    </div>
+                );
+            }
+
+            if (userRole === 'counselor') {
+                return (
+                    <div className="container">
+                        <div className="flex justify-between items-center mb-6">
+                            <h1 className="text-4xl font-bold text-gray-800">{COPY.heading.professional}</h1>
+                            <div className="flex items-center gap-4">
+                                <ToneToggle 
+                                    currentTone={tone}
+                                    setTone={setTone}
+                                    userRole={userRole}
+                                />
+                                <div className="text-right">
+                                    <div className="text-sm text-gray-600">Counselor Portal</div>
+                                    <div className="text-sm text-gray-600">{counselorStudents.length} Students</div>
+                                </div>
+                                <Button variant="outline" onClick={toggleRole}>
+                                    Switch to Student View
+                                </Button>
+                            </div>
+                        </div>
+                        
+                        <CounselorDashboard 
+                            students={counselorStudents}
+                            selectedStudent={selectedStudent}
+                            onSelectStudent={setSelectedStudent}
+                            onAddNote={handleCounselorAddNote}
+                            onRecommendSchool={handleCounselorRecommendSchool}
+                            onSetDeadline={handleCounselorSetDeadline}
+                        />
+                    </div>
+                );
+            }
+
+            return (
+                <div className="container">
+                    {isMobile ? (
+                        <MobileNav 
+                            showMenu={showMobileMenu}
+                            setShowMenu={setShowMobileMenu}
+                            userRole={userRole}
+                            xp={xp}
+                            level={level}
+                            onToggleRole={toggleRole}
+                        />
+                    ) : (
+                        <div className="flex justify-between items-center mb-6">
+                            <h1 className="text-4xl font-bold text-gray-800 animate-pulse">{COPY.heading[effectiveTone]}</h1>
+                            <div className="flex items-center gap-4">
+                                <ToneToggle 
+                                    currentTone={tone}
+                                    setTone={setTone}
+                                    userRole={userRole}
+                                />
+                                <div className="text-right">
+                                    <div className="text-sm text-gray-600">Level {level} ⭐</div>
+                                    <div className="text-sm text-gray-600">{xp} XP</div>
+                                    {achievements.length > 0 && (
+                                        <div className="text-xs text-green-600">{achievements.length} achievements</div>
+                                    )}
+                                </div>
+                                <Button variant="outline" onClick={toggleRole} className="btn-glow">
+                                    {userRole === 'student' ? 'Switch to Parent View' : userRole === 'parent' ? 'Switch to Counselor View' : 'Switch to Student View'}
+                                </Button>
+                            </div>
+                        </div>
+                    )}
+                    
+                    <p className="text-center text-gray-600 mb-10 text-xl">{COPY.welcome[effectiveTone]}</p>
+                    
+                    <div className="text-center mb-8">
+                        <div className={`flex gap-4 justify-center mb-4 ${isMobile ? 'flex-col' : 'flex-wrap'}`}>
+                            <Button onClick={startPlanningFlow}>
+                                {COPY.cta[effectiveTone]}
+                            </Button>
+                            <Button 
+                                variant="outline" 
+                                onClick={() => setShowApplicationTracker(true)}
+                            >
+                                Application Tracker
+                            </Button>
+                            <Button 
+                                variant="outline" 
+                                onClick={() => setShowTimeline(true)}
+                            >
+                                Timeline
+                            </Button>
+                            <Button 
+                                variant="outline" 
+                                onClick={() => setShowEssayAssistant(true)}
+                            >
+                                Essay Assistant
+                            </Button>
+                            <Button 
+                                variant="outline" 
+                                onClick={() => setShowScholarships(true)}
+                            >
+                                Scholarships
+                            </Button>
+                            <Button 
+                                variant="outline" 
+                                onClick={() => setShowCostCalculator(true)}
+                            >
+                                Cost Calculator
+                            </Button>
+                            <Button 
+                                variant="outline" 
+                                onClick={() => setShowSchoolComparison(true)}
+                            >
+                                Compare Schools
+                            </Button>
+                            <Button 
+                                variant="outline" 
+                                onClick={() => setShowFeedback(true)}
+                            >
+                                Feedback
+                            </Button>
+                        </div>
+                        <p className="text-gray-600">or use quick matching below</p>
+                    </div>
+                    
+                    <form onSubmit={handleSubmit} className="space-y-6">
+                        <Input
+                            label="Your GPA:"
+                            id="gpa"
+                            type="number"
+                            step="0.1"
+                            min="0"
+                            max="4.0"
+                            placeholder="e.g., 3.5"
+                            value={formData.gpa}
+                            onChange={(e) => handleInputChange('gpa', e.target.value)}
+                            required
+                        />
+                        
+                        <Input
+                            label="SAT Score:"
+                            id="satScore"
+                            type="number"
+                            min="400"
+                            max="1600"
+                            placeholder="e.g., 1200"
+                            value={formData.satScore}
+                            onChange={(e) => handleInputChange('satScore', e.target.value)}
+                            required
+                        />
+                        
+                        <div>
+                            <label htmlFor="budget" className="block text-sm font-semibold text-gray-700 mb-2">
+                                Annual Budget:
+                            </label>
+                            <select
+                                id="budget"
+                                value={formData.budget}
+                                onChange={(e) => handleInputChange('budget', parseInt(e.target.value))}
+                                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-200 transition-colors"
+                            >
+                                <option value="20000">Under $20,000</option>
+                                <option value="40000">$20,000 - $40,000</option>
+                                <option value="60000">$40,000 - $60,000</option>
+                                <option value="80000">$60,000+</option>
+                            </select>
+                        </div>
+                        
+                        <Button type="submit" className="w-full py-4 text-lg" disabled={loading}>
+                            {loading ? 'Finding Matches...' : 'Find My Matches'}
+                        </Button>
+                    </form>
+                    
+                    {error && (
+                        <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
+                            {error}
+                        </div>
+                    )}
+                    
+                        {showResults && (
+                            <div className="mt-10 p-8 bg-gray-50 rounded-xl">
+                                <h3 className="text-2xl font-bold text-center text-gray-800 mb-6">{COPY.matchFound[effectiveTone]} ({matches.length} found)</h3>
+                            <div className="grid gap-4">
+                                {matches.length === 0 ? (
+                                    <div className="text-center text-gray-600 italic py-8">
+                                        No matches found. Try adjusting your criteria.
+                                    </div>
+                                ) : (
+                                    matches.map((school, index) => (
+                                        <SchoolCard 
+                                            key={index} 
+                                            school={school} 
+                                            onAddToComparison={addToComparison}
+                                            onAddToApplications={addSchoolToList}
+                                        />
+                                    ))
+                                )}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Application Tracker Modal */}
+                    {showApplicationTracker && (
+                        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                            <div className="bg-white rounded-lg p-6 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                                <div className="flex justify-between items-center mb-4">
+                                    <h2 className="text-2xl font-bold">Application Tracker</h2>
+                                    <Button 
+                                        variant="outline" 
+                                        onClick={() => setShowApplicationTracker(false)}
+                                    >
+                                        Close
+                                    </Button>
+                                </div>
+                                <ApplicationTracker 
+                                    applications={applications}
+                                    updateApplicationStatus={updateApplicationStatus}
+                                    updateApplicationProgress={updateApplicationProgress}
+                                />
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Timeline Modal */}
+                    {showTimeline && (
+                        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                            <div className="bg-white rounded-lg p-6 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                                <div className="flex justify-between items-center mb-4">
+                                    <h2 className="text-2xl font-bold">Application Timeline</h2>
+                                    <Button 
+                                        variant="outline" 
+                                        onClick={() => setShowTimeline(false)}
+                                    >
+                                        Close
+                                    </Button>
+                                </div>
+                                <Timeline applications={applications} />
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Essay Assistant Modal */}
+                    {showEssayAssistant && (
+                        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                            <div className="bg-white rounded-lg p-6 max-w-6xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                                <div className="flex justify-between items-center mb-4">
+                                    <h2 className="text-2xl font-bold">Essay Assistant</h2>
+                                    <Button 
+                                        variant="outline" 
+                                        onClick={() => setShowEssayAssistant(false)}
+                                    >
+                                        Close
+                                    </Button>
+                                </div>
+                                <EssayAssistant 
+                                    prompts={COMMON_APP_PROMPTS}
+                                    currentEssay={currentEssay}
+                                    setCurrentEssay={setCurrentEssay}
+                                    selectedPrompt={selectedPrompt}
+                                    setSelectedPrompt={setSelectedPrompt}
+                                />
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Scholarship Database Modal */}
+                    {showScholarships && (
+                        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                            <div className="bg-white rounded-lg p-6 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                                <div className="flex justify-between items-center mb-4">
+                                    <h2 className="text-2xl font-bold">Scholarship Database</h2>
+                                    <Button 
+                                        variant="outline" 
+                                        onClick={() => setShowScholarships(false)}
+                                    >
+                                        Close
+                                    </Button>
+                                </div>
+                                <ScholarshipDatabase scholarships={SCHOLARSHIPS} />
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Cost Calculator Modal */}
+                    {showCostCalculator && (
+                        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                            <div className="bg-white rounded-lg p-6 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                                <div className="flex justify-between items-center mb-4">
+                                    <h2 className="text-2xl font-bold">Cost Calculator</h2>
+                                    <Button 
+                                        variant="outline" 
+                                        onClick={() => setShowCostCalculator(false)}
+                                    >
+                                        Close
+                                    </Button>
+                                </div>
+                                <CostCalculator 
+                                    schools={matches.length > 0 ? matches : schools.slice(0, 6)}
+                                    calculateNetPrice={calculateNetPrice}
+                                />
+                            </div>
+                        </div>
+                    )}
+
+                    {/* School Comparison Modal */}
+                    {showSchoolComparison && (
+                        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                            <div className="bg-white rounded-lg p-6 max-w-6xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                                <div className="flex justify-between items-center mb-4">
+                                    <h2 className="text-2xl font-bold">School Comparison</h2>
+                                    <Button 
+                                        variant="outline" 
+                                        onClick={() => setShowSchoolComparison(false)}
+                                    >
+                                        Close
+                                    </Button>
+                                </div>
+                                <SchoolComparison 
+                                    comparisonSchools={comparisonSchools}
+                                    removeFromComparison={removeFromComparison}
+                                />
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Feedback Modal */}
+                    {showFeedback && (
+                        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                            <div className="bg-white rounded-lg p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                                <div className="flex justify-between items-center mb-4">
+                                    <h2 className="text-2xl font-bold">Feedback</h2>
+                                    <Button 
+                                        variant="outline" 
+                                        onClick={() => setShowFeedback(false)}
+                                    >
+                                        Close
+                                    </Button>
+                                </div>
+                                <FeedbackForm 
+                                    feedbackData={feedbackData}
+                                    setFeedbackData={setFeedbackData}
+                                    onSubmit={submitFeedback}
+                                    submitted={feedbackSubmitted}
+                                />
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Celebration Effect */}
+                    <Celebration 
+                        show={showCelebration} 
+                        onComplete={() => setShowCelebration(false)} 
+                    />
+                </div>
+            );
+        }
+
+        // Render the app
+        ReactDOM.render(<PathWiseApp />, document.getElementById('root'));
+    </script>
+</body>
+</html>
