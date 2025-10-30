@@ -4,7 +4,7 @@ FERPA and regulatory compliance components for PathWise.
 
 ## Components
 
-### AgeVerificationModal
+### 1. AgeVerificationModal
 
 Modal that verifies user age for FERPA compliance before allowing access to educational data collection.
 
@@ -75,6 +75,135 @@ This component helps ensure FERPA compliance by:
 2. Ensuring users understand educational data will be collected
 3. Providing clear notice about parental consent requirements for younger users
 4. Blocking access for users who don't meet age requirements
+
+---
+
+### 2. ConsentModal
+
+Modal that obtains user consent for data collection during alpha testing phase.
+
+**Features:**
+- Clear disclosure of what data is collected
+- Option to accept or decline consent
+- Retry mechanism for declined users
+- Exit flow with optional parent callback
+- Stores consent in sessionStorage
+
+**Usage:**
+
+```tsx
+import { ConsentModal } from '@/components/compliance';
+
+function App() {
+  const [consentGiven, setConsentGiven] = useState(false);
+
+  const handleExit = () => {
+    // Optional: Reset app state
+    sessionStorage.clear();
+    // Navigate or reload as needed
+  };
+
+  return (
+    <>
+      {!consentGiven && (
+        <ConsentModal
+          onConsentGiven={() => setConsentGiven(true)}
+          onExit={handleExit}
+        />
+      )}
+      {/* Rest of your app */}
+    </>
+  );
+}
+```
+
+**Props:**
+
+| Prop | Type | Required | Description |
+|------|------|----------|-------------|
+| `onConsentGiven` | `() => void` | Yes | Callback when consent is successfully given |
+| `onExit` | `() => void` | No | Callback when user exits without consent |
+
+**Constants:**
+
+```tsx
+import { CONSENT_CONSTANTS, DATA_COLLECTION_ITEMS } from '@/components/compliance';
+
+// Available constants:
+CONSENT_CONSTANTS.STORAGE_KEY        // 'consent_given'
+CONSENT_CONSTANTS.VERIFIED_VALUE     // 'true'
+
+// Data collection disclosure items
+DATA_COLLECTION_ITEMS                // Array of {category, purpose}
+```
+
+**SessionStorage:**
+
+The component stores consent status in `sessionStorage` with key `'consent_given'` and value `'true'`.
+
+To check if user consented:
+```tsx
+const hasConsented = sessionStorage.getItem('consent_given') === 'true';
+```
+
+**Testing:**
+
+Run tests with:
+```bash
+npm run test -- ConsentModal
+```
+
+**Data Collection Disclosure:**
+
+The component discloses the following data collection:
+- **Name:** For personalization
+- **Academic data:** GPA, test scores for matching
+- **Preferences:** Interests, budget for recommendations
+
+**Alpha Testing Notice:**
+
+This component includes language specific to alpha testing. Update the component for production use.
+
+---
+
+## Typical Usage Flow
+
+Most applications will use both components in sequence:
+
+```tsx
+function App() {
+  const [ageVerified, setAgeVerified] = useState(false);
+  const [consentGiven, setConsentGiven] = useState(false);
+
+  // Check storage on mount
+  useEffect(() => {
+    const storedAge = sessionStorage.getItem('age_verified');
+    const storedConsent = sessionStorage.getItem('consent_given');
+
+    if (storedAge === 'true') setAgeVerified(true);
+    if (storedConsent === 'true') setConsentGiven(true);
+  }, []);
+
+  return (
+    <>
+      {/* Step 1: Age Verification */}
+      {!ageVerified && (
+        <AgeVerificationModal onAgeVerified={() => setAgeVerified(true)} />
+      )}
+
+      {/* Step 2: Consent (only after age verified) */}
+      {ageVerified && !consentGiven && (
+        <ConsentModal onConsentGiven={() => setConsentGiven(true)} />
+      )}
+
+      {/* Step 3: Main Application */}
+      {ageVerified && consentGiven && (
+        <div>Your application content here</div>
+      )}
+    </>
+  );
+}
+```
 
 ## Adding New Compliance Components
 
