@@ -10,7 +10,9 @@ import { ScattergramChart } from './components/visualizations'
 import { EssayAnalyzer } from './components/essay'
 import { CalendarIntegration } from './components/calendar'
 import { DataManagement } from './components/data'
+import { ScholarshipMatcher } from './components/scholarship/ScholarshipMatcher.tsx'
 import type { FormData } from './types/formData'
+import type { StudentProfile } from './components/scholarship/types/Scholarship.types'
 import type { FeedbackData } from './components/feedback/FeedbackModal.types'
 import type { Scholarship } from './components/scholarships/ScholarshipCard.types'
 import type { School } from './components/schools/SchoolCard.types'
@@ -236,6 +238,9 @@ export default function TestComponents() {
             </button>
             <button onClick={() => setCurrentTest('data')} className="px-6 py-3 bg-slate-600 text-white rounded-lg hover:bg-slate-700 font-semibold">
               12. Data Management
+            </button>
+            <button onClick={() => setCurrentTest('scholarshipMatcher')} className="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 font-semibold">
+              13. Scholarship Matcher
             </button>
             <button onClick={() => { setCurrentTest(null); setAgeVerified(false); setConsentGiven(false); setRole(null); setProfileStep(1); setShowFeedbackModal(false); setEssayText(''); setMatchedSchools([]); }} className="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 font-semibold">
               🔄 Reset All
@@ -548,6 +553,72 @@ export default function TestComponents() {
                   <li>✅ Import previously exported data to restore your profile</li>
                   <li>✅ View summary of your current data (profile, outcomes, historical data)</li>
                   <li>✅ Regular backups ensure you never lose your progress</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {currentTest === 'scholarshipMatcher' && (
+          <div className="bg-gradient-to-br from-green-900 via-emerald-900 to-teal-900 p-8 rounded-lg shadow-lg min-h-screen">
+            <button
+              onClick={() => setCurrentTest(null)}
+              className="mb-4 px-4 py-2 bg-white/20 text-white rounded hover:bg-white/30 backdrop-blur-sm"
+            >
+              ← Back to Menu
+            </button>
+            <div className="max-w-6xl mx-auto">
+              <h2 className="text-2xl font-bold text-white mb-4">Scholarship Matcher Example</h2>
+              <p className="text-white/80 mb-4">
+                Discover personalized scholarship matches based on student profile.
+              </p>
+
+              {/* Sample Student Profile Selector */}
+              <div className="mb-6 space-y-4">
+                <div className="bg-white/5 rounded-lg p-4 backdrop-blur-sm">
+                  <h3 className="text-lg font-semibold text-white mb-3">Student Profile:</h3>
+                  <div className="grid grid-cols-2 gap-3 text-white/90 text-sm">
+                    <div><strong>GPA:</strong> {formData.gpa}</div>
+                    <div><strong>Major:</strong> {formData.actualMajor?.join(', ') || 'Not selected'}</div>
+                    <div><strong>State:</strong> {formData.homeState || 'Not selected'}</div>
+                    <div><strong>Income:</strong> {formData.familyIncome || 'Not provided'}</div>
+                  </div>
+                  <button
+                    onClick={() => setCurrentTest('profile')}
+                    className="mt-3 px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors"
+                  >
+                    Edit Profile →
+                  </button>
+                </div>
+              </div>
+
+              {/* Scholarship Matcher Component */}
+              <ScholarshipMatcher
+                studentProfile={{
+                  gpa: formData.gpa || '3.0',
+                  actualMajor: formData.actualMajor || [],
+                  homeState: formData.homeState || '',
+                  familyIncome: formData.familyIncome || '',
+                  firstGeneration: formData.firstGeneration || false,
+                  demographics: ''
+                } as StudentProfile}
+                matchedSchools={{
+                  reach: [{ name: 'Stanford University' }, { name: 'MIT' }],
+                  target: [{ name: 'UC Berkeley' }, { name: 'UCLA' }],
+                  safety: [{ name: 'San Jose State University' }]
+                }}
+                initialDisplayCount={6}
+              />
+
+              <div className="mt-6 bg-white/5 rounded-lg p-4 backdrop-blur-sm">
+                <h3 className="text-lg font-semibold text-white mb-2">📋 How It Works:</h3>
+                <ul className="text-white/80 text-sm space-y-2">
+                  <li>✅ Matches scholarships based on GPA, major, demographics, and income</li>
+                  <li>✅ Calculates ROI (Return on Investment) per hour of application effort</li>
+                  <li>✅ Prioritizes state-specific and school-specific scholarships</li>
+                  <li>✅ Shows warnings for missing requirements or qualification concerns</li>
+                  <li>✅ Highlights urgent deadlines (less than 30 days away)</li>
+                  <li>✅ Displays total potential value including renewable scholarships</li>
                 </ul>
               </div>
             </div>
