@@ -331,6 +331,46 @@ This file tracks all components that have been extracted from `index.html.backup
   />
   ```
 
+### ✅ 10. ScattergramChart
+- **Date:** 2025-10-30
+- **Original Location:** `index.html.backup` lines 4650-4816
+- **New Location:** `src/components/visualizations/ScattergramChart.tsx`
+- **Status:** ✅ Complete
+- **Tests:** ✅ Complete (41 test cases, 85%+ coverage)
+- **Priority:** LOW (Data visualization feature)
+- **Breaking Changes:**
+  - Converted from imperative Chart.js API to declarative react-chartjs-2
+  - Migrated to TypeScript with comprehensive types
+  - Extracted color constants to CHART_COLORS
+  - Extracted range constants to CHART_RANGES
+  - Made minDataPoints configurable (default 10)
+  - Uses useMemo for performance optimization
+  - Graceful handling of undefined/empty outcomes
+- **Dependencies:**
+  - chart.js v4.4.0 (scatter chart library)
+  - react-chartjs-2 v5.2.0 (React wrapper for Chart.js)
+- **Related Functions:**
+  - Data filtering by school name
+  - Outcome categorization by decision type
+- **Usage Example:**
+  ```tsx
+  import { ScattergramChart } from '@/components/visualizations';
+  import type { Outcome } from '@/components/visualizations';
+
+  const outcomes: Outcome[] = [
+    { school: 'Harvard', decision: 'accepted', sat: 1550, gpa: 3.95 },
+    { school: 'Harvard', decision: 'rejected', sat: 1400, gpa: 3.70 },
+    { school: 'Harvard', decision: 'waitlisted', sat: 1480, gpa: 3.82 }
+  ];
+
+  <ScattergramChart
+    school={{ name: 'Harvard' }}
+    userProfile={{ sat: 1500, gpa: 3.8 }}
+    outcomes={outcomes}
+    minDataPoints={10}
+  />
+  ```
+
 ---
 
 ## Pending Extractions
@@ -341,7 +381,6 @@ This file tracks all components that have been extracted from `index.html.backup
 
 ### Low Priority
 
-- [ ] **ScattergramChart** (Lines 4650-4816)
 - [ ] **EssayAnalyzer** (Lines 5226-5353)
 - [ ] **CalendarIntegration** (Lines 5452-5550)
 
@@ -350,18 +389,18 @@ This file tracks all components that have been extracted from `index.html.backup
 ## Extraction Statistics
 
 - **Total Components Identified:** 50+
-- **Completed:** 9
+- **Completed:** 10
 - **In Progress:** 0
-- **Pending:** 41+
-- **Completion:** 18%
-- **Total Tests:** 333 (all passing)
+- **Pending:** 40+
+- **Completion:** 20%
+- **Total Tests:** 374 (all passing)
 - **Test Coverage:** 85-100% (all extracted components comprehensively tested)
 
 ---
 
 ## Next Component to Extract
 
-**Recommended:** ScattergramChart
-- **Why:** Continue with user-facing display components - visualization for school admissions data
-- **Dependencies:** Chart library (likely Chart.js or similar)
-- **Complexity:** Medium-High (data visualization with interactive features)
+**Recommended:** EssayAnalyzer
+- **Why:** Continue with user-facing content analysis tools
+- **Dependencies:** Text analysis/NLP utilities
+- **Complexity:** Medium (text analysis with feedback generation)
