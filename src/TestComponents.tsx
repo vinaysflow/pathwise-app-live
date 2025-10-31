@@ -7,6 +7,7 @@ import { FeedbackModal } from './components/feedback'
 import { ScholarshipCard } from './components/scholarships'
 import { SchoolCard } from './components/schools'
 import { ScattergramChart } from './components/visualizations'
+import { EssayAnalyzer } from './components/essay'
 import type { FormData } from './types/formData'
 import type { FeedbackData } from './components/feedback/FeedbackModal.types'
 import type { Scholarship } from './components/scholarships/ScholarshipCard.types'
@@ -20,6 +21,9 @@ export default function TestComponents() {
   const [role, setRole] = useState<string | null>(null)
   const [profileStep, setProfileStep] = useState(1)
   const [loading, setLoading] = useState(false)
+
+  // Essay Analyzer state
+  const [essayText, setEssayText] = useState('')
 
   // Feedback Modal state
   const [showFeedbackModal, setShowFeedbackModal] = useState(false)
@@ -219,7 +223,10 @@ export default function TestComponents() {
             <button onClick={() => setCurrentTest('scattergram')} className="px-6 py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-semibold">
               9. Scattergram Chart
             </button>
-            <button onClick={() => { setCurrentTest(null); setAgeVerified(false); setConsentGiven(false); setRole(null); setProfileStep(1); setShowFeedbackModal(false); }} className="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 font-semibold">
+            <button onClick={() => setCurrentTest('essay')} className="px-6 py-3 bg-violet-600 text-white rounded-lg hover:bg-violet-700 font-semibold">
+              10. Essay Analyzer
+            </button>
+            <button onClick={() => { setCurrentTest(null); setAgeVerified(false); setConsentGiven(false); setRole(null); setProfileStep(1); setShowFeedbackModal(false); setEssayText(''); }} className="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 font-semibold">
               🔄 Reset All
             </button>
           </div>
@@ -229,7 +236,7 @@ export default function TestComponents() {
             <p>✅ Age: {ageVerified ? 'Verified' : 'Not verified'}</p>
             <p>✅ Consent: {consentGiven ? 'Given' : 'Not given'}</p>
             <p>✅ Role: {role || 'Not selected'}</p>
-            <p className="mt-2 text-sm text-gray-600">📊 374 tests passing! 🎉</p>
+            <p className="mt-2 text-sm text-gray-600">📊 415 tests passing! 🎉</p>
           </div>
         </div>
 
@@ -385,6 +392,27 @@ export default function TestComponents() {
                 school={mockSchool}
                 userProfile={{ sat: 1450, gpa: 3.8 }}
                 outcomes={mockOutcomes}
+              />
+            </div>
+          </div>
+        )}
+
+        {currentTest === 'essay' && (
+          <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8 rounded-lg shadow-lg min-h-screen">
+            <button
+              onClick={() => setCurrentTest(null)}
+              className="mb-4 px-4 py-2 bg-white/20 text-white rounded hover:bg-white/30 backdrop-blur-sm"
+            >
+              ← Back to Menu
+            </button>
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-2xl font-bold text-white mb-4">Essay Analyzer Example</h2>
+              <p className="text-white/80 mb-4">
+                Paste your college essay to get instant feedback on authenticity, insight, and structure.
+              </p>
+              <EssayAnalyzer
+                essayText={essayText}
+                onTextChange={setEssayText}
               />
             </div>
           </div>
