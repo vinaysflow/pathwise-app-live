@@ -6,10 +6,12 @@ import { ProfileForm } from './components/profile'
 import { FeedbackModal } from './components/feedback'
 import { ScholarshipCard } from './components/scholarships'
 import { SchoolCard } from './components/schools'
+import { ScattergramChart } from './components/visualizations'
 import type { FormData } from './types/formData'
 import type { FeedbackData } from './components/feedback/FeedbackModal.types'
 import type { Scholarship } from './components/scholarships/ScholarshipCard.types'
 import type { School } from './components/schools/SchoolCard.types'
+import type { Outcome } from './components/visualizations/ScattergramChart.types'
 
 export default function TestComponents() {
   const [currentTest, setCurrentTest] = useState<string | null>(null)
@@ -157,6 +159,31 @@ export default function TestComponents() {
     ]
   }
 
+  // Mock outcomes data for scattergram
+  const mockOutcomes: Outcome[] = [
+    // Accepted students (high stats)
+    { school: 'Massachusetts Institute of Technology', decision: 'accepted', sat: 1580, gpa: 4.0 },
+    { school: 'Massachusetts Institute of Technology', decision: 'accepted', sat: 1560, gpa: 3.95 },
+    { school: 'Massachusetts Institute of Technology', decision: 'accepted', sat: 1550, gpa: 3.98 },
+    { school: 'Massachusetts Institute of Technology', decision: 'accepted', sat: 1540, gpa: 3.92 },
+    { school: 'Massachusetts Institute of Technology', decision: 'accepted', sat: 1530, gpa: 3.97 },
+    { school: 'Massachusetts Institute of Technology', decision: 'accepted', sat: 1520, gpa: 3.90 },
+    { school: 'Massachusetts Institute of Technology', decision: 'accepted', sat: 1510, gpa: 3.88 },
+    // Rejected students (lower stats)
+    { school: 'Massachusetts Institute of Technology', decision: 'rejected', sat: 1420, gpa: 3.75 },
+    { school: 'Massachusetts Institute of Technology', decision: 'rejected', sat: 1400, gpa: 3.70 },
+    { school: 'Massachusetts Institute of Technology', decision: 'rejected', sat: 1380, gpa: 3.65 },
+    { school: 'Massachusetts Institute of Technology', decision: 'rejected', sat: 1350, gpa: 3.60 },
+    { school: 'Massachusetts Institute of Technology', decision: 'rejected', sat: 1480, gpa: 3.78 },
+    { school: 'Massachusetts Institute of Technology', decision: 'rejected', sat: 1450, gpa: 3.72 },
+    // Waitlisted students (middle stats)
+    { school: 'Massachusetts Institute of Technology', decision: 'waitlisted', sat: 1500, gpa: 3.85 },
+    { school: 'Massachusetts Institute of Technology', decision: 'waitlisted', sat: 1490, gpa: 3.82 },
+    { school: 'Massachusetts Institute of Technology', decision: 'waitlisted', sat: 1510, gpa: 3.83 },
+    { school: 'Massachusetts Institute of Technology', decision: 'waitlisted', sat: 1505, gpa: 3.80 },
+    { school: 'Massachusetts Institute of Technology', decision: 'waitlisted', sat: 1495, gpa: 3.84 }
+  ]
+
   return (
     <div className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-4xl mx-auto">
@@ -189,6 +216,9 @@ export default function TestComponents() {
             <button onClick={() => setCurrentTest('school')} className="px-6 py-3 bg-cyan-600 text-white rounded-lg hover:bg-cyan-700 font-semibold">
               8. School Card
             </button>
+            <button onClick={() => setCurrentTest('scattergram')} className="px-6 py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-semibold">
+              9. Scattergram Chart
+            </button>
             <button onClick={() => { setCurrentTest(null); setAgeVerified(false); setConsentGiven(false); setRole(null); setProfileStep(1); setShowFeedbackModal(false); }} className="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 font-semibold">
               🔄 Reset All
             </button>
@@ -199,7 +229,7 @@ export default function TestComponents() {
             <p>✅ Age: {ageVerified ? 'Verified' : 'Not verified'}</p>
             <p>✅ Consent: {consentGiven ? 'Given' : 'Not given'}</p>
             <p>✅ Role: {role || 'Not selected'}</p>
-            <p className="mt-2 text-sm text-gray-600">📊 333 tests passing! 🎉</p>
+            <p className="mt-2 text-sm text-gray-600">📊 374 tests passing! 🎉</p>
           </div>
         </div>
 
@@ -333,6 +363,28 @@ export default function TestComponents() {
                   admissionChance: school.admissionProbability,
                   reasoning: `Great fit for ${major} students`
                 })}
+              />
+            </div>
+          </div>
+        )}
+
+        {currentTest === 'scattergram' && (
+          <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8 rounded-lg shadow-lg min-h-screen">
+            <button
+              onClick={() => setCurrentTest(null)}
+              className="mb-4 px-4 py-2 bg-white/20 text-white rounded hover:bg-white/30 backdrop-blur-sm"
+            >
+              ← Back to Menu
+            </button>
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-2xl font-bold text-white mb-4">Scattergram Chart Example</h2>
+              <p className="text-white/80 mb-4">
+                This chart shows how your stats (blue star) compare to historical MIT applicants.
+              </p>
+              <ScattergramChart
+                school={mockSchool}
+                userProfile={{ sat: 1450, gpa: 3.8 }}
+                outcomes={mockOutcomes}
               />
             </div>
           </div>
