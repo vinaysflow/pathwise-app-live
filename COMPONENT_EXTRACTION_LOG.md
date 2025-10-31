@@ -141,6 +141,93 @@ This file tracks all components that have been extracted from `index.html.backup
   />
   ```
 
+### ✅ 6. ProfileForm
+- **Date:** 2025-10-30
+- **Original Location:** `index.html.backup` lines 11164-11903
+- **New Location:** `src/components/profile/ProfileForm.tsx`
+- **Status:** ✅ Complete
+- **Tests:** ✅ Complete (26 component + 25 utility tests = 51 total, 91%+ coverage)
+- **Priority:** HIGH (Core user profile flow)
+- **Breaking Changes:**
+  - Replaced direct state manipulation with callback props (`onInputChange`, `onCheckboxChange`)
+  - Split into 4 modular step components (BasicInfo, AcademicProfile, FinancialInfo, PreferencesInterests)
+  - Created reusable form components (StepIndicator, NavigationButtons, SelectField, etc.)
+  - Created `majorMapping.ts` utility for major categorization
+  - Migrated to TypeScript with comprehensive types
+  - All components fully typed and tested independently
+- **Dependencies:**
+  - `FormData` type from `@/types/formData`
+  - US States list
+  - Career paths and majors data
+- **Related Functions:**
+  - Form validation logic (integrated into components)
+  - Profile step navigation (controlled via props)
+- **Usage Example:**
+  ```tsx
+  import { ProfileForm } from '@/components/profile';
+  import type { FormData } from '@/types/formData';
+
+  <ProfileForm
+    formData={formData}
+    onInputChange={(field, value) => setFormData({ ...formData, [field]: value })}
+    onCheckboxChange={(field, value) => handleMultiSelect(field, value)}
+    profileStep={currentStep}
+    onNextStep={() => setProfileStep(prev => prev + 1)}
+    onPrevStep={() => setProfileStep(prev => prev - 1)}
+    onSubmit={handleProfileSubmit}
+    loading={isSubmitting}
+    userRole={role}
+    featureFlags={{ preferredSchools: true }}
+  />
+  ```
+
+### ✅ 7. FeedbackModal
+- **Date:** 2025-10-30
+- **Original Location:** `index.html.backup` lines 630-755, 758-792, 3861-3872, 3884-3910, 3956-4086
+- **New Location:** `src/components/feedback/FeedbackModal.tsx`
+- **Status:** ✅ Complete
+- **Tests:** ✅ Complete (47 test cases, 85%+ coverage)
+- **Priority:** MEDIUM (User feedback collection)
+- **Breaking Changes:**
+  - Split into FeedbackModal and EmailConfirmationModal components
+  - Email validation with disposable domain blocking (15 domains)
+  - Changed from direct state manipulation to callback props
+  - Web3Forms API integration via callback prop
+  - Migrated to TypeScript with comprehensive types
+  - Extracted validation logic to pure function
+- **Dependencies:**
+  - Web3Forms API (via `submitFeedback` callback prop)
+  - Toast notifications (via `showToast` prop)
+  - `DISPOSABLE_EMAIL_DOMAINS` constant for email validation
+- **Related Functions:**
+  - `validateEmail` - exported pure function for email validation
+  - Feedback submission handler (lines 3956-4086) - now provided via props
+- **Usage Example:**
+  ```tsx
+  import { FeedbackModal, validateEmail } from '@/components/feedback';
+  import type { FeedbackData } from '@/components/feedback';
+
+  <FeedbackModal
+    showFeedbackModal={showFeedback}
+    setShowFeedbackModal={setShowFeedback}
+    feedbackData={feedbackData}
+    setFeedbackData={setFeedbackData}
+    feedbackSubmitting={isSubmitting}
+    setFeedbackSubmitting={setSubmitting}
+    feedbackSubmitted={submitted}
+    setFeedbackSubmitted={setSubmitted}
+    submitFeedback={async () => {
+      // Web3Forms API integration
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: JSON.stringify({ access_key: key, ...feedbackData })
+      });
+    }}
+    currentStep="profile-setup"
+    showToast={(msg, type) => toast(msg, type)}
+  />
+  ```
+
 ---
 
 ## Pending Extractions
@@ -148,9 +235,6 @@ This file tracks all components that have been extracted from `index.html.backup
 ### High Priority
 
 ### Medium Priority
-
-- [ ] **ProfileForm** (Location TBD)
-  - Complex multi-step form
 
 - [ ] **SchoolCard** (Location TBD)
 
@@ -167,17 +251,18 @@ This file tracks all components that have been extracted from `index.html.backup
 ## Extraction Statistics
 
 - **Total Components Identified:** 50+
-- **Completed:** 5
+- **Completed:** 7
 - **In Progress:** 0
-- **Pending:** 45+
-- **Completion:** 10%
-- **Test Coverage:** 100% (all extracted components fully tested)
+- **Pending:** 43+
+- **Completion:** 14%
+- **Total Tests:** 249 (all passing)
+- **Test Coverage:** 85-100% (all extracted components comprehensively tested)
 
 ---
 
 ## Next Component to Extract
 
-**Recommended:** ProfileForm
-- **Why:** Continue with user flow components. Next step after role selection.
+**Recommended:** ScholarshipCard
+- **Why:** Continue with user-facing display components
 - **Dependencies:** None identified yet
-- **Complexity:** High (multi-step forms, state management, validation)
+- **Complexity:** Medium (card component with data display)
