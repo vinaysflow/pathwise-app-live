@@ -228,6 +228,47 @@ This file tracks all components that have been extracted from `index.html.backup
   />
   ```
 
+### ✅ 8. ScholarshipCard
+- **Date:** 2025-10-30
+- **Original Location:** `index.html.backup` lines 4994-5105
+- **New Location:** `src/components/scholarships/ScholarshipCard.tsx`
+- **Status:** ✅ Complete
+- **Tests:** ✅ Complete (40 test cases, 85%+ coverage)
+- **Priority:** MEDIUM (User-facing display component)
+- **Breaking Changes:**
+  - Converted from inline function to standalone component
+  - Migrated to TypeScript with comprehensive types
+  - Extracted helper functions (getEffortColor, getMatchColor)
+  - Extracted constants to types file (EFFORT_COLORS, MATCH_SCORE_THRESHOLDS, URGENT_DEADLINE_DAYS)
+  - Pure display component with no external dependencies
+- **Dependencies:** None (pure display component)
+- **Related Functions:**
+  - getEffortColor - Maps effort level to CSS classes
+  - getMatchColor - Maps match score to CSS classes
+- **Usage Example:**
+  ```tsx
+  import { ScholarshipCard } from '@/components/scholarships';
+  import type { Scholarship } from '@/components/scholarships';
+
+  const scholarship: Scholarship = {
+    name: 'Merit Scholarship',
+    amount: 5000,
+    renewable: true,
+    totalValue: 20000,
+    categories: ['Academic', 'STEM'],
+    missingRequirements: [],
+    mayNotQualify: [],
+    roi: 500,
+    effort: 'medium',
+    deadline: '2025-06-30',
+    daysUntilDeadline: 120,
+    matchScore: 85,
+    url: 'https://example.com/apply'
+  };
+
+  <ScholarshipCard scholarship={scholarship} />
+  ```
+
 ---
 
 ## Pending Extractions
@@ -237,8 +278,6 @@ This file tracks all components that have been extracted from `index.html.backup
 ### Medium Priority
 
 - [ ] **SchoolCard** (Location TBD)
-
-- [ ] **ScholarshipCard** (Lines 4994-5105)
 
 ### Low Priority
 
@@ -251,18 +290,18 @@ This file tracks all components that have been extracted from `index.html.backup
 ## Extraction Statistics
 
 - **Total Components Identified:** 50+
-- **Completed:** 7
+- **Completed:** 8
 - **In Progress:** 0
-- **Pending:** 43+
-- **Completion:** 14%
-- **Total Tests:** 249 (all passing)
+- **Pending:** 42+
+- **Completion:** 16%
+- **Total Tests:** 289 (all passing)
 - **Test Coverage:** 85-100% (all extracted components comprehensively tested)
 
 ---
 
 ## Next Component to Extract
 
-**Recommended:** ScholarshipCard
+**Recommended:** SchoolCard
 - **Why:** Continue with user-facing display components
 - **Dependencies:** None identified yet
-- **Complexity:** Medium (card component with data display)
+- **Complexity:** Medium (card component with school information display)

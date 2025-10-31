@@ -4,8 +4,10 @@ import { RoleSelector } from './components/onboarding'
 import { AuthModal } from './components/auth'
 import { ProfileForm } from './components/profile'
 import { FeedbackModal } from './components/feedback'
+import { ScholarshipCard } from './components/scholarships'
 import type { FormData } from './types/formData'
 import type { FeedbackData } from './components/feedback/FeedbackModal.types'
+import type { Scholarship } from './components/scholarships/ScholarshipCard.types'
 
 export default function TestComponents() {
   const [currentTest, setCurrentTest] = useState<string | null>(null)
@@ -101,6 +103,23 @@ export default function TestComponents() {
     }, 1000)
   }
 
+  // Mock scholarship data for testing
+  const mockScholarship: Scholarship = {
+    name: 'STEM Excellence Scholarship',
+    amount: 5000,
+    renewable: true,
+    totalValue: 20000,
+    categories: ['STEM', 'Academic Merit', 'Need-Based'],
+    missingRequirements: [],
+    mayNotQualify: [],
+    roi: 500,
+    effort: 'medium',
+    deadline: '2025-06-30',
+    daysUntilDeadline: 120,
+    matchScore: 85,
+    url: 'https://example.com/scholarship'
+  }
+
   return (
     <div className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-4xl mx-auto">
@@ -127,6 +146,9 @@ export default function TestComponents() {
             <button onClick={() => setShowFeedbackModal(true)} className="px-6 py-3 bg-orange-600 text-white rounded-lg hover:bg-orange-700 font-semibold">
               6. Feedback Modal
             </button>
+            <button onClick={() => setCurrentTest('scholarship')} className="px-6 py-3 bg-teal-600 text-white rounded-lg hover:bg-teal-700 font-semibold">
+              7. Scholarship Card
+            </button>
             <button onClick={() => { setCurrentTest(null); setAgeVerified(false); setConsentGiven(false); setRole(null); setProfileStep(1); setShowFeedbackModal(false); }} className="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 font-semibold">
               🔄 Reset All
             </button>
@@ -137,7 +159,7 @@ export default function TestComponents() {
             <p>✅ Age: {ageVerified ? 'Verified' : 'Not verified'}</p>
             <p>✅ Consent: {consentGiven ? 'Given' : 'Not given'}</p>
             <p>✅ Role: {role || 'Not selected'}</p>
-            <p className="mt-2 text-sm text-gray-600">📊 249 tests passing! 🎉</p>
+            <p className="mt-2 text-sm text-gray-600">📊 289 tests passing! 🎉</p>
           </div>
         </div>
 
@@ -222,6 +244,21 @@ export default function TestComponents() {
               userRole="student"
               featureFlags={{ preferredSchools: true }}
             />
+          </div>
+        )}
+
+        {currentTest === 'scholarship' && (
+          <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8 rounded-lg shadow-lg min-h-screen">
+            <button
+              onClick={() => setCurrentTest(null)}
+              className="mb-4 px-4 py-2 bg-white/20 text-white rounded hover:bg-white/30 backdrop-blur-sm"
+            >
+              ← Back to Menu
+            </button>
+            <div className="max-w-md mx-auto">
+              <h2 className="text-2xl font-bold text-white mb-4">Scholarship Card Example</h2>
+              <ScholarshipCard scholarship={mockScholarship} />
+            </div>
           </div>
         )}
 
