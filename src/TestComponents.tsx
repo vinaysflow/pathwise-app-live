@@ -5,9 +5,11 @@ import { AuthModal } from './components/auth'
 import { ProfileForm } from './components/profile'
 import { FeedbackModal } from './components/feedback'
 import { ScholarshipCard } from './components/scholarships'
+import { SchoolCard } from './components/schools'
 import type { FormData } from './types/formData'
 import type { FeedbackData } from './components/feedback/FeedbackModal.types'
 import type { Scholarship } from './components/scholarships/ScholarshipCard.types'
+import type { School } from './components/schools/SchoolCard.types'
 
 export default function TestComponents() {
   const [currentTest, setCurrentTest] = useState<string | null>(null)
@@ -120,6 +122,41 @@ export default function TestComponents() {
     url: 'https://example.com/scholarship'
   }
 
+  // Mock school data for testing
+  const mockSchool: School = {
+    name: 'Massachusetts Institute of Technology',
+    location: 'Cambridge, MA',
+    stateCode: 'MA',
+    type: 'Private',
+    classification: {
+      label: 'Reach',
+      icon: '🚀',
+      color: 'from-purple-500 to-pink-600'
+    },
+    admissionProbability: 15,
+    acceptanceRate: 4,
+    gpa25: 3.9,
+    gpa75: 4.0,
+    sat25: 1520,
+    sat75: 1580,
+    tuitionInState: 55000,
+    tuitionOutState: 55000,
+    prediction: {
+      isDataDriven: true,
+      insight: 'Strong match for CS program'
+    },
+    smartExplanation: 'MIT is a top choice for Computer Science with world-class faculty and research opportunities.',
+    personalizedReasons: [
+      'Top-ranked CS program',
+      'Strong research opportunities',
+      'Great location in Boston'
+    ],
+    nextSteps: [
+      { type: 'link', text: 'Visit MIT website', url: 'https://mit.edu' },
+      { text: 'Prepare application essays' }
+    ]
+  }
+
   return (
     <div className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-4xl mx-auto">
@@ -149,6 +186,9 @@ export default function TestComponents() {
             <button onClick={() => setCurrentTest('scholarship')} className="px-6 py-3 bg-teal-600 text-white rounded-lg hover:bg-teal-700 font-semibold">
               7. Scholarship Card
             </button>
+            <button onClick={() => setCurrentTest('school')} className="px-6 py-3 bg-cyan-600 text-white rounded-lg hover:bg-cyan-700 font-semibold">
+              8. School Card
+            </button>
             <button onClick={() => { setCurrentTest(null); setAgeVerified(false); setConsentGiven(false); setRole(null); setProfileStep(1); setShowFeedbackModal(false); }} className="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 font-semibold">
               🔄 Reset All
             </button>
@@ -159,7 +199,7 @@ export default function TestComponents() {
             <p>✅ Age: {ageVerified ? 'Verified' : 'Not verified'}</p>
             <p>✅ Consent: {consentGiven ? 'Given' : 'Not given'}</p>
             <p>✅ Role: {role || 'Not selected'}</p>
-            <p className="mt-2 text-sm text-gray-600">📊 289 tests passing! 🎉</p>
+            <p className="mt-2 text-sm text-gray-600">📊 333 tests passing! 🎉</p>
           </div>
         </div>
 
@@ -258,6 +298,33 @@ export default function TestComponents() {
             <div className="max-w-md mx-auto">
               <h2 className="text-2xl font-bold text-white mb-4">Scholarship Card Example</h2>
               <ScholarshipCard scholarship={mockScholarship} />
+            </div>
+          </div>
+        )}
+
+        {currentTest === 'school' && (
+          <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8 rounded-lg shadow-lg min-h-screen">
+            <button
+              onClick={() => setCurrentTest(null)}
+              className="mb-4 px-4 py-2 bg-white/20 text-white rounded hover:bg-white/30 backdrop-blur-sm"
+            >
+              ← Back to Menu
+            </button>
+            <div className="max-w-2xl mx-auto">
+              <h2 className="text-2xl font-bold text-white mb-4">School Card Example</h2>
+              <SchoolCard
+                school={mockSchool}
+                studentData={{
+                  homeState: 'NY',
+                  gpa: '3.9',
+                  satScore: '1450',
+                  major: 'Computer Science'
+                }}
+                getScholarshipsCount={() => 3}
+                computePercentiles={() => ({ gpaPercentile: 85, satPercentile: 75, overallPercentile: 80 })}
+                onCardClick={(school) => alert(`Selected: ${school.name}`)}
+                onAddToApplications={(school) => alert(`Added ${school.name} to applications`)}
+              />
             </div>
           </div>
         )}

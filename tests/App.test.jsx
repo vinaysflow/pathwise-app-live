@@ -43,7 +43,7 @@ describe('App Component', () => {
 
   it('shows test passing count', () => {
     render(<App />)
-    expect(screen.getByText(/289 tests passing/i)).toBeInTheDocument()
+    expect(screen.getByText(/333 tests passing/i)).toBeInTheDocument()
   })
 
   it('has proper styling classes', () => {
