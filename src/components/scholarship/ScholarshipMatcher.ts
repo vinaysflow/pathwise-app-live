@@ -353,8 +353,8 @@ export const findScholarshipMatches = (
             roi,
             totalValue,
             schoolMatches: schoolMatches,
-            isSchoolSpecific: scholarship.schoolRestrictions && scholarship.schoolRestrictions.length > 0,
-            isStateSpecific: scholarship.stateRestrictions && scholarship.stateRestrictions.length > 0
+            isSchoolSpecific: !!(scholarship.schoolRestrictions && scholarship.schoolRestrictions.length > 0),
+            isStateSpecific: !!(scholarship.stateRestrictions && scholarship.stateRestrictions.length > 0)
           } as ScholarshipMatch;
         } catch (error) {
           console.error('Error calculating scholarship match for:', scholarship.name, error);
