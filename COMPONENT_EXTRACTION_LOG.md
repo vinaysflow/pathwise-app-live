@@ -100,14 +100,52 @@ This file tracks all components that have been extracted from `index.html.backup
   />
   ```
 
+### ✅ 5. AuthModal
+- **Date:** 2025-10-30
+- **Original Location:** `index.html.backup` lines 1658-1797
+- **New Location:** `src/components/auth/AuthModal.tsx`
+- **Status:** ✅ Complete
+- **Tests:** ✅ Complete (36 test cases, 100% coverage)
+- **Priority:** MEDIUM (Optional authentication)
+- **Breaking Changes:**
+  - Changed from direct Supabase calls to callback props (`onSignUp`, `onSignIn`)
+  - `setIsAuthenticated` → `onAuthSuccess` callback
+  - `setCurrentUser` → `onAuthSuccess` callback parameter
+  - `setAuthPromptShown` → `onContinueAsGuest` callback
+  - Migrated to TypeScript
+  - Backend-agnostic design (works with any auth provider)
+- **Dependencies:** None (decoupled from authentication backend)
+- **Related Functions:**
+  - Auth object signUp/signIn methods (line 559) - now provided via props
+- **Usage Example:**
+  ```tsx
+  import { AuthModal } from '@/components/auth';
+
+  <AuthModal
+    show={showAuth}
+    onClose={() => setShowAuth(false)}
+    mode="signup"
+    onSignUp={async (email, password) => {
+      const { data, error } = await supabase.auth.signUp({ email, password });
+      return error ? { success: false, error: error.message } : { success: true, user: data.user };
+    }}
+    onSignIn={async (email, password) => {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      return error ? { success: false, error: error.message } : { success: true, user: data.user };
+    }}
+    onAuthSuccess={(user) => {
+      setCurrentUser(user);
+      setIsAuthenticated(true);
+    }}
+    onContinueAsGuest={() => console.log('Guest mode')}
+  />
+  ```
+
 ---
 
 ## Pending Extractions
 
 ### High Priority
-
-- [ ] **AuthModal** (Location TBD)
-  - Dependency: Supabase client
 
 ### Medium Priority
 
@@ -129,17 +167,17 @@ This file tracks all components that have been extracted from `index.html.backup
 ## Extraction Statistics
 
 - **Total Components Identified:** 50+
-- **Completed:** 4
+- **Completed:** 5
 - **In Progress:** 0
-- **Pending:** 46+
-- **Completion:** 8%
+- **Pending:** 45+
+- **Completion:** 10%
 - **Test Coverage:** 100% (all extracted components fully tested)
 
 ---
 
 ## Next Component to Extract
 
-**Recommended:** AuthModal or ProfileForm
-- **Why:** Continue with user flow components. AuthModal enables authentication, ProfileForm is the next step after role selection.
-- **Dependencies:** AuthModal needs Supabase client setup
+**Recommended:** ProfileForm
+- **Why:** Continue with user flow components. Next step after role selection.
+- **Dependencies:** None identified yet
 - **Complexity:** High (multi-step forms, state management, validation)
