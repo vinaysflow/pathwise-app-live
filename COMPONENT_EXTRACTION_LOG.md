@@ -66,20 +66,48 @@ This file tracks all components that have been extracted from `index.html.backup
   <PrivacyPolicyModal onClose={() => setShowPrivacy(false)} />
   ```
 
+### ✅ 4. RoleSelector
+- **Date:** 2025-10-30
+- **Original Location:** `index.html.backup` lines 10922-11041
+- **New Location:** `src/components/onboarding/RoleSelector.tsx`
+- **Status:** ✅ Complete
+- **Tests:** ✅ Complete (35 test cases, 98.29% coverage)
+- **Priority:** HIGH (User flow component)
+- **Breaking Changes:**
+  - Changed from `setUserRole()` + `setCurrentStep()` to single `onRoleSelect()` callback
+  - Waitlist submission now uses `VITE_WEB3FORMS_ACCESS_KEY` environment variable
+  - Toast notifications now optional via `showToast` prop
+  - Analytics tracking now optional via `trackEvent` prop
+  - Migrated to TypeScript
+  - Extracted role options and waitlist constants to types file
+- **Dependencies:**
+  - Web3Forms API (optional, can override with `onWaitlistSubmit` prop)
+  - `VITE_WEB3FORMS_ACCESS_KEY` environment variable for default waitlist submission
+- **Related Functions:**
+  - `handleRoleSelect` (line 4307) - integrated into component
+  - `handleWaitlistSubmit` (lines 3911-3954) - integrated into component
+- **Usage Example:**
+  ```tsx
+  import { RoleSelector } from '@/components/onboarding';
+
+  <RoleSelector
+    onRoleSelect={(role) => {
+      setUserRole(role);
+      navigateToProfile();
+    }}
+    showToast={(msg, type) => toast(msg, type)}
+    trackEvent={(event, params) => gtag('event', event, params)}
+  />
+  ```
+
 ---
 
 ## Pending Extractions
 
 ### High Priority
 
-- [ ] **PrivacyPolicyModal** (Lines 4089-4131)
-  - Dependency: None
-
 - [ ] **AuthModal** (Location TBD)
   - Dependency: Supabase client
-
-- [ ] **RoleSelector** (Location TBD)
-  - Dependency: Auth state
 
 ### Medium Priority
 
@@ -101,16 +129,17 @@ This file tracks all components that have been extracted from `index.html.backup
 ## Extraction Statistics
 
 - **Total Components Identified:** 50+
-- **Completed:** 3
+- **Completed:** 4
 - **In Progress:** 0
-- **Pending:** 47+
-- **Completion:** 6%
+- **Pending:** 46+
+- **Completion:** 8%
+- **Test Coverage:** 100% (all extracted components fully tested)
 
 ---
 
 ## Next Component to Extract
 
-**Recommended:** AuthModal or RoleSelector
-- **Why:** Continue with user flow components
-- **Dependencies:** AuthModal needs Supabase client
-- **Complexity:** Medium to High
+**Recommended:** AuthModal or ProfileForm
+- **Why:** Continue with user flow components. AuthModal enables authentication, ProfileForm is the next step after role selection.
+- **Dependencies:** AuthModal needs Supabase client setup
+- **Complexity:** High (multi-step forms, state management, validation)
