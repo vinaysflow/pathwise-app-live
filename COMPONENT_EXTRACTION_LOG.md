@@ -269,6 +269,68 @@ This file tracks all components that have been extracted from `index.html.backup
   <ScholarshipCard scholarship={scholarship} />
   ```
 
+### ✅ 9. SchoolCard
+- **Date:** 2025-10-30
+- **Original Location:** `index.html.backup` lines 15939-16118
+- **New Location:** `src/components/schools/SchoolCard.tsx`
+- **Status:** ✅ Complete
+- **Tests:** ✅ Complete (44 test cases, 85%+ coverage)
+- **Priority:** MEDIUM (User-facing display component)
+- **Breaking Changes:**
+  - Converted from inline function to standalone component
+  - Migrated to TypeScript with comprehensive types
+  - Dependency injection pattern for all helper functions (testable design)
+  - Extracted constants to types file (CLASSIFICATION_BADGES)
+  - ACT to SAT score conversion (formula: SAT = ACT * 40 + 600)
+  - Graceful error handling for percentile calculations
+  - Smart tuition display (in-state/out-of-state logic)
+- **Dependencies:**
+  - `getScholarshipsCount` (optional callback prop)
+  - `computePercentiles` (optional callback prop)
+  - `generateInsights` (optional callback prop for "Add to Applications")
+- **Related Functions:**
+  - Scholarship counting - passed as prop
+  - Percentile computation - passed as prop
+  - Insights generation - passed as prop
+- **Usage Example:**
+  ```tsx
+  import { SchoolCard } from '@/components/schools';
+  import type { School, StudentData } from '@/components/schools';
+
+  const school: School = {
+    name: 'MIT',
+    location: 'Cambridge, MA',
+    stateCode: 'MA',
+    type: 'Private',
+    classification: {
+      label: 'Reach',
+      icon: '🚀',
+      color: 'from-purple-500 to-pink-600'
+    },
+    admissionProbability: 15,
+    acceptanceRate: 4,
+    gpa25: 3.9,
+    gpa75: 4.0,
+    sat25: 1520,
+    sat75: 1580,
+    tuitionInState: 55000,
+    tuitionOutState: 55000,
+    prediction: { isDataDriven: true, insight: 'Strong CS match' },
+    smartExplanation: 'MIT is a top choice...',
+    personalizedReasons: ['Top CS program', 'Research opportunities'],
+    nextSteps: [{ type: 'link', text: 'Visit website', url: 'https://mit.edu' }]
+  };
+
+  <SchoolCard
+    school={school}
+    studentData={{ homeState: 'NY', gpa: '3.9', satScore: '1450', major: 'CS' }}
+    getScholarshipsCount={(name, data) => 5}
+    computePercentiles={(student, school) => ({ gpaPercentile: 85, satPercentile: 75 })}
+    onCardClick={(school) => setSelectedSchool(school)}
+    onAddToApplications={(school, insights) => handleAdd(school, insights)}
+  />
+  ```
+
 ---
 
 ## Pending Extractions
@@ -276,8 +338,6 @@ This file tracks all components that have been extracted from `index.html.backup
 ### High Priority
 
 ### Medium Priority
-
-- [ ] **SchoolCard** (Location TBD)
 
 ### Low Priority
 
@@ -290,18 +350,18 @@ This file tracks all components that have been extracted from `index.html.backup
 ## Extraction Statistics
 
 - **Total Components Identified:** 50+
-- **Completed:** 8
+- **Completed:** 9
 - **In Progress:** 0
-- **Pending:** 42+
-- **Completion:** 16%
-- **Total Tests:** 289 (all passing)
+- **Pending:** 41+
+- **Completion:** 18%
+- **Total Tests:** 333 (all passing)
 - **Test Coverage:** 85-100% (all extracted components comprehensively tested)
 
 ---
 
 ## Next Component to Extract
 
-**Recommended:** SchoolCard
-- **Why:** Continue with user-facing display components
-- **Dependencies:** None identified yet
-- **Complexity:** Medium (card component with school information display)
+**Recommended:** ScattergramChart
+- **Why:** Continue with user-facing display components - visualization for school admissions data
+- **Dependencies:** Chart library (likely Chart.js or similar)
+- **Complexity:** Medium-High (data visualization with interactive features)
