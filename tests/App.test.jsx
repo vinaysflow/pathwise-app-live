@@ -1,80 +1,78 @@
-import { describe, it, expect, beforeEach } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+/**
+ * App Component Tests
+ *
+ * Tests for the main App component which renders TestComponents showcase
+ */
+
+import { describe, it, expect } from 'vitest'
+import { render, screen } from '@testing-library/react'
 import App from '../src/App'
 
 describe('App Component', () => {
-  it('renders the welcome message', () => {
+  it('renders without crashing', () => {
     render(<App />)
-    expect(screen.getByText(/MyPathWiz/i)).toBeInTheDocument()
+    expect(screen.getByText(/Tonight's Components/i)).toBeInTheDocument()
   })
 
-  it('displays the setup checklist', () => {
+  it('shows test controls section', () => {
     render(<App />)
-    expect(screen.getByText(/React 18 with proper build system/i)).toBeInTheDocument()
-    expect(screen.getByText(/Vite for fast development/i)).toBeInTheDocument()
-    expect(screen.getByText(/Tailwind CSS/i)).toBeInTheDocument()
+    expect(screen.getByText(/Test Controls/i)).toBeInTheDocument()
   })
 
-  it('shows next steps section', () => {
+  it('shows all 6 component test buttons', () => {
     render(<App />)
-    expect(screen.getByText(/Next Step:/i)).toBeInTheDocument()
-    expect(screen.getByText(/Use Claude Code/i)).toBeInTheDocument()
-  })
-})
-
-// Example: Testing a utility function
-// This is a template for when you extract functions from the monolithic file
-
-describe('Matching Algorithm Functions', () => {
-  describe('calculateAcademicFit', () => {
-    it('should return 0 for no match', () => {
-      // TODO: Extract calculateAcademicFit from index.html.backup
-      // const student = { satScore: 800, gpa: 2.0 }
-      // const school = { satMin: 1400, gpaMin: 3.8 }
-      // expect(calculateAcademicFit(student, school)).toBe(0)
-    })
-
-    it('should return 100 for perfect match', () => {
-      // TODO: Implement after extraction
-    })
-
-    it('should handle edge cases', () => {
-      // TODO: Test null values, missing data, etc.
-    })
+    expect(screen.getByText(/1. Age Verification/i)).toBeInTheDocument()
+    expect(screen.getByText(/2. Consent Modal/i)).toBeInTheDocument()
+    expect(screen.getByText(/3. Role Selector/i)).toBeInTheDocument()
+    expect(screen.getByText(/4. Auth Modal/i)).toBeInTheDocument()
+    expect(screen.getByText(/5. Profile Form/i)).toBeInTheDocument()
   })
 
-  describe('calculateFinancialFit', () => {
-    it('should calculate affordability correctly', () => {
-      // TODO: Extract calculateFinancialFit from index.html.backup
-    })
-
-    it('should factor in scholarships', () => {
-      // TODO: Implement after extraction
-    })
-  })
-})
-
-// Example: Testing a React component
-// This is a template for when you extract components
-
-describe('StudentProfile Component', () => {
-  beforeEach(() => {
-    // Clear localStorage before each test
-    localStorage.clear()
+  it('shows reset button', () => {
+    render(<App />)
+    expect(screen.getByText(/Reset All/i)).toBeInTheDocument()
   })
 
-  it('should render student information', () => {
-    // TODO: Extract StudentProfile component from index.html.backup
-    // const student = { name: 'Test Student', gpa: 3.5 }
-    // render(<StudentProfile student={student} />)
-    // expect(screen.getByText('Test Student')).toBeInTheDocument()
+  it('shows status section', () => {
+    render(<App />)
+    expect(screen.getByText(/Status:/i)).toBeInTheDocument()
+    expect(screen.getByText(/Age: Not verified/i)).toBeInTheDocument()
+    expect(screen.getByText(/Consent: Not given/i)).toBeInTheDocument()
+    expect(screen.getByText(/Role: Not selected/i)).toBeInTheDocument()
   })
 
-  it('should update when student data changes', () => {
-    // TODO: Test component updates
+  it('shows test passing count', () => {
+    render(<App />)
+    expect(screen.getByText(/202 tests passing/i)).toBeInTheDocument()
   })
 
-  it('should handle missing data gracefully', () => {
-    // TODO: Test error states
+  it('has proper styling classes', () => {
+    const { container } = render(<App />)
+    const mainDiv = container.firstChild
+    expect(mainDiv).toHaveClass('min-h-screen', 'bg-gray-50', 'p-8')
+  })
+
+  it('renders with correct structure', () => {
+    const { container } = render(<App />)
+    expect(container.querySelector('.max-w-4xl')).toBeInTheDocument()
+  })
+
+  it('has accessible heading', () => {
+    render(<App />)
+    const heading = screen.getByRole('heading', { name: /Tonight's Components/i })
+    expect(heading).toBeInTheDocument()
+  })
+
+  it('has clickable buttons', () => {
+    render(<App />)
+    const buttons = screen.getAllByRole('button')
+    expect(buttons.length).toBeGreaterThanOrEqual(6)
+  })
+
+  it('displays component showcase interface', () => {
+    render(<App />)
+    expect(screen.getByText(/Tonight's Components/i)).toBeInTheDocument()
+    expect(screen.getByText(/Test Controls/i)).toBeInTheDocument()
+    expect(screen.getByText(/Status:/i)).toBeInTheDocument()
   })
 })
