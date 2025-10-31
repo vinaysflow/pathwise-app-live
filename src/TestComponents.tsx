@@ -322,8 +322,17 @@ export default function TestComponents() {
                 }}
                 getScholarshipsCount={() => 3}
                 computePercentiles={() => ({ gpaPercentile: 85, satPercentile: 75, overallPercentile: 80 })}
-                onCardClick={(school) => alert(`Selected: ${school.name}`)}
-                onAddToApplications={(school) => alert(`Added ${school.name} to applications`)}
+                onCardClick={(school) => alert(`✅ Card clicked: ${school.name}`)}
+                onAddToApplications={(school, insights) => {
+                  console.log('Adding school with insights:', school, insights);
+                  alert(`✅ Added ${school.name} to applications!`);
+                }}
+                generateInsights={(school, major) => ({
+                  schoolName: school.name,
+                  major: major,
+                  admissionChance: school.admissionProbability,
+                  reasoning: `Great fit for ${major} students`
+                })}
               />
             </div>
           </div>
