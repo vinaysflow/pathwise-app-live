@@ -8,6 +8,7 @@ import { ScholarshipCard } from './components/scholarships'
 import { SchoolCard } from './components/schools'
 import { ScattergramChart } from './components/visualizations'
 import { EssayAnalyzer } from './components/essay'
+import { CalendarIntegration } from './components/calendar'
 import type { FormData } from './types/formData'
 import type { FeedbackData } from './components/feedback/FeedbackModal.types'
 import type { Scholarship } from './components/scholarships/ScholarshipCard.types'
@@ -24,6 +25,9 @@ export default function TestComponents() {
 
   // Essay Analyzer state
   const [essayText, setEssayText] = useState('')
+
+  // Calendar Integration state
+  const [matchedSchools, setMatchedSchools] = useState<School[]>([])
 
   // Feedback Modal state
   const [showFeedbackModal, setShowFeedbackModal] = useState(false)
@@ -226,7 +230,10 @@ export default function TestComponents() {
             <button onClick={() => setCurrentTest('essay')} className="px-6 py-3 bg-violet-600 text-white rounded-lg hover:bg-violet-700 font-semibold">
               10. Essay Analyzer
             </button>
-            <button onClick={() => { setCurrentTest(null); setAgeVerified(false); setConsentGiven(false); setRole(null); setProfileStep(1); setShowFeedbackModal(false); setEssayText(''); }} className="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 font-semibold">
+            <button onClick={() => setCurrentTest('calendar')} className="px-6 py-3 bg-amber-600 text-white rounded-lg hover:bg-amber-700 font-semibold">
+              11. Calendar Integration
+            </button>
+            <button onClick={() => { setCurrentTest(null); setAgeVerified(false); setConsentGiven(false); setRole(null); setProfileStep(1); setShowFeedbackModal(false); setEssayText(''); setMatchedSchools([]); }} className="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 font-semibold">
               🔄 Reset All
             </button>
           </div>
@@ -236,7 +243,7 @@ export default function TestComponents() {
             <p>✅ Age: {ageVerified ? 'Verified' : 'Not verified'}</p>
             <p>✅ Consent: {consentGiven ? 'Given' : 'Not given'}</p>
             <p>✅ Role: {role || 'Not selected'}</p>
-            <p className="mt-2 text-sm text-gray-600">📊 415 tests passing! 🎉</p>
+            <p className="mt-2 text-sm text-gray-600">📊 497 tests passing! 🎉</p>
           </div>
         </div>
 
@@ -414,6 +421,93 @@ export default function TestComponents() {
                 essayText={essayText}
                 onTextChange={setEssayText}
               />
+            </div>
+          </div>
+        )}
+
+        {currentTest === 'calendar' && (
+          <div className="bg-gradient-to-br from-amber-900 via-orange-900 to-red-900 p-8 rounded-lg shadow-lg min-h-screen">
+            <button
+              onClick={() => setCurrentTest(null)}
+              className="mb-4 px-4 py-2 bg-white/20 text-white rounded hover:bg-white/30 backdrop-blur-sm"
+            >
+              ← Back to Menu
+            </button>
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-2xl font-bold text-white mb-4">Calendar Integration Example</h2>
+              <p className="text-white/80 mb-4">
+                Manage college application deadlines and export them to your calendar.
+              </p>
+
+              {/* Sample Schools Selector */}
+              <div className="mb-6 space-y-4">
+                <div className="bg-white/5 rounded-lg p-4 backdrop-blur-sm">
+                  <h3 className="text-lg font-semibold text-white mb-3">Select Sample Schools:</h3>
+                  <div className="grid grid-cols-2 gap-3">
+                    <button
+                      onClick={() => setMatchedSchools([
+                        { name: 'Harvard University' },
+                        { name: 'Stanford University' },
+                        { name: 'MIT' }
+                      ])}
+                      className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors"
+                    >
+                      Load 3 Schools
+                    </button>
+                    <button
+                      onClick={() => setMatchedSchools([
+                        { name: 'Harvard University' },
+                        { name: 'Stanford University' },
+                        { name: 'MIT' },
+                        { name: 'Yale University' },
+                        { name: 'Princeton University' }
+                      ])}
+                      className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors"
+                    >
+                      Load 5 Schools
+                    </button>
+                    <button
+                      onClick={() => setMatchedSchools([])}
+                      className="px-4 py-2 bg-red-500/20 hover:bg-red-500/30 text-white rounded-lg transition-colors"
+                    >
+                      Clear Schools
+                    </button>
+                    <button
+                      onClick={() => setMatchedSchools([
+                        { name: 'Columbia University' },
+                        { name: 'University of Pennsylvania' },
+                        { name: 'Brown University' },
+                        { name: 'Dartmouth College' },
+                        { name: 'Cornell University' },
+                        { name: 'Duke University' },
+                        { name: 'Northwestern University' },
+                        { name: 'Johns Hopkins University' }
+                      ])}
+                      className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors"
+                    >
+                      Load 8 Schools
+                    </button>
+                  </div>
+                  {matchedSchools.length > 0 && (
+                    <div className="mt-3 text-white/70 text-sm">
+                      Currently loaded: {matchedSchools.map(s => s.name).join(', ')}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Calendar Integration Component */}
+              <CalendarIntegration matchedSchools={matchedSchools} />
+
+              <div className="mt-6 bg-white/5 rounded-lg p-4 backdrop-blur-sm">
+                <h3 className="text-lg font-semibold text-white mb-2">📋 How It Works:</h3>
+                <ul className="text-white/80 text-sm space-y-2">
+                  <li>✅ Automatically generates 4 deadlines per school (Early Decision, Early Action, Regular Decision, FAFSA)</li>
+                  <li>✅ Color-coded priority levels (High, Medium, Low)</li>
+                  <li>✅ Export to .ics file compatible with Google Calendar, Outlook, and Apple Calendar</li>
+                  <li>✅ Sorted chronologically for easy planning</li>
+                </ul>
+              </div>
             </div>
           </div>
         )}
