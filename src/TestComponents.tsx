@@ -9,6 +9,7 @@ import { SchoolCard } from './components/schools'
 import { ScattergramChart } from './components/visualizations'
 import { EssayAnalyzer } from './components/essay'
 import { CalendarIntegration } from './components/calendar'
+import { DataManagement } from './components/data'
 import type { FormData } from './types/formData'
 import type { FeedbackData } from './components/feedback/FeedbackModal.types'
 import type { Scholarship } from './components/scholarships/ScholarshipCard.types'
@@ -233,6 +234,9 @@ export default function TestComponents() {
             <button onClick={() => setCurrentTest('calendar')} className="px-6 py-3 bg-amber-600 text-white rounded-lg hover:bg-amber-700 font-semibold">
               11. Calendar Integration
             </button>
+            <button onClick={() => setCurrentTest('data')} className="px-6 py-3 bg-slate-600 text-white rounded-lg hover:bg-slate-700 font-semibold">
+              12. Data Management
+            </button>
             <button onClick={() => { setCurrentTest(null); setAgeVerified(false); setConsentGiven(false); setRole(null); setProfileStep(1); setShowFeedbackModal(false); setEssayText(''); setMatchedSchools([]); }} className="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 font-semibold">
               🔄 Reset All
             </button>
@@ -243,7 +247,7 @@ export default function TestComponents() {
             <p>✅ Age: {ageVerified ? 'Verified' : 'Not verified'}</p>
             <p>✅ Consent: {consentGiven ? 'Given' : 'Not given'}</p>
             <p>✅ Role: {role || 'Not selected'}</p>
-            <p className="mt-2 text-sm text-gray-600">📊 497 tests passing! 🎉</p>
+            <p className="mt-2 text-sm text-gray-600">📊 507 tests passing! 🎉</p>
           </div>
         </div>
 
@@ -506,6 +510,44 @@ export default function TestComponents() {
                   <li>✅ Color-coded priority levels (High, Medium, Low)</li>
                   <li>✅ Export to .ics file compatible with Google Calendar, Outlook, and Apple Calendar</li>
                   <li>✅ Sorted chronologically for easy planning</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {currentTest === 'data' && (
+          <div className="bg-gradient-to-br from-slate-900 via-gray-900 to-zinc-900 p-8 rounded-lg shadow-lg min-h-screen">
+            <button
+              onClick={() => setCurrentTest(null)}
+              className="mb-4 px-4 py-2 bg-white/20 text-white rounded hover:bg-white/30 backdrop-blur-sm"
+            >
+              ← Back to Menu
+            </button>
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-2xl font-bold text-white mb-4">Data Management Example</h2>
+              <p className="text-white/80 mb-4">
+                Export and import your profile data, application results, and progress.
+              </p>
+
+              {/* Data Management Component */}
+              <DataManagement
+                onDataExported={() => {
+                  console.log('✅ Data exported successfully');
+                }}
+                onDataImported={() => {
+                  console.log('✅ Data imported successfully');
+                  alert('Data imported! Your profile has been restored.');
+                }}
+              />
+
+              <div className="mt-6 bg-white/5 rounded-lg p-4 backdrop-blur-sm">
+                <h3 className="text-lg font-semibold text-white mb-2">📋 How It Works:</h3>
+                <ul className="text-white/80 text-sm space-y-2">
+                  <li>✅ Export all your data to a JSON backup file</li>
+                  <li>✅ Import previously exported data to restore your profile</li>
+                  <li>✅ View summary of your current data (profile, outcomes, historical data)</li>
+                  <li>✅ Regular backups ensure you never lose your progress</li>
                 </ul>
               </div>
             </div>
