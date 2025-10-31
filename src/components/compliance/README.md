@@ -166,6 +166,76 @@ This component includes language specific to alpha testing. Update the component
 
 ---
 
+### 3. PrivacyPolicyModal
+
+Modal that displays the application's privacy policy.
+
+**Features:**
+- Clear privacy policy disclosure
+- Five structured sections (Data Collection, Storage, Sharing, Rights, Contact)
+- Close button to dismiss
+- Scrollable content for long text
+- Extracted content to constants for easy updates
+
+**Usage:**
+
+```tsx
+import { PrivacyPolicyModal } from '@/components/compliance';
+
+function App() {
+  const [showPrivacy, setShowPrivacy] = useState(false);
+
+  return (
+    <>
+      <button onClick={() => setShowPrivacy(true)}>
+        View Privacy Policy
+      </button>
+
+      {showPrivacy && (
+        <PrivacyPolicyModal onClose={() => setShowPrivacy(false)} />
+      )}
+    </>
+  );
+}
+```
+
+**Props:**
+
+| Prop | Type | Required | Description |
+|------|------|----------|-------------|
+| `onClose` | `() => void` | Yes | Callback when user closes the modal |
+
+**Constants:**
+
+```tsx
+import { PRIVACY_SECTIONS } from '@/components/compliance';
+
+// Privacy policy content sections
+PRIVACY_SECTIONS  // Array of {title, content, items?}
+```
+
+**Testing:**
+
+Run tests with:
+```bash
+npm run test -- PrivacyPolicyModal
+```
+
+**Privacy Policy Content:**
+
+The component displays:
+- **Data Collection:** What data is collected (name, academic data, preferences, feedback)
+- **Data Storage:** Where data is stored (locally in browser)
+- **Data Sharing:** Who data is shared with (nobody)
+- **Your Rights:** How to delete data (Clear All Data button or close browser)
+- **Contact:** Support email for privacy questions
+
+**Content Updates:**
+
+Privacy policy content is defined in `PRIVACY_SECTIONS` constant in the types file. Update this constant to change the policy content.
+
+---
+
 ## Typical Usage Flow
 
 Most applications will use both components in sequence:

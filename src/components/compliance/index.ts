@@ -22,3 +22,8 @@ export {
   CONSENT_CONSTANTS,
   DATA_COLLECTION_ITEMS,
 } from './ConsentModal.types';
+
+// Privacy Policy Modal
+export { default as PrivacyPolicyModal } from './PrivacyPolicyModal';
+export type { PrivacyPolicyModalProps } from './PrivacyPolicyModal.types';
+export { PRIVACY_SECTIONS } from './PrivacyPolicyModal.types';
