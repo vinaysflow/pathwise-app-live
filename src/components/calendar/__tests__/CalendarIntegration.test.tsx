@@ -126,8 +126,9 @@ describe('CalendarIntegration', () => {
       render(<CalendarIntegration matchedSchools={mockSchools} />);
 
       await waitFor(() => {
-        const schoolNames = screen.getAllByText('Harvard University');
-        expect(schoolNames.length).toBeGreaterThan(0);
+        // School name now appears in heading with emoji
+        const schoolHeading = screen.getByRole('heading', { name: /📚 Harvard University/i });
+        expect(schoolHeading).toBeInTheDocument();
       });
     });
 
@@ -377,7 +378,8 @@ describe('CalendarIntegration', () => {
       render(<CalendarIntegration matchedSchools={mockSchools} />);
 
       await waitFor(() => {
-        const scrollContainer = document.querySelector('.max-h-64.overflow-y-auto');
+        // Updated to max-h-96 for grouped display
+        const scrollContainer = document.querySelector('.max-h-96.overflow-y-auto');
         expect(scrollContainer).toBeInTheDocument();
       });
     });
@@ -404,8 +406,9 @@ describe('CalendarIntegration', () => {
       const { rerender } = render(<CalendarIntegration matchedSchools={mockSchools} />);
 
       await waitFor(() => {
-        const harvardElements = screen.getAllByText('Harvard University');
-        expect(harvardElements.length).toBeGreaterThan(0);
+        // School name now in heading with emoji
+        const schoolHeading = screen.getByRole('heading', { name: /📚 Harvard University/i });
+        expect(schoolHeading).toBeInTheDocument();
       });
 
       // Update mock to return empty array for next render

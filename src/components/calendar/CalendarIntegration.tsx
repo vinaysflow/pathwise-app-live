@@ -85,38 +85,49 @@ export const CalendarIntegration: React.FC<CalendarIntegrationProps> = ({
             </button>
           </div>
 
-          {/* Scrollable deadline list */}
-          <div className="max-h-64 overflow-y-auto space-y-2">
-            {deadlines.slice(0, maxDisplayedDeadlines).map((deadline, index) => (
-              <div
-                key={`${deadline.school}-${deadline.type}-${index}`}
-                className="bg-white/5 rounded-lg p-3 border border-white/10"
-              >
-                <div className="flex justify-between items-start">
-                  {/* School and type */}
-                  <div>
-                    <div className="font-medium text-white text-sm">
-                      {deadline.school}
-                    </div>
-                    <div className="text-white/70 text-xs">
-                      {deadline.type}
-                    </div>
-                  </div>
+          {/* Scrollable deadline list grouped by school */}
+          <div className="max-h-96 overflow-y-auto space-y-4">
+            {Array.from(new Set(deadlines.map(d => d.school)))
+              .slice(0, Math.ceil(maxDisplayedDeadlines / 4))
+              .map(schoolName => {
+                const schoolDeadlines = deadlines.filter(d => d.school === schoolName);
+                return (
+                  <div key={schoolName} className="bg-white/10 rounded-lg p-4 border border-white/20">
+                    <h3 className="text-lg font-bold text-white mb-3">
+                      📚 {schoolName}
+                    </h3>
+                    <div className="space-y-2">
+                      {schoolDeadlines.map((deadline, index) => (
+                        <div
+                          key={`${deadline.school}-${deadline.type}-${index}`}
+                          className="bg-white/5 rounded-lg p-3 border border-white/10"
+                        >
+                          <div className="flex justify-between items-start">
+                            {/* Type */}
+                            <div>
+                              <div className="text-white/70 text-sm">
+                                {deadline.type}
+                              </div>
+                            </div>
 
-                  {/* Date and priority */}
-                  <div className="text-right">
-                    <div className="text-white text-sm font-medium">
-                      {formatDate(deadline.date)}
-                    </div>
-                    <div
-                      className={`text-xs px-2 py-1 rounded ${getPriorityClasses(deadline.priority)}`}
-                    >
-                      {deadline.priority}
+                            {/* Date and priority */}
+                            <div className="text-right">
+                              <div className="text-white text-sm font-medium">
+                                {formatDate(deadline.date)}
+                              </div>
+                              <div
+                                className={`text-xs px-2 py-1 rounded ${getPriorityClasses(deadline.priority)}`}
+                              >
+                                {deadline.priority}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </div>
-                </div>
-              </div>
-            ))}
+                );
+              })}
           </div>
 
           {/* Show count of remaining deadlines */}
