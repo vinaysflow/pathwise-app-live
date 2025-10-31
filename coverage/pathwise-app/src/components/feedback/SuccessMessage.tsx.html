@@ -3,15 +3,15 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for pathwise-app/src/App.jsx</title>
+    <title>Code coverage report for pathwise-app/src/components/feedback/SuccessMessage.tsx</title>
     <meta charset="utf-8" />
-    <link rel="stylesheet" href="../../prettify.css" />
-    <link rel="stylesheet" href="../../base.css" />
-    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <link rel="stylesheet" href="../../../../prettify.css" />
+    <link rel="stylesheet" href="../../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style type='text/css'>
         .coverage-summary .sorter {
-            background-image: url(../../sort-arrow-sprite.png);
+            background-image: url(../../../../sort-arrow-sprite.png);
         }
     </style>
 </head>
@@ -19,13 +19,13 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
-        <h1><a href="../../index.html">All files</a> / <a href="index.html">pathwise-app/src</a> App.jsx</h1>
+        <h1><a href="../../../../index.html">All files</a> / <a href="index.html">pathwise-app/src/components/feedback</a> SuccessMessage.tsx</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/39</span>
+                <span class='fraction'>0/40</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/39</span>
+                <span class='fraction'>0/40</span>
             </div>
         
             
@@ -102,7 +102,8 @@
 <a name='L37'></a><a href='#L37'>37</a>
 <a name='L38'></a><a href='#L38'>38</a>
 <a name='L39'></a><a href='#L39'>39</a>
-<a name='L40'></a><a href='#L40'>40</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -141,45 +142,47 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js"><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" ><span class="branch-0 cbranch-no" title="branch not covered" >import { useState } from 'react'</span></span></span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js"><span class="cstat-no" title="statement not covered" >/**<span class="fstat-no" title="function not covered" ><span class="branch-0 cbranch-no" title="branch not covered" ></span></span></span>
+<span class="cstat-no" title="statement not covered" > * SuccessMessage Component</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * Displays success messages with icon and auto-dismiss support</span>
+<span class="cstat-no" title="statement not covered" > */</span>
 <span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >function App() {</span>
-<span class="cstat-no" title="statement not covered" >  const [message, setMessage] = useState('MyPathWiz - Ready for Migration')</span>
+<span class="cstat-no" title="statement not covered" >import React from 'react';</span>
+<span class="cstat-no" title="statement not covered" >import { Alert } from './Alert';</span>
+<span class="cstat-no" title="statement not covered" >import type { SuccessMessageProps } from './types/Feedback.types';</span>
 <span class="cstat-no" title="statement not covered" ></span>
+<span class="cstat-no" title="statement not covered" >/**</span>
+<span class="cstat-no" title="statement not covered" > * SuccessMessage component</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * Convenience wrapper around Alert for displaying success messages</span>
+<span class="cstat-no" title="statement not covered" > * Auto-dismisses after 5 seconds by default</span>
+<span class="cstat-no" title="statement not covered" > *</span>
+<span class="cstat-no" title="statement not covered" > * @example</span>
+<span class="cstat-no" title="statement not covered" > * &lt;SuccessMessage message="Data saved successfully" /&gt;</span>
+<span class="cstat-no" title="statement not covered" > * &lt;SuccessMessage message="Profile updated" title="Success!" autoDismiss={3000} /&gt;</span>
+<span class="cstat-no" title="statement not covered" > */</span>
+<span class="cstat-no" title="statement not covered" >export const SuccessMessage: React.FC&lt;SuccessMessageProps&gt; = ({</span>
+<span class="cstat-no" title="statement not covered" >  message,</span>
+<span class="cstat-no" title="statement not covered" >  title,</span>
+<span class="cstat-no" title="statement not covered" >  dismissible = true,</span>
+<span class="cstat-no" title="statement not covered" >  onDismiss,</span>
+<span class="cstat-no" title="statement not covered" >  autoDismiss = 5000,</span>
+<span class="cstat-no" title="statement not covered" >  className = ''</span>
+<span class="cstat-no" title="statement not covered" >}) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >  return (</span>
-<span class="cstat-no" title="statement not covered" >    &lt;div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4"&gt;</span>
-<span class="cstat-no" title="statement not covered" >      &lt;div className="bg-white rounded-2xl shadow-xl p-8 max-w-2xl w-full"&gt;</span>
-<span class="cstat-no" title="statement not covered" >        &lt;div className="text-center"&gt;</span>
-<span class="cstat-no" title="statement not covered" >          &lt;h1 className="text-4xl font-bold text-gray-900 mb-4"&gt;</span>
-<span class="cstat-no" title="statement not covered" >            🎓 {message}</span>
-<span class="cstat-no" title="statement not covered" >          &lt;/h1&gt;</span>
-<span class="cstat-no" title="statement not covered" >          &lt;p className="text-gray-600 mb-6"&gt;</span>
-<span class="cstat-no" title="statement not covered" >            Modern React + Vite + Tailwind setup is ready!</span>
-<span class="cstat-no" title="statement not covered" >          &lt;/p&gt;</span>
-<span class="cstat-no" title="statement not covered" >          &lt;div className="space-y-4 text-left bg-gray-50 p-6 rounded-lg"&gt;</span>
-<span class="cstat-no" title="statement not covered" >            &lt;h2 className="font-semibold text-lg text-gray-900"&gt;✅ What's Set Up:&lt;/h2&gt;</span>
-<span class="cstat-no" title="statement not covered" >            &lt;ul className="space-y-2 text-gray-700"&gt;</span>
-<span class="cstat-no" title="statement not covered" >              &lt;li&gt;• React 18 with proper build system&lt;/li&gt;</span>
-<span class="cstat-no" title="statement not covered" >              &lt;li&gt;• Vite for fast development&lt;/li&gt;</span>
-<span class="cstat-no" title="statement not covered" >              &lt;li&gt;• Tailwind CSS (no more CDN warnings!)&lt;/li&gt;</span>
-<span class="cstat-no" title="statement not covered" >              &lt;li&gt;• Testing framework ready&lt;/li&gt;</span>
-<span class="cstat-no" title="statement not covered" >              &lt;li&gt;• Supabase integration ready&lt;/li&gt;</span>
-<span class="cstat-no" title="statement not covered" >              &lt;li&gt;• Mobile-optimized styles&lt;/li&gt;</span>
-<span class="cstat-no" title="statement not covered" >            &lt;/ul&gt;</span>
-<span class="cstat-no" title="statement not covered" >            &lt;div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200"&gt;</span>
-<span class="cstat-no" title="statement not covered" >              &lt;p className="text-sm text-blue-900"&gt;</span>
-<span class="cstat-no" title="statement not covered" >                &lt;strong&gt;Next Step:&lt;/strong&gt; Use Claude Code to migrate your 17K lines of code </span>
-<span class="cstat-no" title="statement not covered" >                into proper React components!</span>
-<span class="cstat-no" title="statement not covered" >              &lt;/p&gt;</span>
-<span class="cstat-no" title="statement not covered" >            &lt;/div&gt;</span>
-<span class="cstat-no" title="statement not covered" >          &lt;/div&gt;</span>
-<span class="cstat-no" title="statement not covered" >        &lt;/div&gt;</span>
-<span class="cstat-no" title="statement not covered" >      &lt;/div&gt;</span>
-<span class="cstat-no" title="statement not covered" >    &lt;/div&gt;</span>
-<span class="cstat-no" title="statement not covered" >  )</span>
-<span class="cstat-no" title="statement not covered" >}</span>
-<span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >export default App</span>
+<span class="cstat-no" title="statement not covered" >    &lt;Alert</span>
+<span class="cstat-no" title="statement not covered" >      type="success"</span>
+<span class="cstat-no" title="statement not covered" >      message={message}</span>
+<span class="cstat-no" title="statement not covered" >      title={title}</span>
+<span class="cstat-no" title="statement not covered" >      dismissible={dismissible}</span>
+<span class="cstat-no" title="statement not covered" >      onDismiss={onDismiss}</span>
+<span class="cstat-no" title="statement not covered" >      autoDismiss={autoDismiss}</span>
+<span class="cstat-no" title="statement not covered" >      className={className}</span>
+<span class="cstat-no" title="statement not covered" >    /&gt;</span>
+<span class="cstat-no" title="statement not covered" >  );</span>
+<span class="cstat-no" title="statement not covered" >};</span>
 &nbsp;</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
@@ -187,16 +190,16 @@
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-10-31T02:32:58.580Z
+                at 2025-10-31T21:23:06.228Z
             </div>
-        <script src="../../prettify.js"></script>
+        <script src="../../../../prettify.js"></script>
         <script>
             window.onload = function () {
                 prettyPrint();
             };
         </script>
-        <script src="../../sorter.js"></script>
-        <script src="../../block-navigation.js"></script>
+        <script src="../../../../sorter.js"></script>
+        <script src="../../../../block-navigation.js"></script>
     </body>
 </html>
     

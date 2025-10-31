@@ -1,18 +1,27 @@
 /**
- * Feedback Components
+ * Feedback Components Module
  *
- * User feedback collection with Web3Forms integration
+ * Export all feedback UI components
  */
 
-export { FeedbackModal, EmailConfirmationModal, validateEmail } from './FeedbackModal';
+export { LoadingSpinner } from './LoadingSpinner';
+export { Alert } from './Alert';
+export { ErrorMessage } from './ErrorMessage';
+export { SuccessMessage } from './SuccessMessage';
+export { FeedbackModal } from './FeedbackModal';
+
 export type {
-  FeedbackModalProps,
-  EmailConfirmationModalProps,
-  FeedbackData,
-  FeedbackType,
-  EmailValidationResult
-} from './FeedbackModal.types';
+  LoadingSpinnerProps,
+  AlertProps,
+  ErrorMessageProps,
+  SuccessMessageProps,
+  FeedbackSize,
+  SpinnerColor,
+  AlertType
+} from './types/Feedback.types';
+
 export {
-  DISPOSABLE_EMAIL_DOMAINS,
-  FEEDBACK_TYPE_OPTIONS
-} from './FeedbackModal.types';
+  SPINNER_SIZES,
+  SPINNER_COLORS,
+  ALERT_CONFIGS
+} from './types/Feedback.types';
