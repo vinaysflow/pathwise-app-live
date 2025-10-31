@@ -195,10 +195,10 @@ export default function TestComponents() {
         )}
         
         {currentTest === 'profile' && (
-          <div className="bg-white p-6 rounded-lg shadow-lg">
-            <button 
+          <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8 rounded-lg shadow-lg min-h-screen">
+            <button
               onClick={() => setCurrentTest(null)}
-              className="mb-4 px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600"
+              className="mb-4 px-4 py-2 bg-white/20 text-white rounded hover:bg-white/30 backdrop-blur-sm"
             >
               ← Back to Menu
             </button>
