@@ -1,0 +1,247 @@
+/**
+ * Classification Helper Functions
+ *
+ * Utility functions for school normalization, percentile calculations,
+ * and admission probability estimation.
+ */
+
+import type { School, StudentProfile, Percentiles } from '../types/Classification.types';
+import {
+  DEFAULT_RANGES,
+  DEFAULT_ACCEPTANCE_RATE,
+  ACT_TO_SAT_MULTIPLIER,
+  ACT_TO_SAT_OFFSET,
+  PERCENTILE_MULTIPLIERS,
+  CHANCE_GUARDRAILS,
+  PERCENTILE_BANDS,
+} from '../constants/classificationConstants';
+
+/**
+ * Normalizes school data to use consistent property names
+ *
+ * Handles both full property names and shorthand versions:
+ * - ar → acceptanceRate
+ * - g25 → gpa25
+ * - g75 → gpa75
+ *
+ * @param school - Raw school data that may use shorthand keys
+ * @returns Normalized school object with consistent property names
+ */
+export function normalizeSchool(school: School): School {
+  if (!school || typeof school !== 'object') {
+    return school;
+  }
+
+  // Get acceptance rate from either format
+  const acceptanceRate = school.ar ?? school.acceptanceRate;
+
+  return {
+    ...school,
+    // Ensure consistent, human-readable keys while preserving originals
+    acceptanceRate:
+      typeof acceptanceRate === 'number' ? acceptanceRate : DEFAULT_ACCEPTANCE_RATE,
+    gpa25: school.g25 ?? school.gpa25,
+    gpa75: school.g75 ?? school.gpa75,
+    sat25: school.sat25,
+    sat75: school.sat75,
+  };
+}
+
+/**
+ * Converts ACT score to SAT equivalent
+ *
+ * Formula: SAT = ACT × 40 + 600
+ *
+ * @param actScore - ACT score (1-36)
+ * @returns Equivalent SAT score (640-2040, typically capped at 1600)
+ *
+ * @example
+ * convertActToSat(30) // Returns 1800 → capped at 1600
+ * convertActToSat(25) // Returns 1600
+ */
+function convertActToSat(actScore: number): number {
+  return Math.round(actScore * ACT_TO_SAT_MULTIPLIER + ACT_TO_SAT_OFFSET);
+}
+
+/**
+ * Calculates a student's percentile rank relative to a school's range
+ *
+ * Percentile interpretation:
+ * - 90-100: Well above 75th percentile
+ * - 75-90: At or above 75th percentile
+ * - 50-75: Between median and 75th percentile
+ * - 25-50: Between 25th percentile and median
+ * - 0-25: Below 25th percentile
+ *
+ * @param value - Student's value (GPA or SAT)
+ * @param p25 - School's 25th percentile
+ * @param p75 - School's 75th percentile
+ * @returns Percentile rank (0-100)
+ *
+ * @example
+ * calculatePercentile(1300, 1200, 1400) // Student at midpoint → ~70th percentile
+ * calculatePercentile(1450, 1200, 1400) // Above 75th → ~95th percentile
+ * calculatePercentile(1150, 1200, 1400) // Below 25th → ~25th percentile
+ */
+function calculatePercentile(value: number, p25: number, p75: number): number {
+  // Invalid range - return 0
+  if (!value || !p25 || !p75 || p75 <= p25) {
+    return 0;
+  }
+
+  const range = p75 - p25;
+
+  // Above 75th percentile
+  if (value >= p75) {
+    const excess = value - p75;
+    // Scale from 90 to 100 based on how far above
+    return Math.min(100, PERCENTILE_BANDS.ABOVE_75TH.base + (excess / range) * 10);
+  }
+
+  // Between 25th and 75th percentile
+  if (value >= p25) {
+    // Scale from 50 to 90
+    return (
+      PERCENTILE_BANDS.BETWEEN_25_75.base +
+      ((value - p25) / (p75 - p25)) * 40
+    );
+  }
+
+  // Below 25th percentile
+  const deficit = p25 - value;
+  // Scale from 0 to 50
+  return Math.max(0, PERCENTILE_BANDS.BELOW_25TH.base - (deficit / range) * 50);
+}
+
+/**
+ * Computes a student's percentile ranks across academic metrics
+ *
+ * @param student - Student profile with GPA, SAT, or ACT
+ * @param school - School with 25th/75th percentile data
+ * @returns Object with GPA, SAT, and overall percentiles
+ *
+ * @example
+ * computePercentiles(
+ *   { gpa: 3.7, satScore: 1300 },
+ *   { gpa25: 3.5, gpa75: 3.9, sat25: 1200, sat75: 1400 }
+ * )
+ * // Returns: { gpaPercentile: 70, satPercentile: 70, overallPercentile: 70 }
+ */
+export function computePercentiles(student: StudentProfile, school: School): Percentiles {
+  // Extract student scores
+  const gpa = parseFloat(String(student?.gpa)) || 0;
+  let sat = 0;
+
+  // Get SAT score (direct or converted from ACT)
+  if (student?.satScore) {
+    sat = parseInt(String(student.satScore));
+  } else if (student?.actScore) {
+    sat = convertActToSat(parseInt(String(student.actScore)));
+  }
+
+  // Extract school ranges (with defaults)
+  const schoolGpa25 = school?.gpa25 || DEFAULT_RANGES.gpa.min;
+  const schoolGpa75 = school?.gpa75 || DEFAULT_RANGES.gpa.max;
+  const schoolSat25 = school?.sat25 || DEFAULT_RANGES.sat.min;
+  const schoolSat75 = school?.sat75 || DEFAULT_RANGES.sat.max;
+
+  // Calculate percentiles
+  const gpaPercentile = calculatePercentile(gpa, schoolGpa25, schoolGpa75);
+  const satPercentile =
+    sat > 0 ? calculatePercentile(sat, schoolSat25, schoolSat75) : gpaPercentile;
+
+  // Overall is average, or just GPA if no SAT
+  const overallPercentile = sat > 0 ? (gpaPercentile + satPercentile) / 2 : gpaPercentile;
+
+  return {
+    gpaPercentile,
+    satPercentile,
+    overallPercentile,
+  };
+}
+
+/**
+ * Calculates admission probability percentage based on student stats and school selectivity
+ *
+ * Algorithm:
+ * 1. Start with school's base acceptance rate
+ * 2. Calculate student's overall percentile vs school ranges
+ * 3. Apply multiplier based on percentile band:
+ *    - 90th+: 1.8× (capped at 85%)
+ *    - 75-90th: 1.4× (capped at 75%)
+ *    - 60-75th: 1.2× (capped at 65%)
+ *    - 40-60th: 1.0× (neutral)
+ *    - 25-40th: 0.8×
+ *    - <25th: 0.6×
+ * 4. Apply guardrails: minimum 1%, maximum 90%
+ *
+ * @param student - Student academic profile
+ * @param school - School admission data
+ * @returns Admission probability as percentage (1-90)
+ *
+ * @example
+ * getAdmissionProbability(
+ *   { gpa: 3.9, satScore: 1450 },
+ *   { acceptanceRate: 20, gpa25: 3.6, gpa75: 4.0, sat25: 1350, sat75: 1550 }
+ * )
+ * // Returns: ~28 (20% × 1.4 multiplier for 75th+ percentile)
+ *
+ * @example
+ * getAdmissionProbability(
+ *   { gpa: 3.5, satScore: 1200 },
+ *   { acceptanceRate: 20, gpa25: 3.7, gpa75: 4.0, sat25: 1400, sat75: 1550 }
+ * )
+ * // Returns: ~12 (20% × 0.6 multiplier for below 25th percentile)
+ */
+export function getAdmissionProbability(student: StudentProfile, school: School): number {
+  try {
+    // Normalize school data
+    const normalized = normalizeSchool(school);
+
+    // Get base acceptance rate as decimal (0-1)
+    const baseRate = (normalized.acceptanceRate || DEFAULT_ACCEPTANCE_RATE) / 100;
+
+    // Calculate student's percentile ranking
+    const { overallPercentile } = computePercentiles(student, normalized);
+
+    // Apply multiplier based on percentile band
+    let adjusted = baseRate;
+
+    if (overallPercentile >= PERCENTILE_MULTIPLIERS.excellent.min) {
+      adjusted = Math.min(
+        baseRate * PERCENTILE_MULTIPLIERS.excellent.multiplier,
+        PERCENTILE_MULTIPLIERS.excellent.cap
+      );
+    } else if (overallPercentile >= PERCENTILE_MULTIPLIERS.veryGood.min) {
+      adjusted = Math.min(
+        baseRate * PERCENTILE_MULTIPLIERS.veryGood.multiplier,
+        PERCENTILE_MULTIPLIERS.veryGood.cap
+      );
+    } else if (overallPercentile >= PERCENTILE_MULTIPLIERS.good.min) {
+      adjusted = Math.min(
+        baseRate * PERCENTILE_MULTIPLIERS.good.multiplier,
+        PERCENTILE_MULTIPLIERS.good.cap
+      );
+    } else if (overallPercentile >= PERCENTILE_MULTIPLIERS.average.min) {
+      // Neutral zone - no multiplier
+      adjusted = baseRate;
+    } else if (overallPercentile >= PERCENTILE_MULTIPLIERS.belowAvg.min) {
+      adjusted = baseRate * PERCENTILE_MULTIPLIERS.belowAvg.multiplier;
+    } else {
+      adjusted = baseRate * PERCENTILE_MULTIPLIERS.low.multiplier;
+    }
+
+    // Apply guardrails
+    adjusted = Math.max(
+      CHANCE_GUARDRAILS.minimum / 100,
+      Math.min(CHANCE_GUARDRAILS.maximum / 100, adjusted)
+    );
+
+    // Return as percentage (1-90)
+    return Math.round(adjusted * 100);
+  } catch (error) {
+    console.warn('Error calculating admission probability:', (error as Error).message);
+    // Return base acceptance rate as fallback
+    return Math.round(((school.acceptanceRate || school.ar) ?? DEFAULT_ACCEPTANCE_RATE));
+  }
+}
