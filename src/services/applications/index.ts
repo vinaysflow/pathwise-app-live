@@ -9,7 +9,13 @@ export { ApplicationTracker } from './core';
 export type { SchoolInput } from './core';
 
 // Managers
-export { StatusManager, DeadlineManager } from './managers';
+export {
+  StatusManager,
+  DeadlineManager,
+  RequirementsManager,
+  EssayManager,
+  RecommendationManager,
+} from './managers';
 
 // React Hooks
 export { useApplications, useApplicationStatus, useDeadlines } from './hooks';
@@ -37,6 +43,18 @@ export type {
   StatusTransitionResult,
   StatusStatistics,
 } from './types';
+
+// Manager-specific types
+export type {
+  RequirementStatistics,
+  RequirementQueryOptions,
+  EssayStatistics,
+  EssayQueryOptions,
+  EssayValidationResult,
+  RecommendationStatistics,
+  RecommendationQueryOptions,
+  RecommendationWithReminder,
+} from './managers';
 
 export {
   ApplicationStatus,
