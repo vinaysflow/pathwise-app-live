@@ -8,6 +8,12 @@
 export { ApplicationTracker } from './core';
 export type { SchoolInput } from './core';
 
+// Managers
+export { StatusManager, DeadlineManager } from './managers';
+
+// React Hooks
+export { useApplications, useApplicationStatus, useDeadlines } from './hooks';
+
 // Types
 export type {
   Application,
@@ -27,6 +33,9 @@ export type {
   ApplicationImportResult,
   DeadlineWarning,
   DeadlineStatistics,
+  DeadlineWithApplication,
+  StatusTransitionResult,
+  StatusStatistics,
 } from './types';
 
 export {
@@ -45,6 +54,14 @@ export {
   RECOMMENDED_PORTFOLIO_MIX,
   DEFAULT_REQUIREMENTS,
   OPTIONAL_REQUIREMENTS,
+  STATUS_WORKFLOW,
+  STATUS_DISPLAY,
+  getStatusDisplay,
+  getValidNextStatuses,
+  canTransitionTo,
+  DEADLINE_WARNING_CONFIG,
+  getDeadlineWarningLevel,
+  getDeadlineWarningConfig,
 } from './constants';
 
 // Utilities
