@@ -1,5 +1,11 @@
 # Supabase Database Setup
 
+## ⚠️ IMPORTANT: Use the FIXED Migration
+
+**Use this file:** `migrations/20251102_initial_schema_FIXED.sql`
+
+The original migration had a type mismatch (schools.id was text in existing table, but we need uuid). The FIXED version drops and recreates everything correctly.
+
 ## How to Run the Migration
 
 1. **Go to your Supabase Dashboard**
@@ -10,11 +16,13 @@
    - Click "SQL Editor" in the left sidebar
    - Click "New Query"
 
-3. **Copy and Run the Migration**
-   - Open `migrations/20251102_initial_schema.sql`
+3. **Copy and Run the FIXED Migration**
+   - Open `migrations/20251102_initial_schema_FIXED.sql` ← **USE THIS ONE**
    - Copy the ENTIRE contents
    - Paste into the SQL Editor
    - Click "Run" (or press Cmd/Ctrl + Enter)
+
+   **Note:** This will DROP existing tables and recreate them with correct types. Any existing data will be lost, but we have seed data to get you started.
 
 4. **Verify Tables Were Created**
    - Go to "Database" → "Tables" in the left sidebar
