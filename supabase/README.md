@@ -1,12 +1,18 @@
 # Supabase Database Setup
 
-## ⚠️ IMPORTANT: Use the FIXED Migration
+## 🎯 RECOMMENDED: Minimal Migration (Based on Audit)
 
-**Use this file:** `migrations/20251102_initial_schema_FIXED.sql`
+**Use this file:** `migrations/20251102_minimal_add_missing.sql` ✅
 
-The original migration had a type mismatch (schools.id was text in existing table, but we need uuid). The FIXED version drops and recreates everything correctly.
+Based on your database audit, you already have **21 tables**! This migration ONLY:
+- ✅ Creates 3 MISSING tables: `users`, `scholarships`, `user_scholarships`
+- ✅ Enables RLS on ALL 24 tables (fixes security vulnerability!)
+- ✅ Creates RLS policies (users can only see their own data)
+- ✅ Seeds 5 scholarships for testing
+- ✅ **Does NOT touch** your existing 21 tables or 1,050 schools
+- ✅ Safe, minimal, surgical
 
-## How to Run the Migration
+## How to Run the Minimal Migration
 
 1. **Go to your Supabase Dashboard**
    - Navigate to https://supabase.com/dashboard
@@ -16,39 +22,45 @@ The original migration had a type mismatch (schools.id was text in existing tabl
    - Click "SQL Editor" in the left sidebar
    - Click "New Query"
 
-3. **Copy and Run the FIXED Migration**
-   - Open `migrations/20251102_initial_schema_FIXED.sql` ← **USE THIS ONE**
-   - Copy the ENTIRE contents
+3. **Copy and Run the Minimal Migration**
+   - Open `migrations/20251102_minimal_add_missing.sql` ← **THIS IS THE ONE**
+   - Copy the ENTIRE contents (~400 lines)
    - Paste into the SQL Editor
    - Click "Run" (or press Cmd/Ctrl + Enter)
+   - Wait ~5-10 seconds for it to complete
 
-   **Note:** This will DROP existing tables and recreate them with correct types. Any existing data will be lost, but we have seed data to get you started.
+   **What happens:**
+   - Creates `users` table (profile data for matching)
+   - Creates `scholarships` table (5 seeded, ready for 149 more)
+   - Creates `user_scholarships` table (saved scholarships)
+   - Enables RLS on ALL 24 tables (CRITICAL SECURITY FIX!)
+   - Creates policies so users only see their own data
+   - **Your 21 existing tables unchanged** ✅
+   - **Your 1,050 schools untouched** ✅
 
-4. **Verify Tables Were Created**
+4. **Verify Success**
+
+   **Check Tables:**
    - Go to "Database" → "Tables" in the left sidebar
-   - You should see all these tables:
-     - ✅ users
-     - ✅ schools
-     - ✅ user_schools
-     - ✅ scholarships
-     - ✅ user_scholarships
-     - ✅ user_applications
-     - ✅ user_essays
-     - ✅ user_recommendations
-     - ✅ user_activities
-     - ✅ user_financial_aid
-     - ✅ user_test_scores
-     - ✅ user_milestones
+   - You should now see **24 tables**:
+     - ✅ Your 21 existing tables (schools, list_schools, recommendations, etc.)
+     - ✅ **NEW:** `users` (0 rows - will fill on signup)
+     - ✅ **NEW:** `scholarships` (5 rows)
+     - ✅ **NEW:** `user_scholarships` (0 rows - will fill when users save scholarships)
 
-5. **Check Row Level Security (RLS)**
-   - Each table should have a green shield icon 🛡️
-   - This means RLS is enabled and users can only access their own data
+   **Check RLS Enabled:**
+   - **CRITICAL:** All 24 tables should now have a green shield icon 🛡️
+   - Before: Only `schools` had RLS ❌
+   - After: All tables secured ✅
 
-6. **Verify Seed Data**
-   - Click on `schools` table
-   - Should see 5 sample schools (Stanford, MIT, Harvard, UC Berkeley, UCLA)
+   **Check Scholarships:**
    - Click on `scholarships` table
-   - Should see 5 sample scholarships (Gates, Coca-Cola, Dell, QuestBridge, Jack Kent Cooke)
+   - Should see 5 rows: Gates, Coca-Cola, Dell, QuestBridge, Jack Kent Cooke
+
+   **Check Schools Unchanged:**
+   - Click on `schools` table
+   - Should still have ~1,050 rows
+   - All your data is intact ✅
 
 ## What This Migration Creates
 
