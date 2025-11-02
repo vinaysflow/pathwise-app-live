@@ -1,18 +1,18 @@
 # Supabase Database Setup
 
-## 🎯 RECOMMENDED: Minimal Migration (Based on Audit)
+## 🎯 RECOMMENDED: Safe Minimal Migration
 
-**Use this file:** `migrations/20251102_minimal_add_missing.sql` ✅
+**Use this file:** `migrations/20251102_minimal_safe.sql` ✅
 
-Based on your database audit, you already have **21 tables**! This migration ONLY:
+This migration is **ultra-safe** - it checks if tables exist before touching them:
 - ✅ Creates 3 MISSING tables: `users`, `scholarships`, `user_scholarships`
-- ✅ Enables RLS on ALL 24 tables (fixes security vulnerability!)
-- ✅ Creates RLS policies (users can only see their own data)
+- ✅ Enables RLS only on tables that actually exist (no errors!)
+- ✅ Creates RLS policies with existence checks
 - ✅ Seeds 5 scholarships for testing
-- ✅ **Does NOT touch** your existing 21 tables or 1,050 schools
-- ✅ Safe, minimal, surgical
+- ✅ **Does NOT touch** your existing tables or 1,050 schools
+- ✅ Shows RLS status at the end
 
-## How to Run the Minimal Migration
+## How to Run the Safe Migration
 
 1. **Go to your Supabase Dashboard**
    - Navigate to https://supabase.com/dashboard
@@ -22,9 +22,9 @@ Based on your database audit, you already have **21 tables**! This migration ONL
    - Click "SQL Editor" in the left sidebar
    - Click "New Query"
 
-3. **Copy and Run the Minimal Migration**
-   - Open `migrations/20251102_minimal_add_missing.sql` ← **THIS IS THE ONE**
-   - Copy the ENTIRE contents (~400 lines)
+3. **Copy and Run the Safe Migration**
+   - Open `migrations/20251102_minimal_safe.sql` ← **THIS IS THE ONE**
+   - Copy the ENTIRE contents (~300 lines)
    - Paste into the SQL Editor
    - Click "Run" (or press Cmd/Ctrl + Enter)
    - Wait ~5-10 seconds for it to complete
