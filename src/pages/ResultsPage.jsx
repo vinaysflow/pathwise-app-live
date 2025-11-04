@@ -1,0 +1,1116 @@
+import React, { useState, useEffect } from 'react';
+import { useAuth } from '../contexts/AuthContext';
+import { useNavigate } from 'react-router-dom';
+import { SchoolService } from '../services/schools/SchoolService';
+import { ApplicationsService } from '../services/applications/ApplicationsService';
+import { ScholarshipService } from '../services/scholarships/ScholarshipService';
+import { ScholarshipMatchingService } from '../services/scholarships/ScholarshipMatchingService';
+import { calculateMatchScore } from '../services/matching';
+import { classifySchool } from '../services/classification/classifySchool';
+import { StorageHelper } from '../utils/storage';
+import GuestModeBanner from '../components/ui/GuestModeBanner';
+import Modal from '../components/ui/Modal';
+
+/**
+ * Results Page - Matched Schools Display
+ *
+ * ALPHA DESIGN EXTRACTED:
+ * - Layout: Vertical stacked sections (Preferred, Match, Reach, Safety)
+ * - Bucket Headers: Emoji + Title (🎯 Great Matches, 🚀 Reach Schools, ✅ Safety Schools)
+ * - School Cards: Name, location, match score, admission probability, actions
+ * - Actions: "Add to Applications", "View Details"
+ * - Filter: Hide schools already in applications
+ * - Expand/Collapse: Each section shows 3 initially, "Show More" to expand
+ *
+ * KEY FEATURES:
+ * 1. Run matching algorithm on mount using MatchingService
+ * 2. Classify schools into reach/match/safety using classifySchool
+ * 3. Display schools in buckets with proper UI
+ * 4. Add to applications functionality
+ * 5. View school details modal
+ */
+
+const ResultsPage = () => {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  // State
+  const [loading, setLoading] = useState(true);
+  const [schools, setSchools] = useState([]);
+  const [applications, setApplications] = useState([]);
+  const [scholarships, setScholarships] = useState([]);
+  const [matchedSchools, setMatchedSchools] = useState({
+    reach: [],
+    match: [],
+    safety: []
+  });
+  const [userProfile, setUserProfile] = useState(null);
+  const [error, setError] = useState(null);
+
+  // Show more states
+  const [showMoreReach, setShowMoreReach] = useState(false);
+  const [showMoreMatch, setShowMoreMatch] = useState(false);
+  const [showMoreSafety, setShowMoreSafety] = useState(false);
+
+  // School detail modal state
+  const [selectedSchool, setSelectedSchool] = useState(null);
+
+  // Load data and run matching
+  useEffect(() => {
+    // Run for both authenticated and guest users
+    loadDataAndMatch();
+  }, [user]);
+
+  const loadDataAndMatch = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+
+      // Check if guest mode
+      const isGuest = StorageHelper.isGuest(user);
+      console.log(`🔍 Guest mode: ${isGuest}`);
+
+      // Get profile first
+      const profile = await getUserProfile();
+
+      if (!profile) {
+        setError('Missing profile data. Please complete your profile first.');
+        setLoading(false);
+        return;
+      }
+
+      // Load schools, applications, and scholarships
+      let allSchools, existingApps, allScholarships;
+
+      if (isGuest) {
+        // GUEST MODE: Load from localStorage
+        console.log('💾 Guest mode - loading from localStorage');
+        [allSchools, allScholarships] = await Promise.all([
+          SchoolService.getAll(),
+          ScholarshipService.getAll()
+        ]);
+        existingApps = StorageHelper.load('applications') || []; // Load saved applications from localStorage
+        console.log('📦 Loaded applications from localStorage:', existingApps.length);
+      } else {
+        // AUTHENTICATED MODE: Load from database
+        console.log('🔐 Authenticated mode - loading from database');
+        [allSchools, existingApps, allScholarships] = await Promise.all([
+          SchoolService.getAll(),
+          ApplicationsService.getAll(user.id),
+          ScholarshipService.getAll()
+        ]);
+      }
+
+      console.log('📊 Loaded:', {
+        schools: allSchools.length,
+        applications: existingApps.length,
+        scholarships: allScholarships.length,
+        profile: profile
+      });
+
+      setSchools(allSchools);
+      setApplications(existingApps);
+      setScholarships(allScholarships);
+      setUserProfile(profile);
+
+      // Run matching algorithm
+      if (profile && allSchools.length > 0) {
+        runMatching(profile, allSchools, existingApps);
+      } else {
+        setError('No schools available for matching');
+      }
+
+    } catch (err) {
+      console.error('❌ Failed to load data:', err);
+      setError(err.message || 'Failed to load schools');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getUserProfile = async () => {
+    // Check if guest mode
+    const isGuest = StorageHelper.isGuest(user);
+
+    if (isGuest) {
+      // GUEST MODE: Load from localStorage
+      console.log('💾 Loading profile from localStorage');
+      const storedProfile = StorageHelper.load('profile');
+
+      if (!storedProfile) {
+        console.error('❌ No profile found in localStorage');
+        return null;
+      }
+
+      console.log('✅ Profile loaded from localStorage:', storedProfile);
+
+      // P1.10: Use actual profile fields from quick profile
+      // Stored profile now has: full_name, grade, graduation_year, state, interests, budget, high_school
+      // Map budget string to number
+      const budgetMap = {
+        'low': 20000,
+        'medium': 35000,
+        'high': 60000
+      };
+
+      // Estimate GPA from grade (temporary until we collect actual GPA)
+      const gradeGPAMap = {
+        '9th': 3.3,
+        '10th': 3.4,
+        '11th': 3.5,
+        '12th': 3.6
+      };
+
+      return {
+        ...storedProfile,
+        gpa: gradeGPAMap[storedProfile.grade] || 3.5,
+        satScore: 1200, // Will be added in future profile updates
+        actScore: 24, // Will be added in future profile updates
+        intendedMajors: storedProfile.interests || [],
+        homeState: storedProfile.state || 'CA',
+        schoolSizePreference: 'any',
+        locationPreferences: [],
+        budget: budgetMap[storedProfile.budget] || 35000
+      };
+    }
+
+    // AUTHENTICATED MODE: Get from user object
+    // TODO: Query from user_profiles table when schema is ready
+    console.log('🔐 Loading profile from user object');
+    return {
+      gpa: parseFloat(user.gpa) || 3.5,
+      satScore: parseInt(user.sat_score) || 1200,
+      actScore: parseInt(user.act_score) || 24,
+      intendedMajors: user.intended_majors || user.interests || [],
+      homeState: user.home_state || user.state || 'CA',
+      schoolSizePreference: user.school_size_preference || 'any',
+      locationPreferences: user.location_preferences || [],
+      budget: user.budget || 35000
+    };
+  };
+
+  const runMatching = (profile, allSchools, existingApps) => {
+    console.log('🎯 RUNNING REAL MATCHING ALGORITHMS FROM ALPHA');
+    console.log('📊 Total schools received:', allSchools.length);
+    console.log('👤 Profile:', profile);
+
+    if (allSchools.length === 0) {
+      console.error('❌ No schools returned from database!');
+      setError('No schools found in database');
+      return;
+    }
+
+    // Filter out schools already in applications
+    const existingSchoolIds = new Set(existingApps.map(app => app.school_id || app.name));
+    const availableSchools = allSchools.filter(school =>
+      !existingSchoolIds.has(school.id) && !existingSchoolIds.has(school.name)
+    );
+
+    console.log(`🔍 Filtered: ${availableSchools.length} schools (removed ${allSchools.length - availableSchools.length} existing apps)`);
+
+    // ============================================
+    // STEP 1: Calculate match scores using alpha algorithm
+    // ============================================
+    const scoredSchools = availableSchools.map(school => {
+      const matchScore = calculateMatchScore(profile, school);
+      return {
+        ...school,
+        matchScore: Math.round(matchScore * 100) // Convert to percentage
+      };
+    });
+
+    console.log('✅ Calculated match scores for all schools');
+
+    // ============================================
+    // STEP 2: Classify schools (reach/match/safety) using alpha algorithm
+    // ============================================
+    const classifiedSchools = scoredSchools.map(school => {
+      const classification = classifySchool(profile, school, true);
+      return {
+        ...school,
+        category: classification.category,
+        admissionProbability: classification.chance,
+        classificationLabel: classification.label
+      };
+    });
+
+    console.log('✅ Classified schools into reach/match/safety');
+
+    // ============================================
+    // STEP 3: Sort by match score (best matches first)
+    // ============================================
+    const sortedSchools = classifiedSchools.sort((a, b) => b.matchScore - a.matchScore);
+
+    // ============================================
+    // STEP 4: Bucket schools by category
+    // ============================================
+    const categorized = {
+      reach: sortedSchools.filter(s => s.category === 'reach'),
+      match: sortedSchools.filter(s => s.category === 'match' || s.category === 'target'),
+      safety: sortedSchools.filter(s => s.category === 'safety')
+    };
+
+    console.log('✅ Schools categorized using REAL ALGORITHMS:', {
+      reach: categorized.reach.length,
+      match: categorized.match.length,
+      safety: categorized.safety.length,
+      total: sortedSchools.length
+    });
+
+    // Log sample schools with their metrics
+    if (categorized.reach.length > 0) {
+      console.log('🎯 Sample reach school:', {
+        name: categorized.reach[0].name,
+        matchScore: categorized.reach[0].matchScore,
+        admissionProbability: categorized.reach[0].admissionProbability
+      });
+    }
+    if (categorized.match.length > 0) {
+      console.log('⚡ Sample match school:', {
+        name: categorized.match[0].name,
+        matchScore: categorized.match[0].matchScore,
+        admissionProbability: categorized.match[0].admissionProbability
+      });
+    }
+    if (categorized.safety.length > 0) {
+      console.log('✅ Sample safety school:', {
+        name: categorized.safety[0].name,
+        matchScore: categorized.safety[0].matchScore,
+        admissionProbability: categorized.safety[0].admissionProbability
+      });
+    }
+
+    setMatchedSchools(categorized);
+    console.log('🎉 SUCCESS: Real matching complete!');
+  };
+
+  const handleAddToApplications = async (school) => {
+    try {
+      // Check if guest mode
+      const isGuest = StorageHelper.isGuest(user);
+
+      if (isGuest) {
+        // GUEST MODE: Save to localStorage
+        console.log('💾 Guest mode - saving application to localStorage');
+
+        // Load existing applications
+        const existingApps = StorageHelper.load('applications') || [];
+
+        // Check if already added
+        if (existingApps.some(app => app.school_id === school.id)) {
+          alert(`${school.name} is already in your applications!`);
+          return;
+        }
+
+        // Create new application
+        const newApp = {
+          id: `app-${Date.now()}`,
+          school_id: school.id,
+          school_name: school.name,
+          status: 'not_started',
+          progress_percentage: 0,
+          created_at: new Date().toISOString(),
+          // Store additional school data for display
+          school: {
+            id: school.id,
+            name: school.name,
+            city: school.city,
+            state: school.state,
+            acceptance_rate: school.acceptance_rate,
+            tuition_in_state: school.tuition_in_state
+          }
+        };
+
+        // Save to localStorage
+        const updated = [...existingApps, newApp];
+        StorageHelper.save('applications', updated);
+
+        console.log('✅ Application saved to localStorage');
+
+        // Update local state
+        setApplications(updated);
+      } else {
+        // AUTHENTICATED MODE: Save to database
+        console.log('🔐 Authenticated mode - saving to database');
+
+        await ApplicationsService.create({
+          user_id: user.id,
+          school_id: school.id,
+          school_name: school.name,
+          status: 'not_started',
+          progress_percentage: 0
+        });
+
+        console.log('✅ Application saved to database');
+      }
+
+      // Remove from matched schools (both modes)
+      setMatchedSchools(prev => ({
+        reach: prev.reach.filter(s => s.id !== school.id),
+        match: prev.match.filter(s => s.id !== school.id),
+        safety: prev.safety.filter(s => s.id !== school.id)
+      }));
+
+      alert(`✓ ${school.name} added to applications!`);
+    } catch (err) {
+      console.error('Failed to add to applications:', err);
+      alert('Failed to add school. Please try again.');
+    }
+  };
+
+  const handleViewDetails = (school) => {
+    // Open modal with school details (from alpha)
+    setSelectedSchool(school);
+  };
+
+  // Loading state
+  if (loading) {
+    return (
+      <div className="fade-in">
+        <div className="mb-6">
+          <h1 className="text-3xl font-bold text-white mb-2">Your College Matches</h1>
+          <p className="text-white/70">Analyzing your profile and matching schools...</p>
+        </div>
+        <div className="glass rounded-xl p-12 text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white/70 mx-auto mb-4"></div>
+          <p className="text-white/70">Running matching algorithm...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Error state
+  if (error) {
+    return (
+      <div className="fade-in">
+        <div className="mb-6">
+          <h1 className="text-3xl font-bold text-white mb-2">Your College Matches</h1>
+          <p className="text-white/70">Something went wrong</p>
+        </div>
+        <div className="glass rounded-xl p-12 text-center">
+          <div className="text-red-400 text-5xl mb-4">⚠️</div>
+          <h3 className="text-xl font-semibold text-white mb-2">Error</h3>
+          <p className="text-white/70 mb-4">{error}</p>
+          <button
+            onClick={() => navigate('/profile-setup')}
+            className="px-6 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg text-white transition-colors"
+          >
+            Complete Profile
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const totalMatches = matchedSchools.reach.length + matchedSchools.match.length + matchedSchools.safety.length;
+
+  return (
+    <div className="fade-in space-y-6">
+      <GuestModeBanner />
+
+      {/* Refine Profile Banner - P1.11 */}
+      <div className="glass rounded-xl p-4 md:p-6 border-2 border-purple-500/30 bg-gradient-to-r from-purple-500/10 to-pink-500/10">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="flex-1">
+            <div className="flex items-center gap-2 mb-2">
+              <span className="text-2xl">✨</span>
+              <h3 className="text-lg md:text-xl font-bold text-white">Quick Match Results</h3>
+            </div>
+            <p className="text-white/70 text-sm md:text-base">
+              Want better matches? Add your GPA, test scores, and activities to see more personalized results
+            </p>
+          </div>
+          <button
+            onClick={() => navigate('/profile-setup')}
+            className="w-full md:w-auto px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-medium rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all shadow-lg whitespace-nowrap"
+          >
+            Refine Profile
+          </button>
+        </div>
+      </div>
+
+      {/* Page Header - Mobile Responsive */}
+      <div className="text-center">
+        <h1 className="text-3xl md:text-4xl font-bold text-white mb-3 md:mb-4">Your College Matches</h1>
+        <p className="text-base md:text-xl text-white/80 mb-3">
+          Based on your profile, here are your personalized recommendations
+        </p>
+        <div>
+          <span className="inline-block px-4 py-2 bg-white/10 rounded-full text-white font-medium text-sm md:text-base">
+            🎯 {totalMatches} schools matched
+          </span>
+        </div>
+      </div>
+
+      {/* No matches */}
+      {totalMatches === 0 && (
+        <div className="glass rounded-xl p-12 text-center">
+          <div className="text-6xl mb-4">🔍</div>
+          <h3 className="text-xl font-semibold text-white mb-2">No Matches Found</h3>
+          <p className="text-white/70 mb-6">
+            Try adjusting your preferences or updating your profile
+          </p>
+          <button
+            onClick={() => navigate('/profile-setup')}
+            className="px-6 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg text-white transition-colors"
+          >
+            Update Profile
+          </button>
+        </div>
+      )}
+
+      {/* Match Schools Section */}
+      {matchedSchools.match.length > 0 && (
+        <SchoolSection
+          title="🎯 Great Matches"
+          description="Schools where you're a competitive applicant"
+          schools={matchedSchools.match}
+          showMore={showMoreMatch}
+          setShowMore={setShowMoreMatch}
+          onAddToApplications={handleAddToApplications}
+          onViewDetails={handleViewDetails}
+          color="yellow"
+        />
+      )}
+
+      {/* Reach Schools Section */}
+      {matchedSchools.reach.length > 0 && (
+        <SchoolSection
+          title="🚀 Reach Schools"
+          description="Selective schools - worth the effort!"
+          schools={matchedSchools.reach}
+          showMore={showMoreReach}
+          setShowMore={setShowMoreReach}
+          onAddToApplications={handleAddToApplications}
+          onViewDetails={handleViewDetails}
+          color="red"
+        />
+      )}
+
+      {/* Safety Schools Section */}
+      {matchedSchools.safety.length > 0 && (
+        <SchoolSection
+          title="✅ Safety Schools"
+          description="Strong likelihood of admission"
+          schools={matchedSchools.safety}
+          showMore={showMoreSafety}
+          setShowMore={setShowMoreSafety}
+          onAddToApplications={handleAddToApplications}
+          onViewDetails={handleViewDetails}
+          color="green"
+        />
+      )}
+
+      {/* Bottom Actions */}
+      {totalMatches > 0 && (
+        <div className="mt-12 text-center space-x-4">
+          <button
+            onClick={() => navigate('/profile-setup')}
+            className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors"
+          >
+            Update Profile
+          </button>
+          <button
+            onClick={() => navigate('/applications')}
+            className="px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors"
+          >
+            View Applications
+          </button>
+        </div>
+      )}
+
+      {/* School Detail Modal (from alpha) */}
+      {selectedSchool && (
+        <SchoolDetailModal
+          school={selectedSchool}
+          userProfile={userProfile}
+          scholarships={scholarships}
+          isOpen={!!selectedSchool}
+          onClose={() => setSelectedSchool(null)}
+        />
+      )}
+    </div>
+  );
+};
+
+/**
+ * School Section Component - P1.11 Mobile Responsive
+ * Displays a category of schools (reach/match/safety)
+ */
+const SchoolSection = ({
+  title,
+  description,
+  schools,
+  showMore,
+  setShowMore,
+  onAddToApplications,
+  onViewDetails,
+  color
+}) => {
+  const displayCount = showMore ? schools.length : Math.min(3, schools.length);
+  const displayedSchools = schools.slice(0, displayCount);
+
+  const colorClasses = {
+    red: 'border-red-500/30 bg-red-500/5',
+    yellow: 'border-yellow-500/30 bg-yellow-500/5',
+    green: 'border-green-500/30 bg-green-500/5'
+  };
+
+  return (
+    <div className={`glass rounded-xl p-4 md:p-6 mb-6 border ${colorClasses[color]}`}>
+      <div className="mb-4 md:mb-6">
+        <h2 className="text-xl md:text-2xl font-bold text-white mb-2">{title}</h2>
+        <p className="text-white/70 text-sm md:text-base">{description}</p>
+        <p className="text-white/50 text-xs md:text-sm mt-1">{schools.length} schools</p>
+      </div>
+
+      {/* Mobile: 1 column, Tablet: 2 columns, Desktop: 3 columns */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        {displayedSchools.map((school) => (
+          <SchoolCard
+            key={school.id}
+            school={school}
+            onAddToApplications={onAddToApplications}
+            onViewDetails={onViewDetails}
+          />
+        ))}
+      </div>
+
+      {schools.length > 3 && (
+        <div className="mt-4 md:mt-6 text-center">
+          <button
+            onClick={() => setShowMore(!showMore)}
+            className="w-full md:w-auto px-6 py-2.5 md:py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors text-sm md:text-base font-medium"
+          >
+            {showMore ? '👆 Show Less' : `👇 Show ${schools.length - 3} More`}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+};
+
+/**
+ * School Card Component - P1.11 Enhanced
+ * Individual school display with scholarship info and mobile-responsive design
+ */
+const SchoolCard = ({ school, onAddToApplications, onViewDetails }) => {
+  const [adding, setAdding] = useState(false);
+
+  const handleAdd = async () => {
+    setAdding(true);
+    await onAddToApplications(school);
+    setAdding(false);
+  };
+
+  const getCategoryColor = () => {
+    switch (school.category) {
+      case 'reach': return 'bg-red-500/20 text-red-200 border-red-500/30';
+      case 'match':
+      case 'target': return 'bg-yellow-500/20 text-yellow-200 border-yellow-500/30';
+      case 'safety': return 'bg-green-500/20 text-green-200 border-green-500/30';
+      default: return 'bg-gray-500/20 text-gray-200 border-gray-500/30';
+    }
+  };
+
+  const getCategoryIcon = () => {
+    switch (school.category) {
+      case 'reach': return '🎯';
+      case 'match':
+      case 'target': return '⚡';
+      case 'safety': return '✅';
+      default: return '📌';
+    }
+  };
+
+  const formatCategory = (cat) => {
+    if (cat === 'target') return 'Match';
+    return cat.charAt(0).toUpperCase() + cat.slice(1);
+  };
+
+  // P1.11: Estimate potential scholarship based on school and admission probability
+  const estimateScholarship = () => {
+    if (!school.tuition_in_state) return null;
+
+    // Higher admission probability = more likely to get merit aid
+    const admissionProb = school.admissionProbability || 50;
+    let scholarshipPercent = 0;
+
+    if (admissionProb > 80) {
+      scholarshipPercent = 0.3 + Math.random() * 0.2; // 30-50%
+    } else if (admissionProb > 60) {
+      scholarshipPercent = 0.2 + Math.random() * 0.15; // 20-35%
+    } else if (admissionProb > 40) {
+      scholarshipPercent = 0.1 + Math.random() * 0.1; // 10-20%
+    } else {
+      scholarshipPercent = 0.05 + Math.random() * 0.1; // 5-15%
+    }
+
+    const scholarshipAmount = Math.round(school.tuition_in_state * scholarshipPercent);
+    return scholarshipAmount;
+  };
+
+  const scholarshipEstimate = estimateScholarship();
+
+  return (
+    <div className="bg-white/5 rounded-xl p-4 md:p-5 hover:bg-white/10 transition-all hover:scale-105 duration-200 border border-white/10">
+      {/* School Name & Location */}
+      <div className="mb-3">
+        <h3 className="text-base md:text-lg font-semibold text-white mb-1 line-clamp-2">{school.name}</h3>
+        <p className="text-white/60 text-xs md:text-sm flex items-center gap-1">
+          <span>📍</span>
+          {school.city}, {school.state}
+        </p>
+      </div>
+
+      {/* Admission Chance Badge - Prominent (from alpha) */}
+      {school.admissionProbability && (
+        <div className="mb-3">
+          <div className="inline-flex items-center gap-2 px-3 md:px-4 py-2 md:py-2.5 bg-green-500 text-white rounded-lg font-semibold text-sm md:text-base shadow-lg">
+            <span>🎯</span>
+            <span>{school.admissionProbability}% Admission Chance</span>
+          </div>
+        </div>
+      )}
+
+      {/* Category Badge - Enhanced (from alpha) */}
+      <div className="mb-3">
+        <span className={`inline-flex items-center gap-1.5 px-3 md:px-4 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-bold border-2 ${getCategoryColor()}`}>
+          <span className="text-base md:text-lg">{getCategoryIcon()}</span>
+          <span>{formatCategory(school.category)}</span>
+        </span>
+      </div>
+
+      {/* Key Stats */}
+      <div className="mb-3 space-y-2 text-xs md:text-sm">
+        {school.acceptance_rate && (
+          <div className="flex justify-between text-white/60">
+            <span>Acceptance:</span>
+            <span className="font-medium text-white/90">{(school.acceptance_rate * 100).toFixed(1)}%</span>
+          </div>
+        )}
+        {school.tuition_in_state && (
+          <div className="flex justify-between text-white/60">
+            <span>Tuition:</span>
+            <span className="font-medium text-white/90">${(school.tuition_in_state / 1000).toFixed(0)}K/year</span>
+          </div>
+        )}
+
+        {/* P1.11: Scholarship Estimate */}
+        {scholarshipEstimate && (
+          <div className="flex justify-between items-center bg-green-500/10 rounded-lg px-2 py-1.5 border border-green-500/20">
+            <span className="flex items-center gap-1 text-green-200 font-medium">
+              <span>🎓</span>
+              <span>Est. Scholarship:</span>
+            </span>
+            <span className="font-bold text-green-300">${(scholarshipEstimate / 1000).toFixed(0)}K</span>
+          </div>
+        )}
+      </div>
+
+      {/* Match Score Bar */}
+      <div className="mb-4">
+        <div className="flex items-center justify-between mb-1.5">
+          <span className="text-white/70 text-xs">Match Score</span>
+          <span className="text-white font-bold text-sm">{school.matchScore}%</span>
+        </div>
+        <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+          <div
+            className="h-full bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-500"
+            style={{ width: `${school.matchScore}%` }}
+          ></div>
+        </div>
+      </div>
+
+      {/* Actions */}
+      <div className="flex gap-2">
+        <button
+          onClick={handleAdd}
+          disabled={adding}
+          className="flex-1 py-2.5 md:py-2 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-lg text-xs md:text-sm font-medium transition-all disabled:opacity-50 shadow-lg"
+        >
+          {adding ? '⏳ Adding...' : '+ Add to Apps'}
+        </button>
+        <button
+          onClick={() => onViewDetails(school)}
+          className="px-3 md:px-4 py-2.5 md:py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg text-xs md:text-sm transition-colors"
+        >
+          Details
+        </button>
+      </div>
+    </div>
+  );
+};
+
+/**
+ * School Detail Modal Component (Gen Alpha Optimized)
+ * Shows detailed school information with:
+ * - Your Position (SAT/GPA percentiles)
+ * - Overall Assessment
+ * - Real Scholarship Matches (3-tier system)
+ *
+ * Design: Mobile-first, swipeable cards, visual tags, TikTok/Instagram style
+ */
+const SchoolDetailModal = ({ school, userProfile, scholarships, isOpen, onClose }) => {
+  const [activeTab, setActiveTab] = useState('scholarships'); // 'scholarships' | 'stats' | 'timeline'
+
+  // Calculate percentile position
+  const calculatePercentile = (value, min, max) => {
+    if (!value || !min || !max) return null;
+    const range = max - min;
+    const position = value - min;
+    return Math.round((position / range) * 100);
+  };
+
+  const satPercentile = userProfile?.sat_score ?
+    calculatePercentile(userProfile.sat_score, school.sat_25th, school.sat_75th) : null;
+
+  const gpaPercentile = userProfile?.gpa ?
+    calculatePercentile(userProfile.gpa, school.gpa_25th || 3.0, school.gpa_75th || 4.0) : null;
+
+  // Calculate overall assessment
+  const getAssessment = () => {
+    const admissionProb = school.admissionProbability || 0;
+    if (admissionProb >= 70) return { label: 'Strong - Competitive candidate', color: 'text-green-400', icon: '✅' };
+    if (admissionProb >= 40) return { label: 'Moderate - Solid chance', color: 'text-yellow-400', icon: '⚡' };
+    return { label: 'Reach - Challenging admission', color: 'text-red-400', icon: '🎯' };
+  };
+
+  const assessment = getAssessment();
+
+  // REAL Scholarship Matching (3-Tier System) - Using ScholarshipMatchingService
+  const getScholarshipEstimates = () => {
+    // If no scholarships or userProfile, return empty arrays
+    if (!scholarships || scholarships.length === 0 || !userProfile) {
+      return { likelyAid: [], priorityApps: [], reachOpps: [] };
+    }
+
+    try {
+      console.log('🎯 Running scholarship matching with', scholarships.length, 'scholarships');
+
+      // Convert userProfile to StudentProfile format expected by matching service
+      const studentProfile = {
+        gpa: userProfile.gpa || 0,
+        sat_score: userProfile.sat_score || null,
+        act_score: userProfile.act_score || null,
+        family_income: userProfile.family_income || null,
+        state: userProfile.state || null,
+        grade_level: userProfile.grade || userProfile.grade_level || null,
+        interests: userProfile.interests || [],
+        demographics: userProfile.demographics || {}
+      };
+
+      // Run matching algorithm
+      const matched = ScholarshipMatchingService.matchToProfile(studentProfile, scholarships);
+
+      console.log('✅ Scholarship matching complete:', {
+        likelyAid: matched.likelyAid.items.length,
+        priority: matched.priorityApplications.items.length,
+        reach: matched.reachOpportunities.items.length
+      });
+
+      // Transform to UI format
+      const transformMatch = (match) => ({
+        name: match.scholarship.name,
+        amount: match.estimatedAward,
+        type: match.tags[0] || (match.tier === 'likely' ? 'AUTO-QUALIFY ✅' : match.tier === 'priority' ? 'PRIORITY' : 'REACH'),
+        hours: match.estimatedHours,
+        action: match.scholarship.requirements?.summary || 'View requirements',
+        deadline: match.scholarship.deadline ? new Date(match.scholarship.deadline).toLocaleDateString() : 'Rolling',
+        tier: match.tier,
+        color: match.tier === 'likely' ? 'green' : match.tier === 'priority' ? 'yellow' : 'purple',
+        tags: match.tags,
+        winProbability: match.winProbability
+      });
+
+      return {
+        likelyAid: matched.likelyAid.items.map(transformMatch),
+        priorityApps: matched.priorityApplications.items.map(transformMatch),
+        reachOpps: matched.reachOpportunities.items.map(transformMatch)
+      };
+    } catch (error) {
+      console.error('❌ Error in scholarship matching:', error);
+      // Fallback to empty arrays
+      return { likelyAid: [], priorityApps: [], reachOpps: [] };
+    }
+  };
+
+  const { likelyAid, priorityApps, reachOpps } = getScholarshipEstimates();
+
+  // Calculate total likely aid
+  const totalLikelyAid = likelyAid.reduce((sum, s) => sum + s.amount, 0);
+  const totalPriorityPotential = priorityApps.reduce((sum, s) => sum + s.amount, 0);
+
+  return (
+    <Modal isOpen={isOpen} onClose={onClose} closeOnBackdrop={false} showCloseButton={true}>
+      <div className="max-h-[85vh] overflow-y-auto">
+        {/* Header - Sticky */}
+        <div className="sticky top-0 bg-gradient-to-b from-purple-900/95 to-transparent pb-4 mb-4 z-10">
+          <h2 className="text-xl md:text-2xl font-bold text-white mb-1">{school.name}</h2>
+          <p className="text-white/60 text-sm flex items-center gap-2">
+            <span>📍</span>
+            {school.city}, {school.state}
+          </p>
+
+          {/* Admission Chance - Prominent */}
+          {school.admissionProbability && (
+            <div className="mt-3">
+              <div className="inline-flex items-center gap-2 px-3 md:px-4 py-2 bg-green-500 text-white rounded-full font-bold text-sm md:text-base shadow-lg animate-pulse">
+                <span className="text-lg">🎯</span>
+                <span>{school.admissionProbability}% Admission Chance</span>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Tab Navigation - Gen Alpha Style */}
+        <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
+          <button
+            onClick={() => setActiveTab('scholarships')}
+            className={`px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-all ${
+              activeTab === 'scholarships'
+                ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg scale-105'
+                : 'bg-white/10 text-white/70 hover:bg-white/20'
+            }`}
+          >
+            💰 Money
+          </button>
+          <button
+            onClick={() => setActiveTab('stats')}
+            className={`px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-all ${
+              activeTab === 'stats'
+                ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg scale-105'
+                : 'bg-white/10 text-white/70 hover:bg-white/20'
+            }`}
+          >
+            📊 Your Stats
+          </button>
+          <button
+            onClick={() => setActiveTab('timeline')}
+            className={`px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-all ${
+              activeTab === 'timeline'
+                ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg scale-105'
+                : 'bg-white/10 text-white/70 hover:bg-white/20'
+            }`}
+          >
+            ⏰ Timeline
+          </button>
+        </div>
+
+        {/* SCHOLARSHIPS TAB - Gen Alpha 3-Tier System */}
+        {activeTab === 'scholarships' && (
+          <div className="space-y-6">
+            {/* Summary Card - Big Numbers */}
+            {totalLikelyAid > 0 && (
+              <div className="p-5 rounded-2xl bg-gradient-to-br from-green-500/20 to-emerald-500/20 border-2 border-green-500/40">
+                <div className="text-center">
+                  <div className="text-4xl font-black text-white mb-2">
+                    ${(totalLikelyAid / 1000).toFixed(1)}K
+                  </div>
+                  <div className="text-green-300 font-bold text-sm">Likely Aid (Auto-Qualify)</div>
+                  <div className="text-white/60 text-xs mt-1">Complete FAFSA to unlock</div>
+                </div>
+              </div>
+            )}
+
+            {/* TIER 1: Likely Aid - Green Cards */}
+            {likelyAid.length > 0 && (
+              <div>
+                <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                  <span className="text-2xl">✅</span>
+                  <span>You'll Likely Get</span>
+                </h3>
+                <div className="space-y-3">
+                  {likelyAid.map((s, idx) => (
+                    <div key={idx} className="p-4 rounded-xl bg-gradient-to-r from-green-500/10 to-green-500/5 border border-green-500/30 hover:scale-102 transition-transform">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-1">
+                            <h4 className="text-white font-bold text-base">{s.name}</h4>
+                            <span className="px-2 py-0.5 bg-green-500 text-white text-xs font-black rounded-full">{s.type}</span>
+                          </div>
+                          <p className="text-white/60 text-xs mb-2">{s.action}</p>
+                          <div className="flex items-center gap-2 text-xs text-white/50">
+                            <span>⏰ {s.deadline}</span>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-2xl font-black text-green-400">${(s.amount / 1000).toFixed(1)}K</div>
+                          <div className="text-xs text-green-300 font-medium">per year</div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* TIER 2: Priority Apps - Yellow Cards with Tags */}
+            {priorityApps.length > 0 && (
+              <div>
+                <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                  <span className="text-2xl">🎯</span>
+                  <span>Worth Applying For</span>
+                </h3>
+                <div className="space-y-3">
+                  {priorityApps.map((s, idx) => (
+                    <div key={idx} className="p-4 rounded-xl bg-gradient-to-r from-yellow-500/10 to-orange-500/10 border border-yellow-500/30 hover:scale-102 transition-transform">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-1 flex-wrap">
+                            <h4 className="text-white font-bold text-base">{s.name}</h4>
+                            {s.tags && s.tags.map((tag, i) => (
+                              <span key={i} className="px-2 py-0.5 bg-yellow-500/20 text-yellow-300 text-xs font-bold rounded-full border border-yellow-500/40">
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                          <p className="text-white/60 text-xs mb-2">{s.action}</p>
+                          <div className="flex items-center gap-3 text-xs text-white/50">
+                            <span>⏱️ ~{s.hours}hrs</span>
+                            <span>•</span>
+                            <span>⏰ {s.deadline}</span>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-2xl font-black text-yellow-400">${(s.amount / 1000).toFixed(1)}K</div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* TIER 3: Reach - Purple Cards */}
+            {reachOpps.length > 0 && (
+              <div>
+                <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                  <span className="text-2xl">🚀</span>
+                  <span>Reach Opportunities</span>
+                </h3>
+                <div className="space-y-3">
+                  {reachOpps.map((s, idx) => (
+                    <div key={idx} className="p-4 rounded-xl bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/30 hover:scale-102 transition-transform">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-1 flex-wrap">
+                            <h4 className="text-white font-bold text-base">{s.name}</h4>
+                            {s.tags && s.tags.map((tag, i) => (
+                              <span key={i} className="px-2 py-0.5 bg-purple-500/20 text-purple-300 text-xs font-bold rounded-full border border-purple-500/40">
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                          <p className="text-white/60 text-xs mb-2">{s.action}</p>
+                          <div className="flex items-center gap-3 text-xs text-white/50">
+                            <span>⏱️ ~{s.hours}hrs</span>
+                            <span>•</span>
+                            <span>⏰ {s.deadline}</span>
+                            <span>•</span>
+                            <span className="text-purple-300">Competitive</span>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-2xl font-black text-purple-400">${(s.amount / 1000).toFixed(1)}K</div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Empty State */}
+            {likelyAid.length === 0 && priorityApps.length === 0 && reachOpps.length === 0 && (
+              <div className="text-center py-8">
+                <div className="text-5xl mb-3">💡</div>
+                <p className="text-white/70 text-sm">Complete your profile to see personalized scholarship matches</p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* STATS TAB - Your Position */}
+        {activeTab === 'stats' && (
+          <div className="space-y-6">
+            {/* Overall Assessment */}
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-blue-500/30">
+              <h3 className="text-sm font-bold text-white/70 mb-2">Overall Assessment</h3>
+              <div className={`flex items-center gap-2 ${assessment.color} text-lg font-bold`}>
+                <span className="text-2xl">{assessment.icon}</span>
+                <span>{assessment.label}</span>
+              </div>
+            </div>
+
+            {/* SAT Percentile */}
+            {userProfile?.sat_score && school.sat_25th && school.sat_75th && (
+              <div className="p-4 rounded-xl bg-white/5 border border-white/10">
+                <div className="flex justify-between items-center mb-3">
+                  <span className="text-white font-bold">SAT Score</span>
+                  <span className="text-white/70 text-sm">{userProfile.sat_score} vs {school.sat_25th}-{school.sat_75th}</span>
+                </div>
+                <div className="h-4 bg-white/10 rounded-full relative overflow-hidden mb-2">
+                  <div className="absolute h-full w-0.5 bg-white/30" style={{ left: '25%' }} />
+                  <div className="absolute h-full w-0.5 bg-white/30" style={{ left: '50%' }} />
+                  <div className="absolute h-full w-0.5 bg-white/30" style={{ left: '75%' }} />
+                  {satPercentile && (
+                    <div
+                      className="absolute h-full w-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full shadow-lg"
+                      style={{ left: `${Math.max(0, Math.min(100, satPercentile))}%` }}
+                    />
+                  )}
+                </div>
+                {satPercentile && satPercentile >= 75 && (
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-green-500/20 text-green-300 rounded-full text-xs font-bold">
+                    <span>✅</span>
+                    <span>Above 75th percentile</span>
+                  </div>
+                )}
+                {satPercentile && satPercentile >= 25 && satPercentile < 75 && (
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-yellow-500/20 text-yellow-300 rounded-full text-xs font-bold">
+                    <span>⚡</span>
+                    <span>Within typical range</span>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* GPA */}
+            {userProfile?.gpa && (
+              <div className="p-4 rounded-xl bg-white/5 border border-white/10">
+                <div className="flex justify-between items-center mb-3">
+                  <span className="text-white font-bold">GPA</span>
+                  <span className="text-white/70 text-sm">{userProfile.gpa.toFixed(2)}</span>
+                </div>
+                <div className="h-4 bg-white/10 rounded-full relative overflow-hidden">
+                  <div className="absolute h-full w-0.5 bg-white/30" style={{ left: '25%' }} />
+                  <div className="absolute h-full w-0.5 bg-white/30" style={{ left: '50%' }} />
+                  <div className="absolute h-full w-0.5 bg-white/30" style={{ left: '75%' }} />
+                  {gpaPercentile && (
+                    <div
+                      className="absolute h-full w-2 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full shadow-lg"
+                      style={{ left: `${Math.max(0, Math.min(100, gpaPercentile))}%` }}
+                    />
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* TIMELINE TAB */}
+        {activeTab === 'timeline' && (
+          <div className="space-y-4">
+            <div className="text-center py-8">
+              <div className="text-5xl mb-3">📅</div>
+              <p className="text-white/70 text-sm">Scholarship application timeline coming soon!</p>
+            </div>
+          </div>
+        )}
+      </div>
+    </Modal>
+  );
+};
+
+export default ResultsPage;

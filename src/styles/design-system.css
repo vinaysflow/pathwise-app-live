@@ -1,0 +1,220 @@
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        /* Mobile Web Responsiveness */
+        html, body {
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    margin: 0;
+    padding: 0;
+}
+
+        /* Mobile-First Modal Optimizations */
+        .modal-mobile {
+            padding: 1rem;
+            max-height: 95vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .modal-mobile .modal-content {
+            max-width: 100%;
+            margin: 0;
+            border-radius: 1rem;
+        }
+        
+        /* Touch-friendly buttons */
+        .touch-target {
+            min-height: 44px;
+            min-width: 44px;
+            padding: 12px 16px;
+        }
+        
+        /* Mobile grid optimizations */
+        .mobile-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .mobile-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .mobile-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        /* Mobile typography */
+        .mobile-text-sm {
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+        }
+        
+        .mobile-text-base {
+            font-size: 1rem;
+            line-height: 1.5rem;
+        }
+        
+        /* Mobile spacing */
+        .mobile-p-4 {
+            padding: 1rem;
+        }
+        
+        .mobile-gap-3 {
+            gap: 0.75rem;
+        }
+        
+        /* Progressive disclosure for mobile */
+        .mobile-collapsible {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .mobile-collapsible.open {
+            max-height: 1000px;
+}
+        
+        #root {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            overscroll-behavior: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* Prevent iOS rubber-band */
+        body {
+            overscroll-behavior-y: none;
+        }
+        
+        /* Prevent text selection during swipes */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            user-select: none;
+        }
+        
+        /* Allow text selection in inputs */
+        input, textarea, select {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        
+        /* Mobile touch optimization */
+        input, button, select, textarea {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Ensure minimum touch target size (44px) */
+        button, input[type="button"], input[type="submit"], input[type="range"] {
+            min-height: 44px;
+            min-width: 44px;
+        }
+        
+        /* Smooth momentum scrolling */
+        .scroll-container {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+        }
+        
+        body { font-family: 'Inter', sans-serif; }
+        .glass { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.1); }
+        .gradient-bg { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .animate-pulse-slow { animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        .hidden { display: none; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+        
+        @keyframes pulse-border {
+            0%, 100% {
+                border-color: rgba(34, 197, 94, 0.5);
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+            }
+            50% {
+                border-color: rgba(34, 197, 94, 1);
+                box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+            }
+        }
+
+        .animate-pulse-border {
+            animation: pulse-border 2s ease-in-out infinite;
+        }
+        
+        @keyframes slide-in-right {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .animate-slide-in-right {
+            animation: slide-in-right 0.3s ease-out;
+        }
+               /* iOS-style range slider thumb */
+               input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            border: none;
+        }
+        
+        /* Slider track styling */
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            background: transparent;
+            border-radius: 8px;
+        }
+        
+        input[type="range"]::-moz-range-track {
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            background: transparent;
+            border-radius: 8px;
+        }
+        
+        /* Hide scrollbar but keep functionality */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }

@@ -1,0 +1,85 @@
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider } from './contexts/AuthContext';
+
+// Layout
+import MainLayout from './components/layout/MainLayout';
+
+// Auth Components
+import ProtectedRoute from './components/auth/ProtectedRoute';
+
+// Pages
+import LandingPage from './pages/LandingPage';
+import AuthPage from './pages/AuthPage';
+import ProfileSetupPage from './pages/ProfileSetupPage';
+import DashboardPage from './pages/DashboardPage';
+import SchoolSearchPage from './pages/SchoolSearchPage';
+import ApplicationsPage from './pages/ApplicationsPage';
+import EssaysPage from './pages/EssaysPage';
+import FinancialAidPage from './pages/FinancialAidPage';
+import ScholarshipsPage from './pages/ScholarshipsPage';
+import RecommendationsPage from './pages/RecommendationsPage';
+import SettingsPage from './pages/SettingsPage';
+import MorePage from './pages/MorePage';
+import TestModal from './pages/TestModal';
+import ResultsPage from './pages/ResultsPage';
+import TestProfileForm from './pages/TestProfileForm';
+
+/**
+ * Main App Component
+ *
+ * Sets up routing, authentication, and layout structure
+ * Integrates all 50 modular components into a working application
+ */
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          {/* Public Routes */}
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/auth" element={<AuthPage />} />
+          <Route path="/test-profile" element={<TestProfileForm />} />
+
+          {/* Profile Setup - Protected but standalone */}
+          <Route
+            path="/profile-setup"
+            element={
+              <ProtectedRoute requireProfileComplete={false}>
+                <ProfileSetupPage />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Protected Routes - Wrapped in MainLayout */}
+          <Route
+            path="/*"
+            element={
+              <ProtectedRoute>
+                <MainLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route path="dashboard" element={<DashboardPage />} />
+            <Route path="results" element={<ResultsPage />} />
+            <Route path="schools" element={<SchoolSearchPage />} />
+            <Route path="applications" element={<ApplicationsPage />} />
+            <Route path="more" element={<MorePage />} />
+            <Route path="essays" element={<EssaysPage />} />
+            <Route path="financial-aid" element={<FinancialAidPage />} />
+            <Route path="scholarships" element={<ScholarshipsPage />} />
+            <Route path="recommendations" element={<RecommendationsPage />} />
+            <Route path="settings" element={<SettingsPage />} />
+            <Route path="test-modal" element={<TestModal />} />
+
+            {/* Redirect any unmatched routes to dashboard */}
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          </Route>
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
+  );
+}
+
+export default App;

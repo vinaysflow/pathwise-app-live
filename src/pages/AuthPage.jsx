@@ -1,0 +1,152 @@
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+
+/**
+ * Authentication Page
+ *
+ * Handles sign in and sign up with email/password
+ * or allows guest mode access
+ */
+
+const AuthPage = () => {
+  const [mode, setMode] = useState('signin'); // 'signin' or 'signup'
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const { signIn, signUp } = useAuth();
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+
+    try {
+      let result;
+      if (mode === 'signin') {
+        result = await signIn(email, password);
+      } else {
+        result = await signUp(email, password);
+      }
+
+      if (result.error) {
+        setError(result.error.message);
+      } else {
+        navigate('/dashboard');
+      }
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="gradient-bg min-h-screen flex items-center justify-center p-4 md:p-6">
+      <div className="glass rounded-xl md:rounded-2xl p-6 md:p-8 max-w-md w-full fade-in">
+        {/* Header */}
+        <div className="text-center mb-6 md:mb-8">
+          <h1 className="text-2xl md:text-3xl font-bold text-white mb-2">
+            {mode === 'signin' ? 'Welcome Back!' : 'Create Account'}
+          </h1>
+          <p className="text-sm md:text-base text-white/70">
+            {mode === 'signin'
+              ? 'Sign in to continue your college journey'
+              : 'Join MyPathWiz and start planning'}
+          </p>
+        </div>
+
+        {/* Error Message */}
+        {error && (
+          <div className="bg-red-500/20 border border-red-500/50 rounded-lg p-3 mb-4">
+            <p className="text-red-200 text-sm">{error}</p>
+          </div>
+        )}
+
+        {/* Auth Form */}
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Email */}
+          <div>
+            <label className="block text-white/80 text-xs md:text-sm font-medium mb-2">
+              Email
+            </label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full px-4 py-3 md:py-3.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-white/50 text-base"
+              placeholder="your@email.com"
+              required
+            />
+          </div>
+
+          {/* Password */}
+          <div>
+            <label className="block text-white/80 text-xs md:text-sm font-medium mb-2">
+              Password
+            </label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full px-4 py-3 md:py-3.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-white/50 text-base"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+
+          {/* Submit Button */}
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full py-3 md:py-3.5 rounded-lg bg-white text-purple-600 font-semibold hover:bg-white/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 text-base md:text-lg"
+          >
+            {loading
+              ? 'Loading...'
+              : mode === 'signin'
+              ? 'Sign In'
+              : 'Create Account'}
+          </button>
+        </form>
+
+        {/* Toggle Mode */}
+        <div className="text-center mt-6">
+          <p className="text-white/60 text-xs md:text-sm">
+            {mode === 'signin'
+              ? "Don't have an account? "
+              : 'Already have an account? '}
+            <button
+              onClick={() => {
+                setMode(mode === 'signin' ? 'signup' : 'signin');
+                setError('');
+              }}
+              className="text-white underline hover:text-white/80 transition-colors"
+            >
+              {mode === 'signin' ? 'Sign Up' : 'Sign In'}
+            </button>
+          </p>
+        </div>
+
+        {/* Divider */}
+        <div className="flex items-center gap-4 my-6">
+          <div className="flex-1 h-px bg-white/20"></div>
+          <span className="text-white/60 text-xs md:text-sm">OR</span>
+          <div className="flex-1 h-px bg-white/20"></div>
+        </div>
+
+        {/* Guest Mode */}
+        <button
+          onClick={() => navigate('/')}
+          className="w-full py-3 md:py-3.5 rounded-lg bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-colors active:scale-95 text-sm md:text-base"
+        >
+          ← Back to Role Selection
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default AuthPage;

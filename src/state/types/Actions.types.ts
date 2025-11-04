@@ -33,6 +33,7 @@ export type StudentAction =
 // ===== SCHOOLS ACTIONS =====
 
 export type SchoolsAction =
+  | { type: 'schools/setAllSchools'; payload: School[] }
   | { type: 'schools/setMatchedSchools'; payload: { preferred: School[]; match: School[]; reach: School[]; safety: School[] } }
   | { type: 'schools/setSelectedSchool'; payload: School | null }
   | { type: 'schools/setSchoolSearch'; payload: string }

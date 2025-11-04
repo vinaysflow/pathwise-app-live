@@ -1,20 +1,48 @@
-import { expect, afterEach } from 'vitest'
+import { expect, afterEach, beforeEach, vi } from 'vitest'
 import { cleanup } from '@testing-library/react'
 import '@testing-library/jest-dom'
+import { toHaveNoViolations } from 'jest-axe'
+
+// Extend vitest matchers with jest-axe
+expect.extend(toHaveNoViolations)
 
 // Cleanup after each test case
 afterEach(() => {
   cleanup()
+  // Clear all mocks after each test
+  vi.clearAllMocks()
 })
 
-// Mock localStorage
-const localStorageMock = {
-  getItem: vi.fn(),
-  setItem: vi.fn(),
-  removeItem: vi.fn(),
-  clear: vi.fn(),
+// Mock localStorage with proper implementation
+const createLocalStorageMock = () => {
+  let store = {}
+  return {
+    getItem: vi.fn((key) => store[key] || null),
+    setItem: vi.fn((key, value) => {
+      store[key] = value.toString()
+    }),
+    removeItem: vi.fn((key) => {
+      delete store[key]
+    }),
+    clear: vi.fn(() => {
+      store = {}
+    }),
+    get length() {
+      return Object.keys(store).length
+    },
+    key: vi.fn((index) => {
+      const keys = Object.keys(store)
+      return keys[index] || null
+    })
+  }
 }
-global.localStorage = localStorageMock
+
+global.localStorage = createLocalStorageMock()
+
+// Reset localStorage before each test
+beforeEach(() => {
+  global.localStorage = createLocalStorageMock()
+})
 
 // Mock window.matchMedia
 Object.defineProperty(window, 'matchMedia', {

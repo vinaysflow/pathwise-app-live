@@ -37,22 +37,22 @@ if (!supabaseAnonKey) {
  * This client is used throughout the application for:
  * - Database queries (schools, scholarships, applications, etc.)
  * - Real-time subscriptions
- * - Authentication (future)
+ * - Authentication
  * - Storage (future)
  */
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
-    // Enable auth for user profiles and data
     autoRefreshToken: true,
     persistSession: true,
-    storage: window.localStorage,
-    storageKey: 'pathwise-auth',
     detectSessionInUrl: true,
-  },
-  db: {
-    schema: 'public',
-  },
+    flowType: 'pkce'
+  }
 });
+
+// Expose to window for debugging
+if (typeof window !== 'undefined') {
+  (window as any).supabase = supabase;
+}
 
 /**
  * Test Supabase connection

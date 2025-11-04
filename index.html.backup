@@ -11935,14 +11935,29 @@ const calculateProgress = useCallback((application) => {
         }
     }
     
-    // Validate Step 3 (Preferences) - Only Budget is required (affects matching algorithm)
+    // Validate Step 3 (Preferences) - Budget, School Size, and Location are required (affects matching algorithm)
     if (profileStep === 3) {
-        // Only Budget is required since it's the only Step 3 field that affects matching
-        if (!formData.budget || formData.budget === '') {
-            showToast('💰 Please select your budget range to help us find affordable options for you', 'info');
+        // Budget is required (affects matching algorithm)
+        const budgetNum = typeof formData.budget === 'number' ? formData.budget : parseInt(formData.budget);
+        if (!formData.budget || formData.budget === '' || isNaN(budgetNum) || budgetNum < 0 || budgetNum > 100000) {
+            showToast('💰 Please set your annual budget (0 - $100,000)', 'info');
             setStep3Tab(0); // Navigate to Budget tab
             return;
         }
+
+        // School Size is required (affects matching algorithm at line 10085)
+        const validSizes = ['small', 'medium', 'large', 'no-preference'];
+        if (!formData.schoolSize || formData.schoolSize === '' || !validSizes.includes(formData.schoolSize)) {
+            showToast('🏫 Please select your preferred school size', 'error');
+            return;
+        }
+
+        // Location is required (affects matching algorithm at line 10088)
+        if (!formData.location || formData.location === '') {
+            showToast('📍 Please select at least one location preference', 'error');
+            return;
+        }
+
         // Other fields (Campus Culture, Extracurriculars) are optional
         // They help build a complete profile but don't affect the matching algorithm
     }

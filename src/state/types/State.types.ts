@@ -94,6 +94,7 @@ export interface SchoolMatch {
  */
 export interface SchoolsState {
   // Core data
+  allSchools: School[]; // All schools from database (Supabase)
   matchedSchools: MatchedSchools;
   selectedSchool: School | null;
 
