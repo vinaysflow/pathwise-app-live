@@ -57,7 +57,7 @@ export const Modal = ({
               {showCloseButton && (
                 <button
                   onClick={onClose}
-                  className="absolute top-4 right-4 text-white/70 hover:text-white text-2xl transition-colors"
+                  className="absolute top-4 right-4 text-white/70 hover:text-white text-2xl transition-colors z-50"
                   aria-label="Close modal"
                 >
                   ×

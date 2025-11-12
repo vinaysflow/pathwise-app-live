@@ -1,30 +1,115 @@
 import React, { useState, useEffect } from 'react';
 import { ScholarshipService } from '../services/scholarships/ScholarshipService';
+import { ScholarshipMatchingService } from '../services/scholarships/ScholarshipMatchingService';
+import { ApplicationsService } from '../services/applications/ApplicationsService';
+import { SchoolService } from '../services/schools/SchoolService';
+import { useAuth } from '../contexts/AuthContext';
 
 /**
  * Scholarships Page - Find and track scholarship opportunities
  *
- * NOW CONNECTED: Displays all 142 scholarships from database
+ * NOW ENHANCED: Uses matching algorithm with major/school/tuition filtering
  */
 
 const ScholarshipsPage = () => {
-  const [scholarships, setScholarships] = useState([]);
-  const [filteredScholarships, setFilteredScholarships] = useState([]);
+  const { user, profile } = useAuth();
+  const [matchedBundle, setMatchedBundle] = useState(null);
+  const [allScholarships, setAllScholarships] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeCategory, setActiveCategory] = useState('all');
 
-  // Fetch scholarships on mount
+  // Fetch scholarships and run matching algorithm on mount
   useEffect(() => {
-    const fetchScholarships = async () => {
+    const fetchAndMatchScholarships = async () => {
       try {
         console.log('📚 ScholarshipsPage: Fetching scholarships...');
         setLoading(true);
-        const data = await ScholarshipService.getAll();
-        console.log('✅ ScholarshipsPage: Received', data.length, 'scholarships');
-        setScholarships(data);
-        setFilteredScholarships(data);
+
+        // 1. Fetch all scholarships
+        const scholarships = await ScholarshipService.getAll();
+        console.log('✅ Got', scholarships.length, 'scholarships');
+        setAllScholarships(scholarships);
+
+        // 2. Get student profile (from AuthContext or localStorage)
+        let studentProfile = profile;
+        if (!studentProfile) {
+          // Fallback to localStorage for guest users
+          const storedProfile = localStorage.getItem('userProfile');
+          studentProfile = storedProfile ? JSON.parse(storedProfile) : null;
+        }
+
+        if (!studentProfile) {
+          console.log('⚠️ No profile found - showing all scholarships');
+          setMatchedBundle({
+            likelyAid: { total: 0, items: [] },
+            priorityApplications: { total: 0, items: [] },
+            reachOpportunities: { total: 0, items: [] },
+            allMatches: scholarships.map(s => ({ scholarship: s, eligible: true, reasons: [], tags: [] }))
+          });
+          setError(null);
+          return;
+        }
+
+        // 3. Fetch student's applications
+        let applications = [];
+        let selectedSchools = [];
+        if (user?.id) {
+          applications = await ApplicationsService.getAll(user.id);
+          console.log('✅ Got', applications.length, 'applications');
+
+          // 4. Enrich applications with school details
+          if (applications.length > 0) {
+            const schoolIds = [...new Set(applications.map(app => app.school_id))];
+            const schools = await Promise.all(
+              schoolIds.map(id => SchoolService.getById(id).catch(() => null))
+            );
+
+            selectedSchools = schools.filter(Boolean).map(school => ({
+              id: school.id,
+              name: school.name,
+              state: school.state
+            }));
+
+            console.log('✅ Enriched with', selectedSchools.length, 'school details');
+          }
+        }
+
+        // 5. Build complete profile for matching
+        const completeProfile = {
+          ...studentProfile,
+          selectedSchools,
+          applications: applications.map(app => ({
+            school_id: app.school_id,
+            school_name: selectedSchools.find(s => s.id === app.school_id)?.name || 'Unknown',
+            status: app.status
+          }))
+        };
+
+        console.log('🎯 Running matching algorithm with profile:', {
+          major: completeProfile.major || completeProfile.specific_major,
+          homeState: completeProfile.homeState || completeProfile.state,
+          schools: selectedSchools.length,
+          gpa: completeProfile.gpa
+        });
+
+        // 6. Run matching algorithm
+        const bundle = ScholarshipMatchingService.matchToProfile(
+          completeProfile,
+          scholarships
+        );
+
+        console.log('✅ Matching complete:', {
+          likelyAid: bundle.likelyAid.items.length,
+          priority: bundle.priorityApplications.items.length,
+          reach: bundle.reachOpportunities.items.length,
+          total: bundle.allMatches.length
+        });
+
+        setMatchedBundle(bundle);
         setError(null);
+
       } catch (err) {
         console.error('❌ ScholarshipsPage: Error:', err);
         setError('Failed to load scholarships. Please try again.');
@@ -33,24 +118,39 @@ const ScholarshipsPage = () => {
       }
     };
 
-    fetchScholarships();
-  }, []);
+    fetchAndMatchScholarships();
+  }, [user, profile]);
 
-  // Filter scholarships when search query changes
-  useEffect(() => {
-    if (!searchQuery.trim()) {
-      setFilteredScholarships(scholarships);
-      return;
+  // Get scholarships for display based on active category and search
+  const getDisplayScholarships = () => {
+    if (!matchedBundle) return [];
+
+    let scholarships = [];
+
+    if (activeCategory === 'all') {
+      scholarships = matchedBundle.allMatches.map(m => m.scholarship);
+    } else if (activeCategory === 'likely') {
+      scholarships = matchedBundle.likelyAid.items.map(m => m.scholarship);
+    } else if (activeCategory === 'priority') {
+      scholarships = matchedBundle.priorityApplications.items.map(m => m.scholarship);
+    } else if (activeCategory === 'reach') {
+      scholarships = matchedBundle.reachOpportunities.items.map(m => m.scholarship);
     }
 
-    const query = searchQuery.toLowerCase();
-    const filtered = scholarships.filter(s =>
-      s.name?.toLowerCase().includes(query) ||
-      s.description?.toLowerCase().includes(query) ||
-      s.organization?.toLowerCase().includes(query)
-    );
-    setFilteredScholarships(filtered);
-  }, [searchQuery, scholarships]);
+    // Apply search filter
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase();
+      scholarships = scholarships.filter(s =>
+        s.name?.toLowerCase().includes(query) ||
+        s.description?.toLowerCase().includes(query) ||
+        s.organization?.toLowerCase().includes(query)
+      );
+    }
+
+    return scholarships;
+  };
+
+  const displayScholarships = getDisplayScholarships();
 
   // Format amount for display
   const formatAmount = (scholarship) => {
@@ -110,31 +210,94 @@ const ScholarshipsPage = () => {
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-white mb-2">Scholarships</h1>
         <p className="text-white/70">
-          Browse {scholarships.length} scholarships • Find funding for your education
+          {matchedBundle ? (
+            <>Personalized matches • {matchedBundle.allMatches.length} scholarships analyzed</>
+          ) : (
+            <>Browse scholarships • Find funding for your education</>
+          )}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-        <div className="glass rounded-xl p-6">
-          <div className="text-3xl mb-2">🎓</div>
-          <div className="text-3xl font-bold text-white mb-1">{scholarships.length}</div>
-          <div className="text-white/70 text-sm">Available</div>
-        </div>
-        <div className="glass rounded-xl p-6">
-          <div className="text-3xl mb-2">💰</div>
-          <div className="text-3xl font-bold text-white mb-1">
-            {scholarships.filter(s => s.amount_max && s.amount_max >= 10000).length}
+      {matchedBundle && (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+          <div
+            className={`glass rounded-xl p-6 cursor-pointer transition-all ${activeCategory === 'likely' ? 'ring-2 ring-green-400' : 'hover:bg-white/10'}`}
+            onClick={() => setActiveCategory('likely')}
+          >
+            <div className="text-3xl mb-2">🎯</div>
+            <div className="text-3xl font-bold text-white mb-1">
+              ${(matchedBundle.likelyAid.total / 1000).toFixed(0)}k
+            </div>
+            <div className="text-white/70 text-sm">Likely Aid ({matchedBundle.likelyAid.items.length})</div>
           </div>
-          <div className="text-white/70 text-sm">$10k+ Awards</div>
-        </div>
-        <div className="glass rounded-xl p-6">
-          <div className="text-3xl mb-2">📝</div>
-          <div className="text-3xl font-bold text-white mb-1">
-            {scholarships.filter(s => s.effort_level === 'low' || s.effort_level === 'medium').length}
+          <div
+            className={`glass rounded-xl p-6 cursor-pointer transition-all ${activeCategory === 'priority' ? 'ring-2 ring-blue-400' : 'hover:bg-white/10'}`}
+            onClick={() => setActiveCategory('priority')}
+          >
+            <div className="text-3xl mb-2">⭐</div>
+            <div className="text-3xl font-bold text-white mb-1">
+              ${(matchedBundle.priorityApplications.total / 1000).toFixed(0)}k
+            </div>
+            <div className="text-white/70 text-sm">Priority ({matchedBundle.priorityApplications.items.length})</div>
           </div>
-          <div className="text-white/70 text-sm">Easy Apply</div>
+          <div
+            className={`glass rounded-xl p-6 cursor-pointer transition-all ${activeCategory === 'reach' ? 'ring-2 ring-purple-400' : 'hover:bg-white/10'}`}
+            onClick={() => setActiveCategory('reach')}
+          >
+            <div className="text-3xl mb-2">🚀</div>
+            <div className="text-3xl font-bold text-white mb-1">
+              ${(matchedBundle.reachOpportunities.total / 1000).toFixed(0)}k
+            </div>
+            <div className="text-white/70 text-sm">Reach ({matchedBundle.reachOpportunities.items.length})</div>
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* Category Tabs */}
+      {matchedBundle && (
+        <div className="flex gap-2 mb-6 overflow-x-auto">
+          <button
+            onClick={() => setActiveCategory('all')}
+            className={`px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-colors ${
+              activeCategory === 'all'
+                ? 'bg-white text-purple-600'
+                : 'bg-white/10 text-white hover:bg-white/20'
+            }`}
+          >
+            All ({matchedBundle.allMatches.length})
+          </button>
+          <button
+            onClick={() => setActiveCategory('likely')}
+            className={`px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-colors ${
+              activeCategory === 'likely'
+                ? 'bg-green-500 text-white'
+                : 'bg-white/10 text-white hover:bg-white/20'
+            }`}
+          >
+            🎯 Likely Aid ({matchedBundle.likelyAid.items.length})
+          </button>
+          <button
+            onClick={() => setActiveCategory('priority')}
+            className={`px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-colors ${
+              activeCategory === 'priority'
+                ? 'bg-blue-500 text-white'
+                : 'bg-white/10 text-white hover:bg-white/20'
+            }`}
+          >
+            ⭐ Priority ({matchedBundle.priorityApplications.items.length})
+          </button>
+          <button
+            onClick={() => setActiveCategory('reach')}
+            className={`px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-colors ${
+              activeCategory === 'reach'
+                ? 'bg-purple-500 text-white'
+                : 'bg-white/10 text-white hover:bg-white/20'
+            }`}
+          >
+            🚀 Reach ({matchedBundle.reachOpportunities.items.length})
+          </button>
+        </div>
+      )}
 
       <div className="glass rounded-xl p-4 mb-6">
         <input
@@ -148,62 +311,98 @@ const ScholarshipsPage = () => {
 
       <div className="glass rounded-xl p-6">
         <h2 className="text-xl font-bold text-white mb-6">
-          All Scholarships ({filteredScholarships.length})
+          {activeCategory === 'all' && 'All Scholarships'}
+          {activeCategory === 'likely' && '🎯 Likely Aid - High Probability'}
+          {activeCategory === 'priority' && '⭐ Priority Applications - Worth Your Time'}
+          {activeCategory === 'reach' && '🚀 Reach Opportunities - Dream Big'}
+          {' '}({displayScholarships.length})
         </h2>
 
-        {filteredScholarships.length === 0 ? (
+        {displayScholarships.length === 0 ? (
           <div className="text-center py-12">
             <div className="text-6xl mb-4">🔍</div>
             <p className="text-white text-lg mb-2">No scholarships found</p>
-            <p className="text-white/60">Try adjusting your search</p>
+            <p className="text-white/60">
+              {searchQuery ? 'Try adjusting your search' : 'Complete your profile to see personalized matches'}
+            </p>
           </div>
         ) : (
           <div className="space-y-4">
-            {filteredScholarships.slice(0, 50).map((scholarship, idx) => (
-              <div key={scholarship.id || idx} className="bg-white/5 rounded-lg p-4 hover:bg-white/10 transition-colors">
-                <div className="flex justify-between items-start">
-                  <div className="flex-1">
-                    <h3 className="text-white font-semibold mb-1">{scholarship.name}</h3>
-                    {scholarship.organization && (
-                      <p className="text-white/50 text-sm mb-2">{scholarship.organization}</p>
-                    )}
-                    {scholarship.description && (
-                      <p className="text-white/70 text-sm mb-3 line-clamp-2">{scholarship.description}</p>
-                    )}
-                    <div className="flex flex-wrap items-center gap-4 text-white/60 text-sm">
-                      <span>💰 {formatAmount(scholarship)}</span>
-                      {scholarship.deadline && (
-                        <span>📅 Deadline: {formatDeadline(scholarship.deadline)}</span>
+            {displayScholarships.slice(0, 50).map((scholarship, idx) => {
+              const matchInfo = matchedBundle?.allMatches.find(m => m.scholarship.id === scholarship.id);
+              const tags = matchInfo?.tags || [];
+
+              return (
+                <div key={scholarship.id || idx} className="bg-white/5 rounded-lg p-4 hover:bg-white/10 transition-colors">
+                  <div className="flex justify-between items-start">
+                    <div className="flex-1">
+                      <h3 className="text-white font-semibold mb-1">{scholarship.name}</h3>
+                      {scholarship.organization && (
+                        <p className="text-white/50 text-sm mb-2">{scholarship.organization}</p>
                       )}
-                      {scholarship.effort_level && (
-                        <span className="px-2 py-1 bg-blue-500/20 text-blue-200 rounded text-xs">
-                          {scholarship.effort_level} effort
-                        </span>
+                      {scholarship.description && (
+                        <p className="text-white/70 text-sm mb-3 line-clamp-2">{scholarship.description}</p>
                       )}
-                      {scholarship.renewable && (
-                        <span className="px-2 py-1 bg-green-500/20 text-green-200 rounded text-xs">
-                          Renewable
-                        </span>
+
+                      {tags.length > 0 && (
+                        <div className="flex flex-wrap gap-2 mb-3">
+                          {tags.map((tag, i) => (
+                            <span
+                              key={i}
+                              className="px-2 py-1 bg-gradient-to-r from-purple-500/30 to-pink-500/30 text-white rounded text-xs font-medium"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="flex flex-wrap items-center gap-4 text-white/60 text-sm">
+                        <span>💰 {formatAmount(scholarship)}</span>
+                        {scholarship.deadline && (
+                          <span>📅 Deadline: {formatDeadline(scholarship.deadline)}</span>
+                        )}
+                        {scholarship.effort_level && (
+                          <span className="px-2 py-1 bg-blue-500/20 text-blue-200 rounded text-xs">
+                            {scholarship.effort_level} effort
+                          </span>
+                        )}
+                        {scholarship.renewable && (
+                          <span className="px-2 py-1 bg-green-500/20 text-green-200 rounded text-xs">
+                            Renewable
+                          </span>
+                        )}
+                        {!matchInfo?.eligible && (
+                          <span className="px-2 py-1 bg-red-500/20 text-red-200 rounded text-xs">
+                            Not Eligible
+                          </span>
+                        )}
+                      </div>
+
+                      {matchInfo?.reasons && matchInfo.reasons.length > 0 && (
+                        <div className="mt-2 text-red-300 text-xs">
+                          ⚠️ {matchInfo.reasons.join(' • ')}
+                        </div>
                       )}
                     </div>
+                    {scholarship.application_url && (
+                      <a
+                        href={scholarship.application_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ml-4 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors text-sm whitespace-nowrap"
+                      >
+                        Apply
+                      </a>
+                    )}
                   </div>
-                  {scholarship.application_url && (
-                    <a
-                      href={scholarship.application_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="ml-4 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors text-sm whitespace-nowrap"
-                    >
-                      Apply
-                    </a>
-                  )}
                 </div>
-              </div>
-            ))}
-            {filteredScholarships.length > 50 && (
+              );
+            })}
+            {displayScholarships.length > 50 && (
               <div className="bg-white/5 rounded-lg p-4 text-center">
                 <p className="text-white/70">
-                  Showing first 50 of {filteredScholarships.length} results. Use search to narrow down.
+                  Showing first 50 of {displayScholarships.length} results. Use search to narrow down.
                 </p>
               </div>
             )}

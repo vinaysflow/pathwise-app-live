@@ -12,6 +12,7 @@ import {
   calculateProgramFit,
   calculateCampusFit,
   calculateOutcomesFit,
+  calculateActivityFit,
 } from './scorers';
 
 /**
@@ -28,7 +29,7 @@ const DEFAULT_QUALITY_MULTIPLIER = 1.0;
  * Calculates comprehensive match score across all dimensions
  *
  * This is the main orchestrator function that:
- * 1. Calls all 5 dimension scorers (Academic, Financial, Program, Campus, Outcomes)
+ * 1. Calls all 6 dimension scorers (Academic, Financial, Program, Campus, Outcomes, Activity)
  * 2. Sums the individual scores
  * 3. Applies data quality multiplier (if available)
  * 4. Caps total score at 100 points
@@ -40,6 +41,7 @@ const DEFAULT_QUALITY_MULTIPLIER = 1.0;
  * - Program Fit: 0-20 points (major availability, salary expectations)
  * - Campus Fit: 0-15 points (size, class size, first-gen support)
  * - Outcomes Fit: 0-10 points (graduation rate, ROI)
+ * - Activity Fit: 0-10 points (extracurricular impact)
  * - Total: 0-100 points (quality-adjusted and capped)
  *
  * @param student - Complete student profile with academic, financial, and preference data
@@ -65,7 +67,7 @@ const DEFAULT_QUALITY_MULTIPLIER = 1.0;
  *     // ... other school data
  *   }
  * );
- * // Returns: { totalScore: 75, academicFit: 22, financialFit: 20, ... }
+ * // Returns: { totalScore: 75, academicFit: 22, financialFit: 20, activityFit: 7, ... }
  */
 export function calculateEnhancedMatch(student: StudentProfile, school: School): MatchScores {
   try {
@@ -75,9 +77,10 @@ export function calculateEnhancedMatch(student: StudentProfile, school: School):
     const programFit = calculateProgramFit(student, school);
     const campusFit = calculateCampusFit(student, school);
     const outcomesFit = calculateOutcomesFit(student, school);
+    const activityFit = calculateActivityFit(student, school);
 
     // Calculate total score
-    let totalScore = academicFit + financialFit + programFit + campusFit + outcomesFit;
+    let totalScore = academicFit + financialFit + programFit + campusFit + outcomesFit + activityFit;
 
     // Apply data quality multiplier
     const qualityMultiplier = school.dataQualityScore
@@ -93,6 +96,7 @@ export function calculateEnhancedMatch(student: StudentProfile, school: School):
       programFit: Math.round(programFit),
       campusFit: Math.round(campusFit),
       outcomesFit: Math.round(outcomesFit),
+      activityFit: Math.round(activityFit),
       qualityScore: Math.round((school.dataQualityScore || 100) * qualityMultiplier),
     };
   } catch (error) {
@@ -104,6 +108,7 @@ export function calculateEnhancedMatch(student: StudentProfile, school: School):
       programFit: 0,
       campusFit: 0,
       outcomesFit: 0,
+      activityFit: 0,
       qualityScore: 0,
     };
   }

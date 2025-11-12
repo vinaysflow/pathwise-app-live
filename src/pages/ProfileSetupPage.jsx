@@ -179,16 +179,14 @@ const ProfileSetupPage = () => {
         }
 
         console.log('✅ Profile marked as complete in database');
+
+        // Save to localStorage as well for immediate access
+        StorageHelper.save('profile', profileData);
+
         console.log('🎯 Navigating to /results');
 
-        // Navigate to results page
+        // Navigate to results page (no reload needed - localStorage is updated)
         navigate('/results');
-
-        console.log('✅ Navigation complete');
-        console.log('🔄 Reloading page to refresh auth context');
-
-        // Reload to refresh auth context with updated profile
-        window.location.reload();
 
       } catch (dbError) {
         // Database failed - fallback to localStorage

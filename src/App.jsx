@@ -11,7 +11,8 @@ import ProtectedRoute from './components/auth/ProtectedRoute';
 // Pages
 import LandingPage from './pages/LandingPage';
 import AuthPage from './pages/AuthPage';
-import ProfileSetupPage from './pages/ProfileSetupPage';
+import ProfileSetupPage from './pages/QuickProfilePage'; // Lightweight 6-field quick profile
+import ProfileEnhancementPage from './pages/ProfileSetupPageEnhanced'; // Optional enhanced profile with ECAs
 import DashboardPage from './pages/DashboardPage';
 import SchoolSearchPage from './pages/SchoolSearchPage';
 import ApplicationsPage from './pages/ApplicationsPage';
@@ -48,6 +49,16 @@ function App() {
             element={
               <ProtectedRoute requireProfileComplete={false}>
                 <ProfileSetupPage />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Profile Enhancement - Optional detailed profile */}
+          <Route
+            path="/profile-enhance"
+            element={
+              <ProtectedRoute requireProfileComplete={false}>
+                <ProfileEnhancementPage />
               </ProtectedRoute>
             }
           />

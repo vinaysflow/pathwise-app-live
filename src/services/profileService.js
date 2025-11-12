@@ -44,7 +44,7 @@ export const createUserProfile = async (userId, profileData = {}) => {
           id: userId,
           email: profileData.email || null,
           full_name: profileData.full_name || null,
-          profile_completed: false,
+          profile_complete: false, // ✅ FIXED: Use 'profile_complete' not 'profile_completed'
           created_at: new Date().toISOString(),
           updated_at: new Date().toISOString(),
         },
@@ -102,7 +102,7 @@ export const checkProfileCompletion = async (userId) => {
     }
 
     return {
-      completed: data.profile_completed || false,
+      completed: data.profile_complete || false, // ✅ FIXED: Use 'profile_complete' not 'profile_completed'
       profile: data,
     };
   } catch (error) {
@@ -118,7 +118,7 @@ export const checkProfileCompletion = async (userId) => {
  */
 export const markProfileComplete = async (userId) => {
   return updateUserProfile(userId, {
-    profile_completed: true,
-    profile_completed_at: new Date().toISOString(),
+    profile_complete: true, // ✅ FIXED: Use 'profile_complete' not 'profile_completed'
+    profile_completed_at: new Date().toISOString(), // Keep timestamp field name for historical tracking
   });
 };

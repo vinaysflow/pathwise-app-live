@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
 import {
   getUserProfile,
@@ -72,15 +72,35 @@ export const AuthProvider = ({ children }) => {
     // For guest users, create a fake user from localStorage
    // ALWAYS create guest user (don't require email)
 const guestEmail = localStorage.getItem('pathwise_beta_email') || 'guest-student@mypathwiz.com';
-const guestId = 'e57fc8e7-24d0-43c1-8deb-24375dd80fbb';
 
-console.log('✅ AuthContext: Creating guest user', { email: guestEmail });
+// ✅ FIX: Generate unique guest ID for each user
+// Check if guest already has an ID stored
+let guestId = localStorage.getItem('pathwise_guest_id');
+
+if (!guestId) {
+  // Generate new unique ID: guest-{timestamp}-{random}
+  const timestamp = Date.now();
+  const random = Math.random().toString(36).substring(2, 11); // 9 random chars
+  guestId = `guest-${timestamp}-${random}`;
+
+  // Store for this user's future visits
+  localStorage.setItem('pathwise_guest_id', guestId);
+  console.log('✅ AuthContext: Generated NEW guest ID:', guestId);
+} else {
+  console.log('✅ AuthContext: Using EXISTING guest ID:', guestId);
+}
+
+console.log('✅ AuthContext: Creating guest user', { email: guestEmail, id: guestId });
 
 const guestUser = {
   id: guestId,
   email: guestEmail,
-  role: 'authenticated'
+  role: 'authenticated',
+  isGuest: true  // FIX: Mark as guest user so ProtectedRoute can detect it
 };
+
+// Also set localStorage flag for isGuest() function check
+localStorage.setItem('guestUser', 'true');
 
 setUser(guestUser);
 setSession({ user: guestUser });
@@ -101,7 +121,7 @@ if (savedRole) {
   /**
    * Sign in with email and password
    */
-  const signIn = async (email, password) => {
+  const signIn = useCallback(async (email, password) => {
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
@@ -129,12 +149,12 @@ if (savedRole) {
       console.error('Sign in error:', error);
       return { data: null, error };
     }
-  };
+  }, []);
 
   /**
    * Sign up with email and password
    */
-  const signUp = async (email, password, metadata = {}) => {
+  const signUp = useCallback(async (email, password, metadata = {}) => {
     try {
       const { data, error } = await supabase.auth.signUp({
         email,
@@ -175,12 +195,12 @@ if (savedRole) {
       console.error('Sign up error:', error);
       return { data: null, error };
     }
-  };
+  }, []);
 
   /**
    * Sign out
    */
-  const signOut = async () => {
+  const signOut = useCallback(async () => {
     try {
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
@@ -195,22 +215,22 @@ if (savedRole) {
       console.error('Sign out error:', error);
       return { error };
     }
-  };
+  }, []);
 
   /**
    * Set user role (student/parent/counselor)
    * Persists to localStorage for guest mode
    */
-  const setRole = (role) => {
+  const setRole = useCallback((role) => {
     setUserRole(role);
     localStorage.setItem('userRole', role);
-  };
+  }, []);
 
   /**
    * Guest mode sign in (no authentication required)
    * Used for demo/testing purposes
    */
-  const signInAsGuest = (role) => {
+  const signInAsGuest = useCallback((role) => {
     const guestUser = {
       id: 'guest-' + Date.now(),
       email: `guest-${role}@mypathwiz.com`,
@@ -224,7 +244,7 @@ if (savedRole) {
     localStorage.setItem('guestUser', JSON.stringify(guestUser));
 
     return { data: { user: guestUser }, error: null };
-  };
+  }, []);
 
   /**
    * Check if current user is a guest
@@ -245,7 +265,7 @@ if (savedRole) {
     setRole,
     signInAsGuest,
     isGuest: isGuest(),
-    profileCompleted: profile?.profile_completed || false,
+    profileCompleted: profile?.profile_complete || false, // FIX: Use 'profile_complete' not 'profile_completed'
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

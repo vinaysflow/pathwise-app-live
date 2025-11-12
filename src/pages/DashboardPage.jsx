@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
@@ -6,6 +6,8 @@ import { EssayService } from '../services/essays/EssayService';
 import { SchoolService } from '../services/schools/SchoolService';
 import { StorageHelper } from '../utils/storage';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
+import PortfolioBalanceCard from '../components/portfolio/PortfolioBalanceCard';
+import { calculatePortfolioBalance } from '../services/classification/classifyPortfolio';
 
 /**
  * Dashboard Page - Real Supabase Data
@@ -112,10 +114,26 @@ const DashboardPage = () => {
     return deadline >= now && deadline <= sevenDaysFromNow;
   });
 
-  // Portfolio Balance
-  const reachApps = applications.filter(a => a.category === 'reach').length;
-  const matchApps = applications.filter(a => a.category === 'match' || a.category === 'target').length;
-  const safetyApps = applications.filter(a => a.category === 'safety').length;
+  // Portfolio Balance - Calculate using real algorithm
+  const portfolioBalance = useMemo(() => {
+    if (applications.length === 0) return null;
+
+    // Get user profile for classification
+    const profile = StorageHelper.load('profile') || {};
+    const student = {
+      gpa: profile.gpa || profile.gpa_range?.max || 3.5,
+      satScore: profile.test_score_range?.max || profile.satScore,
+      actScore: profile.actScore,
+      homeState: profile.state
+    };
+
+    return calculatePortfolioBalance(applications, student, true);
+  }, [applications]);
+
+  // Legacy counts for backward compatibility with other parts of the page
+  const reachApps = portfolioBalance?.reach || applications.filter(a => a.category === 'reach').length;
+  const matchApps = portfolioBalance?.match || applications.filter(a => a.category === 'match' || a.category === 'target').length;
+  const safetyApps = portfolioBalance?.safety || applications.filter(a => a.category === 'safety').length;
 
   // Build stats array with real data
   const stats = [
@@ -288,58 +306,8 @@ const DashboardPage = () => {
         ))}
       </div>
 
-      {/* Portfolio Balance Widget - Only show if user has applications */}
-      {totalApplications > 0 && (
-        <div className="glass rounded-xl p-5 md:p-6">
-          <h2 className="text-lg md:text-xl font-bold text-white mb-4 flex items-center gap-2">
-            <span>📊</span>
-            Portfolio Balance
-          </h2>
-
-          <div className="grid grid-cols-3 gap-3 md:gap-4 mb-4">
-            <div className="bg-red-500/10 rounded-lg p-3 md:p-4 border border-red-500/20">
-              <div className="text-2xl md:text-3xl font-bold text-red-300">{reachApps}</div>
-              <div className="text-white/70 text-xs md:text-sm mt-1">Reach Schools</div>
-              <div className="text-red-400 text-xs mt-1">
-                {totalApplications > 0 ? Math.round((reachApps / totalApplications) * 100) : 0}%
-              </div>
-            </div>
-
-            <div className="bg-yellow-500/10 rounded-lg p-3 md:p-4 border border-yellow-500/20">
-              <div className="text-2xl md:text-3xl font-bold text-yellow-300">{matchApps}</div>
-              <div className="text-white/70 text-xs md:text-sm mt-1">Match Schools</div>
-              <div className="text-yellow-400 text-xs mt-1">
-                {totalApplications > 0 ? Math.round((matchApps / totalApplications) * 100) : 0}%
-              </div>
-            </div>
-
-            <div className="bg-green-500/10 rounded-lg p-3 md:p-4 border border-green-500/20">
-              <div className="text-2xl md:text-3xl font-bold text-green-300">{safetyApps}</div>
-              <div className="text-white/70 text-xs md:text-sm mt-1">Safety Schools</div>
-              <div className="text-green-400 text-xs mt-1">
-                {totalApplications > 0 ? Math.round((safetyApps / totalApplications) * 100) : 0}%
-              </div>
-            </div>
-          </div>
-
-          {/* Portfolio recommendations */}
-          {totalApplications < 8 && (
-            <div className="bg-blue-500/10 rounded-lg p-3 md:p-4 border border-blue-500/20">
-              <p className="text-white/90 text-xs md:text-sm">
-                💡 <strong>Recommendation:</strong> Consider adding {8 - totalApplications} more school{8 - totalApplications !== 1 ? 's' : ''} for a balanced portfolio.
-              </p>
-            </div>
-          )}
-
-          {safetyApps < 2 && totalApplications > 0 && (
-            <div className="bg-yellow-500/10 rounded-lg p-3 md:p-4 border border-yellow-500/20 mt-2">
-              <p className="text-white/90 text-xs md:text-sm">
-                ⚠️ <strong>Tip:</strong> Add {2 - safetyApps} more safety school{2 - safetyApps !== 1 ? 's' : ''} to ensure you have backup options.
-              </p>
-            </div>
-          )}
-        </div>
-      )}
+      {/* Portfolio Balance Widget - New Lego Brick Component */}
+      <PortfolioBalanceCard portfolioBalance={portfolioBalance} />
 
       {/* Upcoming Deadlines */}
       {upcomingDeadlines.length > 0 && (

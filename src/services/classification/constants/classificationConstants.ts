@@ -22,13 +22,15 @@ export const ELITE_GUARD_RATE = 5;
 
 /**
  * Thresholds for classifying schools based on admission probability
+ *
+ * UPDATED: Better distribution across Reach/Match/Safety buckets
  */
 export const CLASSIFICATION_THRESHOLDS: ClassificationThresholds = {
   eliteGuardRate: 5, // Schools below 5% acceptance are always Reach
-  reachMax: 15, // < 15% chance → Reach
-  possibleMin: 15, // 15-55% → Possible Match
-  matchMin: 55, // 55-85% → Match
-  safetyMin: 85, // > 85% → Safety
+  reachMax: 40, // < 40% chance → Reach (was 15%, too narrow)
+  possibleMin: 40, // 40-60% → Match range (transition zone)
+  matchMin: 60, // 60-75% → Match (was 55-85%, too wide)
+  safetyMin: 75, // > 75% → Safety (was 85%, too high)
 };
 
 /**

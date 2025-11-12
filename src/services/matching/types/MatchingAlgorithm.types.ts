@@ -73,6 +73,34 @@ export interface StudentProfile {
 
   /** Extracurricular activities with depth */
   ecDepth?: Array<{ name: string; [key: string]: any }>;
+
+  /** Extracurricular activities for holistic matching */
+  extracurriculars?: Array<{
+    name: string;
+    category?: string;
+    hasLeadershipRole?: boolean;
+    leadershipTitle?: string;
+    yearsOfParticipation?: number;
+    hoursPerWeek?: number;
+    weeksPerYear?: number;
+    awardsReceived?: string[];
+    description?: string;
+  }>;
+
+  // Application Status (NEW - for scholarship cross-referencing)
+  /** Schools the student is applying to or has applied to */
+  selectedSchools?: Array<{
+    id: string;
+    name: string;
+    state?: string;
+  }>;
+
+  /** Applications in progress */
+  applications?: Array<{
+    school_id: string;
+    school_name: string;
+    status: string;
+  }>;
 }
 
 /**
@@ -98,6 +126,9 @@ export interface MatchScores {
 
   /** Outcomes fit score (0-10) - Graduation rate, ROI */
   outcomesFit: number;
+
+  /** Activity fit score (0-10) - Extracurricular impact */
+  activityFit: number;
 
   /** Quality-adjusted score (total × quality multiplier) */
   qualityScore: number;

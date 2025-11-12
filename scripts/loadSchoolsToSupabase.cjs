@@ -27,13 +27,22 @@ const API_BASE = 'https://api.data.gov/ed/collegescorecard/v1';
 
 // Supabase Configuration
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL;
-const SUPABASE_KEY = process.env.VITE_SUPABASE_ANON_KEY;
+// Use service role key for data loading (bypasses RLS), fallback to anon key
+const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
 
 if (!SUPABASE_URL || !SUPABASE_KEY) {
   console.error('❌ ERROR: Missing Supabase credentials');
-  console.error('   Please set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env file');
+  console.error('   Please set VITE_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env file');
+  console.error('   (Or VITE_SUPABASE_ANON_KEY as fallback)');
   console.error('   See docs/SUPABASE_SETUP.md for instructions');
   process.exit(1);
+}
+
+if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  console.log('🔐 Using service role key (bypasses RLS)');
+} else {
+  console.log('⚠️  Using anon key - may hit RLS restrictions');
+  console.log('   Add SUPABASE_SERVICE_ROLE_KEY to .env for full access');
 }
 
 /**
@@ -60,7 +69,9 @@ async function fetchSchoolsFromAPI(params) {
           const json = JSON.parse(data);
           resolve(json);
         } catch (err) {
-          reject(err);
+          console.error('   ⚠️  API returned non-JSON response (possibly rate limited)');
+          console.error('   Response preview:', data.substring(0, 200));
+          reject(new Error('API rate limit or invalid JSON response'));
         }
       });
     }).on('error', (err) => {
@@ -115,23 +126,25 @@ async function insertSchoolsToSupabase(schools) {
  * Transform College Scorecard data to our School schema
  */
 function transformSchool(apiSchool) {
-  const latest = apiSchool.latest || {};
-  const admissions = latest.admissions || {};
-  const cost = latest.cost || {};
-  const student = latest.student || {};
-  const earnings = latest.earnings || {};
-  const school = apiSchool.school || {};
+  // Handle flat structure from API (dot-notation keys)
+  const get = (path) => apiSchool[path] !== null && apiSchool[path] !== undefined ? apiSchool[path] : null;
+
+  const name = get('school.name');
+  const city = get('school.city');
+  const state = get('school.state');
+  const schoolUrl = get('school.school_url');
+  const ownership = get('school.ownership');
+  const locale = get('school.locale');
 
   // Determine school size category
+  const studentSize = get('latest.student.size');
   let sizeCategory = 'Medium';
-  const size = student.size;
-  if (size) {
-    if (size < 2000) sizeCategory = 'Small';
-    else if (size > 10000) sizeCategory = 'Large';
+  if (studentSize) {
+    if (studentSize < 2000) sizeCategory = 'Small';
+    else if (studentSize > 10000) sizeCategory = 'Large';
   }
 
   // Determine region
-  const stateCode = school.state;
   const regionMap = {
     'Northeast': ['CT', 'ME', 'MA', 'NH', 'RI', 'VT', 'NJ', 'NY', 'PA'],
     'South': ['DE', 'FL', 'GA', 'MD', 'NC', 'SC', 'VA', 'DC', 'WV', 'AL', 'KY', 'MS', 'TN', 'AR', 'LA', 'OK', 'TX'],
@@ -140,81 +153,34 @@ function transformSchool(apiSchool) {
   };
 
   let region = 'Unknown';
-  for (const [regionName, states] of Object.entries(regionMap)) {
-    if (states.includes(stateCode)) {
-      region = regionName;
-      break;
+  if (state) {
+    for (const [regionName, states] of Object.entries(regionMap)) {
+      if (states.includes(state)) {
+        region = regionName;
+        break;
+      }
     }
   }
 
+  // Match actual deployed schema columns from load_1000_schools.sql
+  // Columns: id, name, city, state, country, acceptance_rate, sat_lower, sat_upper, act_lower, act_upper, ranking, majors, tuition, room_and_board, total_cost, total_students, website
   return {
-    name: school.name,
-    location: `${school.city}, ${school.state}`,
-    state_code: school.state,
-    type: school.ownership === 1 ? 'Public' : 'Private',
-    region,
-    urban_type: school.locale ? (
-      school.locale <= 13 ? 'Urban' : school.locale <= 23 ? 'Suburban' : 'Rural'
-    ) : null,
-    website: school.school_url,
-    tour: null,
-
-    // Admission stats
-    acceptance_rate: admissions.admission_rate?.overall ? admissions.admission_rate.overall * 100 : null,
-    gpa_25: null, // Not in API
-    gpa_75: null,
-    sat_25: admissions.sat_scores?.['25th_percentile']?.overall,
-    sat_75: admissions.sat_scores?.['75th_percentile']?.overall,
-    act_25: admissions.act_scores?.['25th_percentile']?.cumulative,
-    act_75: admissions.act_scores?.['75th_percentile']?.cumulative,
-    test_optional: admissions.test_requirements === 5, // 5 = neither required nor recommended
-    yield_rate: null, // Not in API
-
-    // Financial info
-    tuition: cost.tuition?.out_of_state,
-    tuition_in_state: cost.tuition?.in_state,
-    tuition_out_state: cost.tuition?.out_of_state,
-    total_cost_of_attendance: cost.attendance?.academic_year,
-    average_net_price: cost.avg_net_price?.overall,
-    average_net_price_by_income: cost.net_price ? {
-      '0-30k': cost.net_price.public?.by_income_level?.['0-30000'],
-      '30k-48k': cost.net_price.public?.by_income_level?.['30001-48000'],
-      '48k-75k': cost.net_price.public?.by_income_level?.['48001-75000'],
-      '75k-110k': cost.net_price.public?.by_income_level?.['75001-110000'],
-      '110k+': cost.net_price.public?.by_income_level?.['110001-plus'],
-    } : null,
-    need_blind_admissions: false, // Not in API
-    merit_aid_available: true, // Assume true
-
-    // Academic info
-    ranking: null, // Not in API
-    size: sizeCategory,
-    strengths: [], // Not in API
-    culture: [], // Not in API
-    features: [], // Not in API
-    student_faculty_ratio: student.faculty_ratio ? `${Math.round(student.faculty_ratio)}:1` : null,
-
-    // Outcomes
-    four_year_graduation_rate: latest.completion?.rate_suppressed?.four_year ?
-      latest.completion.rate_suppressed.four_year * 100 : null,
-    six_year_graduation_rate: latest.completion?.rate_suppressed?.overall ?
-      latest.completion.rate_suppressed.overall * 100 : null,
-    retention_rate: student.retention_rate?.four_year?.full_time ?
-      student.retention_rate.four_year.full_time * 100 : null,
-    percent_live_on_campus: null, // Not in API
-    career_outcomes: earnings ? {
-      medianSalary: earnings['10_yrs_after_entry']?.median,
-      employmentRate: null, // Not in API
-    } : null,
-    demographics: student ? {
-      firstGeneration: student.share_firstgeneration ? student.share_firstgeneration * 100 : null,
-      medianFamilyIncome: student.demographics?.median_family_income,
-    } : null,
-
-    // Metadata
-    data_source: 'College Scorecard API',
-    data_completeness: 75, // Estimate based on available fields
-    last_updated: new Date().toISOString(),
+    name,
+    city,
+    state,
+    country: 'USA',
+    acceptance_rate: get('latest.admissions.admission_rate.overall') ? get('latest.admissions.admission_rate.overall') * 100 : null,
+    sat_lower: get('latest.admissions.sat_scores.25th_percentile.overall'),
+    sat_upper: get('latest.admissions.sat_scores.75th_percentile.overall'),
+    act_lower: get('latest.admissions.act_scores.25th_percentile.cumulative'),
+    act_upper: get('latest.admissions.act_scores.75th_percentile.cumulative'),
+    ranking: null, // Not available in API
+    majors: [], // Not available in API - will be stored as empty JSON array
+    tuition: get('latest.cost.tuition.out_of_state') || get('latest.cost.tuition.in_state') || 0,
+    room_and_board: null, // Not available in API
+    total_cost: get('latest.cost.attendance.academic_year') || 0,
+    total_students: get('latest.student.size') || 0,
+    website: schoolUrl,
   };
 }
 
@@ -339,22 +305,35 @@ async function main() {
 
     for (const tier of tiers) {
       console.log(`📚 Fetching ${tier.name}...`);
-      const response = await fetchSchoolsFromAPI(tier.params);
 
-      if (response.results && response.results.length > 0) {
-        const schools = response.results.slice(0, tier.target);
-        console.log(`   ✅ Found ${schools.length} schools`);
+      try {
+        const response = await fetchSchoolsFromAPI(tier.params);
 
-        // Transform to our schema
-        const transformed = schools.map(transformSchool).filter(s => s.name);
-        allSchools = allSchools.concat(transformed);
-        totalFetched += transformed.length;
-      } else {
-        console.log(`   ⚠️ No schools found for ${tier.name}`);
+        if (response.results && response.results.length > 0) {
+          const schools = response.results.slice(0, tier.target);
+          console.log(`   ✅ Found ${schools.length} schools`);
+
+          // Transform to our schema
+          const transformed = schools.map(transformSchool);
+          console.log(`   🔍 Before filter: ${transformed.length} schools`);
+          const filtered = transformed.filter(s => s.name);
+          console.log(`   🔍 After filter: ${filtered.length} schools (filtered: ${transformed.length - filtered.length})`);
+          if (filtered.length < transformed.length) {
+            const missing = transformed.filter(s => !s.name);
+            console.log(`   ⚠️  Missing names for ${missing.length} schools`);
+          }
+          allSchools = allSchools.concat(filtered);
+          totalFetched += filtered.length;
+        } else {
+          console.log(`   ⚠️ No schools found for ${tier.name}`);
+        }
+      } catch (err) {
+        console.log(`   ❌ Error fetching ${tier.name}:`, err.message);
+        console.log(`   ℹ️  Continuing with ${totalFetched} schools already fetched...`);
       }
 
-      // Rate limiting: wait 1 second between requests
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      // Rate limiting: wait 2 seconds between requests (increased for safety)
+      await new Promise(resolve => setTimeout(resolve, 2000));
     }
 
     console.log(`\n✅ Total schools fetched: ${totalFetched}`);

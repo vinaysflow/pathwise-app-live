@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { StorageHelper } from '../../utils/storage';
 
 /**
  * Protected Route Component
@@ -26,28 +27,43 @@ const ProtectedRoute = ({ children, requireProfileComplete = true }) => {
     );
   }
 
+  // Allow profile-setup page to be accessed without completed profile
+  const isProfileSetupPage = location.pathname === '/profile-setup';
+
   // Redirect to auth page if not authenticated and not a guest
   if (!user && !isGuest) {
     return <Navigate to="/auth" replace />;
   }
 
-  // Guest users can access everything without profile completion
+  // Guest users: check localStorage for profile completion
   if (isGuest) {
+    if (requireProfileComplete) {
+      // Use StorageHelper.load() to handle 'pathwise-' prefix and decompression
+      const storedProfile = StorageHelper.load('profile');
+
+      if (storedProfile) {
+        if (!storedProfile.profile_complete) {
+          // Guest has no completed profile, redirect to profile-setup
+          if (!isProfileSetupPage) {
+            return <Navigate to="/profile-setup" replace />;
+          }
+        }
+      } else {
+        if (!isProfileSetupPage) {
+          // No profile at all, redirect to profile-setup
+          return <Navigate to="/profile-setup" replace />;
+        }
+      }
+    }
     return children;
   }
-
-  // Allow profile-setup page to be accessed without completed profile
-  const isProfileSetupPage = location.pathname === '/profile-setup';
 
   // Redirect to profile setup if profile not completed (unless already on profile-setup)
   if (requireProfileComplete && !profileCompleted && !isProfileSetupPage && user) {
     return <Navigate to="/profile-setup" replace />;
   }
 
-  // Redirect away from profile-setup if profile is already completed
-  if (isProfileSetupPage && profileCompleted) {
-    return <Navigate to="/dashboard" replace />;
-  }
+  // Allow users to stay on profile-setup even if profile is completed (so they can edit it)
 
   // Render protected content
   return children;

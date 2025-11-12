@@ -22,6 +22,9 @@ import type { School } from '../../components/school/types/School.types';
  */
 function transformToSchool(row: any): School {
   return {
+    // ID (CRITICAL for tracking applications)
+    id: row.id,
+
     // Basic Info
     name: row.name,
     location: row.city && row.state ? `${row.city}, ${row.state}` : row.city || row.state || 'Unknown',
@@ -34,12 +37,12 @@ function transformToSchool(row: any): School {
     // Admission Stats
     acceptanceRate: row.acceptance_rate ? row.acceptance_rate * 100 : null, // Convert to percentage
     admissionProbability: undefined, // Calculated elsewhere
-    gpa25: null, // Not in actual schema
-    gpa75: null, // Not in actual schema
-    sat25: row.sat_lower,
-    sat75: row.sat_upper,
-    act25: row.act_lower,
-    act75: row.act_upper,
+    gpa25: row.gpa_25 ?? null, // ✅ FIXED: Read from database
+    gpa75: row.gpa_75 ?? null, // ✅ FIXED: Read from database
+    sat25: row.sat_lower ?? row.sat_25th ?? null, // Try both column names
+    sat75: row.sat_upper ?? row.sat_75th ?? null, // Try both column names
+    act25: row.act_lower ?? row.act_25th ?? null, // Try both column names
+    act75: row.act_upper ?? row.act_75th ?? null, // Try both column names
     testOptional: null, // Not in actual schema
     yieldRate: null, // Not in actual schema
 

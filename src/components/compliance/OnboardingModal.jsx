@@ -14,10 +14,10 @@ const OnboardingModal = ({ onComplete }) => {
   const [step, setStep] = useState(null); // null, 'age', 'consent', 'complete'
   const [isBlocked, setIsBlocked] = useState(false);
 
-  // Check if already completed
+  // Check if already completed (use sessionStorage for auto-reset on tab close)
   useEffect(() => {
-    const ageVerified = localStorage.getItem('age_verified');
-    const consentGiven = localStorage.getItem('consent_given');
+    const ageVerified = sessionStorage.getItem('age_verified');
+    const consentGiven = sessionStorage.getItem('consent_given');
 
     if (ageVerified === 'true' && consentGiven === 'true') {
       setStep('complete');
@@ -30,7 +30,7 @@ const OnboardingModal = ({ onComplete }) => {
   }, [onComplete]);
 
   const handleAgeVerified = () => {
-    localStorage.setItem('age_verified', 'true');
+    sessionStorage.setItem('age_verified', 'true');
     setStep('consent');
   };
 
@@ -39,8 +39,8 @@ const OnboardingModal = ({ onComplete }) => {
   };
 
   const handleConsentGiven = () => {
-    localStorage.setItem('consent_given', 'true');
-    localStorage.setItem('consent_date', new Date().toISOString());
+    sessionStorage.setItem('consent_given', 'true');
+    sessionStorage.setItem('consent_date', new Date().toISOString());
     setStep('complete');
     setTimeout(() => onComplete(), 500);
   };

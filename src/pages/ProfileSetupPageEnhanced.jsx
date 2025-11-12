@@ -1,0 +1,667 @@
+import React, { useState } from 'react';
+import { useAuth } from '../contexts/AuthContext';
+import { useNavigate } from 'react-router-dom';
+import { updateUserProfile, markProfileComplete } from '../services/profileService';
+import { StorageHelper } from '../utils/storage';
+import GuestModeBanner from '../components/ui/GuestModeBanner';
+import ActivitiesInput from '../components/profile/ActivitiesInput';
+import AwardsInput from '../components/profile/AwardsInput';
+
+/**
+ * Enhanced Profile Setup Page
+ *
+ * Matches alpha feature completeness:
+ * - GPA input (like alpha)
+ * - SAT/ACT scores (like alpha)
+ * - Detailed major selection (business → business admin, etc.)
+ */
+
+export default function ProfileSetupPageEnhanced() {
+  const { user, profile } = useAuth();
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  // Load existing profile from localStorage for pre-filling
+  const existingProfile = StorageHelper.load('profile');
+
+  const [formData, setFormData] = useState({
+    full_name: profile?.full_name || existingProfile?.full_name || '',
+    grade: existingProfile?.grade || '',
+    graduation_year: existingProfile?.graduation_year || new Date().getFullYear() + 4,
+    state: existingProfile?.state || '',
+    // Academic (NEW - like alpha)
+    gpa: existingProfile?.gpa || '',
+    test_type: existingProfile?.test_type || '', // 'sat', 'act', 'neither'
+    sat_score: existingProfile?.sat_score || '',
+    act_score: existingProfile?.act_score || '',
+    // Interests
+    interests: existingProfile?.interests || [],
+    specific_major: existingProfile?.specific_major || '', // NEW: Detailed major
+    budget: existingProfile?.budget || '',
+    high_school: existingProfile?.high_school || '',
+  });
+
+  // Extracurricular activities (NEW - Phase 2 requirement)
+  const [activities, setActivities] = useState(existingProfile?.extracurriculars || []);
+
+  // Awards & Honors (Holistic admissions)
+  const [awards, setAwards] = useState(existingProfile?.awards || []);
+
+  // Grade options
+  const gradeOptions = [
+    { value: '9th', label: '9th', emoji: '🎒' },
+    { value: '10th', label: '10th', emoji: '📚' },
+    { value: '11th', label: '11th', emoji: '📖' },
+    { value: '12th', label: '12th', emoji: '🎓' },
+  ];
+
+  // Test type options (NEW - like alpha)
+  const testTypeOptions = [
+    { value: 'sat', label: 'SAT only', emoji: '📊' },
+    { value: 'act', label: 'ACT only', emoji: '📈' },
+    { value: 'both', label: 'Both SAT & ACT', emoji: '📝' },
+    { value: 'neither', label: 'Haven\'t taken yet', emoji: '⏳' },
+  ];
+
+  // Interest options with detailed majors (NEW - like alpha)
+  const interestOptions = [
+    {
+      value: 'business',
+      label: 'Business',
+      emoji: '💼',
+      majors: [
+        'Business Administration',
+        'Marketing',
+        'Finance',
+        'Accounting',
+        'Management',
+        'Entrepreneurship',
+        'International Business',
+        'Economics'
+      ]
+    },
+    {
+      value: 'tech',
+      label: 'Technology',
+      emoji: '💻',
+      majors: [
+        'Computer Science',
+        'Software Engineering',
+        'Data Science',
+        'Information Technology',
+        'Cybersecurity',
+        'Artificial Intelligence',
+        'Web Development',
+        'Game Development'
+      ]
+    },
+    {
+      value: 'arts',
+      label: 'Arts & Design',
+      emoji: '🎨',
+      majors: [
+        'Graphic Design',
+        'Fine Arts',
+        'Digital Media',
+        'Photography',
+        'Animation',
+        'Film & Video',
+        'Interior Design',
+        'Fashion Design'
+      ]
+    },
+    {
+      value: 'medicine',
+      label: 'Pre-Med',
+      emoji: '⚕️',
+      majors: [
+        'Pre-Medicine',
+        'Biology',
+        'Biochemistry',
+        'Neuroscience',
+        'Public Health',
+        'Nursing',
+        'Pharmacy',
+        'Health Sciences'
+      ]
+    },
+    {
+      value: 'law',
+      label: 'Pre-Law',
+      emoji: '⚖️',
+      majors: [
+        'Pre-Law',
+        'Political Science',
+        'Criminal Justice',
+        'International Relations',
+        'Legal Studies',
+        'Philosophy',
+        'Public Policy'
+      ]
+    },
+    {
+      value: 'engineering',
+      label: 'Engineering',
+      emoji: '⚙️',
+      majors: [
+        'Mechanical Engineering',
+        'Electrical Engineering',
+        'Civil Engineering',
+        'Chemical Engineering',
+        'Aerospace Engineering',
+        'Biomedical Engineering',
+        'Environmental Engineering'
+      ]
+    },
+    {
+      value: 'undecided',
+      label: 'Undecided',
+      emoji: '🤔',
+      majors: ['Undecided']
+    },
+  ];
+
+  // Budget options
+  const budgetOptions = [
+    { value: 'low', label: 'Under $20K/year', emoji: '💵', description: 'Need significant aid' },
+    { value: 'medium', label: '$20K-$50K/year', emoji: '💰', description: 'Moderate budget' },
+    { value: 'high', label: '$50K+/year', emoji: '💎', description: 'Full tuition available' },
+  ];
+
+  // US States
+  const states = [
+    'AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA',
+    'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD',
+    'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ',
+    'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC',
+    'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY'
+  ];
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleCardSelect = (field, value) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+
+    // Auto-calculate graduation year when grade is selected
+    if (field === 'grade') {
+      const gradeNum = parseInt(value.replace(/\D/g, ''));
+      const yearsUntilGrad = 12 - gradeNum + 1;
+      setFormData(prev => ({
+        ...prev,
+        graduation_year: new Date().getFullYear() + yearsUntilGrad
+      }));
+    }
+  };
+
+  // Handle multiple interest selection
+  const handleInterestToggle = (value) => {
+    setFormData(prev => ({
+      ...prev,
+      interests: prev.interests.includes(value)
+        ? prev.interests.filter(i => i !== value)
+        : [...prev.interests, value],
+      // Clear specific major if category deselected
+      specific_major: prev.interests.includes(value) ? '' : prev.specific_major
+    }));
+  };
+
+  // Get available majors based on selected interests
+  const getAvailableMajors = () => {
+    if (formData.interests.length === 0) return [];
+
+    const majors = [];
+    formData.interests.forEach(interest => {
+      const category = interestOptions.find(opt => opt.value === interest);
+      if (category) {
+        majors.push(...category.majors);
+      }
+    });
+    return majors;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+
+    // Validate required fields
+    if (!formData.grade || !formData.state || formData.interests.length === 0 || !formData.budget) {
+      setError('Please fill in all required fields: Grade, State, Interests, and Budget');
+      setLoading(false);
+      // Scroll to top to show error message
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const profileData = {
+      full_name: formData.full_name,
+      grade: formData.grade,
+      graduation_year: parseInt(formData.graduation_year),
+      state: formData.state,
+      // Academic fields (NEW)
+      gpa: formData.gpa ? parseFloat(formData.gpa) : null,
+      test_type: formData.test_type || null,
+      sat_score: formData.sat_score ? parseInt(formData.sat_score) : null,
+      act_score: formData.act_score ? parseInt(formData.act_score) : null,
+      // Interests
+      interests: formData.interests,
+      specific_major: formData.specific_major || null, // NEW
+      budget: formData.budget,
+      high_school: formData.high_school || 'Not specified',
+      // Extracurriculars (NEW - Phase 2)
+      extracurriculars: activities,
+      // Awards & Honors (Holistic admissions)
+      awards: awards,
+      profile_complete: true,
+    };
+
+    try {
+      const isGuest = StorageHelper.isGuest(user);
+      console.log(`🔍 Guest mode: ${isGuest}`);
+
+      if (isGuest) {
+        // Guest mode: localStorage only
+        const saved = StorageHelper.save('profile', profileData);
+
+        if (!saved) {
+          throw new Error('Failed to save profile to localStorage');
+        }
+
+        console.log('✅ Guest profile saved to localStorage');
+        console.log('🎯 Navigating to /results');
+        navigate('/results');
+
+      } else {
+        // Authenticated: Supabase + localStorage fallback
+        try {
+          const { data, error: updateError } = await updateUserProfile(user.id, {
+            full_name: profileData.full_name,
+            grade: profileData.grade,
+            graduation_year: profileData.graduation_year,
+            state: profileData.state,
+            gpa: profileData.gpa,
+            test_type: profileData.test_type,
+            sat_score: profileData.sat_score,
+            act_score: profileData.act_score,
+            interests: profileData.interests,
+            specific_major: profileData.specific_major,
+            budget: profileData.budget,
+            high_school: profileData.high_school,
+          });
+
+          if (updateError) {
+            console.error('❌ Database update error:', updateError);
+            throw updateError;
+          }
+
+          console.log('✅ Profile updated in database');
+
+          // Mark profile as complete
+          const { error: completeError } = await markProfileComplete(user.id);
+          if (completeError) {
+            console.warn('⚠️ Failed to mark profile complete:', completeError);
+          }
+
+          console.log('✅ Profile marked as complete in database');
+
+          // Save to localStorage as well
+          StorageHelper.save('profile', profileData);
+
+          console.log('🎯 Navigating to /results');
+          navigate('/results');
+
+        } catch (dbError) {
+          console.warn('⚠️ Database save failed, falling back to localStorage', dbError);
+
+          const saved = StorageHelper.save('profile', profileData);
+
+          if (!saved) {
+            throw new Error('Failed to save profile (database and localStorage both failed)');
+          }
+
+          console.log('✅ Profile saved to localStorage (fallback)');
+          console.log('🎯 Navigating to /results');
+          navigate('/results');
+        }
+      }
+
+    } catch (err) {
+      console.error('❌ Profile submission failed:', err);
+      setError(err.message || 'Failed to complete profile');
+      setLoading(false);
+    }
+  };
+
+  const availableMajors = getAvailableMajors();
+
+  const handleStartFresh = () => {
+    if (window.confirm('Are you sure you want to start fresh? This will clear all your saved data.')) {
+      StorageHelper.clear();
+      window.location.href = '/';
+    }
+  };
+
+  return (
+    <>
+      <GuestModeBanner />
+
+      <div className="gradient-bg min-h-screen flex items-center justify-center p-4 md:p-6">
+        <div className="glass rounded-2xl p-6 md:p-8 max-w-4xl w-full">
+          {/* Header */}
+          <div className="text-center mb-6 md:mb-8">
+            <div className="text-5xl md:text-6xl mb-3">🎓</div>
+            <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
+              Complete Your Profile
+            </h1>
+            <p className="text-white/70 text-sm md:text-base">
+              Tell us about yourself to find your perfect college matches
+            </p>
+            {/* Start Fresh Button */}
+            <button
+              type="button"
+              onClick={handleStartFresh}
+              className="mt-4 px-4 py-2 text-xs text-white/60 hover:text-white/90 hover:bg-white/10 rounded-lg transition-all"
+            >
+              🔄 Start Fresh
+            </button>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-6 md:space-y-8">
+            {error && (
+              <div className="bg-red-500/20 border border-red-500 rounded-xl p-4 text-white text-sm">
+                {error}
+              </div>
+            )}
+
+            {/* 1. Full Name */}
+            <div>
+              <label className="block text-white/90 mb-3 font-medium text-sm md:text-base">
+                👤 What's your name?
+              </label>
+              <input
+                type="text"
+                name="full_name"
+                value={formData.full_name}
+                onChange={handleChange}
+                required
+                className="w-full px-4 py-3 md:py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-base md:text-lg"
+                placeholder="Your full name"
+              />
+            </div>
+
+            {/* 2. Grade */}
+            <div>
+              <label className="block text-white/90 mb-3 font-medium text-sm md:text-base">
+                📚 What grade are you in?
+              </label>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                {gradeOptions.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() => handleCardSelect('grade', option.value)}
+                    className={`
+                      relative p-4 md:p-6 rounded-xl transition-all duration-200
+                      ${formData.grade === option.value
+                        ? 'bg-gradient-to-br from-blue-500/30 to-purple-500/30 border-2 border-blue-400 shadow-lg scale-105'
+                        : 'bg-white/10 border-2 border-white/20 hover:bg-white/15 hover:border-white/30'
+                      }
+                    `}
+                  >
+                    <div className="text-3xl md:text-4xl mb-2">{option.emoji}</div>
+                    <div className="text-white font-medium text-sm md:text-base">{option.label}</div>
+                    {formData.grade === option.value && (
+                      <div className="absolute top-2 right-2 text-xl">✓</div>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* 3. Academic Info (NEW - Like Alpha) */}
+            <div className="bg-white/5 rounded-xl p-4 md:p-6 border border-white/10">
+              <h3 className="text-white font-semibold mb-4 flex items-center gap-2">
+                <span className="text-2xl">📊</span>
+                Academic Information (Optional but recommended)
+              </h3>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* GPA */}
+                <div>
+                  <label className="block text-white/90 mb-2 text-sm">
+                    GPA (0.0 - 4.0)
+                  </label>
+                  <input
+                    type="number"
+                    name="gpa"
+                    value={formData.gpa}
+                    onChange={handleChange}
+                    min="0"
+                    max="4.0"
+                    step="0.1"
+                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="3.5"
+                  />
+                </div>
+
+                {/* Test Type */}
+                <div>
+                  <label className="block text-white/90 mb-2 text-sm">
+                    Standardized Test
+                  </label>
+                  <select
+                    name="test_type"
+                    value={formData.test_type}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="">Select test type</option>
+                    {testTypeOptions.map(opt => (
+                      <option key={opt.value} value={opt.value}>{opt.emoji} {opt.label}</option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* SAT Score (conditional) */}
+                {(formData.test_type === 'sat' || formData.test_type === 'both') && (
+                  <div>
+                    <label className="block text-white/90 mb-2 text-sm">
+                      SAT Score (400-1600)
+                    </label>
+                    <input
+                      type="number"
+                      name="sat_score"
+                      value={formData.sat_score}
+                      onChange={handleChange}
+                      min="400"
+                      max="1600"
+                      className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="1200"
+                    />
+                  </div>
+                )}
+
+                {/* ACT Score (conditional) */}
+                {(formData.test_type === 'act' || formData.test_type === 'both') && (
+                  <div>
+                    <label className="block text-white/90 mb-2 text-sm">
+                      ACT Score (1-36)
+                    </label>
+                    <input
+                      type="number"
+                      name="act_score"
+                      value={formData.act_score}
+                      onChange={handleChange}
+                      min="1"
+                      max="36"
+                      className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="24"
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* 4. State */}
+            <div>
+              <label className="block text-white/90 mb-3 font-medium text-sm md:text-base">
+                📍 What state do you live in?
+              </label>
+              <select
+                name="state"
+                value={formData.state}
+                onChange={handleChange}
+                required
+                className="w-full px-4 py-3 md:py-4 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-base md:text-lg"
+              >
+                <option value="">Select your state</option>
+                {states.map(state => (
+                  <option key={state} value={state}>{state}</option>
+                ))}
+              </select>
+            </div>
+
+            {/* 5. Interests - Multi-select */}
+            <div>
+              <label className="block text-white/90 mb-3 font-medium text-sm md:text-base">
+                💡 What are you interested in studying? <span className="text-white/60">(Select all that apply)</span>
+              </label>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                {interestOptions.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() => handleInterestToggle(option.value)}
+                    className={`
+                      relative p-4 rounded-xl transition-all duration-200 text-left
+                      ${formData.interests.includes(option.value)
+                        ? 'bg-gradient-to-br from-purple-500/30 to-pink-500/30 border-2 border-purple-400 shadow-lg'
+                        : 'bg-white/10 border-2 border-white/20 hover:bg-white/15 hover:border-white/30'
+                      }
+                    `}
+                  >
+                    <div className="text-2xl md:text-3xl mb-1">{option.emoji}</div>
+                    <div className="text-white font-medium text-xs md:text-sm">{option.label}</div>
+                    {formData.interests.includes(option.value) && (
+                      <div className="absolute top-2 right-2 text-lg">✓</div>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* 6. Specific Major (NEW - Like Alpha) */}
+            {availableMajors.length > 0 && (
+              <div>
+                <label className="block text-white/90 mb-3 font-medium text-sm md:text-base">
+                  🎯 Which specific major interests you most? <span className="text-white/60">(Optional)</span>
+                </label>
+                <select
+                  name="specific_major"
+                  value={formData.specific_major}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 text-base"
+                >
+                  <option value="">Select a specific major</option>
+                  {availableMajors.map(major => (
+                    <option key={major} value={major}>{major}</option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {/* 7. Budget */}
+            <div>
+              <label className="block text-white/90 mb-3 font-medium text-sm md:text-base">
+                💰 What's your annual college budget?
+              </label>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {budgetOptions.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() => handleCardSelect('budget', option.value)}
+                    className={`
+                      relative p-4 md:p-5 rounded-xl transition-all duration-200 text-left
+                      ${formData.budget === option.value
+                        ? 'bg-gradient-to-br from-green-500/30 to-emerald-500/30 border-2 border-green-400 shadow-lg scale-105'
+                        : 'bg-white/10 border-2 border-white/20 hover:bg-white/15 hover:border-white/30'
+                      }
+                    `}
+                  >
+                    <div className="text-2xl md:text-3xl mb-2">{option.emoji}</div>
+                    <div className="text-white font-medium text-sm md:text-base mb-1">{option.label}</div>
+                    <div className="text-white/60 text-xs">{option.description}</div>
+                    {formData.budget === option.value && (
+                      <div className="absolute top-2 right-2 text-xl">✓</div>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* 8. High School (Optional) */}
+            <div>
+              <label className="block text-white/90 mb-3 font-medium text-sm md:text-base">
+                🏫 High School <span className="text-white/60">(Optional)</span>
+              </label>
+              <input
+                type="text"
+                name="high_school"
+                value={formData.high_school}
+                onChange={handleChange}
+                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
+                placeholder="Lincoln High School"
+              />
+            </div>
+
+            {/* 9. Extracurricular Activities (NEW - with Gamification) */}
+            <div>
+              <label className="block text-white/90 mb-3 font-medium text-sm md:text-base">
+                🎯 Extracurricular Activities <span className="text-white/60">(Optional but Recommended)</span>
+              </label>
+              <ActivitiesInput
+                activities={activities}
+                onChange={setActivities}
+              />
+            </div>
+
+            {/* 10. Awards & Honors (Holistic Admissions) */}
+            <div>
+              <label className="block text-white/90 mb-3 font-medium text-sm md:text-base">
+                🏆 Awards & Honors <span className="text-white/60">(Optional but Recommended)</span>
+              </label>
+              <p className="text-white/60 text-sm mb-3">
+                Academic awards, competition wins, and recognition showcase your achievements
+              </p>
+              <AwardsInput
+                awards={awards}
+                onChange={setAwards}
+              />
+            </div>
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              disabled={loading}
+              className={`
+                w-full py-4 md:py-5 rounded-xl font-semibold text-lg md:text-xl transition-all duration-200
+                ${loading
+                  ? 'bg-white/20 cursor-not-allowed'
+                  : 'bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 shadow-lg hover:shadow-xl transform hover:scale-105'
+                }
+                text-white
+              `}
+            >
+              {loading ? '⏳ Saving...' : '🎯 Find My Perfect Colleges'}
+            </button>
+          </form>
+        </div>
+      </div>
+    </>
+  );
+}

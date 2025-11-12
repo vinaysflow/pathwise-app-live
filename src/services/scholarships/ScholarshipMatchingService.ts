@@ -164,6 +164,80 @@ export class ScholarshipMatchingService {
       reasons.push(`Only for ${criteria.grade} students`);
     }
 
+    // Major matching (NEW - cross-references student major with scholarship requirements)
+    if (criteria.majors && criteria.majors.length > 0) {
+      const studentMajor = student.major; // Can be string or array from profile
+
+      if (studentMajor) {
+        // Normalize to array for consistent handling
+        const studentMajors = Array.isArray(studentMajor) ? studentMajor : [studentMajor];
+
+        // Check if any student major matches any eligible major (fuzzy matching)
+        const hasMatchingMajor = studentMajors.some(major =>
+          criteria.majors.some((eligibleMajor: string) => {
+            const studentMajorLower = major.toLowerCase();
+            const eligibleMajorLower = eligibleMajor.toLowerCase();
+
+            // Exact match or partial match (e.g., "Computer Science" includes "Computer")
+            return studentMajorLower === eligibleMajorLower ||
+                   studentMajorLower.includes(eligibleMajorLower) ||
+                   eligibleMajorLower.includes(studentMajorLower);
+          })
+        );
+
+        if (!hasMatchingMajor) {
+          reasons.push(`Only for ${criteria.majors.join(', ')} majors`);
+        }
+      } else {
+        // Student hasn't specified major yet
+        reasons.push(`Requires one of these majors: ${criteria.majors.join(', ')}`);
+      }
+    }
+
+    // School-specific scholarships (NEW - institutional/school-restricted aid)
+    if (criteria.applicable_schools && criteria.applicable_schools.length > 0) {
+      // Check if student has selected schools or has applications
+      const studentSchools = student.selectedSchools || student.applications?.map(app => ({
+        id: app.school_id,
+        name: app.school_name
+      })) || [];
+
+      if (studentSchools.length > 0) {
+        // Check if any of student's schools match scholarship's applicable schools
+        const hasMatchingSchool = studentSchools.some(school =>
+          criteria.applicable_schools.some((eligibleSchoolId: string) =>
+            school.id === eligibleSchoolId || school.name.toLowerCase().includes(eligibleSchoolId.toLowerCase())
+          )
+        );
+
+        if (!hasMatchingSchool) {
+          const schoolNames = criteria.applicable_school_names || ['specific schools'];
+          reasons.push(`Only for students applying to: ${schoolNames.join(', ')}`);
+        }
+      } else {
+        // Student hasn't selected any schools yet
+        const schoolNames = criteria.applicable_school_names || ['specific schools'];
+        reasons.push(`Only for students applying to: ${schoolNames.join(', ')}`);
+      }
+    }
+
+    // Institutional scholarships (university-specific aid)
+    if (scholarship.scholarship_type === 'institutional' && criteria.institution_id) {
+      const studentSchools = student.selectedSchools || student.applications?.map(app => ({
+        id: app.school_id,
+        name: app.school_name
+      })) || [];
+
+      const isApplyingToInstitution = studentSchools.some(school =>
+        school.id === criteria.institution_id
+      );
+
+      if (!isApplyingToInstitution) {
+        const institutionName = criteria.institution_name || 'this institution';
+        reasons.push(`Only for ${institutionName} students`);
+      }
+    }
+
     return {
       eligible: reasons.length === 0,
       reasons
@@ -178,11 +252,17 @@ export class ScholarshipMatchingService {
     scholarship: Scholarship,
     today: Date
   ): ScholarshipMatch {
-    const avgAward = this.calculateAvgAward(scholarship);
+    let avgAward = this.calculateAvgAward(scholarship);
     const estimatedHours = scholarship.estimated_hours || this.estimateHours(scholarship);
     const daysUntilDeadline = scholarship.deadline
       ? this.daysBetween(today, new Date(scholarship.deadline))
       : null;
+
+    // NEW: Calculate in-state/out-of-state savings if applicable
+    const tuitionSavings = this.calculateTuitionSavings(student, scholarship);
+    if (tuitionSavings > 0) {
+      avgAward += tuitionSavings; // Add tuition waiver value to total award
+    }
 
     // Determine tier
     const tier = this.determineTier(scholarship, student);
@@ -216,6 +296,71 @@ export class ScholarshipMatchingService {
       daysUntilDeadline: daysUntilDeadline || undefined,
       winProbability
     };
+  }
+
+  /**
+   * Calculate in-state vs out-of-state tuition savings (NEW)
+   *
+   * Checks if scholarship waives out-of-state tuition for students
+   * applying to schools outside their home state.
+   */
+  private static calculateTuitionSavings(
+    student: StudentProfile,
+    scholarship: Scholarship
+  ): number {
+    const criteria = scholarship.eligibility_criteria || {};
+
+    // Check if scholarship waives out-of-state tuition
+    if (!criteria.waives_out_of_state_tuition) {
+      return 0;
+    }
+
+    // Get student's selected schools
+    const studentSchools = student.selectedSchools || student.applications?.map(app => ({
+      id: app.school_id,
+      name: app.school_name,
+      state: app.state
+    })) || [];
+
+    if (studentSchools.length === 0) {
+      return 0;
+    }
+
+    // Calculate total out-of-state premium across all schools
+    let totalSavings = 0;
+    const studentHomeState = student.homeState || student.state;
+
+    studentSchools.forEach(school => {
+      // If school is out-of-state
+      if (school.state && school.state !== studentHomeState) {
+        // Average out-of-state premium is ~$15,000/year (4 years = $60k)
+        // If scholarship specifies a waiver amount, use that
+        const waiverAmount = criteria.waiver_amount || 15000;
+        const waiverYears = scholarship.renewable_years || 1;
+        totalSavings += (waiverAmount * waiverYears);
+      }
+    });
+
+    // If scholarship applies to specific schools, average savings across them
+    if (criteria.applicable_schools && criteria.applicable_schools.length > 0) {
+      const applicableCount = studentSchools.filter(school =>
+        criteria.applicable_schools.some((eligibleSchoolId: string) =>
+          school.id === eligibleSchoolId
+        )
+      ).length;
+
+      if (applicableCount > 0) {
+        return totalSavings / applicableCount;
+      }
+      return 0;
+    }
+
+    // Average across all out-of-state schools
+    const outOfStateCount = studentSchools.filter(school =>
+      school.state && school.state !== studentHomeState
+    ).length;
+
+    return outOfStateCount > 0 ? totalSavings / outOfStateCount : 0;
   }
 
   /**
@@ -308,6 +453,22 @@ export class ScholarshipMatchingService {
     if (scholarship.scholarship_type === 'local') tags.push('LOCAL');
     if (tier === 'likely') tags.push('AUTO-QUALIFY ✅');
     if (!scholarship.essay_required) tags.push('NO ESSAY');
+
+    // NEW: Out-of-state tuition waiver tag
+    const criteria = scholarship.eligibility_criteria || {};
+    if (criteria.waives_out_of_state_tuition) {
+      tags.push('OUT-OF-STATE 🌎');
+    }
+
+    // State-specific tag
+    if (criteria.states && criteria.states.length === 1) {
+      tags.push(`${criteria.states[0]} ONLY`);
+    }
+
+    // Major-specific tag
+    if (criteria.majors && criteria.majors.length > 0 && criteria.majors.length <= 2) {
+      tags.push(criteria.majors[0].toUpperCase());
+    }
 
     return tags;
   }

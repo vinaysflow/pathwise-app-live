@@ -10,6 +10,7 @@ import { classifySchool } from '../services/classification/classifySchool';
 import { StorageHelper } from '../utils/storage';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
 import Modal from '../components/ui/Modal';
+import EnhancementEngagementCard from '../components/engagement/EnhancementEngagementCard';
 
 /**
  * Results Page - Matched Schools Display
@@ -39,6 +40,7 @@ const ResultsPage = () => {
   const [schools, setSchools] = useState([]);
   const [applications, setApplications] = useState([]);
   const [scholarships, setScholarships] = useState([]);
+  const [matchedScholarships, setMatchedScholarships] = useState([]);
   const [matchedSchools, setMatchedSchools] = useState({
     reach: [],
     match: [],
@@ -46,6 +48,15 @@ const ResultsPage = () => {
   });
   const [userProfile, setUserProfile] = useState(null);
   const [error, setError] = useState(null);
+
+  // Progressive Enhancement: Result limiting state
+  const [isProfileEnhanced, setIsProfileEnhanced] = useState(false); // Has user enhanced profile?
+  const [showLimitedResults, setShowLimitedResults] = useState(true); // Show limited or all?
+  const [totalMatchedSchools, setTotalMatchedSchools] = useState({
+    reach: 0,
+    match: 0,
+    safety: 0
+  }); // Track TOTAL matches (before limiting)
 
   // Show more states
   const [showMoreReach, setShowMoreReach] = useState(false);
@@ -161,17 +172,10 @@ const ResultsPage = () => {
         '12th': 3.6
       };
 
-      return {
-        ...storedProfile,
-        gpa: gradeGPAMap[storedProfile.grade] || 3.5,
-        satScore: 1200, // Will be added in future profile updates
-        actScore: 24, // Will be added in future profile updates
-        intendedMajors: storedProfile.interests || [],
-        homeState: storedProfile.state || 'CA',
-        schoolSizePreference: 'any',
-        locationPreferences: [],
-        budget: budgetMap[storedProfile.budget] || 35000
-      };
+      // ✅ PRESERVE RANGE DATA from QuickProfilePage
+      // QuickProfilePage saves: gpa_range, test_score_range as objects with min/max/display
+      // DON'T overwrite these with single values!
+      return storedProfile;
     }
 
     // AUTHENTICATED MODE: Get from user object
@@ -179,20 +183,66 @@ const ResultsPage = () => {
     console.log('🔐 Loading profile from user object');
     return {
       gpa: parseFloat(user.gpa) || 3.5,
-      satScore: parseInt(user.sat_score) || 1200,
-      actScore: parseInt(user.act_score) || 24,
-      intendedMajors: user.intended_majors || user.interests || [],
+      // ✅ FIXED: Don't default test scores - keep null for students without scores
+      satScore: user.sat_score ? parseInt(user.sat_score) : null,
+      actScore: user.act_score ? parseInt(user.act_score) : null,
+      major: user.intended_majors || user.interests || [], // FIX: Use 'major' not 'intendedMajors'
       homeState: user.home_state || user.state || 'CA',
-      schoolSizePreference: user.school_size_preference || 'any',
-      locationPreferences: user.location_preferences || [],
+      preferredSize: user.school_size_preference || 'any', // FIX: Use 'preferredSize' not 'schoolSizePreference'
       budget: user.budget || 35000
     };
+  };
+
+  // ============================================
+  // Check if profile has enhancements (ECAs, Awards, Demographics)
+  // ============================================
+  const checkProfileEnhancement = (profile) => {
+    const hasECAs = profile.extracurriculars && profile.extracurriculars.length > 0;
+    const hasAwards = profile.awards && profile.awards.length > 0;
+    const hasDemographics = profile.first_generation !== undefined ||
+                            profile.financial_need_level !== undefined;
+
+    return hasECAs || hasAwards || hasDemographics;
   };
 
   const runMatching = (profile, allSchools, existingApps) => {
     console.log('🎯 RUNNING REAL MATCHING ALGORITHMS FROM ALPHA');
     console.log('📊 Total schools received:', allSchools.length);
-    console.log('👤 Profile:', profile);
+    console.log('👤 Original Profile:', profile);
+
+    // Transform profile if it has ranges (from quick profile)
+    let matchingProfile = { ...profile };
+
+    // Map field names from QuickProfile format to MatchingService format
+    if (profile.state) {
+      matchingProfile.homeState = profile.state;
+    }
+    if (profile.interests) {
+      matchingProfile.major = profile.interests;
+    }
+
+    if (profile.gpa_range) {
+      // Convert range to midpoint for matching algorithm
+      const gpaRange = profile.gpa_range;
+      matchingProfile.gpa = (gpaRange.min + gpaRange.max) / 2;
+      matchingProfile.gpa_min = gpaRange.min;
+      matchingProfile.gpa_max = gpaRange.max;
+      console.log(`📊 GPA Range: ${gpaRange.display} → Using ${gpaRange.min}-${gpaRange.max} (mid: ${matchingProfile.gpa})`);
+    }
+
+    if (profile.test_score_range) {
+      const testRange = profile.test_score_range;
+      if (testRange.min !== null) {
+        matchingProfile.satScore = (testRange.min + testRange.max) / 2;
+        matchingProfile.sat_min = testRange.min;
+        matchingProfile.sat_max = testRange.max;
+        console.log(`📊 Test Range: ${testRange.display} → Using ${testRange.min}-${testRange.max} (mid: ${matchingProfile.satScore})`);
+      } else {
+        matchingProfile.satScore = null;
+      }
+    }
+
+    console.log('👤 Transformed Profile for Matching:', matchingProfile);
 
     if (allSchools.length === 0) {
       console.error('❌ No schools returned from database!');
@@ -200,22 +250,45 @@ const ResultsPage = () => {
       return;
     }
 
-    // Filter out schools already in applications
-    const existingSchoolIds = new Set(existingApps.map(app => app.school_id || app.name));
-    const availableSchools = allSchools.filter(school =>
-      !existingSchoolIds.has(school.id) && !existingSchoolIds.has(school.name)
+    // Filter out schools already in applications (only by ID, not name)
+    // IMPORTANT: Convert all IDs to numbers for consistent comparison
+    const existingSchoolIds = new Set(
+      existingApps
+        .map(app => {
+          const id = app.school_id;
+          // Convert to number if it's a string number
+          return typeof id === 'string' && !isNaN(id) ? Number(id) : id;
+        })
+        .filter(id => id !== null && id !== undefined) // Only include valid IDs
     );
 
-    console.log(`🔍 Filtered: ${availableSchools.length} schools (removed ${allSchools.length - availableSchools.length} existing apps)`);
+    console.log(`🔍 Total schools before filtering: ${allSchools.length}`);
+    console.log(`🔍 Existing applications: ${existingApps.length}`);
+    console.log(`🔍 Existing app school IDs:`, Array.from(existingSchoolIds));
+    console.log(`🔍 Sample school ID type:`, allSchools.length > 0 ? `${allSchools[0].id} (${typeof allSchools[0].id})` : 'N/A');
+
+    const availableSchools = allSchools.filter(school => {
+      // Normalize school.id for comparison
+      const schoolId = typeof school.id === 'string' && !isNaN(school.id) ? Number(school.id) : school.id;
+      return !existingSchoolIds.has(schoolId);
+    });
+
+    console.log(`🔍 Schools after filtering: ${availableSchools.length} (removed ${allSchools.length - availableSchools.length})`);
+
+    // Debug: Show which schools were filtered out
+    if (allSchools.length - availableSchools.length > 0) {
+      const filteredOut = allSchools.filter(school => existingSchoolIds.has(school.id));
+      console.log(`🚫 Filtered out schools:`, filteredOut.map(s => `${s.name} (${s.id})`));
+    }
 
     // ============================================
     // STEP 1: Calculate match scores using alpha algorithm
     // ============================================
     const scoredSchools = availableSchools.map(school => {
-      const matchScore = calculateMatchScore(profile, school);
+      const matchScore = calculateMatchScore(matchingProfile, school);
       return {
         ...school,
-        matchScore: Math.round(matchScore * 100) // Convert to percentage
+        matchScore: Math.round(matchScore) // Already returns 0-100
       };
     });
 
@@ -225,7 +298,7 @@ const ResultsPage = () => {
     // STEP 2: Classify schools (reach/match/safety) using alpha algorithm
     // ============================================
     const classifiedSchools = scoredSchools.map(school => {
-      const classification = classifySchool(profile, school, true);
+      const classification = classifySchool(matchingProfile, school, true);
       return {
         ...school,
         category: classification.category,
@@ -280,8 +353,68 @@ const ResultsPage = () => {
       });
     }
 
-    setMatchedSchools(categorized);
+    // ============================================
+    // STEP 5: Limit results for initial view (Progressive Enhancement)
+    // ============================================
+
+    // Store TOTAL counts for engagement card
+    setTotalMatchedSchools({
+      reach: categorized.reach.length,
+      match: categorized.match.length,
+      safety: categorized.safety.length
+    });
+
+    // Check if profile is enhanced (has ECAs, awards, or demographics)
+    const profileEnhanced = checkProfileEnhancement(profile);
+    setIsProfileEnhanced(profileEnhanced);
+
+    // If NOT enhanced, show limited results
+    let displaySchools = categorized;
+    let displayScholarships = scholarships;
+
+    if (!profileEnhanced && showLimitedResults) {
+      console.log('📊 Limiting results for initial view...');
+
+      // Show top schools from each category
+      displaySchools = {
+        reach: categorized.reach.slice(0, 15),    // Top 15 reach
+        match: categorized.match.slice(0, 20),    // Top 20 match
+        safety: categorized.safety.slice(0, 15)   // Top 15 safety
+      };
+
+      // Limit scholarships to 5 initially (unlock more with profile enhancement)
+      displayScholarships = scholarships.slice(0, 5);
+
+      // Total: ~50 schools + 5 scholarships shown initially
+      console.log('✅ Limited to:', {
+        reach: displaySchools.reach.length,
+        match: displaySchools.match.length,
+        safety: displaySchools.safety.length,
+        total: displaySchools.reach.length + displaySchools.match.length + displaySchools.safety.length,
+        hidden: {
+          reach: categorized.reach.length - displaySchools.reach.length,
+          match: categorized.match.length - displaySchools.match.length,
+          safety: categorized.safety.length - displaySchools.safety.length
+        }
+      });
+    } else {
+      console.log('✅ Showing ALL results (profile enhanced or user unlocked)');
+    }
+
+    setMatchedSchools(displaySchools);
+    setMatchedScholarships(displayScholarships);
     console.log('🎉 SUCCESS: Real matching complete!');
+  };
+
+  // ============================================
+  // Unlock All Results (called when user clicks "Enhance Profile" or "Skip")
+  // ============================================
+  const unlockAllResults = () => {
+    setShowLimitedResults(false);
+    console.log('🔓 User unlocked all results');
+
+    // Re-run matching to show all results
+    // The useEffect will trigger when showLimitedResults changes
   };
 
   const handleAddToApplications = async (school) => {
@@ -292,15 +425,27 @@ const ResultsPage = () => {
       if (isGuest) {
         // GUEST MODE: Save to localStorage
         console.log('💾 Guest mode - saving application to localStorage');
+        console.log('🏫 School being added:', school.name, 'ID:', school.id);
 
         // Load existing applications
         const existingApps = StorageHelper.load('applications') || [];
+        console.log('📦 Current applications in localStorage:', existingApps.length);
+        console.log('📋 Application school IDs:', existingApps.map(app => `${app.school_name} (${app.school_id})`));
 
-        // Check if already added
-        if (existingApps.some(app => app.school_id === school.id)) {
+        // Normalize school.id for comparison (handle string/number mismatch)
+        const schoolId = typeof school.id === 'string' && !isNaN(school.id) ? Number(school.id) : school.id;
+
+        // Check if already added (with normalized ID comparison)
+        if (existingApps.some(app => {
+          const appSchoolId = typeof app.school_id === 'string' && !isNaN(app.school_id) ? Number(app.school_id) : app.school_id;
+          return appSchoolId === schoolId;
+        })) {
+          console.warn(`⚠️ School ${school.name} (${school.id}) already exists in applications`);
           alert(`${school.name} is already in your applications!`);
           return;
         }
+
+        console.log('✅ School not in applications, proceeding to add');
 
         // Create new application
         const newApp = {
@@ -345,10 +490,21 @@ const ResultsPage = () => {
       }
 
       // Remove from matched schools (both modes)
+      // Use normalized ID comparison
+      const normalizedSchoolId = typeof school.id === 'string' && !isNaN(school.id) ? Number(school.id) : school.id;
       setMatchedSchools(prev => ({
-        reach: prev.reach.filter(s => s.id !== school.id),
-        match: prev.match.filter(s => s.id !== school.id),
-        safety: prev.safety.filter(s => s.id !== school.id)
+        reach: prev.reach.filter(s => {
+          const sId = typeof s.id === 'string' && !isNaN(s.id) ? Number(s.id) : s.id;
+          return sId !== normalizedSchoolId;
+        }),
+        match: prev.match.filter(s => {
+          const sId = typeof s.id === 'string' && !isNaN(s.id) ? Number(s.id) : s.id;
+          return sId !== normalizedSchoolId;
+        }),
+        safety: prev.safety.filter(s => {
+          const sId = typeof s.id === 'string' && !isNaN(s.id) ? Number(s.id) : s.id;
+          return sId !== normalizedSchoolId;
+        })
       }));
 
       alert(`✓ ${school.name} added to applications!`);
@@ -457,6 +613,23 @@ const ResultsPage = () => {
             Update Profile
           </button>
         </div>
+      )}
+
+      {/* Show engagement card if results are limited */}
+      {showLimitedResults && !isProfileEnhanced && (
+        <EnhancementEngagementCard
+          totalSchools={totalMatchedSchools}
+          visibleSchools={{
+            reach: matchedSchools.reach.length,
+            match: matchedSchools.match.length,
+            safety: matchedSchools.safety.length
+          }}
+          totalScholarships={scholarships.length}
+          visibleScholarships={matchedScholarships.length}
+          onEnhanceClick={() => {
+            navigate('/profile-enhance'); // Navigate to enhanced profile (ECAs, exact scores, etc.)
+          }}
+        />
       )}
 
       {/* Match Schools Section */}
@@ -843,9 +1016,9 @@ const SchoolDetailModal = ({ school, userProfile, scholarships, isOpen, onClose 
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} closeOnBackdrop={false} showCloseButton={true}>
-      <div className="max-h-[85vh] overflow-y-auto">
+      <div className="relative">
         {/* Header - Sticky */}
-        <div className="sticky top-0 bg-gradient-to-b from-purple-900/95 to-transparent pb-4 mb-4 z-10">
+        <div className="sticky top-0 bg-gradient-to-b from-purple-900/95 to-transparent pb-4 mb-4 z-10 pr-8">
           <h2 className="text-xl md:text-2xl font-bold text-white mb-1">{school.name}</h2>
           <p className="text-white/60 text-sm flex items-center gap-2">
             <span>📍</span>
