@@ -29,6 +29,8 @@
 
 import React from 'react';
 import type { SchoolCardProps, School } from './SchoolCard.types';
+import { getSchoolRecommendation } from '../../services/recommendations/recommendationEngine';
+import RecommendationBadge from '../recommendations/RecommendationBadge';
 
 /**
  * SchoolCard Component
@@ -87,6 +89,20 @@ export const SchoolCard: React.FC<SchoolCardProps> = ({
 
   // Calculate admission chance
   const admissionChance = Math.round(school.admissionProbability || 0);
+
+  // Generate recommendation using the engine
+  const recommendation = getSchoolRecommendation(
+    {
+      name: school.name,
+      admissionProbability: school.admissionProbability,
+      matchScore: (school as any).matchScore, // matchScore is added by ResultsPage
+      acceptanceRate: acceptanceRate,
+    },
+    {
+      gpa: parseFloat(String(studentData.gpa || 0)),
+      satScore: parseInt(String(studentData.satScore || 0)),
+    }
+  );
 
   return (
     <div
@@ -189,6 +205,9 @@ export const SchoolCard: React.FC<SchoolCardProps> = ({
       {/* Smart Analytics Section */}
       {school.smartExplanation && (
         <div className="mt-4 space-y-3">
+          {/* Recommendation Badge - "Should I Apply?" */}
+          <RecommendationBadge recommendation={recommendation} />
+
           <div className="p-3 bg-white/10 rounded-lg">
             <h5 className="font-semibold text-white mb-2 flex items-center gap-2">
               <span>📊</span> Smart Analysis
