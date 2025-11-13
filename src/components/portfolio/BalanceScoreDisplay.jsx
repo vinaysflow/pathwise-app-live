@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import LetterGradeDisplay from './LetterGradeDisplay';
 
 /**
  * BalanceScoreDisplay - Atomic Lego Brick Component
@@ -39,8 +40,13 @@ const BalanceScoreDisplay = ({ score, riskLevel, riskColor, total }) => {
 
   return (
     <div className="text-center pt-4 border-t border-white/10">
-      {/* Balance Score */}
-      <div className="text-lg font-bold text-white mb-1">
+      {/* Letter Grade Display - Scoir-inspired A-F grading */}
+      <div className="mb-3">
+        <LetterGradeDisplay score={score} />
+      </div>
+
+      {/* Numeric Balance Score */}
+      <div className="text-sm font-medium text-white/70 mb-2">
         Balance Score: {score}/100
       </div>
 

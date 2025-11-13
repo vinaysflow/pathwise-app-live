@@ -39,6 +39,10 @@ export default function ProfileSetupPageEnhanced() {
     interests: existingProfile?.interests || [],
     specific_major: existingProfile?.specific_major || '', // NEW: Detailed major
     budget: existingProfile?.budget || '',
+    // NEW: Enhanced matching fields
+    family_income: existingProfile?.family_income || '', // Income bracket for net pricing
+    demographics: existingProfile?.demographics || '', // Race/ethnicity (optional)
+    first_generation: existingProfile?.first_generation || false, // First-gen student (optional)
     high_school: existingProfile?.high_school || '',
   });
 
@@ -162,11 +166,32 @@ export default function ProfileSetupPageEnhanced() {
     },
   ];
 
+  // Family Income options (for income-based net pricing)
+  const familyIncomeOptions = [
+    { value: '0-30000', label: 'Under $30K', emoji: '💵', description: 'Low income' },
+    { value: '30001-48000', label: '$30K-$48K', emoji: '💰', description: 'Lower-middle income' },
+    { value: '48001-75000', label: '$48K-$75K', emoji: '💸', description: 'Middle income' },
+    { value: '75001-110000', label: '$75K-$110K', emoji: '💎', description: 'Upper-middle income' },
+    { value: '110001-plus', label: '$110K+', emoji: '💰', description: 'Higher income' },
+  ];
+
   // Budget options
   const budgetOptions = [
     { value: 'low', label: 'Under $20K/year', emoji: '💵', description: 'Need significant aid' },
     { value: 'medium', label: '$20K-$50K/year', emoji: '💰', description: 'Moderate budget' },
     { value: 'high', label: '$50K+/year', emoji: '💎', description: 'Full tuition available' },
+  ];
+
+  // Demographics options (optional, for diversity matching)
+  const demographicsOptions = [
+    { value: '', label: 'Prefer not to say', emoji: '' },
+    { value: 'Hispanic', label: 'Hispanic/Latino', emoji: '🌎' },
+    { value: 'Black', label: 'Black/African American', emoji: '✊' },
+    { value: 'Asian', label: 'Asian', emoji: '🌏' },
+    { value: 'White', label: 'White/Caucasian', emoji: '🤝' },
+    { value: 'Native American', label: 'Native American', emoji: '🪶' },
+    { value: 'Pacific Islander', label: 'Pacific Islander', emoji: '🏝️' },
+    { value: 'Two or More', label: 'Two or More Races', emoji: '🌈' },
   ];
 
   // US States
@@ -195,6 +220,10 @@ export default function ProfileSetupPageEnhanced() {
         graduation_year: new Date().getFullYear() + yearsUntilGrad
       }));
     }
+  };
+
+  const handleCheckbox = (field) => {
+    setFormData(prev => ({ ...prev, [field]: !prev[field] }));
   };
 
   // Handle multiple interest selection
@@ -251,6 +280,10 @@ export default function ProfileSetupPageEnhanced() {
       interests: formData.interests,
       specific_major: formData.specific_major || null, // NEW
       budget: formData.budget,
+      // Enhanced matching fields (NEW)
+      family_income: formData.family_income || null,
+      demographics: formData.demographics || null,
+      first_generation: formData.first_generation || false,
       high_school: formData.high_school || 'Not specified',
       // Extracurriculars (NEW - Phase 2)
       extracurriculars: activities,
@@ -290,6 +323,9 @@ export default function ProfileSetupPageEnhanced() {
             interests: profileData.interests,
             specific_major: profileData.specific_major,
             budget: profileData.budget,
+            family_income: profileData.family_income,
+            demographics: profileData.demographics,
+            first_generation: profileData.first_generation,
             high_school: profileData.high_school,
           });
 
@@ -601,6 +637,79 @@ export default function ProfileSetupPageEnhanced() {
                     )}
                   </button>
                 ))}
+              </div>
+            </div>
+
+            {/* Enhanced Matching Section */}
+            <div className="bg-gradient-to-br from-purple-500/10 to-blue-500/10 rounded-xl p-4 md:p-6 border border-purple-500/20">
+              <h3 className="text-white font-semibold mb-2 flex items-center gap-2">
+                <span className="text-2xl">✨</span>
+                Enhanced Matching (Optional but Recommended)
+              </h3>
+              <p className="text-white/60 text-sm mb-4">
+                Help us find schools that match your financial needs and community preferences
+              </p>
+
+              <div className="space-y-4">
+                {/* 7a. Family Income */}
+                <div>
+                  <label className="block text-white/90 mb-2 text-sm">
+                    💵 Family Income Range <span className="text-white/60">(for financial aid estimates)</span>
+                  </label>
+                  <select
+                    name="family_income"
+                    value={formData.family_income}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 text-base"
+                  >
+                    <option value="">Select income range</option>
+                    {familyIncomeOptions.map(option => (
+                      <option key={option.value} value={option.value}>
+                        {option.emoji} {option.label} - {option.description}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* 7b. Demographics */}
+                <div>
+                  <label className="block text-white/90 mb-2 text-sm">
+                    🌍 Race/Ethnicity <span className="text-white/60">(optional - helps find diverse campuses)</span>
+                  </label>
+                  <select
+                    name="demographics"
+                    value={formData.demographics}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 text-base"
+                  >
+                    {demographicsOptions.map(option => (
+                      <option key={option.value} value={option.value}>
+                        {option.emoji} {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* 7c. First Generation */}
+                <div>
+                  <label className="flex items-center gap-3 cursor-pointer bg-white/5 hover:bg-white/10 p-4 rounded-xl transition-all border border-white/10">
+                    <input
+                      type="checkbox"
+                      checked={formData.first_generation}
+                      onChange={() => handleCheckbox('first_generation')}
+                      className="w-5 h-5 rounded bg-white/10 border-white/20 text-purple-500 focus:ring-2 focus:ring-purple-500"
+                    />
+                    <div>
+                      <div className="text-white font-medium flex items-center gap-2">
+                        <span className="text-xl">🎓</span>
+                        First-generation college student
+                      </div>
+                      <div className="text-white/60 text-sm mt-1">
+                        Neither parent has a 4-year college degree
+                      </div>
+                    </div>
+                  </label>
+                </div>
               </div>
             </div>
 

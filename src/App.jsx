@@ -25,6 +25,10 @@ import MorePage from './pages/MorePage';
 import TestModal from './pages/TestModal';
 import ResultsPage from './pages/ResultsPage';
 import TestProfileForm from './pages/TestProfileForm';
+import TestScoreBreakdown from './pages/TestScoreBreakdown';
+import TestE2EFlow from './pages/TestE2EFlow';
+import TestSchoolData from './pages/TestSchoolData';
+import UpdateSchoolStrengths from './pages/UpdateSchoolStrengths';
 
 /**
  * Main App Component
@@ -42,6 +46,10 @@ function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/auth" element={<AuthPage />} />
           <Route path="/test-profile" element={<TestProfileForm />} />
+          <Route path="/test-scores" element={<TestScoreBreakdown />} />
+          <Route path="/test-e2e" element={<TestE2EFlow />} />
+          <Route path="/test-school-data" element={<TestSchoolData />} />
+          <Route path="/update-strengths" element={<UpdateSchoolStrengths />} />
 
           {/* Profile Setup - Protected but standalone */}
           <Route

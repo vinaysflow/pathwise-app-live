@@ -14,6 +14,7 @@ import {
   calculateOutcomesFit,
   calculateActivityFit,
 } from './scorers';
+import { EnhancedMatchingService } from './EnhancedMatchingService';
 
 /**
  * Maximum total score cap
@@ -134,5 +135,70 @@ export function calculateMatchScore(student: StudentProfile, school: School): nu
   } catch (error) {
     console.warn('Error in calculateMatchScore:', (error as Error).message);
     return 0;
+  }
+}
+
+/**
+ * Calculate enhanced match WITH V2 enhanced scoring system
+ *
+ * This function combines:
+ * 1. Traditional scoring (0-100 points) - existing 6 dimensions
+ * 2. Enhanced V2 scoring (0-60 points) - new 4 dimensions with College Scorecard data
+ *
+ * Benefits of V2 scoring:
+ * - Income-based net pricing (real affordability, not sticker price)
+ * - Major-specific program strength from IPEDS data
+ * - Career ROI calculations with median earnings
+ * - Diversity fit with demographics + first-gen support
+ *
+ * @param student - Complete student profile
+ * @param school - Complete school data with enriched fields
+ * @returns Match scores with both traditional AND enhanced v2 scores
+ *
+ * @example
+ * const scores = calculateEnhancedMatchWithV2(student, school);
+ * console.log(`Traditional: ${scores.totalScore}/100`);
+ * console.log(`Enhanced V2: ${scores.enhancedScores.letterGrade} (${scores.enhancedScores.percentageScore}%)`);
+ */
+export function calculateEnhancedMatchWithV2(
+  student: StudentProfile,
+  school: School
+): MatchScores {
+  try {
+    // Step 1: Calculate traditional scores (backward compatibility)
+    const traditionalScores = calculateEnhancedMatch(student, school);
+
+    // Step 2: Calculate enhanced V2 scores
+    const enhancedScores = EnhancedMatchingService.calculateEnhancedScores(student, school);
+
+    // Step 3: Combine both scoring systems
+    return {
+      ...traditionalScores,
+      enhancedScores,
+    };
+  } catch (error) {
+    console.warn('Error in calculateEnhancedMatchWithV2:', (error as Error).message);
+
+    // Return traditional scores with empty enhanced scores on error
+    const traditionalScores = calculateEnhancedMatch(student, school);
+    return {
+      ...traditionalScores,
+      enhancedScores: {
+        programFit: 0,
+        financialFit: 0,
+        outcomesFit: 0,
+        diversityFit: 0,
+        totalScore: 0,
+        percentageScore: 0,
+        letterGrade: 'F',
+        emoji: '🚨',
+        breakdown: {
+          programFit: { score: 0, maxScore: 20, percentage: 0 },
+          financialFit: { score: 0, maxScore: 20, percentage: 0 },
+          outcomesFit: { score: 0, maxScore: 10, percentage: 0 },
+          diversityFit: { score: 0, maxScore: 10, percentage: 0 },
+        },
+      },
+    };
   }
 }

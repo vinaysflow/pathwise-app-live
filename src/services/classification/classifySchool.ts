@@ -13,14 +13,13 @@ import {
 } from './constants/classificationConstants';
 
 /**
- * Classifies a school for a student as Safety, Match, Reach, or Possible Match
+ * Classifies a school for a student as Safety, Match, or Reach
  *
  * Classification criteria:
  * - Elite schools (acceptance < 5%): Always Reach
- * - > 85% chance: Safety
- * - 55-85% chance: Match
- * - 15-55% chance: Possible Match
- * - < 15% chance: Reach
+ * - >= 85% chance: Safety
+ * - >= 50% and < 85% chance: Match
+ * - < 50% chance: Reach
  *
  * @param student - Student academic profile
  * @param school - School data with admission statistics
@@ -69,8 +68,9 @@ export function classifySchool(
     // Calculate admission probability
     const chance = getAdmissionProbability(student, normalized);
 
-    // Classify based on thresholds
-    if (chance > CLASSIFICATION_THRESHOLDS.safetyMin) {
+    // Classify based on thresholds (3 categories: Safety/Match/Reach)
+    // Safety: >= 85%
+    if (chance >= CLASSIFICATION_THRESHOLDS.safetyMin) {
       return {
         label: DISPLAY_CONFIG.safety.label,
         category: DISPLAY_CONFIG.safety.category,
@@ -82,7 +82,8 @@ export function classifySchool(
       };
     }
 
-    if (chance > CLASSIFICATION_THRESHOLDS.matchMin) {
+    // Match: >= 50% and < 85%
+    if (chance >= CLASSIFICATION_THRESHOLDS.matchMin) {
       return {
         label: DISPLAY_CONFIG.match.label,
         category: DISPLAY_CONFIG.match.category,
@@ -94,19 +95,7 @@ export function classifySchool(
       };
     }
 
-    if (chance >= CLASSIFICATION_THRESHOLDS.possibleMin) {
-      return {
-        label: DISPLAY_CONFIG.possible.label,
-        category: DISPLAY_CONFIG.possible.category,
-        ...(includeDisplay && {
-          color: DISPLAY_CONFIG.possible.color,
-          icon: DISPLAY_CONFIG.possible.icon,
-        }),
-        chance,
-      };
-    }
-
-    // Default to Reach
+    // Reach: < 50%
     return {
       label: DISPLAY_CONFIG.reach.label,
       category: DISPLAY_CONFIG.reach.category,

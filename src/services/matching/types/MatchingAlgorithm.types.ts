@@ -132,6 +132,43 @@ export interface MatchScores {
 
   /** Quality-adjusted score (total × quality multiplier) */
   qualityScore: number;
+
+  /**
+   * Enhanced scores (V2) - Optional new scoring system
+   *
+   * Uses College Scorecard data for deeper insights:
+   * - Income-based net pricing (real affordability)
+   * - Major-specific program strength
+   * - Career ROI calculations
+   * - Diversity and first-gen support
+   *
+   * Total: 0-60 points (separate from traditional 0-100 scoring)
+   */
+  enhancedScores?: {
+    /** Enhanced program fit (0-20) - Major strength + quality */
+    programFit: number;
+    /** Enhanced financial fit (0-20) - Income-based net price + debt */
+    financialFit: number;
+    /** Enhanced outcomes fit (0-10) - ROI + graduation rate */
+    outcomesFit: number;
+    /** Diversity fit (0-10) - Demographics + first-gen support */
+    diversityFit: number;
+    /** Total enhanced score (0-60) */
+    totalScore: number;
+    /** Percentage score (0-100%) */
+    percentageScore: number;
+    /** Letter grade (A+ to F) */
+    letterGrade: 'A+' | 'A' | 'B+' | 'B' | 'C' | 'D' | 'F';
+    /** Emoji representation */
+    emoji: string;
+    /** Detailed breakdown for UI */
+    breakdown: {
+      programFit: { score: number; maxScore: number; percentage: number };
+      financialFit: { score: number; maxScore: number; percentage: number };
+      outcomesFit: { score: number; maxScore: number; percentage: number };
+      diversityFit: { score: number; maxScore: number; percentage: number };
+    };
+  };
 }
 
 /**

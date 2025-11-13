@@ -5,7 +5,7 @@ import { SchoolService } from '../services/schools/SchoolService';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { ScholarshipService } from '../services/scholarships/ScholarshipService';
 import { ScholarshipMatchingService } from '../services/scholarships/ScholarshipMatchingService';
-import { calculateMatchScore } from '../services/matching';
+import { calculateMatchScore, calculateProgramFit } from '../services/matching';
 import { classifySchool } from '../services/classification/classifySchool';
 import { StorageHelper } from '../utils/storage';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
@@ -295,9 +295,33 @@ const ResultsPage = () => {
     console.log('✅ Calculated match scores for all schools');
 
     // ============================================
+    // STEP 1.5: PROGRAM FIT FILTER
+    // Filter out schools that don't offer student's major
+    // Fixed: SchoolService now reads strengths from database
+    // ============================================
+    const PROGRAM_FIT_THRESHOLD = 5; // Minimum 5/20 points
+    const relevantSchools = scoredSchools.filter(school => {
+      // Skip filter if student hasn't selected a major
+      if (!matchingProfile.major) {
+        return true;
+      }
+
+      const programFit = calculateProgramFit(matchingProfile, school);
+      const isRelevant = programFit >= PROGRAM_FIT_THRESHOLD;
+
+      if (!isRelevant) {
+        console.log(`🚫 Filtered out ${school.name} - program fit too low (${programFit}/20)`);
+      }
+
+      return isRelevant;
+    });
+
+    console.log(`✅ Program fit filter: ${scoredSchools.length} → ${relevantSchools.length} schools (removed ${scoredSchools.length - relevantSchools.length} irrelevant schools)`);
+
+    // ============================================
     // STEP 2: Classify schools (reach/match/safety) using alpha algorithm
     // ============================================
-    const classifiedSchools = scoredSchools.map(school => {
+    const classifiedSchools = relevantSchools.map(school => {
       const classification = classifySchool(matchingProfile, school, true);
       return {
         ...school,

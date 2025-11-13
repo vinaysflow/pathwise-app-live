@@ -139,26 +139,35 @@ export function computePercentiles(student: StudentProfile, school: School): Per
     sat = convertActToSat(parseInt(String(student.actScore)));
   }
 
-  // Extract school ranges (with defaults)
+  // ✅ NEW FIX: Estimate ranges from acceptance rate when data is missing
+  // This prevents all schools from using identical default ranges
+  const acceptanceRate = school?.acceptanceRate || school?.ar || DEFAULT_ACCEPTANCE_RATE;
+
+  // Extract school ranges - estimate from acceptance rate if missing
   let schoolGpa25 = school?.gpa25;
   let schoolGpa75 = school?.gpa75;
-  const schoolSat25 = school?.sat25 || DEFAULT_RANGES.sat.min;
-  const schoolSat75 = school?.sat75 || DEFAULT_RANGES.sat.max;
+  let schoolSat25 = school?.sat25;
+  let schoolSat75 = school?.sat75;
 
-  // ✅ FIX: Estimate GPA ranges from SAT ranges when GPA data is missing
-  // This prevents all schools from using the same default GPA range (3.0-3.8)
+  // Estimate SAT ranges from acceptance rate if missing
+  if (!schoolSat25 || !schoolSat75) {
+    // More selective = higher SAT ranges
+    // Acceptance rate 5% → SAT 1450-1580
+    // Acceptance rate 20% → SAT 1300-1480
+    // Acceptance rate 50% → SAT 1100-1300
+    // Acceptance rate 80% → SAT 900-1100
+    const selectivityFactor = 1 - (acceptanceRate / 100);
+    schoolSat25 = Math.round(800 + (selectivityFactor * 650));
+    schoolSat75 = Math.round(1000 + (selectivityFactor * 580));
+  }
+
+  // ✅ FIX: Estimate GPA ranges from SAT ranges
   if (!schoolGpa25 || !schoolGpa75) {
     // Better correlation based on actual college data:
     // SAT 1000 ≈ GPA 2.8, SAT 1200 ≈ GPA 3.3, SAT 1400 ≈ GPA 3.7, SAT 1600 ≈ GPA 4.0
     // Formula: GPA ≈ 2.3 + (SAT - 1000) * 0.00283
-    if (schoolSat25 && schoolSat75) {
-      schoolGpa25 = Math.max(2.0, Math.min(4.0, 2.3 + (schoolSat25 - 1000) * 0.00283));
-      schoolGpa75 = Math.max(2.0, Math.min(4.0, 2.3 + (schoolSat75 - 1000) * 0.00283));
-    } else {
-      // Last resort: use defaults
-      schoolGpa25 = DEFAULT_RANGES.gpa.min;
-      schoolGpa75 = DEFAULT_RANGES.gpa.max;
-    }
+    schoolGpa25 = Math.max(2.0, Math.min(4.0, 2.3 + (schoolSat25 - 1000) * 0.00283));
+    schoolGpa75 = Math.max(2.0, Math.min(4.0, 2.3 + (schoolSat75 - 1000) * 0.00283));
   }
 
   // Calculate percentiles

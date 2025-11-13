@@ -12,7 +12,7 @@
  */
 
 // Main matching functions
-export { calculateEnhancedMatch, calculateMatchScore } from './MatchingService';
+export { calculateEnhancedMatch, calculateMatchScore, calculateEnhancedMatchWithV2 } from './MatchingService';
 
 // Individual scoring functions (for testing or custom workflows)
 export {

@@ -116,7 +116,7 @@ const DashboardPage = () => {
 
   // Portfolio Balance - Calculate using real algorithm
   const portfolioBalance = useMemo(() => {
-    if (applications.length === 0) return null;
+    if (applications.length === 0 || schools.length === 0) return null;
 
     // Get user profile for classification
     const profile = StorageHelper.load('profile') || {};
@@ -127,8 +127,29 @@ const DashboardPage = () => {
       homeState: profile.state
     };
 
-    return calculatePortfolioBalance(applications, student, true);
-  }, [applications]);
+    // Attach full school data to each application for proper classification
+    const applicationsWithSchoolData = applications.map(app => {
+      const school = schools.find(s => s.id === app.school_id);
+
+      // Convert user's manual category to classification object format
+      const manualClassification = app.category ? {
+        label: app.category.charAt(0).toUpperCase() + app.category.slice(1), // "reach" -> "Reach"
+        category: app.category === 'target' ? 'match' : app.category, // Normalize "target" to "match"
+        chance: app.admission_probability || 50
+      } : null;
+
+      return {
+        ...app,
+        schoolData: school,
+        name: school?.name || app.school_name || 'Unknown School',
+        classification: manualClassification // Add manual classification
+      };
+    });
+
+    console.log('📊 Portfolio Balance: Calling with', applicationsWithSchoolData.length, 'applications');
+    // Pass false for reclassify to respect user's manual categories
+    return calculatePortfolioBalance(applicationsWithSchoolData, student, false);
+  }, [applications, schools]);
 
   // Legacy counts for backward compatibility with other parts of the page
   const reachApps = portfolioBalance?.reach || applications.filter(a => a.category === 'reach').length;

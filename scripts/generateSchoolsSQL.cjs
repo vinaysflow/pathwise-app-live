@@ -49,23 +49,28 @@ function transformSchool(apiSchool) {
   const schoolUrl = get('school.school_url');
   const ownership = get('school.ownership');
 
+  // Get acceptance rate as decimal (0-1) from API
+  const acceptanceRate = get('latest.admissions.admission_rate.overall');
+
   return {
     id: schoolId ? `school-${schoolId}` : null, // Format: school-123456
+    college_scorecard_id: String(schoolId),
     name,
     city,
     state,
-    country: 'USA',
-    acceptance_rate: get('latest.admissions.admission_rate.overall') ? get('latest.admissions.admission_rate.overall') * 100 : null,
-    sat_lower: get('latest.admissions.sat_scores.25th_percentile.overall'),
-    sat_upper: get('latest.admissions.sat_scores.75th_percentile.overall'),
-    act_lower: get('latest.admissions.act_scores.25th_percentile.cumulative'),
-    act_upper: get('latest.admissions.act_scores.75th_percentile.cumulative'),
-    ranking: null,
-    majors: [],
-    tuition: get('latest.cost.tuition.out_of_state') || get('latest.cost.tuition.in_state') || 0,
-    room_and_board: null,
-    total_cost: get('latest.cost.attendance.academic_year') || 0,
-    total_students: get('latest.student.size') || 0,
+    state_code: state,
+    type: ownership === 1 ? 'Public' : ownership === 2 ? 'Private' : null,
+    acceptance_rate: acceptanceRate, // Keep as decimal (0-1) for database
+    sat_25th: get('latest.admissions.sat_scores.25th_percentile.overall'),
+    sat_75th: get('latest.admissions.sat_scores.75th_percentile.overall'),
+    act_25th: get('latest.admissions.act_scores.25th_percentile.cumulative'),
+    act_75th: get('latest.admissions.act_scores.75th_percentile.cumulative'),
+    gpa_25: null, // College Scorecard doesn't provide GPA data - we'll estimate
+    gpa_75: null, // College Scorecard doesn't provide GPA data - we'll estimate
+    enrollment: get('latest.student.size') || 0,
+    tuition_in_state: get('latest.cost.tuition.in_state'),
+    tuition_out_of_state: get('latest.cost.tuition.out_of_state'),
+    avg_net_price: get('latest.cost.avg_net_price.overall'),
     website: schoolUrl,
   };
 }
@@ -84,21 +89,23 @@ function escapeSQLString(str) {
 function generateInsertSQL(school) {
   const values = [
     escapeSQLString(school.id),
+    escapeSQLString(school.college_scorecard_id),
     escapeSQLString(school.name),
     escapeSQLString(school.city),
     escapeSQLString(school.state),
-    escapeSQLString(school.country),
+    escapeSQLString(school.state_code),
+    escapeSQLString(school.type),
     school.acceptance_rate || 'NULL',
-    school.sat_lower || 'NULL',
-    school.sat_upper || 'NULL',
-    school.act_lower || 'NULL',
-    school.act_upper || 'NULL',
-    school.ranking || 'NULL',
-    `'${JSON.stringify(school.majors)}'::jsonb`,
-    school.tuition || 0,
-    school.room_and_board || 'NULL',
-    school.total_cost || 0,
-    school.total_students || 0,
+    school.sat_25th || 'NULL',
+    school.sat_75th || 'NULL',
+    school.act_25th || 'NULL',
+    school.act_75th || 'NULL',
+    school.gpa_25 || 'NULL',
+    school.gpa_75 || 'NULL',
+    school.enrollment || 0,
+    school.tuition_in_state || 'NULL',
+    school.tuition_out_of_state || 'NULL',
+    school.avg_net_price || 'NULL',
     escapeSQLString(school.website),
   ];
 
@@ -115,35 +122,57 @@ async function main() {
 
   const tiers = [
     {
-      name: 'Reach Schools (Top 100)',
+      name: 'Highly Selective Schools (0-10% acceptance)',
       params: {
         'school.operating': 1,
-        'latest.admissions.admission_rate.overall__range': '0.0..0.15',
+        'latest.admissions.admission_rate.overall__range': '0.0..0.10',
         'latest.student.size__range': '1000..',
-        '_fields': 'id,school.name,school.city,school.state,school.school_url,school.ownership,latest.admissions.admission_rate.overall,latest.admissions.sat_scores.25th_percentile.overall,latest.admissions.sat_scores.75th_percentile.overall,latest.admissions.act_scores.25th_percentile.cumulative,latest.admissions.act_scores.75th_percentile.cumulative,latest.cost.tuition.in_state,latest.cost.tuition.out_of_state,latest.cost.attendance.academic_year,latest.student.size',
+        '_fields': 'id,school.name,school.city,school.state,school.school_url,school.ownership,latest.admissions.admission_rate.overall,latest.admissions.sat_scores.25th_percentile.overall,latest.admissions.sat_scores.75th_percentile.overall,latest.admissions.act_scores.25th_percentile.cumulative,latest.admissions.act_scores.75th_percentile.cumulative,latest.cost.tuition.in_state,latest.cost.tuition.out_of_state,latest.cost.avg_net_price.overall,latest.student.size',
         '_per_page': 100,
         '_sort': 'latest.admissions.admission_rate.overall:asc',
       }
     },
     {
-      name: 'Match Schools',
+      name: 'Very Selective Schools (10-25% acceptance)',
       params: {
         'school.operating': 1,
-        'latest.admissions.admission_rate.overall__range': '0.15..0.50',
+        'latest.admissions.admission_rate.overall__range': '0.10..0.25',
         'latest.student.size__range': '1000..',
-        '_fields': 'id,school.name,school.city,school.state,school.school_url,school.ownership,latest.admissions.admission_rate.overall,latest.admissions.sat_scores.25th_percentile.overall,latest.admissions.sat_scores.75th_percentile.overall,latest.admissions.act_scores.25th_percentile.cumulative,latest.admissions.act_scores.75th_percentile.cumulative,latest.cost.tuition.in_state,latest.cost.tuition.out_of_state,latest.cost.attendance.academic_year,latest.student.size',
-        '_per_page': 50,
+        '_fields': 'id,school.name,school.city,school.state,school.school_url,school.ownership,latest.admissions.admission_rate.overall,latest.admissions.sat_scores.25th_percentile.overall,latest.admissions.sat_scores.75th_percentile.overall,latest.admissions.act_scores.25th_percentile.cumulative,latest.admissions.act_scores.75th_percentile.cumulative,latest.cost.tuition.in_state,latest.cost.tuition.out_of_state,latest.cost.avg_net_price.overall,latest.student.size',
+        '_per_page': 100,
         '_sort': 'latest.admissions.admission_rate.overall:asc',
       }
     },
     {
-      name: 'Safety Schools',
+      name: 'Selective Schools (25-50% acceptance)',
       params: {
         'school.operating': 1,
-        'latest.admissions.admission_rate.overall__range': '0.50..1.0',
+        'latest.admissions.admission_rate.overall__range': '0.25..0.50',
         'latest.student.size__range': '1000..',
-        '_fields': 'id,school.name,school.city,school.state,school.school_url,school.ownership,latest.admissions.admission_rate.overall,latest.admissions.sat_scores.25th_percentile.overall,latest.admissions.sat_scores.75th_percentile.overall,latest.admissions.act_scores.25th_percentile.cumulative,latest.admissions.act_scores.75th_percentile.cumulative,latest.cost.tuition.in_state,latest.cost.tuition.out_of_state,latest.cost.attendance.academic_year,latest.student.size',
-        '_per_page': 50,
+        '_fields': 'id,school.name,school.city,school.state,school.school_url,school.ownership,latest.admissions.admission_rate.overall,latest.admissions.sat_scores.25th_percentile.overall,latest.admissions.sat_scores.75th_percentile.overall,latest.admissions.act_scores.25th_percentile.cumulative,latest.admissions.act_scores.75th_percentile.cumulative,latest.cost.tuition.in_state,latest.cost.tuition.out_of_state,latest.cost.avg_net_price.overall,latest.student.size',
+        '_per_page': 200,
+        '_sort': 'latest.admissions.admission_rate.overall:asc',
+      }
+    },
+    {
+      name: 'Moderately Selective Schools (50-70% acceptance)',
+      params: {
+        'school.operating': 1,
+        'latest.admissions.admission_rate.overall__range': '0.50..0.70',
+        'latest.student.size__range': '1000..',
+        '_fields': 'id,school.name,school.city,school.state,school.school_url,school.ownership,latest.admissions.admission_rate.overall,latest.admissions.sat_scores.25th_percentile.overall,latest.admissions.sat_scores.75th_percentile.overall,latest.admissions.act_scores.25th_percentile.cumulative,latest.admissions.act_scores.75th_percentile.cumulative,latest.cost.tuition.in_state,latest.cost.tuition.out_of_state,latest.cost.avg_net_price.overall,latest.student.size',
+        '_per_page': 200,
+        '_sort': 'latest.admissions.admission_rate.overall:asc',
+      }
+    },
+    {
+      name: 'Less Selective Schools (70%+ acceptance)',
+      params: {
+        'school.operating': 1,
+        'latest.admissions.admission_rate.overall__range': '0.70..1.0',
+        'latest.student.size__range': '1000..',
+        '_fields': 'id,school.name,school.city,school.state,school.school_url,school.ownership,latest.admissions.admission_rate.overall,latest.admissions.sat_scores.25th_percentile.overall,latest.admissions.sat_scores.75th_percentile.overall,latest.admissions.act_scores.25th_percentile.cumulative,latest.admissions.act_scores.75th_percentile.cumulative,latest.cost.tuition.in_state,latest.cost.tuition.out_of_state,latest.cost.avg_net_price.overall,latest.student.size',
+        '_per_page': 150,
         '_sort': 'latest.admissions.admission_rate.overall:asc',
       }
     }
@@ -188,8 +217,8 @@ async function main() {
     '-- First, delete existing schools (optional - comment out if you want to keep existing data)',
     '-- DELETE FROM schools;',
     '',
-    '-- Insert real school data',
-    'INSERT INTO schools (id, name, city, state, country, acceptance_rate, sat_lower, sat_upper, act_lower, act_upper, ranking, majors, tuition, room_and_board, total_cost, total_students, website)',
+    '-- Insert real school data with correct column names',
+    'INSERT INTO schools (id, college_scorecard_id, name, city, state, state_code, type, acceptance_rate, sat_25th, sat_75th, act_25th, act_75th, gpa_25, gpa_75, enrollment, tuition_in_state, tuition_out_of_state, avg_net_price, website)',
     'VALUES',
   ];
 

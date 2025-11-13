@@ -205,6 +205,53 @@ describe('BalanceScoreDisplay', () => {
     });
   });
 
+  describe('Letter Grade Integration', () => {
+    it('should display letter grade for score', () => {
+      render(
+        <BalanceScoreDisplay
+          score={92}
+          riskLevel="LOW RISK"
+          riskColor="green"
+          total={10}
+        />
+      );
+
+      // Should show A grade for score of 92
+      expect(screen.getByText(/^A$/)).toBeInTheDocument();
+    });
+
+    it('should display emoji with letter grade', () => {
+      render(
+        <BalanceScoreDisplay
+          score={87}
+          riskLevel="LOW RISK"
+          riskColor="green"
+          total={10}
+        />
+      );
+
+      // Should show star emoji for A- grade
+      expect(screen.getByText('🌟')).toBeInTheDocument();
+      expect(screen.getByText('A-')).toBeInTheDocument();
+    });
+
+    it('should show both letter grade and numeric score', () => {
+      render(
+        <BalanceScoreDisplay
+          score={85}
+          riskLevel="LOW RISK"
+          riskColor="green"
+          total={10}
+        />
+      );
+
+      // Letter grade
+      expect(screen.getByText('A-')).toBeInTheDocument();
+      // Numeric score
+      expect(screen.getByText(/Balance Score: 85\/100/i)).toBeInTheDocument();
+    });
+  });
+
   describe('Accessibility', () => {
     it('should have readable font sizes', () => {
       render(
@@ -217,7 +264,7 @@ describe('BalanceScoreDisplay', () => {
       );
 
       const scoreText = screen.getByText(/Balance Score: 85\/100/i);
-      expect(scoreText).toHaveClass('text-lg');
+      expect(scoreText).toHaveClass('text-sm');
     });
 
     it('should have semantic structure', () => {

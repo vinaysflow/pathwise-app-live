@@ -21,6 +21,14 @@ import type { School } from '../../components/school/types/School.types';
  * - acceptance_rate, ranking, tuition, room_and_board, total_cost, total_students, website
  */
 function transformToSchool(row: any): School {
+  // Calculate combined SAT scores for V2 scorers
+  const sat25Combined = row.sat_ebrw_25th && row.sat_math_25th
+    ? row.sat_ebrw_25th + row.sat_math_25th
+    : row.sat_lower ?? row.sat_25th ?? null;
+  const sat75Combined = row.sat_ebrw_75th && row.sat_math_75th
+    ? row.sat_ebrw_75th + row.sat_math_75th
+    : row.sat_upper ?? row.sat_75th ?? null;
+
   return {
     // ID (CRITICAL for tracking applications)
     id: row.id,
@@ -28,58 +36,78 @@ function transformToSchool(row: any): School {
     // Basic Info
     name: row.name,
     location: row.city && row.state ? `${row.city}, ${row.state}` : row.city || row.state || 'Unknown',
+    state: row.state, // ✅ HYBRID: Add state field
     type: null, // Not in actual schema
     region: null, // Not in actual schema
     urbanType: null, // Not in actual schema
     website: row.website,
     tour: null, // Not in actual schema
 
-    // Admission Stats
-    acceptanceRate: row.acceptance_rate ? row.acceptance_rate * 100 : null, // Convert to percentage
+    // Admission Stats - HYBRID NAMING (camelCase + snake_case)
+    acceptanceRate: row.acceptance_rate ? row.acceptance_rate * 100 : null, // Traditional scorers (percentage)
+    acceptance_rate: row.acceptance_rate, // ✅ V2 scorers (decimal)
+    ar: row.acceptance_rate ? row.acceptance_rate * 100 : null, // ✅ Alternative field name
     admissionProbability: undefined, // Calculated elsewhere
-    gpa25: row.gpa_25 ?? null, // ✅ FIXED: Read from database
-    gpa75: row.gpa_75 ?? null, // ✅ FIXED: Read from database
-    sat25: row.sat_lower ?? row.sat_25th ?? null, // Try both column names
-    sat75: row.sat_upper ?? row.sat_75th ?? null, // Try both column names
-    act25: row.act_lower ?? row.act_25th ?? null, // Try both column names
-    act75: row.act_upper ?? row.act_75th ?? null, // Try both column names
+    gpa25: row.gpa_25 ?? null,
+    gpa75: row.gpa_75 ?? null,
+    gpa_25th: row.gpa_25 ?? null, // ✅ V2 scorers
+    gpa_75th: row.gpa_75 ?? null, // ✅ V2 scorers
+    sat25: sat25Combined,
+    sat75: sat75Combined,
+    sat_math_25th: row.sat_math_25th ?? null, // ✅ V2 scorers
+    sat_math_75th: row.sat_math_75th ?? null, // ✅ V2 scorers
+    sat_ebrw_25th: row.sat_ebrw_25th ?? null, // ✅ V2 scorers
+    sat_ebrw_75th: row.sat_ebrw_75th ?? null, // ✅ V2 scorers
+    act25: row.act_lower ?? row.act_25th ?? null,
+    act75: row.act_upper ?? row.act_75th ?? null,
     testOptional: null, // Not in actual schema
     yieldRate: null, // Not in actual schema
 
-    // Financial Info
+    // Financial Info - HYBRID NAMING
     tuition: row.tuition,
-    tuitionInState: row.tuition,
-    tuitionOutState: row.tuition,
-    stateCode: row.state,
+    tuitionInState: row.tuition_in_state ?? row.tuition, // Traditional scorers
+    tuitionOutState: row.tuition_out_of_state ?? row.tuition, // Traditional scorers
+    tuition_in_state: row.tuition_in_state ?? row.tuition, // ✅ V2 scorers
+    tuition_out_of_state: row.tuition_out_of_state ?? row.tuition, // ✅ V2 scorers
+    tuition_out_state: row.tuition_out_of_state ?? row.tuition, // ✅ V2 alternative name
+    stateCode: row.state_code ?? row.state,
     totalCostOfAttendance: row.total_cost,
-    averageNetPrice: null, // Not in actual schema
-    averageNetPriceByIncome: null, // Not in actual schema
+    averageNetPrice: row.avg_net_price ?? null, // Traditional scorers
+    avg_net_price: row.avg_net_price ?? null, // ✅ V2 scorers
+    averageNetPriceByIncome: row.average_net_price_by_income ?? null, // Traditional scorers
+    average_net_price_by_income: row.average_net_price_by_income ?? null, // ✅ V2 scorers
     needBlindAdmissions: null, // Not in actual schema
     meritAidAvailable: null, // Not in actual schema
 
-    // Academic Info
+    // Academic Info - HYBRID NAMING
     ranking: row.ranking,
-    size: row.total_students ?
-      (row.total_students < 5000 ? 'Small' :
-       row.total_students < 15000 ? 'Medium' : 'Large') : null,
-    strengths: null, // Not in actual schema
+    size: row.size ?? (row.total_students ?
+      (row.total_students < 5000 ? 'small' :
+       row.total_students < 15000 ? 'medium' : 'large') : null),
+    strengths: row.strengths ?? null, // Already shared name
+    programs: row.programs ?? null, // Already shared name (JSONB)
     culture: null, // Not in actual schema
     features: null, // Not in actual schema
-    studentFacultyRatio: null, // Not in actual schema
+    studentFacultyRatio: row.student_faculty_ratio ?? null, // Traditional scorers
+    student_faculty_ratio: row.student_faculty_ratio ?? null, // ✅ V2 scorers
 
-    // Outcomes
-    fourYearGraduationRate: null, // Not in actual schema
-    sixYearGraduationRate: null, // Not in actual schema
-    retentionRate: null, // Not in actual schema
+    // Outcomes - HYBRID NAMING
+    fourYearGraduationRate: row.four_year_graduation_rate ? row.four_year_graduation_rate * 100 : null, // Traditional (percentage)
+    four_year_graduation_rate: row.four_year_graduation_rate, // ✅ V2 scorers (decimal)
+    sixYearGraduationRate: row.six_year_graduation_rate ? row.six_year_graduation_rate * 100 : null, // Traditional (percentage)
+    six_year_graduation_rate: row.six_year_graduation_rate, // ✅ V2 scorers (decimal)
+    retentionRate: row.retention_rate ? row.retention_rate * 100 : null, // Traditional (percentage)
+    retention_rate: row.retention_rate, // ✅ V2 scorers (decimal)
     percentLiveOnCampus: null, // Not in actual schema
-    careerOutcomes: null, // Not in actual schema
-    demographics: null, // Not in actual schema
+    careerOutcomes: row.career_outcomes ?? null, // Traditional scorers
+    career_outcomes: row.career_outcomes ?? null, // ✅ V2 scorers (JSONB)
+    demographics: row.demographics ?? null, // Already shared name (JSONB)
 
     // Metadata
     dataSource: 'College Scorecard',
     lastUpdated: row.created_at,
     dataCompleteness: 50, // Estimated
-  };
+  } as any; // Type assertion needed for hybrid fields
 }
 
 /**
