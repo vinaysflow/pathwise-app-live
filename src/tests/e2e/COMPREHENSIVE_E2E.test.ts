@@ -8,12 +8,12 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { supabase } from '../../lib/supabase';
 import { SchoolService } from '../../services/schools/SchoolService';
-import { calculateEnhancedMatchWithV2 } from '../../services/matching/EnhancedMatchingService';
+import { calculateEnhancedMatchWithV2 } from '../../services/matching';
 import { calculateProgramFit } from '../../services/matching/scorers/programFit';
 import { calculateFinancialFit } from '../../services/matching/scorers/financialFit';
 import { calculateOutcomesFit } from '../../services/matching/scorers/outcomesFit';
 import { classifySchool } from '../../services/classification/classifySchool';
-import { calculatePortfolioBalance } from '../../services/portfolio/PortfolioBalancer';
+import { calculatePortfolioBalance } from '../../services/classification/classifyPortfolio';
 
 describe('🚨 COMPREHENSIVE E2E REGRESSION TESTS', () => {
 

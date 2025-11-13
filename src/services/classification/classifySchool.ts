@@ -16,10 +16,10 @@ import {
  * Classifies a school for a student as Safety, Match, or Reach
  *
  * Classification criteria:
- * - Elite schools (acceptance < 5%): Always Reach
+ * - Elite schools (acceptance < 15%): Always Reach
  * - >= 85% chance: Safety
- * - >= 50% and < 85% chance: Match
- * - < 50% chance: Reach
+ * - >= 40% and < 85% chance: Match
+ * - < 40% chance: Reach
  *
  * @param student - Student academic profile
  * @param school - School data with admission statistics

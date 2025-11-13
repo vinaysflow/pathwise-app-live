@@ -22,11 +22,12 @@ import type { School } from '../../components/school/types/School.types';
  */
 function transformToSchool(row: any): School {
   // Calculate combined SAT scores for V2 scorers
-  const sat25Combined = row.sat_ebrw_25th && row.sat_math_25th
-    ? row.sat_ebrw_25th + row.sat_math_25th
+  // FIXED: Use correct database field names (sat_25th_reading not sat_ebrw_25th)
+  const sat25Combined = row.sat_25th_reading && row.sat_25th_math
+    ? row.sat_25th_reading + row.sat_25th_math
     : row.sat_lower ?? row.sat_25th ?? null;
-  const sat75Combined = row.sat_ebrw_75th && row.sat_math_75th
-    ? row.sat_ebrw_75th + row.sat_math_75th
+  const sat75Combined = row.sat_75th_reading && row.sat_75th_math
+    ? row.sat_75th_reading + row.sat_75th_math
     : row.sat_upper ?? row.sat_75th ?? null;
 
   return {
@@ -54,10 +55,10 @@ function transformToSchool(row: any): School {
     gpa_75th: row.gpa_75 ?? null, // ✅ V2 scorers
     sat25: sat25Combined,
     sat75: sat75Combined,
-    sat_math_25th: row.sat_math_25th ?? null, // ✅ V2 scorers
-    sat_math_75th: row.sat_math_75th ?? null, // ✅ V2 scorers
-    sat_ebrw_25th: row.sat_ebrw_25th ?? null, // ✅ V2 scorers
-    sat_ebrw_75th: row.sat_ebrw_75th ?? null, // ✅ V2 scorers
+    sat_math_25th: row.sat_25th_math ?? null, // ✅ V2 scorers (fixed DB field name)
+    sat_math_75th: row.sat_75th_math ?? null, // ✅ V2 scorers (fixed DB field name)
+    sat_ebrw_25th: row.sat_25th_reading ?? null, // ✅ V2 scorers (fixed DB field name)
+    sat_ebrw_75th: row.sat_75th_reading ?? null, // ✅ V2 scorers (fixed DB field name)
     act25: row.act_lower ?? row.act_25th ?? null,
     act75: row.act_upper ?? row.act_75th ?? null,
     testOptional: null, // Not in actual schema
@@ -102,6 +103,11 @@ function transformToSchool(row: any): School {
     careerOutcomes: row.career_outcomes ?? null, // Traditional scorers
     career_outcomes: row.career_outcomes ?? null, // ✅ V2 scorers (JSONB)
     demographics: row.demographics ?? null, // Already shared name (JSONB)
+
+    // Earnings Data - V2 ONLY (used by OutcomesFit scorer)
+    median_earnings_6_yrs: row.median_earnings_6_yrs ?? null, // ✅ V2 scorers
+    median_earnings_8_yrs: row.median_earnings_8_yrs ?? null, // ✅ V2 scorers
+    median_earnings_10_yrs: row.median_earnings_10_yrs ?? null, // ✅ V2 scorers
 
     // Metadata
     dataSource: 'College Scorecard',

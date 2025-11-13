@@ -89,14 +89,45 @@ export function calculateFinancialFit(student: StudentProfile, school: School): 
       } else {
         console.log('  No net price data for income level:', incomeLevel);
       }
-    } else if (school.tuition) {
-      // FALLBACK: Use basic tuition comparison
-      const tuition =
-        student.homeState === school.stateCode
-          ? school.tuitionInState || school.tuition
-          : school.tuitionOutState || school.tuition + FINANCIAL_FIT_CONFIG.OUT_OF_STATE_PREMIUM;
-      const affordabilityRatio = studentBudget / tuition;
-      console.log('  Fallback financial data - Tuition:', tuition, 'Affordability ratio:', affordabilityRatio);
+    } else if (school.tuitionInState || school.tuitionOutState || school.averageNetPrice || school.tuition) {
+      // FALLBACK: Smart pricing based on school type and data availability
+      // - Public schools: Use residency-aware tuition (respects in-state vs out-of-state)
+      // - Private schools: Use avg_net_price (accounts for financial aid)
+      // - Then fall back to whatever is available
+
+      let cost: number;
+      let pricingMethod: string;
+
+      const isPublicSchool = school.type?.toLowerCase() === 'public';
+      const hasResidencyPricing = school.tuitionInState && school.tuitionOutState;
+      const hasAvgNetPrice = school.averageNetPrice;
+
+      if (isPublicSchool && hasResidencyPricing) {
+        // PUBLIC SCHOOL: Use residency-aware pricing (critical for accurate public school costs)
+        const isInState = student.homeState === school.stateCode;
+        cost = isInState ? school.tuitionInState : school.tuitionOutState;
+        pricingMethod = isInState ? 'tuition_in_state' : 'tuition_out_of_state';
+      } else if (!isPublicSchool && hasAvgNetPrice) {
+        // PRIVATE SCHOOL: Use avg_net_price (accounts for generous financial aid packages)
+        cost = school.averageNetPrice;
+        pricingMethod = 'avg_net_price';
+      } else if (hasResidencyPricing) {
+        // Fallback: Has residency pricing but not public, still use it
+        const isInState = student.homeState === school.stateCode;
+        cost = isInState ? school.tuitionInState : school.tuitionOutState;
+        pricingMethod = isInState ? 'tuition_in_state' : 'tuition_out_of_state';
+      } else if (hasAvgNetPrice) {
+        // Fallback: Use avg_net_price if available
+        cost = school.averageNetPrice;
+        pricingMethod = 'avg_net_price';
+      } else {
+        // Final fallback to generic tuition (legacy support)
+        cost = school.tuition + (student.homeState !== school.stateCode ? FINANCIAL_FIT_CONFIG.OUT_OF_STATE_PREMIUM : 0);
+        pricingMethod = 'tuition_fallback';
+      }
+
+      const affordabilityRatio = studentBudget / cost;
+      console.log(`  Fallback financial data - Method: ${pricingMethod}, Cost: $${cost.toLocaleString()}, Affordability ratio: ${affordabilityRatio.toFixed(4)}`);
 
       if (affordabilityRatio >= 1.5) {
         score += FINANCIAL_FIT_CONFIG.AFFORDABILITY_EXCELLENT_POINTS;
@@ -105,6 +136,8 @@ export function calculateFinancialFit(student: StudentProfile, school: School): 
       } else if (affordabilityRatio >= FINANCIAL_FIT_CONFIG.AFFORDABILITY_GOOD_THRESHOLD) {
         score += FINANCIAL_FIT_CONFIG.AFFORDABILITY_FAIR_POINTS;
       } else if (affordabilityRatio >= FINANCIAL_FIT_CONFIG.AFFORDABILITY_FAIR_THRESHOLD) {
+        score += FINANCIAL_FIT_CONFIG.AFFORDABILITY_POOR_POINTS;
+      } else {
         score += FINANCIAL_FIT_CONFIG.AFFORDABILITY_POOR_POINTS;
       }
     } else {
