@@ -63,6 +63,9 @@ const ResultsPage = () => {
   const [showMoreMatch, setShowMoreMatch] = useState(false);
   const [showMoreSafety, setShowMoreSafety] = useState(false);
 
+  // State filter: 'all' | 'home' | 'out-of-state'
+  const [stateFilter, setStateFilter] = useState('all');
+
   // School detail modal state
   const [selectedSchool, setSelectedSchool] = useState(null);
 
@@ -299,7 +302,9 @@ const ResultsPage = () => {
     // Filter out schools that don't offer student's major
     // Fixed: SchoolService now reads strengths from database
     // ============================================
-    const PROGRAM_FIT_THRESHOLD = 5; // Minimum 5/20 points
+    const BASE_THRESHOLD = 2;  // Base minimum (major match only)
+    const FULL_THRESHOLD = 5;  // Full threshold (major + salary match)
+
     const relevantSchools = scoredSchools.filter(school => {
       // Skip filter if student hasn't selected a major
       if (!matchingProfile.major) {
@@ -307,10 +312,16 @@ const ResultsPage = () => {
       }
 
       const programFit = calculateProgramFit(matchingProfile, school);
-      const isRelevant = programFit >= PROGRAM_FIT_THRESHOLD;
+
+      // Adaptive threshold: If school has no salary data, only require major matching (2 pts)
+      // If school has salary data, require higher threshold (5 pts) for better fit
+      const hasCareerData = school.careerOutcomes?.medianStartingSalary;
+      const adaptiveThreshold = hasCareerData ? FULL_THRESHOLD : BASE_THRESHOLD;
+
+      const isRelevant = programFit >= adaptiveThreshold;
 
       if (!isRelevant) {
-        console.log(`🚫 Filtered out ${school.name} - program fit too low (${programFit}/20)`);
+        console.log(`🚫 Filtered out ${school.name} - program fit too low (${programFit}/20, threshold: ${adaptiveThreshold})`);
       }
 
       return isRelevant;
@@ -602,7 +613,30 @@ const ResultsPage = () => {
     );
   }
 
-  const totalMatches = matchedSchools.reach.length + matchedSchools.match.length + matchedSchools.safety.length;
+  // Filter schools by state based on stateFilter
+  const filterSchoolsByState = (schools) => {
+    if (!userProfile || !userProfile.state || stateFilter === 'all') {
+      return schools;
+    }
+
+    const homeState = userProfile.state.toUpperCase();
+
+    if (stateFilter === 'home') {
+      return schools.filter(school => school.state && school.state.toUpperCase() === homeState);
+    } else if (stateFilter === 'out-of-state') {
+      return schools.filter(school => school.state && school.state.toUpperCase() !== homeState);
+    }
+
+    return schools;
+  };
+
+  const filteredMatchedSchools = {
+    reach: filterSchoolsByState(matchedSchools.reach),
+    match: filterSchoolsByState(matchedSchools.match),
+    safety: filterSchoolsByState(matchedSchools.safety)
+  };
+
+  const totalMatches = filteredMatchedSchools.reach.length + filteredMatchedSchools.match.length + filteredMatchedSchools.safety.length;
 
   return (
     <div className="fade-in space-y-6">
@@ -642,6 +676,44 @@ const ResultsPage = () => {
         </div>
       </div>
 
+      {/* State Filter Tabs */}
+      {userProfile && userProfile.state && (
+        <div className="flex justify-center">
+          <div className="glass rounded-lg p-1 inline-flex gap-1">
+            <button
+              onClick={() => setStateFilter('all')}
+              className={`px-4 md:px-6 py-2 rounded-md text-sm md:text-base font-medium transition-all ${
+                stateFilter === 'all'
+                  ? 'bg-purple-500 text-white shadow-lg'
+                  : 'text-white/70 hover:text-white hover:bg-white/10'
+              }`}
+            >
+              All States
+            </button>
+            <button
+              onClick={() => setStateFilter('home')}
+              className={`px-4 md:px-6 py-2 rounded-md text-sm md:text-base font-medium transition-all ${
+                stateFilter === 'home'
+                  ? 'bg-purple-500 text-white shadow-lg'
+                  : 'text-white/70 hover:text-white hover:bg-white/10'
+              }`}
+            >
+              🏠 {userProfile.state} (Home)
+            </button>
+            <button
+              onClick={() => setStateFilter('out-of-state')}
+              className={`px-4 md:px-6 py-2 rounded-md text-sm md:text-base font-medium transition-all ${
+                stateFilter === 'out-of-state'
+                  ? 'bg-purple-500 text-white shadow-lg'
+                  : 'text-white/70 hover:text-white hover:bg-white/10'
+              }`}
+            >
+              🌎 Out of State
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* No matches */}
       {totalMatches === 0 && (
         <div className="glass rounded-xl p-12 text-center">
@@ -677,11 +749,11 @@ const ResultsPage = () => {
       )}
 
       {/* Match Schools Section */}
-      {matchedSchools.match.length > 0 && (
+      {filteredMatchedSchools.match.length > 0 && (
         <SchoolSection
           title="🎯 Great Matches"
           description="Schools where you're a competitive applicant"
-          schools={matchedSchools.match}
+          schools={filteredMatchedSchools.match}
           showMore={showMoreMatch}
           setShowMore={setShowMoreMatch}
           onAddToApplications={handleAddToApplications}
@@ -691,11 +763,11 @@ const ResultsPage = () => {
       )}
 
       {/* Reach Schools Section */}
-      {matchedSchools.reach.length > 0 && (
+      {filteredMatchedSchools.reach.length > 0 && (
         <SchoolSection
           title="🚀 Reach Schools"
           description="Selective schools - worth the effort!"
-          schools={matchedSchools.reach}
+          schools={filteredMatchedSchools.reach}
           showMore={showMoreReach}
           setShowMore={setShowMoreReach}
           onAddToApplications={handleAddToApplications}
@@ -705,11 +777,11 @@ const ResultsPage = () => {
       )}
 
       {/* Safety Schools Section */}
-      {matchedSchools.safety.length > 0 && (
+      {filteredMatchedSchools.safety.length > 0 && (
         <SchoolSection
           title="✅ Safety Schools"
           description="Strong likelihood of admission"
-          schools={matchedSchools.safety}
+          schools={filteredMatchedSchools.safety}
           showMore={showMoreSafety}
           setShowMore={setShowMoreSafety}
           onAddToApplications={handleAddToApplications}
