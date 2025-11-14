@@ -18,6 +18,8 @@
 import React from 'react';
 import type { School, FormData, SmartInsights } from './types/School.types';
 import { computePercentiles, getAdmissionProbability } from './utils/admissionCalculations';
+import { getSchoolRecommendation } from '../../services/recommendations/recommendationEngine';
+import RecommendationBadge from '../recommendations/RecommendationBadge';
 
 /**
  * Props for SchoolSection component
@@ -233,6 +235,27 @@ export const SchoolSection: React.FC<SchoolSectionProps> = ({
               } catch (e) {
                 return null;
               }
+            })()}
+
+            {/* Recommendation Badge - "Should I Apply?" */}
+            {(() => {
+              const recommendation = getSchoolRecommendation(
+                {
+                  name: school.name,
+                  admissionProbability: school.admissionProbability,
+                  matchScore: school.matchScore,
+                  acceptanceRate: school.acceptanceRate || school.ar || 50,
+                },
+                {
+                  gpa: parseFloat(String(formData.gpa || 0)),
+                  satScore: parseInt(String(formData.satScore || 0)),
+                }
+              );
+              return (
+                <div className="mt-4">
+                  <RecommendationBadge recommendation={recommendation} />
+                </div>
+              );
             })()}
 
             {/* Smart Analytics Section */}

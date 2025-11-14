@@ -138,6 +138,8 @@ const DashboardPage = () => {
         chance: app.admission_probability || 50
       } : null;
 
+      console.log(`📊 App: ${app.school_name}, Category: ${app.category}, Classification:`, manualClassification);
+
       return {
         ...app,
         schoolData: school,

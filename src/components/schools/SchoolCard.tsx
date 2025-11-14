@@ -202,12 +202,14 @@ export const SchoolCard: React.FC<SchoolCardProps> = ({
         </div>
       )}
 
+      {/* Recommendation Badge - "Should I Apply?" - Shows on ALL cards */}
+      <div className="mt-4">
+        <RecommendationBadge recommendation={recommendation} />
+      </div>
+
       {/* Smart Analytics Section */}
       {school.smartExplanation && (
         <div className="mt-4 space-y-3">
-          {/* Recommendation Badge - "Should I Apply?" */}
-          <RecommendationBadge recommendation={recommendation} />
-
           <div className="p-3 bg-white/10 rounded-lg">
             <h5 className="font-semibold text-white mb-2 flex items-center gap-2">
               <span>📊</span> Smart Analysis

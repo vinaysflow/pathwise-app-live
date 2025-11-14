@@ -15,6 +15,7 @@ export interface ApplicationRecord {
   id: string;
   user_id: string;
   school_id: string;
+  school_name?: string;
   application_type: string | null;
   status: string;
   deadline: string | null;
@@ -44,6 +45,9 @@ export interface ApplicationRecord {
   notes: string | null;
   created_at: string;
   updated_at: string;
+  // Portfolio Balance fields
+  category?: string; // 'reach' | 'match' | 'safety' | 'target'
+  admission_probability?: number; // 0-100
 }
 
 /**

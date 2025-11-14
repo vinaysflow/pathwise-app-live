@@ -5,6 +5,7 @@ import {
   createUserProfile,
   checkProfileCompletion,
 } from '../services/profileService';
+import { v4 as uuidv4 } from 'uuid';
 
 /**
  * Authentication Context
@@ -73,19 +74,17 @@ export const AuthProvider = ({ children }) => {
    // ALWAYS create guest user (don't require email)
 const guestEmail = localStorage.getItem('pathwise_beta_email') || 'guest-student@mypathwiz.com';
 
-// ✅ FIX: Generate unique guest ID for each user
+// ✅ FIX: Generate unique guest ID for each user (UUID format for Supabase compatibility)
 // Check if guest already has an ID stored
 let guestId = localStorage.getItem('pathwise_guest_id');
 
 if (!guestId) {
-  // Generate new unique ID: guest-{timestamp}-{random}
-  const timestamp = Date.now();
-  const random = Math.random().toString(36).substring(2, 11); // 9 random chars
-  guestId = `guest-${timestamp}-${random}`;
+  // Generate new UUID for guest user (Supabase requires UUID format)
+  guestId = uuidv4();
 
   // Store for this user's future visits
   localStorage.setItem('pathwise_guest_id', guestId);
-  console.log('✅ AuthContext: Generated NEW guest ID:', guestId);
+  console.log('✅ AuthContext: Generated NEW guest UUID:', guestId);
 } else {
   console.log('✅ AuthContext: Using EXISTING guest ID:', guestId);
 }
@@ -232,7 +231,7 @@ if (savedRole) {
    */
   const signInAsGuest = useCallback((role) => {
     const guestUser = {
-      id: 'guest-' + Date.now(),
+      id: uuidv4(), // Generate UUID for Supabase compatibility
       email: `guest-${role}@mypathwiz.com`,
       role: role,
       isGuest: true,
@@ -242,6 +241,7 @@ if (savedRole) {
     setUserRole(role);
     localStorage.setItem('userRole', role);
     localStorage.setItem('guestUser', JSON.stringify(guestUser));
+    localStorage.setItem('pathwise_guest_id', guestUser.id); // Store UUID
 
     return { data: { user: guestUser }, error: null };
   }, []);

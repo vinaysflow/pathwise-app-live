@@ -114,9 +114,9 @@ describe('AuthContext - Guest User ID Generation', () => {
    * CRITICAL BUG FIX TEST #3:
    * Guest ID format validation
    *
-   * Guest IDs should follow a consistent format
+   * Guest IDs should be valid UUIDs to work with Supabase
    */
-  it('should generate guest IDs in correct format', async () => {
+  it('should generate guest IDs in UUID format', async () => {
     const { result } = renderHook(() => useAuth(), {
       wrapper: ({ children }) => <AuthProvider>{children}</AuthProvider>,
     });
@@ -127,12 +127,10 @@ describe('AuthContext - Guest User ID Generation', () => {
 
     const guestId = result.current.user.id;
 
-    // Should start with 'guest-'
-    expect(guestId).toMatch(/^guest-/);
-
-    // Should contain timestamp and random string
-    // Format: guest-{timestamp}-{random}
-    expect(guestId).toMatch(/^guest-\d+-[a-z0-9]+$/);
+    // Should be a valid UUID v4 format
+    // Format: xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    expect(guestId).toMatch(uuidRegex);
 
     // Should be stored in localStorage
     const storedId = localStorage.getItem('pathwise_guest_id');

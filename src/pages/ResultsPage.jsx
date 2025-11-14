@@ -470,6 +470,7 @@ const ResultsPage = () => {
         }
 
         console.log('✅ School not in applications, proceeding to add');
+        console.log(`📊 School classification: category="${school.category}", admissionProbability=${school.admissionProbability}`);
 
         // Create new application
         const newApp = {
@@ -479,6 +480,9 @@ const ResultsPage = () => {
           status: 'not_started',
           progress_percentage: 0,
           created_at: new Date().toISOString(),
+          // Portfolio Balance fields
+          category: school.category || 'match',
+          admission_probability: school.admissionProbability || 50,
           // Store additional school data for display
           school: {
             id: school.id,
@@ -486,7 +490,8 @@ const ResultsPage = () => {
             city: school.city,
             state: school.state,
             acceptance_rate: school.acceptance_rate,
-            tuition_in_state: school.tuition_in_state
+            tuition_in_state: school.tuition_in_state,
+            category: school.category || 'match'
           }
         };
 
@@ -507,7 +512,10 @@ const ResultsPage = () => {
           school_id: school.id,
           school_name: school.name,
           status: 'not_started',
-          progress_percentage: 0
+          progress_percentage: 0,
+          // Portfolio Balance fields
+          category: school.category || 'match',
+          admission_probability: school.admissionProbability || 50
         });
 
         console.log('✅ Application saved to database');
@@ -516,20 +524,32 @@ const ResultsPage = () => {
       // Remove from matched schools (both modes)
       // Use normalized ID comparison
       const normalizedSchoolId = typeof school.id === 'string' && !isNaN(school.id) ? Number(school.id) : school.id;
-      setMatchedSchools(prev => ({
-        reach: prev.reach.filter(s => {
-          const sId = typeof s.id === 'string' && !isNaN(s.id) ? Number(s.id) : s.id;
-          return sId !== normalizedSchoolId;
-        }),
-        match: prev.match.filter(s => {
-          const sId = typeof s.id === 'string' && !isNaN(s.id) ? Number(s.id) : s.id;
-          return sId !== normalizedSchoolId;
-        }),
-        safety: prev.safety.filter(s => {
-          const sId = typeof s.id === 'string' && !isNaN(s.id) ? Number(s.id) : s.id;
-          return sId !== normalizedSchoolId;
-        })
-      }));
+
+      // Log bucket counts before removal
+      setMatchedSchools(prev => {
+        const reachBefore = prev.reach.length;
+        const matchBefore = prev.match.length;
+        const safetyBefore = prev.safety.length;
+
+        const newState = {
+          reach: prev.reach.filter(s => {
+            const sId = typeof s.id === 'string' && !isNaN(s.id) ? Number(s.id) : s.id;
+            return sId !== normalizedSchoolId;
+          }),
+          match: prev.match.filter(s => {
+            const sId = typeof s.id === 'string' && !isNaN(s.id) ? Number(s.id) : s.id;
+            return sId !== normalizedSchoolId;
+          }),
+          safety: prev.safety.filter(s => {
+            const sId = typeof s.id === 'string' && !isNaN(s.id) ? Number(s.id) : s.id;
+            return sId !== normalizedSchoolId;
+          })
+        };
+
+        console.log(`🗑️  Bucket counts: Reach ${reachBefore}→${newState.reach.length}, Match ${matchBefore}→${newState.match.length}, Safety ${safetyBefore}→${newState.safety.length}`);
+
+        return newState;
+      });
 
       alert(`✓ ${school.name} added to applications!`);
     } catch (err) {
