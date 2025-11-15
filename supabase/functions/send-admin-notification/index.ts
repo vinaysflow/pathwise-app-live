@@ -150,7 +150,7 @@ This notification was sent by PathWiz Email Gate System.
           subject: subject
         }],
         from: {
-          email: 'notifications@mypathwiz.com',
+          email: 'vinay@aurviaglobal.com',
           name: 'PathWiz Notifications'
         },
         reply_to: {
