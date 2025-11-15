@@ -11,6 +11,7 @@ import { StorageHelper } from '../utils/storage';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
 import Modal from '../components/ui/Modal';
 import EnhancementEngagementCard from '../components/engagement/EnhancementEngagementCard';
+import toast from 'react-hot-toast';
 
 /**
  * Results Page - Matched Schools Display
@@ -476,7 +477,9 @@ const ResultsPage = () => {
           return appSchoolId === schoolId;
         })) {
           console.warn(`⚠️ School ${school.name} (${school.id}) already exists in applications`);
-          alert(`${school.name} is already in your applications!`);
+          toast.error(`${school.name} is already in your applications!`, {
+            duration: 2500,
+          });
           return;
         }
 
@@ -562,10 +565,15 @@ const ResultsPage = () => {
         return newState;
       });
 
-      alert(`✓ ${school.name} added to applications!`);
+      toast.success(`${school.name} added to applications!`, {
+        duration: 2500,
+        icon: '✓',
+      });
     } catch (err) {
       console.error('Failed to add to applications:', err);
-      alert('Failed to add school. Please try again.');
+      toast.error('Failed to add school. Please try again.', {
+        duration: 3000,
+      });
     }
   };
 
