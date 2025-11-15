@@ -12,6 +12,7 @@ import GuestModeBanner from '../components/ui/GuestModeBanner';
 import Modal from '../components/ui/Modal';
 import EnhancementEngagementCard from '../components/engagement/EnhancementEngagementCard';
 import toast from 'react-hot-toast';
+import { useStatePersistence } from '../hooks/useStatePersistence';
 
 /**
  * Results Page - Matched Schools Display
@@ -66,6 +67,23 @@ const ResultsPage = () => {
 
   // State filter: 'all' | 'home' | 'out-of-state'
   const [stateFilter, setStateFilter] = useState('all');
+
+  // Persist UI state when app is backgrounded
+  useStatePersistence(
+    'resultsPage',
+    {
+      stateFilter,
+      showMoreReach,
+      showMoreMatch,
+      showMoreSafety
+    },
+    (savedState) => {
+      if (savedState.stateFilter) setStateFilter(savedState.stateFilter);
+      if (savedState.showMoreReach !== undefined) setShowMoreReach(savedState.showMoreReach);
+      if (savedState.showMoreMatch !== undefined) setShowMoreMatch(savedState.showMoreMatch);
+      if (savedState.showMoreSafety !== undefined) setShowMoreSafety(savedState.showMoreSafety);
+    }
+  );
 
   // School detail modal state
   const [selectedSchool, setSelectedSchool] = useState(null);
