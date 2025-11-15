@@ -20,6 +20,53 @@ import { supabase } from '../../lib/supabase';
 import Modal from '../ui/Modal';
 import toast from 'react-hot-toast';
 
+/**
+ * Send admin notification email (client-side)
+ * Calls Supabase Edge Function directly - no database trigger needed!
+ */
+const sendAdminNotification = async (email, feature, metadata) => {
+  try {
+    // Get Supabase project URL from environment
+    const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+
+    if (!supabaseUrl) {
+      console.warn('⚠️ VITE_SUPABASE_URL not set - admin notification skipped');
+      return;
+    }
+
+    const functionUrl = `${supabaseUrl}/functions/v1/send-admin-notification`;
+
+    console.log('📧 Sending admin notification to:', functionUrl);
+
+    const response = await fetch(functionUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        email,
+        created_at: new Date().toISOString(),
+        context: feature || 'Email Gate Signup',
+        metadata: {
+          school_name: metadata?.school_name || 'N/A',
+          feature: feature || 'Unknown',
+          ...metadata
+        }
+      })
+    });
+
+    if (response.ok) {
+      console.log('✅ Admin notification sent successfully');
+    } else {
+      const errorText = await response.text();
+      console.warn('⚠️ Admin notification failed:', response.status, errorText);
+    }
+  } catch (error) {
+    console.error('❌ Admin notification error:', error);
+    // Non-blocking - don't throw
+  }
+};
+
 const EmailGateModal = ({
   isOpen,
   onClose,
@@ -90,6 +137,12 @@ const EmailGateModal = ({
           }
         );
       }
+
+      // ✨ Send admin notification (client-side, no database trigger needed!)
+      sendAdminNotification(email, feature, metadata).catch(err => {
+        console.error('⚠️ Admin notification failed (non-blocking):', err);
+        // Don't show error to user - this is just for admin
+      });
 
       // Success!
       toast.success('Account created! Adding school to your list...', { duration: 2500 });
