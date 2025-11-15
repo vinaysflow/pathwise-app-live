@@ -22,36 +22,32 @@ import toast from 'react-hot-toast';
 
 /**
  * Send admin notification email (client-side)
- * Calls Supabase Edge Function directly - no database trigger needed!
+ * Uses Web3Forms - super simple, no backend needed!
  */
 const sendAdminNotification = async (email, feature, metadata) => {
   try {
-    // Get Supabase project URL from environment
-    const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+    console.log('📧 Sending admin notification via Web3Forms');
 
-    if (!supabaseUrl) {
-      console.warn('⚠️ VITE_SUPABASE_URL not set - admin notification skipped');
-      return;
-    }
-
-    const functionUrl = `${supabaseUrl}/functions/v1/send-admin-notification`;
-
-    console.log('📧 Sending admin notification to:', functionUrl);
-
-    const response = await fetch(functionUrl, {
+    const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        email,
-        created_at: new Date().toISOString(),
-        context: feature || 'Email Gate Signup',
-        metadata: {
-          school_name: metadata?.school_name || 'N/A',
-          feature: feature || 'Unknown',
-          ...metadata
-        }
+        access_key: 'fdedb2eb-d1a2-4b3a-9d16-ef173e5a3973',
+        subject: `🎓 New PathWiz Signup - ${feature}`,
+        from_name: 'PathWiz Notifications',
+        to: 'vinay@aurviaglobal.com',
+        message: `
+New User Signup!
+
+📧 Email: ${email}
+⏰ Time: ${new Date().toLocaleString()}
+🎯 Feature: ${feature}
+🏫 School: ${metadata?.school_name || 'N/A'}
+
+View in Supabase: https://supabase.com/dashboard/project/eqejrzlsftwocbbvmqwr/auth/users
+        `.trim()
       })
     });
 
