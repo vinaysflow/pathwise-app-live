@@ -3,6 +3,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { StorageHelper } from '../utils/storage';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
+import { SkeletonList } from '../components/loading/SkeletonCard';
 
 const STATUS_OPTIONS = [
   { value: 'not_started', label: 'Not Started' },

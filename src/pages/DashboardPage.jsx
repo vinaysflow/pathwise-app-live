@@ -8,6 +8,7 @@ import { StorageHelper } from '../utils/storage';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
 import PortfolioBalanceCard from '../components/portfolio/PortfolioBalanceCard';
 import { calculatePortfolioBalance } from '../services/classification/classifyPortfolio';
+import { SkeletonGrid } from '../components/loading/SkeletonCard';
 
 /**
  * Dashboard Page - Real Supabase Data
@@ -197,10 +198,23 @@ const DashboardPage = () => {
   // Loading state
   if (loading) {
     return (
-      <div className="fade-in flex items-center justify-center min-h-[400px]">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
-          <p className="text-white/70">Loading dashboard...</p>
+      <div className="fade-in space-y-6">
+        {/* Header skeleton */}
+        <div className="glass rounded-xl p-6">
+          <div className="h-8 bg-white/20 rounded w-1/3 mb-2 animate-pulse"></div>
+          <div className="h-4 bg-white/10 rounded w-2/3 animate-pulse"></div>
+        </div>
+
+        {/* Stats grid skeleton */}
+        <SkeletonGrid count={4} />
+
+        {/* Additional content skeleton */}
+        <div className="glass rounded-xl p-6">
+          <div className="h-6 bg-white/20 rounded w-1/4 mb-4 animate-pulse"></div>
+          <div className="space-y-3">
+            <div className="h-16 bg-white/10 rounded animate-pulse"></div>
+            <div className="h-16 bg-white/10 rounded animate-pulse"></div>
+          </div>
         </div>
       </div>
     );
