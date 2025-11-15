@@ -4,6 +4,7 @@ import { ApplicationsService } from '../services/applications/ApplicationsServic
 import { StorageHelper } from '../utils/storage';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
 import { SkeletonList } from '../components/loading/SkeletonCard';
+import toast from 'react-hot-toast';
 
 const STATUS_OPTIONS = [
   { value: 'not_started', label: 'Not Started' },
@@ -146,6 +147,61 @@ const ApplicationsPage = () => {
     } catch (err) {
       console.error('Failed to update deadline:', err);
       alert('Failed to update deadline');
+    } finally {
+      setUpdating(null);
+    }
+  };
+
+  const handleRemoveApplication = async (appId, schoolName, category) => {
+    // Confirmation dialog
+    const confirmed = window.confirm(
+      `Remove "${schoolName}" from your applications?\n\nThis will:\n• Delete the application\n• Update your portfolio balance\n\nThis cannot be undone.`
+    );
+
+    if (!confirmed) {
+      console.log('❌ User cancelled removal');
+      return;
+    }
+
+    try {
+      setUpdating(appId);
+      console.log(`🗑️ Removing application: ${schoolName} (ID: ${appId}, Category: ${category})`);
+
+      // Check if guest mode
+      const isGuest = StorageHelper.isGuest(user);
+
+      if (isGuest) {
+        // GUEST MODE: Remove from localStorage
+        console.log('💾 Guest mode - removing from localStorage');
+        const apps = StorageHelper.load('applications') || [];
+        const updated = apps.filter(app => app.id !== appId);
+        StorageHelper.save('applications', updated);
+        console.log('✅ Removed from localStorage');
+      } else {
+        // AUTHENTICATED MODE: Delete from database
+        console.log('🔐 Authenticated mode - deleting from database');
+        await ApplicationsService.delete(appId);
+        console.log('✅ Deleted from database');
+      }
+
+      // Update local state (both modes)
+      setApplications(prev => prev.filter(app => app.id !== appId));
+
+      // Portfolio balance will auto-update on next render
+
+      // Success toast
+      toast.success(`${schoolName} removed from applications`, {
+        duration: 2500,
+        icon: '🗑️',
+      });
+
+      console.log(`✅ ${schoolName} successfully removed. Portfolio balance will update automatically.`);
+
+    } catch (err) {
+      console.error('Failed to remove application:', err);
+      toast.error('Failed to remove application. Please try again.', {
+        duration: 3000,
+      });
     } finally {
       setUpdating(null);
     }
@@ -359,19 +415,33 @@ const ApplicationsPage = () => {
                     </div>
                   </div>
 
-                  {/* Status Dropdown */}
-                  <select
-                    value={app.status || 'not_started'}
-                    onChange={(e) => handleStatusChange(app.id, e.target.value)}
-                    disabled={updating === app.id}
-                    className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(app.status)} disabled:opacity-50 cursor-pointer`}
-                  >
-                    {STATUS_OPTIONS.map(opt => (
-                      <option key={opt.value} value={opt.value} className="bg-gray-800">
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="flex items-center gap-3">
+                    {/* Status Dropdown */}
+                    <select
+                      value={app.status || 'not_started'}
+                      onChange={(e) => handleStatusChange(app.id, e.target.value)}
+                      disabled={updating === app.id}
+                      className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(app.status)} disabled:opacity-50 cursor-pointer`}
+                    >
+                      {STATUS_OPTIONS.map(opt => (
+                        <option key={opt.value} value={opt.value} className="bg-gray-800">
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+
+                    {/* Remove Button */}
+                    <button
+                      onClick={() => handleRemoveApplication(app.id, app.school_name, app.category)}
+                      disabled={updating === app.id}
+                      className="p-2 text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-lg transition-all disabled:opacity-50"
+                      title="Remove from applications"
+                    >
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
                 </div>
 
                 {/* Progress Bar */}
