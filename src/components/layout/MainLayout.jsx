@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Header from './Header';
 import BottomTabBar from './BottomTabBar';
+import AlphaBadge from '../branding/AlphaBadge';
 
 /**
  * Main Layout Component (Mobile-First)
@@ -18,6 +19,9 @@ import BottomTabBar from './BottomTabBar';
 const MainLayout = () => {
   return (
     <div className="gradient-bg min-h-screen flex">
+      {/* Alpha Badge */}
+      <AlphaBadge />
+
       {/* Sidebar Navigation - Hidden on mobile, visible on desktop */}
       <div className="hidden lg:block">
         <Sidebar />
