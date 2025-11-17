@@ -18,8 +18,8 @@ import {
  * Classification criteria:
  * - Elite schools (acceptance < 15%): Always Reach
  * - >= 85% chance: Safety
- * - >= 40% and < 85% chance: Match
- * - < 40% chance: Reach
+ * - >= 50% and < 85% chance: Match
+ * - < 50% chance: Reach
  *
  * @param student - Student academic profile
  * @param school - School data with admission statistics

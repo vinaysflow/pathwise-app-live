@@ -23,16 +23,16 @@ export const ELITE_GUARD_RATE = 15;
 /**
  * Thresholds for classifying schools based on admission probability
  *
- * SIMPLIFIED: 3 categories only (Safety/Match/Reach)
- * - Safety: >= 85%
- * - Match: >= 40% and < 85%
- * - Reach: < 40%
+ * 3 categories: Safety/Match/Reach
+ * - Safety: >= 85% admission probability
+ * - Match: >= 50% and < 85% admission probability
+ * - Reach: < 50% admission probability
  */
 export const CLASSIFICATION_THRESHOLDS: ClassificationThresholds = {
   eliteGuardRate: 15, // Schools below 15% acceptance are always Reach
-  reachMax: 40, // < 40% chance → Reach
-  possibleMin: 40, // No longer used (removed Possible Match category)
-  matchMin: 40, // >= 40% and < 85% → Match
+  reachMax: 50, // < 50% chance → Reach (changed from 40)
+  possibleMin: 40, // Deprecated (no longer used)
+  matchMin: 50, // >= 50% and < 85% → Match (changed from 40)
   safetyMin: 85, // >= 85% → Safety
 };
 
