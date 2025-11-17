@@ -218,8 +218,8 @@ export function computePercentiles(student: StudentProfile, school: School): Per
   // Overall is average, or just GPA if no SAT
   const overallPercentile = sat > 0 ? (gpaPercentile + satPercentile) / 2 : gpaPercentile;
 
-  // 🔍 DEBUG: Log percentile calculations for first few schools
-  if (Math.random() < 0.05) { // Log ~5% of schools
+  // Debug logging (development only)
+  if (import.meta.env.DEV && Math.random() < 0.05) {
     console.log('📊 Percentile Debug:', {
       student: { gpa, sat },
       school: {
@@ -320,9 +320,9 @@ export function getAdmissionProbability(student: StudentProfile, school: School)
       Math.min(CHANCE_GUARDRAILS.maximum / 100, adjusted)
     );
 
-    // 🔍 DEBUG: Log admission probability for first few schools
+    // Debug logging (development only)
     const finalChance = Math.round(adjusted * 100);
-    if (Math.random() < 0.05) { // Log ~5% of schools
+    if (import.meta.env.DEV && Math.random() < 0.05) {
       console.log('🎯 Admission Probability Debug:', {
         school: normalized.name || 'Unknown',
         baseRate: (baseRate * 100).toFixed(1) + '%',
