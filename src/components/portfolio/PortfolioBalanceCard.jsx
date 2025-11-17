@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import PortfolioStatBox from './PortfolioStatBox';
 import BalanceScoreDisplay from './BalanceScoreDisplay';
+import BalanceScoreExplanation from './BalanceScoreExplanation';
 import PortfolioRecommendations from './PortfolioRecommendations';
 
 /**
@@ -34,7 +35,7 @@ const PortfolioBalanceCard = ({ portfolioBalance }) => {
     return null;
   }
 
-  const { safety, match, reach, possible, total, score, riskLevel, riskColor, recommendations } = portfolioBalance;
+  const { safety, match, reach, possible, total, score, riskLevel, riskColor, recommendations, scoringBreakdown } = portfolioBalance;
 
   return (
     <div className="glass rounded-xl p-5 md:p-6">
@@ -78,6 +79,14 @@ const PortfolioBalanceCard = ({ portfolioBalance }) => {
         riskLevel={riskLevel}
         riskColor={riskColor}
         total={total}
+      />
+
+      {/* Balance Score Explanation (NEW) */}
+      <BalanceScoreExplanation
+        scoringBreakdown={scoringBreakdown}
+        safety={safety}
+        match={match}
+        reach={reach}
       />
 
       {/* Recommendations */}
