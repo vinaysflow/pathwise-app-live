@@ -10,8 +10,6 @@ import type {
   School,
   PortfolioBalance,
   ClassifiedApplication,
-  ScoringBreakdown,
-  ScoringPenalty,
 } from './types/Classification.types';
 import { classifySchool } from './classifySchool';
 import {
@@ -19,128 +17,6 @@ import {
   PORTFOLIO_SCORING,
   RISK_LEVELS,
 } from './constants/classificationConstants';
-
-/**
- * Calculates detailed scoring breakdown with penalties
- *
- * @param safety - Number of safety schools
- * @param match - Number of match schools
- * @param reach - Number of reach schools
- * @returns Detailed scoring breakdown object
- */
-function calculateScoringBreakdown(
-  safety: number,
-  match: number,
-  reach: number
-): ScoringBreakdown {
-  const penalties: ScoringPenalty[] = [];
-
-  // Calculate safety points
-  let safetyPoints = 0;
-  if (safety >= PORTFOLIO_IDEAL.safety.min && safety <= PORTFOLIO_IDEAL.safety.max) {
-    safetyPoints = PORTFOLIO_SCORING.safety.ideal;
-  } else if (safety === 1) {
-    safetyPoints = PORTFOLIO_SCORING.safety.single;
-    penalties.push({
-      category: 'safety',
-      reason: `Only 1 safety school (need ${PORTFOLIO_IDEAL.safety.min}-${PORTFOLIO_IDEAL.safety.max})`,
-      pointsLost: PORTFOLIO_SCORING.safety.single - PORTFOLIO_SCORING.safety.ideal
-    });
-  } else if (safety === 4) {
-    safetyPoints = PORTFOLIO_SCORING.safety.four;
-    penalties.push({
-      category: 'safety',
-      reason: `4 safety schools (ideal is ${PORTFOLIO_IDEAL.safety.min}-${PORTFOLIO_IDEAL.safety.max})`,
-      pointsLost: PORTFOLIO_SCORING.safety.four - PORTFOLIO_SCORING.safety.ideal
-    });
-  } else if (safety === 0) {
-    safetyPoints = PORTFOLIO_SCORING.safety.none;
-    penalties.push({
-      category: 'safety',
-      reason: `No safety schools (need ${PORTFOLIO_IDEAL.safety.min}-${PORTFOLIO_IDEAL.safety.max})`,
-      pointsLost: PORTFOLIO_SCORING.safety.none - PORTFOLIO_SCORING.safety.ideal
-    });
-  } else if (safety > 4) {
-    // More than 4 safeties (not explicitly scored, treat as acceptable)
-    safetyPoints = PORTFOLIO_SCORING.safety.four;
-    penalties.push({
-      category: 'safety',
-      reason: `${safety} safety schools (more than needed)`,
-      pointsLost: PORTFOLIO_SCORING.safety.four - PORTFOLIO_SCORING.safety.ideal
-    });
-  }
-
-  // Calculate match points
-  let matchPoints = 0;
-  if (match >= PORTFOLIO_IDEAL.match.min && match <= PORTFOLIO_IDEAL.match.max) {
-    matchPoints = PORTFOLIO_SCORING.match.ideal;
-  } else if (match >= 2 && match <= 3) {
-    matchPoints = PORTFOLIO_SCORING.match.few;
-    penalties.push({
-      category: 'match',
-      reason: `Only ${match} match schools (need ${PORTFOLIO_IDEAL.match.min}-${PORTFOLIO_IDEAL.match.max})`,
-      pointsLost: PORTFOLIO_SCORING.match.few - PORTFOLIO_SCORING.match.ideal
-    });
-  } else if (match === 1) {
-    matchPoints = PORTFOLIO_SCORING.match.single;
-    penalties.push({
-      category: 'match',
-      reason: `Only 1 match school (need ${PORTFOLIO_IDEAL.match.min}-${PORTFOLIO_IDEAL.match.max})`,
-      pointsLost: PORTFOLIO_SCORING.match.single - PORTFOLIO_SCORING.match.ideal
-    });
-  } else if (match >= 7) {
-    matchPoints = PORTFOLIO_SCORING.match.many;
-    penalties.push({
-      category: 'match',
-      reason: `${match} match schools (${PORTFOLIO_IDEAL.match.min}-${PORTFOLIO_IDEAL.match.max} is ideal)`,
-      pointsLost: PORTFOLIO_SCORING.match.many - PORTFOLIO_SCORING.match.ideal
-    });
-  } else if (match === 0) {
-    matchPoints = PORTFOLIO_SCORING.match.none;
-    penalties.push({
-      category: 'match',
-      reason: `No match schools (need ${PORTFOLIO_IDEAL.match.min}-${PORTFOLIO_IDEAL.match.max})`,
-      pointsLost: PORTFOLIO_SCORING.match.none - PORTFOLIO_SCORING.match.ideal
-    });
-  }
-
-  // Calculate reach points
-  let reachPoints = 0;
-  if (reach >= PORTFOLIO_IDEAL.reach.min && reach <= PORTFOLIO_IDEAL.reach.max) {
-    reachPoints = PORTFOLIO_SCORING.reach.ideal;
-  } else if (reach === 1 || reach === 4) {
-    reachPoints = PORTFOLIO_SCORING.reach.moderate;
-    penalties.push({
-      category: 'reach',
-      reason: `${reach} reach school${reach > 1 ? 's' : ''} (${PORTFOLIO_IDEAL.reach.min}-${PORTFOLIO_IDEAL.reach.max} is ideal)`,
-      pointsLost: PORTFOLIO_SCORING.reach.moderate - PORTFOLIO_SCORING.reach.ideal
-    });
-  } else if (reach >= 5) {
-    reachPoints = PORTFOLIO_SCORING.reach.tooMany;
-    penalties.push({
-      category: 'reach',
-      reason: `${reach} reach schools (too many, aim for ${PORTFOLIO_IDEAL.reach.min}-${PORTFOLIO_IDEAL.reach.max})`,
-      pointsLost: PORTFOLIO_SCORING.reach.tooMany - PORTFOLIO_SCORING.reach.ideal
-    });
-  } else if (reach === 0) {
-    reachPoints = PORTFOLIO_SCORING.reach.none;
-    penalties.push({
-      category: 'reach',
-      reason: `No reach schools (consider adding ${PORTFOLIO_IDEAL.reach.min}-${PORTFOLIO_IDEAL.reach.max})`,
-      pointsLost: PORTFOLIO_SCORING.reach.none - PORTFOLIO_SCORING.reach.ideal
-    });
-  }
-
-  return {
-    safetyPoints,
-    safetyMaxPoints: PORTFOLIO_SCORING.safety.ideal,
-    matchPoints,
-    matchMaxPoints: PORTFOLIO_SCORING.match.ideal,
-    reachPoints,
-    reachMaxPoints: PORTFOLIO_SCORING.reach.ideal,
-    penalties
-  };
-}
 
 /**
  * Calculates a portfolio balance score and provides recommendations
@@ -330,9 +206,6 @@ export function calculatePortfolioBalance(
     );
   }
 
-  // Generate detailed scoring breakdown
-  const scoringBreakdown = calculateScoringBreakdown(safety, match, reach);
-
   const result: PortfolioBalance = {
     safety,
     match,
@@ -343,7 +216,6 @@ export function calculatePortfolioBalance(
     riskLevel,
     riskColor,
     recommendations,
-    scoringBreakdown,
   };
 
   console.log('📊 Portfolio Balance Result:', result);

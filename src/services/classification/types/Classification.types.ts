@@ -39,38 +39,6 @@ export interface Percentiles {
 }
 
 /**
- * Scoring penalty detail for a specific category
- */
-export interface ScoringPenalty {
-  /** Category affected */
-  category: 'safety' | 'match' | 'reach';
-  /** Human-readable reason for penalty */
-  reason: string;
-  /** Points lost (negative number) */
-  pointsLost: number;
-}
-
-/**
- * Detailed breakdown of how portfolio balance score was calculated
- */
-export interface ScoringBreakdown {
-  /** Points earned from safety schools (0-35) */
-  safetyPoints: number;
-  /** Maximum possible safety points */
-  safetyMaxPoints: number;
-  /** Points earned from match schools (0-45) */
-  matchPoints: number;
-  /** Maximum possible match points */
-  matchMaxPoints: number;
-  /** Points earned from reach schools (0-20) */
-  reachPoints: number;
-  /** Maximum possible reach points */
-  reachMaxPoints: number;
-  /** List of penalties (why points were lost) */
-  penalties: ScoringPenalty[];
-}
-
-/**
  * Analysis of a student's application portfolio balance
  */
 export interface PortfolioBalance {
@@ -92,8 +60,6 @@ export interface PortfolioBalance {
   riskColor: 'green' | 'yellow' | 'red';
   /** Actionable recommendations to improve balance */
   recommendations: string[];
-  /** Detailed scoring breakdown (optional for backward compatibility) */
-  scoringBreakdown?: ScoringBreakdown;
 }
 
 /**
