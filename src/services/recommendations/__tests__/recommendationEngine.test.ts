@@ -63,10 +63,10 @@ const mockPortfolioUnbalanced: PortfolioBalance = {
 const mockSafetySchool: School = {
   name: 'University of Arizona',
   acceptanceRate: 87,
-  gpa25: 3.4,
-  gpa75: 3.9,
-  sat25: 1120,
-  sat75: 1370,
+  gpa25: 3.2,
+  gpa75: 3.6,
+  sat25: 1100,
+  sat75: 1300,
 };
 
 const mockMatchSchool: School = {
