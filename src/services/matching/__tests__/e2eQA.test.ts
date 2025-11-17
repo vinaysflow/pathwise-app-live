@@ -57,14 +57,14 @@ describe('E2E QA: Black Box Testing Suite', () => {
     id: 'elite-tech',
     name: 'Elite Tech University',
     state: 'CA',
-    acceptance_rate: 0.05,
-    acceptanceRate: 0.05, // Legacy field for traditional scoring
+    acceptance_rate: 5, // 5% acceptance rate (as percentage, not decimal)
+    acceptanceRate: 5, // Legacy field for traditional scoring
     sat_math_25th: 750,
     sat_math_75th: 800,
     sat_ebrw_25th: 720,
     sat_ebrw_75th: 780,
-    sat25: 735, // Average of math+ebrw 25th for traditional scoring
-    sat75: 790, // Average of math+ebrw 75th for traditional scoring
+    sat25: 1470, // Composite SAT 25th percentile (math+ebrw)
+    sat75: 1580, // Composite SAT 75th percentile (math+ebrw)
     gpa_25th: 3.9,
     gpa_75th: 4.0,
     gpa25: 3.9, // Legacy field for traditional scoring
@@ -98,14 +98,14 @@ describe('E2E QA: Black Box Testing Suite', () => {
     id: 'state-u',
     name: 'State University',
     state: 'TX',
-    acceptance_rate: 0.45,
-    acceptanceRate: 0.45, // Legacy field for traditional scoring
+    acceptance_rate: 45, // 45% acceptance rate (as percentage, not decimal)
+    acceptanceRate: 45, // Legacy field for traditional scoring
     sat_math_25th: 550,
     sat_math_75th: 670,
     sat_ebrw_25th: 540,
     sat_ebrw_75th: 660,
-    sat25: 545, // Average of math+ebrw 25th for traditional scoring
-    sat75: 665, // Average of math+ebrw 75th for traditional scoring
+    sat25: 1090, // Composite SAT 25th percentile (math+ebrw)
+    sat75: 1330, // Composite SAT 75th percentile (math+ebrw)
     gpa_25th: 3.2,
     gpa_75th: 3.8,
     gpa25: 3.2, // Legacy field for traditional scoring

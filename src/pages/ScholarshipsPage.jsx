@@ -36,8 +36,24 @@ const ScholarshipsPage = () => {
         let studentProfile = profile;
         if (!studentProfile) {
           // Fallback to localStorage for guest users
-          const storedProfile = localStorage.getItem('userProfile');
-          studentProfile = storedProfile ? JSON.parse(storedProfile) : null;
+          // Check with pathwise- prefix (used by storage utility)
+          const storedProfile = localStorage.getItem('pathwise-profile') ||
+                                localStorage.getItem('profile') ||
+                                localStorage.getItem('userProfile');
+
+          if (storedProfile) {
+            try {
+              studentProfile = JSON.parse(storedProfile);
+              console.log('✅ Loaded profile from localStorage:', {
+                hasGPA: !!studentProfile.gpa,
+                hasMajor: !!(studentProfile.major || studentProfile.specific_major),
+                hasState: !!(studentProfile.homeState || studentProfile.state)
+              });
+            } catch (err) {
+              console.error('❌ Failed to parse profile:', err);
+              studentProfile = null;
+            }
+          }
         }
 
         if (!studentProfile) {
@@ -77,8 +93,30 @@ const ScholarshipsPage = () => {
         }
 
         // 5. Build complete profile for matching
+        // Adapt profile fields to match ScholarshipMatchingService expectations
         const completeProfile = {
           ...studentProfile,
+          // Add field aliases for compatibility
+          major: studentProfile.specific_major || studentProfile.major,
+          homeState: studentProfile.state || studentProfile.homeState,
+          // Convert string budget to number (rough estimates)
+          budgetAmount: studentProfile.budget === 'low' ? 10000 :
+                       studentProfile.budget === 'medium' ? 25000 :
+                       studentProfile.budget === 'high' ? 50000 :
+                       (typeof studentProfile.budget === 'number' ? studentProfile.budget : 25000),
+          // Parse family income string to number (use midpoint)
+          familyIncomeAmount: (() => {
+            const income = studentProfile.family_income;
+            if (typeof income === 'number') return income;
+            if (typeof income === 'string') {
+              if (income.includes('-')) {
+                const [low, high] = income.split('-').map(s => parseInt(s.replace(/[^0-9]/g, '')));
+                return (low + high) / 2;
+              }
+              return parseInt(income.replace(/[^0-9]/g, '')) || 50000;
+            }
+            return 50000; // Default
+          })(),
           selectedSchools,
           applications: applications.map(app => ({
             school_id: app.school_id,
@@ -91,8 +129,10 @@ const ScholarshipsPage = () => {
           major: completeProfile.major || completeProfile.specific_major,
           homeState: completeProfile.homeState || completeProfile.state,
           schools: selectedSchools.length,
-          gpa: completeProfile.gpa
+          gpa: completeProfile.gpa,
+          allProfileKeys: Object.keys(completeProfile)
         });
+        console.log('🔍 Full profile for debugging:', completeProfile);
 
         // 6. Run matching algorithm
         const bundle = ScholarshipMatchingService.matchToProfile(
@@ -100,11 +140,26 @@ const ScholarshipsPage = () => {
           scholarships
         );
 
+        // Add allMatches if not present (for backward compatibility)
+        if (!bundle.allMatches) {
+          bundle.allMatches = [
+            ...bundle.likelyAid.items,
+            ...bundle.priorityApplications.items,
+            ...bundle.reachOpportunities.items
+          ];
+        }
+
         console.log('✅ Matching complete:', {
           likelyAid: bundle.likelyAid.items.length,
           priority: bundle.priorityApplications.items.length,
           reach: bundle.reachOpportunities.items.length,
           total: bundle.allMatches.length
+        });
+        console.log('📊 Bundle details:', {
+          likelyTotal: bundle.likelyAid.total,
+          priorityTotal: bundle.priorityApplications.total,
+          reachTotal: bundle.reachOpportunities.total,
+          sampleScholarship: bundle.allMatches[0]
         });
 
         setMatchedBundle(bundle);
@@ -216,6 +271,21 @@ const ScholarshipsPage = () => {
             <>Browse scholarships • Find funding for your education</>
           )}
         </p>
+      </div>
+
+      {/* Disclaimer */}
+      <div className="glass rounded-xl p-4 mb-6 border-2 border-yellow-500/30 bg-yellow-500/5">
+        <div className="flex items-start gap-3">
+          <div className="text-2xl">⚠️</div>
+          <div className="flex-1">
+            <h3 className="text-white font-semibold mb-1">Important Notice</h3>
+            <p className="text-white/80 text-sm">
+              These scholarship matches are personalized suggestions based on your profile.
+              <strong className="text-white"> Always verify eligibility requirements, deadlines, and application details</strong> on the official scholarship website before applying.
+              We are not responsible for accuracy of matches or scholarship information.
+            </p>
+          </div>
+        </div>
       </div>
 
       {matchedBundle && (

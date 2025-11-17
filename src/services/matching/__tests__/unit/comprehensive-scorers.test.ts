@@ -57,7 +57,7 @@ describe('Academic Fit Scorer', () => {
   it('should handle missing SAT data gracefully', () => {
     const score = calculateAcademicFit(noSATStudent, stateSchool);
     expect(score).toBeGreaterThanOrEqual(0);
-    expect(score).toBeLessThanOrEqual(15); // Can only score GPA + admission rate
+    expect(score).toBeLessThanOrEqual(30); // GPA weighted 2.5x when test-optional (max 25) + admission (5)
   });
 
   it('should handle missing GPA data gracefully', () => {

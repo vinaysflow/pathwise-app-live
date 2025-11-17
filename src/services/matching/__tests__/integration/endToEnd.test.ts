@@ -115,8 +115,8 @@ describe('End-to-End Integration Tests', () => {
       const scores = calculateEnhancedMatch(noSATStudent, stateSchool);
 
       expect(scores.totalScore).toBeGreaterThanOrEqual(0);
-      expect(scores.academicFit).toBeGreaterThanOrEqual(0); // Can score on GPA
-      expect(scores.academicFit).toBeLessThanOrEqual(15); // But less than full score
+      expect(scores.academicFit).toBeGreaterThanOrEqual(0); // Can score on GPA (reweighted 2.5x)
+      expect(scores.academicFit).toBeLessThanOrEqual(30); // GPA 2.5x weight (up to 25) + admission (5)
     });
   });
 

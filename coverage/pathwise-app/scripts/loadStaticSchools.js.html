@@ -1,0 +1,346 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for pathwise-app/scripts/loadStaticSchools.js</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">pathwise-app/scripts</a> loadStaticSchools.js</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>0/87</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/1</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/1</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>0/87</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line low'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js"><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" ><span class="branch-0 cbranch-no" title="branch not covered" >import { createClient } from '@supabase/supabase-js';</span></span></span>
+<span class="cstat-no" title="statement not covered" >import dotenv from 'dotenv';</span>
+<span class="cstat-no" title="statement not covered" ></span>
+<span class="cstat-no" title="statement not covered" >dotenv.config();</span>
+<span class="cstat-no" title="statement not covered" ></span>
+<span class="cstat-no" title="statement not covered" >const supabase = createClient(</span>
+<span class="cstat-no" title="statement not covered" >  process.env.VITE_SUPABASE_URL,</span>
+<span class="cstat-no" title="statement not covered" >  process.env.VITE_SUPABASE_ANON_KEY</span>
+<span class="cstat-no" title="statement not covered" >);</span>
+<span class="cstat-no" title="statement not covered" ></span>
+<span class="cstat-no" title="statement not covered" >const schools = [</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-001',name:'Harvard University',city:'Cambridge',state:'MA',country:'USA',acceptance_rate:0.04,sat_lower:1460,sat_upper:1580,act_lower:33,act_upper:35,ranking:1,tuition:54269,room_and_board:18389,total_cost:72658,total_students:23000,website:'https://www.harvard.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-002',name:'Stanford University',city:'Stanford',state:'CA',country:'USA',acceptance_rate:0.04,sat_lower:1440,sat_upper:1570,act_lower:32,act_upper:35,ranking:2,tuition:56169,room_and_board:17255,total_cost:73424,total_students:17249,website:'https://www.stanford.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-003',name:'MIT',city:'Cambridge',state:'MA',country:'USA',acceptance_rate:0.04,sat_lower:1510,sat_upper:1580,act_lower:34,act_upper:36,ranking:3,tuition:57590,room_and_board:17800,total_cost:75390,total_students:11934,website:'https://www.mit.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-004',name:'Yale University',city:'New Haven',state:'CT',country:'USA',acceptance_rate:0.05,sat_lower:1460,sat_upper:1580,act_lower:33,act_upper:35,ranking:4,tuition:62250,room_and_board:17800,total_cost:80050,total_students:14567,website:'https://www.yale.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-005',name:'Princeton University',city:'Princeton',state:'NJ',country:'USA',acceptance_rate:0.05,sat_lower:1450,sat_upper:1570,act_lower:32,act_upper:35,ranking:5,tuition:57410,room_and_board:18130,total_cost:75540,total_students:8419,website:'https://www.princeton.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-006',name:'Columbia University',city:'New York',state:'NY',country:'USA',acceptance_rate:0.06,sat_lower:1450,sat_upper:1560,act_lower:33,act_upper:35,ranking:6,tuition:65524,room_and_board:15450,total_cost:80974,total_students:33413,website:'https://www.columbia.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-007',name:'UChicago',city:'Chicago',state:'IL',country:'USA',acceptance_rate:0.06,sat_lower:1500,sat_upper:1570,act_lower:33,act_upper:35,ranking:7,tuition:62940,room_and_board:18270,total_cost:81210,total_students:17834,website:'https://www.uchicago.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-008',name:'UC Berkeley',city:'Berkeley',state:'CA',country:'USA',acceptance_rate:0.11,sat_lower:1330,sat_upper:1530,act_lower:31,act_upper:35,ranking:8,tuition:44007,room_and_board:20602,total_cost:64609,total_students:45057,website:'https://www.berkeley.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-009',name:'UCLA',city:'Los Angeles',state:'CA',country:'USA',acceptance_rate:0.09,sat_lower:1300,sat_upper:1530,act_lower:31,act_upper:35,ranking:9,tuition:44830,room_and_board:16625,total_cost:61455,total_students:46116,website:'https://www.ucla.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-010',name:'Duke University',city:'Durham',state:'NC',country:'USA',acceptance_rate:0.06,sat_lower:1480,sat_upper:1570,act_lower:33,act_upper:35,ranking:10,tuition:63054,room_and_board:17820,total_cost:80874,total_students:17620,website:'https://www.duke.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-011',name:'Northwestern',city:'Evanston',state:'IL',country:'USA',acceptance_rate:0.07,sat_lower:1440,sat_upper:1550,act_lower:33,act_upper:35,ranking:11,tuition:63468,room_and_board:18714,total_cost:82182,total_students:22603,website:'https://www.northwestern.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-012',name:'Cornell University',city:'Ithaca',state:'NY',country:'USA',acceptance_rate:0.09,sat_lower:1400,sat_upper:1560,act_lower:32,act_upper:35,ranking:12,tuition:63200,room_and_board:16514,total_cost:79714,total_students:25593,website:'https://www.cornell.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-013',name:'Brown University',city:'Providence',state:'RI',country:'USA',acceptance_rate:0.06,sat_lower:1440,sat_upper:1570,act_lower:33,act_upper:35,ranking:13,tuition:65656,room_and_board:16622,total_cost:82278,total_students:10696,website:'https://www.brown.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-014',name:'Dartmouth',city:'Hanover',state:'NH',country:'USA',acceptance_rate:0.06,sat_lower:1440,sat_upper:1560,act_lower:32,act_upper:35,ranking:14,tuition:63684,room_and_board:18159,total_cost:81843,total_students:6761,website:'https://www.dartmouth.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-015',name:'UPenn',city:'Philadelphia',state:'PA',country:'USA',acceptance_rate:0.06,sat_lower:1450,sat_upper:1560,act_lower:33,act_upper:35,ranking:15,tuition:64260,room_and_board:17560,total_cost:81820,total_students:28201,website:'https://www.upenn.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-016',name:'Johns Hopkins',city:'Baltimore',state:'MD',country:'USA',acceptance_rate:0.08,sat_lower:1480,sat_upper:1570,act_lower:34,act_upper:35,ranking:16,tuition:60480,room_and_board:17370,total_cost:77850,total_students:28890,website:'https://www.jhu.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-017',name:'Caltech',city:'Pasadena',state:'CA',country:'USA',acceptance_rate:0.03,sat_lower:1530,sat_upper:1590,act_lower:35,act_upper:36,ranking:17,tuition:60864,room_and_board:18428,total_cost:79292,total_students:2397,website:'https://www.caltech.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-018',name:'Rice University',city:'Houston',state:'TX',country:'USA',acceptance_rate:0.09,sat_lower:1470,sat_upper:1570,act_lower:33,act_upper:35,ranking:18,tuition:54960,room_and_board:15910,total_cost:70870,total_students:8000,website:'https://www.rice.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-019',name:'Vanderbilt',city:'Nashville',state:'TN',country:'USA',acceptance_rate:0.07,sat_lower:1460,sat_upper:1570,act_lower:33,act_upper:35,ranking:19,tuition:60348,room_and_board:18650,total_cost:78998,total_students:13796,website:'https://www.vanderbilt.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-020',name:'Notre Dame',city:'Notre Dame',state:'IN',country:'USA',acceptance_rate:0.13,sat_lower:1400,sat_upper:1550,act_lower:33,act_upper:35,ranking:20,tuition:60301,room_and_board:16850,total_cost:77151,total_students:12809,website:'https://www.nd.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-021',name:'USC',city:'Los Angeles',state:'CA',country:'USA',acceptance_rate:0.12,sat_lower:1360,sat_upper:1530,act_lower:31,act_upper:34,ranking:21,tuition:64726,room_and_board:17174,total_cost:81900,total_students:47310,website:'https://www.usc.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-022',name:'Carnegie Mellon',city:'Pittsburgh',state:'PA',country:'USA',acceptance_rate:0.13,sat_lower:1460,sat_upper:1560,act_lower:33,act_upper:35,ranking:22,tuition:61344,room_and_board:16012,total_cost:77356,total_students:15818,website:'https://www.cmu.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-023',name:'UVA',city:'Charlottesville',state:'VA',country:'USA',acceptance_rate:0.19,sat_lower:1370,sat_upper:1530,act_lower:31,act_upper:34,ranking:23,tuition:56837,room_and_board:12824,total_cost:69661,total_students:26082,website:'https://www.virginia.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-024',name:'Emory University',city:'Atlanta',state:'GA',country:'USA',acceptance_rate:0.11,sat_lower:1400,sat_upper:1540,act_lower:32,act_upper:34,ranking:24,tuition:59920,room_and_board:16210,total_cost:76130,total_students:14841,website:'https://www.emory.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-025',name:'Georgetown',city:'Washington',state:'DC',country:'USA',acceptance_rate:0.12,sat_lower:1390,sat_upper:1530,act_lower:31,act_upper:34,ranking:25,tuition:62052,room_and_board:18360,total_cost:80412,total_students:19371,website:'https://www.georgetown.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-026',name:'UMich Ann Arbor',city:'Ann Arbor',state:'MI',country:'USA',acceptance_rate:0.18,sat_lower:1340,sat_upper:1530,act_lower:31,act_upper:34,ranking:26,tuition:54742,room_and_board:13336,total_cost:68078,total_students:51225,website:'https://www.umich.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-027',name:'Georgia Tech',city:'Atlanta',state:'GA',country:'USA',acceptance_rate:0.16,sat_lower:1370,sat_upper:1530,act_lower:31,act_upper:34,ranking:27,tuition:33794,room_and_board:14968,total_cost:48762,total_students:40418,website:'https://www.gatech.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-028',name:'UNC Chapel Hill',city:'Chapel Hill',state:'NC',country:'USA',acceptance_rate:0.17,sat_lower:1310,sat_upper:1500,act_lower:29,act_upper:33,ranking:28,tuition:37558,room_and_board:12592,total_cost:50150,total_students:31705,website:'https://www.unc.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-029',name:'Wake Forest',city:'Winston-Salem',state:'NC',country:'USA',acceptance_rate:0.22,sat_lower:1330,sat_upper:1490,act_lower:30,act_upper:33,ranking:29,tuition:62128,room_and_board:17670,total_cost:79798,total_students:8789,website:'https://www.wfu.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-030',name:'NYU',city:'New York',state:'NY',country:'USA',acceptance_rate:0.12,sat_lower:1350,sat_upper:1530,act_lower:31,act_upper:34,ranking:30,tuition:60438,room_and_board:20016,total_cost:80454,total_students:59144,website:'https://www.nyu.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-031',name:'Boston College',city:'Chestnut Hill',state:'MA',country:'USA',acceptance_rate:0.17,sat_lower:1370,sat_upper:1500,act_lower:32,act_upper:34,ranking:31,tuition:64176,room_and_board:16420,total_cost:80596,total_students:15287,website:'https://www.bc.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-032',name:'UC San Diego',city:'San Diego',state:'CA',country:'USA',acceptance_rate:0.24,sat_lower:1270,sat_upper:1480,act_lower:28,act_upper:34,ranking:32,tuition:46374,room_and_board:16323,total_cost:62697,total_students:42006,website:'https://www.ucsd.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-033',name:'UC Irvine',city:'Irvine',state:'CA',country:'USA',acceptance_rate:0.21,sat_lower:1230,sat_upper:1470,act_lower:26,act_upper:33,ranking:33,tuition:46326,room_and_board:16138,total_cost:62464,total_students:36032,website:'https://www.uci.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-034',name:'UC Davis',city:'Davis',state:'CA',country:'USA',acceptance_rate:0.39,sat_lower:1160,sat_upper:1430,act_lower:25,act_upper:32,ranking:34,tuition:46043,room_and_board:16388,total_cost:62431,total_students:40031,website:'https://www.ucdavis.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-035',name:'Boston University',city:'Boston',state:'MA',country:'USA',acceptance_rate:0.14,sat_lower:1370,sat_upper:1510,act_lower:31,act_upper:34,ranking:35,tuition:62360,room_and_board:17340,total_cost:79700,total_students:36714,website:'https://www.bu.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-036',name:'Tulane',city:'New Orleans',state:'LA',country:'USA',acceptance_rate:0.11,sat_lower:1340,sat_upper:1490,act_lower:30,act_upper:33,ranking:36,tuition:63690,room_and_board:16650,total_cost:80340,total_students:14017,website:'https://www.tulane.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-037',name:'UT Austin',city:'Austin',state:'TX',country:'USA',acceptance_rate:0.29,sat_lower:1230,sat_upper:1480,act_lower:27,act_upper:33,ranking:37,tuition:41070,room_and_board:13330,total_cost:54400,total_students:52384,website:'https://www.utexas.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-038',name:'UC Santa Barbara',city:'Santa Barbara',state:'CA',country:'USA',acceptance_rate:0.26,sat_lower:1230,sat_upper:1480,act_lower:27,act_upper:33,ranking:38,tuition:46326,room_and_board:17220,total_cost:63546,total_students:26314,website:'https://www.ucsb.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-039',name:'UW Madison',city:'Madison',state:'WI',country:'USA',acceptance_rate:0.49,sat_lower:1300,sat_upper:1480,act_lower:28,act_upper:32,ranking:39,tuition:40603,room_and_board:13042,total_cost:53645,total_students:48956,website:'https://www.wisc.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-040',name:'Florida',city:'Gainesville',state:'FL',country:'USA',acceptance_rate:0.23,sat_lower:1310,sat_upper:1470,act_lower:29,act_upper:33,ranking:40,tuition:28659,room_and_board:11050,total_cost:39709,total_students:57159,website:'https://www.ufl.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-041',name:'Ohio State',city:'Columbus',state:'OH',country:'USA',acceptance_rate:0.52,sat_lower:1240,sat_upper:1450,act_lower:27,act_upper:32,ranking:41,tuition:35019,room_and_board:13788,total_cost:48807,total_students:67772,website:'https://www.osu.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-042',name:'Penn State',city:'University Park',state:'PA',country:'USA',acceptance_rate:0.49,sat_lower:1200,sat_upper:1410,act_lower:26,act_upper:32,ranking:42,tuition:37734,room_and_board:13620,total_cost:51354,total_students:50028,website:'https://www.psu.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-043',name:'Purdue',city:'West Lafayette',state:'IN',country:'USA',acceptance_rate:0.53,sat_lower:1210,sat_upper:1470,act_lower:26,act_upper:33,ranking:43,tuition:28794,room_and_board:10960,total_cost:39754,total_students:50861,website:'https://www.purdue.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-044',name:'UW Seattle',city:'Seattle',state:'WA',country:'USA',acceptance_rate:0.48,sat_lower:1250,sat_upper:1480,act_lower:28,act_upper:33,ranking:44,tuition:40740,room_and_board:13938,total_cost:54678,total_students:52319,website:'https://www.washington.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-045',name:'UIUC',city:'Champaign',state:'IL',country:'USA',acceptance_rate:0.45,sat_lower:1310,sat_upper:1510,act_lower:29,act_upper:34,ranking:45,tuition:35110,room_and_board:13248,total_cost:48358,total_students:56916,website:'https://www.illinois.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-046',name:'UC Riverside',city:'Riverside',state:'CA',country:'USA',acceptance_rate:0.66,sat_lower:1080,sat_upper:1330,act_lower:22,act_upper:30,ranking:46,tuition:46326,room_and_board:17100,total_cost:63426,total_students:26847,website:'https://www.ucr.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-047',name:'Arizona State',city:'Tempe',state:'AZ',country:'USA',acceptance_rate:0.88,sat_lower:1120,sat_upper:1360,act_lower:22,act_upper:29,ranking:47,tuition:30952,room_and_board:14832,total_cost:45784,total_students:80065,website:'https://www.asu.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-048',name:'Rutgers',city:'New Brunswick',state:'NJ',country:'USA',acceptance_rate:0.68,sat_lower:1190,sat_upper:1430,act_lower:26,act_upper:32,ranking:48,tuition:34086,room_and_board:14760,total_cost:48846,total_students:50254,website:'https://www.rutgers.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-049',name:'Iowa State',city:'Ames',state:'IA',country:'USA',acceptance_rate:0.92,sat_lower:1070,sat_upper:1350,act_lower:21,act_upper:29,ranking:49,tuition:25070,room_and_board:9690,total_cost:34760,total_students:30708,website:'https://www.iastate.edu'},</span>
+<span class="cstat-no" title="statement not covered" >  {id:'school-050',name:'Indiana University',city:'Bloomington',state:'IN',country:'USA',acceptance_rate:0.82,sat_lower:1180,sat_upper:1400,act_lower:26,act_upper:32,ranking:50,tuition:39120,room_and_board:12140,total_cost:51260,total_students:48756,website:'https://www.indiana.edu'}</span>
+<span class="cstat-no" title="statement not covered" >];</span>
+<span class="cstat-no" title="statement not covered" ></span>
+<span class="cstat-no" title="statement not covered" >async function loadSchools() {</span>
+<span class="cstat-no" title="statement not covered" >  console.log('💾 Loading 50 curated schools...\n');</span>
+<span class="cstat-no" title="statement not covered" >  </span>
+<span class="cstat-no" title="statement not covered" >  for (const school of schools) {</span>
+<span class="cstat-no" title="statement not covered" >    school.avg_gpa = null;</span>
+<span class="cstat-no" title="statement not covered" >    school.majors = [];</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  </span>
+<span class="cstat-no" title="statement not covered" >  // Insert 10 at a time</span>
+<span class="cstat-no" title="statement not covered" >  for (let i = 0; i &lt; schools.length; i += 10) {</span>
+<span class="cstat-no" title="statement not covered" >    const batch = schools.slice(i, i + 10);</span>
+<span class="cstat-no" title="statement not covered" >    const { error } = await supabase.from('schools').insert(batch);</span>
+<span class="cstat-no" title="statement not covered" >    </span>
+<span class="cstat-no" title="statement not covered" >    if (error) {</span>
+<span class="cstat-no" title="statement not covered" >      console.log(`❌ Batch ${i/10 + 1}: ${error.message}`);</span>
+<span class="cstat-no" title="statement not covered" >    } else {</span>
+<span class="cstat-no" title="statement not covered" >      console.log(`✅ Loaded ${batch.length} schools (${i + batch.length} total)`);</span>
+<span class="cstat-no" title="statement not covered" >    }</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  </span>
+<span class="cstat-no" title="statement not covered" >  console.log('\n🎉 DONE! 50 schools loaded!\n');</span>
+<span class="cstat-no" title="statement not covered" >}</span>
+<span class="cstat-no" title="statement not covered" ></span>
+<span class="cstat-no" title="statement not covered" >loadSchools().catch(console.error);</span>
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2025-11-17T00:55:10.210Z
+            </div>
+        <script src="../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
+    </body>
+</html>
+    

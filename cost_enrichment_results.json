@@ -1,0 +1,2648 @@
+[
+  {
+    "school_id": "school-175342",
+    "school_name": "Alcorn State University",
+    "room_and_board": 10255,
+    "books_supplies": 1672,
+    "other_expenses": 3268
+  },
+  {
+    "school_id": "school-188641",
+    "school_name": "Alfred University",
+    "room_and_board": 14240,
+    "books_supplies": 1300,
+    "other_expenses": 2830
+  },
+  {
+    "school_id": "school-210669",
+    "school_name": "Allegheny College",
+    "room_and_board": 13796,
+    "books_supplies": 1000,
+    "other_expenses": 2500
+  },
+  {
+    "school_id": "school-188854",
+    "school_name": "American Musical and Dramatic Academy",
+    "room_and_board": 15500,
+    "books_supplies": 1200,
+    "other_expenses": 3500
+  },
+  {
+    "school_id": "school-131159",
+    "school_name": "American University",
+    "room_and_board": 17012,
+    "books_supplies": 1000,
+    "other_expenses": 1620
+  },
+  {
+    "school_id": "school-164465",
+    "school_name": "Amherst College",
+    "room_and_board": 17560,
+    "books_supplies": 1000,
+    "other_expenses": 1800
+  },
+  {
+    "school_id": "school-150066",
+    "school_name": "Anderson University",
+    "room_and_board": 12250,
+    "books_supplies": 1500,
+    "other_expenses": 3200
+  },
+  {
+    "school_id": "school-217633",
+    "school_name": "Anderson University",
+    "room_and_board": 12290,
+    "books_supplies": 600,
+    "other_expenses": 4560
+  },
+  {
+    "school_id": "school-168786",
+    "school_name": "Aquinas College",
+    "room_and_board": 10994,
+    "books_supplies": 2098,
+    "other_expenses": 2098
+  },
+  {
+    "school_id": "school-105899",
+    "school_name": "Arizona Christian University",
+    "room_and_board": 13500,
+    "books_supplies": 1730,
+    "other_expenses": 6160
+  },
+  {
+    "school_id": "school-100858",
+    "school_name": "Auburn University",
+    "room_and_board": 15396,
+    "books_supplies": 1200,
+    "other_expenses": 6166
+  },
+  {
+    "school_id": "school-219000",
+    "school_name": "Augustana University",
+    "room_and_board": 9470,
+    "books_supplies": 1000,
+    "other_expenses": 6480
+  },
+  {
+    "school_id": "school-222983",
+    "school_name": "Austin College",
+    "room_and_board": 13495,
+    "books_supplies": 1250,
+    "other_expenses": 1375
+  },
+  {
+    "school_id": "school-446048",
+    "school_name": "Ave Maria University",
+    "room_and_board": 14125,
+    "books_supplies": 1320,
+    "other_expenses": 3050
+  },
+  {
+    "school_id": "school-231420",
+    "school_name": "Averett University",
+    "room_and_board": 13016,
+    "books_supplies": 1000,
+    "other_expenses": 2874
+  },
+  {
+    "school_id": "school-176628",
+    "school_name": "Avila University",
+    "room_and_board": 9065,
+    "books_supplies": 1190,
+    "other_expenses": 3410
+  },
+  {
+    "school_id": "school-164580",
+    "school_name": "Babson College",
+    "room_and_board": 20786,
+    "books_supplies": 1292,
+    "other_expenses": 2082
+  },
+  {
+    "school_id": "school-150136",
+    "school_name": "Ball State University",
+    "room_and_board": 12064,
+    "books_supplies": 1360,
+    "other_expenses": 2552
+  },
+  {
+    "school_id": "school-189088",
+    "school_name": "Bard College",
+    "room_and_board": 18040,
+    "books_supplies": 1200,
+    "other_expenses": 2000
+  },
+  {
+    "school_id": "school-189097",
+    "school_name": "Barnard College",
+    "room_and_board": 20582,
+    "books_supplies": 1150,
+    "other_expenses": 1830
+  },
+  {
+    "school_id": "school-132471",
+    "school_name": "Barry University",
+    "room_and_board": 13500,
+    "books_supplies": 1500,
+    "other_expenses": 5142
+  },
+  {
+    "school_id": "school-160977",
+    "school_name": "Bates College",
+    "room_and_board": 17904,
+    "books_supplies": 900,
+    "other_expenses": 1250
+  },
+  {
+    "school_id": "school-164632",
+    "school_name": "Bay Path University",
+    "room_and_board": 13316,
+    "books_supplies": 1800,
+    "other_expenses": 1900
+  },
+  {
+    "school_id": "school-223232",
+    "school_name": "Baylor University",
+    "room_and_board": 14235,
+    "books_supplies": 1438,
+    "other_expenses": 3752
+  },
+  {
+    "school_id": "school-175421",
+    "school_name": "Belhaven University",
+    "room_and_board": 9400,
+    "books_supplies": 650,
+    "other_expenses": 1000
+  },
+  {
+    "school_id": "school-173124",
+    "school_name": "Bemidji State University",
+    "room_and_board": 10041,
+    "books_supplies": 890,
+    "other_expenses": 3000
+  },
+  {
+    "school_id": "school-164739",
+    "school_name": "Bentley University",
+    "room_and_board": 19200,
+    "books_supplies": 1300,
+    "other_expenses": 1310
+  },
+  {
+    "school_id": "school-156295",
+    "school_name": "Berea College",
+    "room_and_board": 7892,
+    "books_supplies": 700,
+    "other_expenses": 2800
+  },
+  {
+    "school_id": "school-196079",
+    "school_name": "Binghamton University",
+    "room_and_board": 18294,
+    "books_supplies": 1000,
+    "other_expenses": 1000
+  },
+  {
+    "school_id": "school-110097",
+    "school_name": "Biola University",
+    "room_and_board": 11234,
+    "books_supplies": 1200,
+    "other_expenses": 3868
+  },
+  {
+    "school_id": "school-164924",
+    "school_name": "Boston College",
+    "room_and_board": 18475,
+    "books_supplies": 1250,
+    "other_expenses": 2200
+  },
+  {
+    "school_id": "school-164988",
+    "school_name": "Boston University",
+    "room_and_board": 18110,
+    "books_supplies": 1000,
+    "other_expenses": 2085
+  },
+  {
+    "school_id": "school-161004",
+    "school_name": "Bowdoin College",
+    "room_and_board": 17690,
+    "books_supplies": 840,
+    "other_expenses": 1660
+  },
+  {
+    "school_id": "school-165015",
+    "school_name": "Brandeis University",
+    "room_and_board": 19096,
+    "books_supplies": 1000,
+    "other_expenses": 1200
+  },
+  {
+    "school_id": "school-230047",
+    "school_name": "Brigham Young University-Hawaii",
+    "room_and_board": 9916,
+    "books_supplies": 1310,
+    "other_expenses": 8160
+  },
+  {
+    "school_id": "school-217156",
+    "school_name": "Brown University",
+    "room_and_board": 16598,
+    "books_supplies": null,
+    "other_expenses": 2820
+  },
+  {
+    "school_id": "school-211273",
+    "school_name": "Bryn Mawr College",
+    "room_and_board": 18690,
+    "books_supplies": 1000,
+    "other_expenses": 1000
+  },
+  {
+    "school_id": "school-211291",
+    "school_name": "Bucknell University",
+    "room_and_board": 16118,
+    "books_supplies": 900,
+    "other_expenses": 2000
+  },
+  {
+    "school_id": "school-153001",
+    "school_name": "Buena Vista University",
+    "room_and_board": 10896,
+    "books_supplies": 1132,
+    "other_expenses": 2561
+  },
+  {
+    "school_id": "school-110361",
+    "school_name": "California Baptist University",
+    "room_and_board": 11630,
+    "books_supplies": 938,
+    "other_expenses": 3610
+  },
+  {
+    "school_id": "school-110370",
+    "school_name": "California College of the Arts",
+    "room_and_board": 21165,
+    "books_supplies": 1500,
+    "other_expenses": 3798
+  },
+  {
+    "school_id": "school-110404",
+    "school_name": "California Institute of Technology",
+    "room_and_board": 19503,
+    "books_supplies": 1428,
+    "other_expenses": 2700
+  },
+  {
+    "school_id": "school-110422",
+    "school_name": "California Polytechnic State University-San Luis Obispo",
+    "room_and_board": 17220,
+    "books_supplies": 1089,
+    "other_expenses": 2937
+  },
+  {
+    "school_id": "school-110529",
+    "school_name": "California State Polytechnic University-Pomona",
+    "room_and_board": 16330,
+    "books_supplies": 995,
+    "other_expenses": 4041
+  },
+  {
+    "school_id": "school-110583",
+    "school_name": "California State University-Long Beach",
+    "room_and_board": 15612,
+    "books_supplies": 1490,
+    "other_expenses": 4306
+  },
+  {
+    "school_id": "school-169080",
+    "school_name": "Calvin University",
+    "room_and_board": 11950,
+    "books_supplies": 1300,
+    "other_expenses": 3000
+  },
+  {
+    "school_id": "school-201548",
+    "school_name": "Capital University",
+    "room_and_board": 13446,
+    "books_supplies": 1800,
+    "other_expenses": 3142
+  },
+  {
+    "school_id": "school-173258",
+    "school_name": "Carleton College",
+    "room_and_board": 16710,
+    "books_supplies": 938,
+    "other_expenses": 1788
+  },
+  {
+    "school_id": "school-211440",
+    "school_name": "Carnegie Mellon University",
+    "room_and_board": 17468,
+    "books_supplies": 1000,
+    "other_expenses": 1400
+  },
+  {
+    "school_id": "school-180106",
+    "school_name": "Carroll College",
+    "room_and_board": 11624,
+    "books_supplies": 800,
+    "other_expenses": 3268
+  },
+  {
+    "school_id": "school-238458",
+    "school_name": "Carroll University",
+    "room_and_board": 13340,
+    "books_supplies": 1324,
+    "other_expenses": 2870
+  },
+  {
+    "school_id": "school-201645",
+    "school_name": "Case Western Reserve University",
+    "room_and_board": 18202,
+    "books_supplies": 1200,
+    "other_expenses": 2000
+  },
+  {
+    "school_id": "school-201690",
+    "school_name": "Central State University",
+    "room_and_board": 11390,
+    "books_supplies": 1200,
+    "other_expenses": 1600
+  },
+  {
+    "school_id": "school-156408",
+    "school_name": "Centre College",
+    "room_and_board": 13770,
+    "books_supplies": 1200,
+    "other_expenses": 2515
+  },
+  {
+    "school_id": "school-111948",
+    "school_name": "Chapman University",
+    "room_and_board": 17378,
+    "books_supplies": 1600,
+    "other_expenses": 3318
+  },
+  {
+    "school_id": "school-211556",
+    "school_name": "Chatham University",
+    "room_and_board": 14324,
+    "books_supplies": 1000,
+    "other_expenses": 2500
+  },
+  {
+    "school_id": "school-144005",
+    "school_name": "Chicago State University",
+    "room_and_board": 11550,
+    "books_supplies": 2400,
+    "other_expenses": 5000
+  },
+  {
+    "school_id": "school-217873",
+    "school_name": "Claflin University",
+    "room_and_board": 9480,
+    "books_supplies": 1900,
+    "other_expenses": 5250
+  },
+  {
+    "school_id": "school-112260",
+    "school_name": "Claremont McKenna College",
+    "room_and_board": 19650,
+    "books_supplies": 1200,
+    "other_expenses": 1500
+  },
+  {
+    "school_id": "school-165334",
+    "school_name": "Clark University",
+    "room_and_board": 11690,
+    "books_supplies": 900,
+    "other_expenses": 950
+  },
+  {
+    "school_id": "school-139311",
+    "school_name": "Clayton  State University",
+    "room_and_board": 11104,
+    "books_supplies": 1822,
+    "other_expenses": 3375
+  },
+  {
+    "school_id": "school-217882",
+    "school_name": "Clemson University",
+    "room_and_board": 12872,
+    "books_supplies": 1436,
+    "other_expenses": 5476
+  },
+  {
+    "school_id": "school-153144",
+    "school_name": "Coe College",
+    "room_and_board": 11336,
+    "books_supplies": 1000,
+    "other_expenses": 2800
+  },
+  {
+    "school_id": "school-161086",
+    "school_name": "Colby College",
+    "room_and_board": 17120,
+    "books_supplies": 850,
+    "other_expenses": 850
+  },
+  {
+    "school_id": "school-190099",
+    "school_name": "Colgate University",
+    "room_and_board": 16790,
+    "books_supplies": 1524,
+    "other_expenses": 1732
+  },
+  {
+    "school_id": "school-217819",
+    "school_name": "College of Charleston",
+    "room_and_board": 14032,
+    "books_supplies": 1454,
+    "other_expenses": 4632
+  },
+  {
+    "school_id": "school-166124",
+    "school_name": "College of the Holy Cross",
+    "room_and_board": 17750,
+    "books_supplies": 1000,
+    "other_expenses": 900
+  },
+  {
+    "school_id": "school-178697",
+    "school_name": "College of the Ozarks",
+    "room_and_board": 8500,
+    "books_supplies": 1100,
+    "other_expenses": 2844
+  },
+  {
+    "school_id": "school-126678",
+    "school_name": "Colorado College",
+    "room_and_board": 15228,
+    "books_supplies": 1240,
+    "other_expenses": 2728
+  },
+  {
+    "school_id": "school-126775",
+    "school_name": "Colorado School of Mines",
+    "room_and_board": 16820,
+    "books_supplies": 1500,
+    "other_expenses": 2500
+  },
+  {
+    "school_id": "school-190150",
+    "school_name": "Columbia University in the City of New York",
+    "room_and_board": 16800,
+    "books_supplies": 1392,
+    "other_expenses": 2350
+  },
+  {
+    "school_id": "school-112075",
+    "school_name": "Concordia University-Irvine",
+    "room_and_board": 13330,
+    "books_supplies": 900,
+    "other_expenses": 4070
+  },
+  {
+    "school_id": "school-128902",
+    "school_name": "Connecticut College",
+    "room_and_board": 17885,
+    "books_supplies": 1000,
+    "other_expenses": 1000
+  },
+  {
+    "school_id": "school-162283",
+    "school_name": "Coppin State University",
+    "room_and_board": 11875,
+    "books_supplies": 1915,
+    "other_expenses": 4976
+  },
+  {
+    "school_id": "school-190415",
+    "school_name": "Cornell University",
+    "room_and_board": 18554,
+    "books_supplies": 1354,
+    "other_expenses": 2218
+  },
+  {
+    "school_id": "school-170037",
+    "school_name": "Cornerstone University",
+    "room_and_board": 12200,
+    "books_supplies": 840,
+    "other_expenses": 2330
+  },
+  {
+    "school_id": "school-181002",
+    "school_name": "Creighton University",
+    "room_and_board": 12790,
+    "books_supplies": 1200,
+    "other_expenses": 2800
+  },
+  {
+    "school_id": "school-190512",
+    "school_name": "CUNY Bernard M Baruch College",
+    "room_and_board": 18684,
+    "books_supplies": 1500,
+    "other_expenses": 3834
+  },
+  {
+    "school_id": "school-190549",
+    "school_name": "CUNY Brooklyn College",
+    "room_and_board": null,
+    "books_supplies": 1500,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-190567",
+    "school_name": "CUNY City College",
+    "room_and_board": 18104,
+    "books_supplies": 1500,
+    "other_expenses": 3834
+  },
+  {
+    "school_id": "school-190576",
+    "school_name": "CUNY Graduate School and University Center",
+    "room_and_board": null,
+    "books_supplies": 1500,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-190594",
+    "school_name": "CUNY Hunter College",
+    "room_and_board": 11324,
+    "books_supplies": 1500,
+    "other_expenses": 3834
+  },
+  {
+    "school_id": "school-190600",
+    "school_name": "CUNY John Jay College of Criminal Justice",
+    "room_and_board": null,
+    "books_supplies": 1500,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-190637",
+    "school_name": "CUNY Lehman College",
+    "room_and_board": null,
+    "books_supplies": 1500,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-190691",
+    "school_name": "CUNY York College",
+    "room_and_board": null,
+    "books_supplies": 1500,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-182670",
+    "school_name": "Dartmouth College",
+    "room_and_board": 19009,
+    "books_supplies": 1005,
+    "other_expenses": 2040
+  },
+  {
+    "school_id": "school-198385",
+    "school_name": "Davidson College",
+    "room_and_board": 16400,
+    "books_supplies": 1000,
+    "other_expenses": 1775
+  },
+  {
+    "school_id": "school-165574",
+    "school_name": "Dean College",
+    "room_and_board": 19192,
+    "books_supplies": 1000,
+    "other_expenses": 1500
+  },
+  {
+    "school_id": "school-202523",
+    "school_name": "Denison University",
+    "room_and_board": 15400,
+    "books_supplies": 1000,
+    "other_expenses": 1500
+  },
+  {
+    "school_id": "school-144740",
+    "school_name": "DePaul University",
+    "room_and_board": 18468,
+    "books_supplies": 1104,
+    "other_expenses": 2766
+  },
+  {
+    "school_id": "school-150400",
+    "school_name": "DePauw University",
+    "room_and_board": 14850,
+    "books_supplies": 1200,
+    "other_expenses": 1200
+  },
+  {
+    "school_id": "school-482431",
+    "school_name": "DeVry University-California",
+    "room_and_board": null,
+    "books_supplies": 400,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-482477",
+    "school_name": "DeVry University-Illinois",
+    "room_and_board": null,
+    "books_supplies": 400,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-212009",
+    "school_name": "Dickinson College",
+    "room_and_board": 16500,
+    "books_supplies": 1324,
+    "other_expenses": 1928
+  },
+  {
+    "school_id": "school-200059",
+    "school_name": "Dickinson State University",
+    "room_and_board": 7740,
+    "books_supplies": 1200,
+    "other_expenses": 3500
+  },
+  {
+    "school_id": "school-158802",
+    "school_name": "Dillard University",
+    "room_and_board": 11786,
+    "books_supplies": 1300,
+    "other_expenses": 5924
+  },
+  {
+    "school_id": "school-153250",
+    "school_name": "Dordt University",
+    "room_and_board": 11430,
+    "books_supplies": 1010,
+    "other_expenses": 3500
+  },
+  {
+    "school_id": "school-177214",
+    "school_name": "Drury University",
+    "room_and_board": 10486,
+    "books_supplies": 1200,
+    "other_expenses": 3700
+  },
+  {
+    "school_id": "school-198419",
+    "school_name": "Duke University",
+    "room_and_board": 17458,
+    "books_supplies": 1602,
+    "other_expenses": 2207
+  },
+  {
+    "school_id": "school-187648",
+    "school_name": "Eastern New Mexico University-Main Campus",
+    "room_and_board": 8446,
+    "books_supplies": 950,
+    "other_expenses": 4782
+  },
+  {
+    "school_id": "school-198507",
+    "school_name": "Elizabeth City State University",
+    "room_and_board": 9079,
+    "books_supplies": 1240,
+    "other_expenses": 1350
+  },
+  {
+    "school_id": "school-165662",
+    "school_name": "Emerson College",
+    "room_and_board": 20310,
+    "books_supplies": 1200,
+    "other_expenses": 3710
+  },
+  {
+    "school_id": "school-139658",
+    "school_name": "Emory University",
+    "room_and_board": 18972,
+    "books_supplies": 1250,
+    "other_expenses": 2626
+  },
+  {
+    "school_id": "school-165699",
+    "school_name": "Endicott College",
+    "room_and_board": 17372,
+    "books_supplies": 1304,
+    "other_expenses": 2000
+  },
+  {
+    "school_id": "school-129242",
+    "school_name": "Fairfield University",
+    "room_and_board": 17400,
+    "books_supplies": 1175,
+    "other_expenses": 2005
+  },
+  {
+    "school_id": "school-191126",
+    "school_name": "Fashion Institute of Technology",
+    "room_and_board": 24623,
+    "books_supplies": 1850,
+    "other_expenses": 3300
+  },
+  {
+    "school_id": "school-114354",
+    "school_name": "FIDM-Fashion Institute of Design & Merchandising",
+    "room_and_board": null,
+    "books_supplies": 2183,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-165802",
+    "school_name": "Fisher College",
+    "room_and_board": 17687,
+    "books_supplies": 2000,
+    "other_expenses": 3200
+  },
+  {
+    "school_id": "school-133650",
+    "school_name": "Florida Agricultural and Mechanical University",
+    "room_and_board": 11644,
+    "books_supplies": 1138,
+    "other_expenses": 5586
+  },
+  {
+    "school_id": "school-133669",
+    "school_name": "Florida Atlantic University",
+    "room_and_board": 12536,
+    "books_supplies": 1256,
+    "other_expenses": 6174
+  },
+  {
+    "school_id": "school-133951",
+    "school_name": "Florida International University",
+    "room_and_board": 12156,
+    "books_supplies": 1350,
+    "other_expenses": 5900
+  },
+  {
+    "school_id": "school-133979",
+    "school_name": "Florida Memorial University",
+    "room_and_board": 9656,
+    "books_supplies": 2600,
+    "other_expenses": 4400
+  },
+  {
+    "school_id": "school-482936",
+    "school_name": "Florida Polytechnic University",
+    "room_and_board": 12940,
+    "books_supplies": 1200,
+    "other_expenses": 4000
+  },
+  {
+    "school_id": "school-134079",
+    "school_name": "Florida Southern College",
+    "room_and_board": 13800,
+    "books_supplies": 1250,
+    "other_expenses": 3390
+  },
+  {
+    "school_id": "school-134097",
+    "school_name": "Florida State University",
+    "room_and_board": 12740,
+    "books_supplies": 1000,
+    "other_expenses": 6556
+  },
+  {
+    "school_id": "school-191241",
+    "school_name": "Fordham University",
+    "room_and_board": 23075,
+    "books_supplies": 1088,
+    "other_expenses": 3420
+  },
+  {
+    "school_id": "school-205957",
+    "school_name": "Franciscan University of Steubenville",
+    "room_and_board": 9540,
+    "books_supplies": 1200,
+    "other_expenses": 1870
+  },
+  {
+    "school_id": "school-212577",
+    "school_name": "Franklin and Marshall College",
+    "room_and_board": 15568,
+    "books_supplies": 800,
+    "other_expenses": 1270
+  },
+  {
+    "school_id": "school-114813",
+    "school_name": "Fresno Pacific University",
+    "room_and_board": 10148,
+    "books_supplies": 1080,
+    "other_expenses": 2609
+  },
+  {
+    "school_id": "school-155089",
+    "school_name": "Friends University",
+    "room_and_board": 10828,
+    "books_supplies": 1500,
+    "other_expenses": 4548
+  },
+  {
+    "school_id": "school-218070",
+    "school_name": "Furman University",
+    "room_and_board": 15868,
+    "books_supplies": 1000,
+    "other_expenses": 2000
+  },
+  {
+    "school_id": "school-131469",
+    "school_name": "George Washington University",
+    "room_and_board": 16300,
+    "books_supplies": 1400,
+    "other_expenses": 1625
+  },
+  {
+    "school_id": "school-156745",
+    "school_name": "Georgetown College",
+    "room_and_board": 11385,
+    "books_supplies": 1250,
+    "other_expenses": 2456
+  },
+  {
+    "school_id": "school-131496",
+    "school_name": "Georgetown University",
+    "room_and_board": 19750,
+    "books_supplies": 1200,
+    "other_expenses": 2710
+  },
+  {
+    "school_id": "school-139755",
+    "school_name": "Georgia Institute of Technology-Main Campus",
+    "room_and_board": 12760,
+    "books_supplies": 800,
+    "other_expenses": 3200
+  },
+  {
+    "school_id": "school-184773",
+    "school_name": "Georgian Court University",
+    "room_and_board": 12910,
+    "books_supplies": 1200,
+    "other_expenses": 4700
+  },
+  {
+    "school_id": "school-212674",
+    "school_name": "Gettysburg College",
+    "room_and_board": 15530,
+    "books_supplies": 1000,
+    "other_expenses": 1200
+  },
+  {
+    "school_id": "school-165936",
+    "school_name": "Gordon College",
+    "room_and_board": 12650,
+    "books_supplies": 800,
+    "other_expenses": 1400
+  },
+  {
+    "school_id": "school-159009",
+    "school_name": "Grambling State University",
+    "room_and_board": 10990,
+    "books_supplies": 1800,
+    "other_expenses": 5190
+  },
+  {
+    "school_id": "school-153384",
+    "school_name": "Grinnell College",
+    "room_and_board": 15878,
+    "books_supplies": 800,
+    "other_expenses": 1950
+  },
+  {
+    "school_id": "school-212805",
+    "school_name": "Grove City College",
+    "room_and_board": 11770,
+    "books_supplies": 1000,
+    "other_expenses": 850
+  },
+  {
+    "school_id": "school-191515",
+    "school_name": "Hamilton College",
+    "room_and_board": 16690,
+    "books_supplies": 800,
+    "other_expenses": 1000
+  },
+  {
+    "school_id": "school-232265",
+    "school_name": "Hampton University",
+    "room_and_board": 12986,
+    "books_supplies": 1100,
+    "other_expenses": 2800
+  },
+  {
+    "school_id": "school-166027",
+    "school_name": "Harvard University",
+    "room_and_board": 20374,
+    "books_supplies": 1000,
+    "other_expenses": 6255
+  },
+  {
+    "school_id": "school-212911",
+    "school_name": "Haverford College",
+    "room_and_board": 18880,
+    "books_supplies": 1240,
+    "other_expenses": 1962
+  },
+  {
+    "school_id": "school-107080",
+    "school_name": "Hendrix College",
+    "room_and_board": 14300,
+    "books_supplies": 1100,
+    "other_expenses": 3394
+  },
+  {
+    "school_id": "school-170286",
+    "school_name": "Hillsdale College",
+    "room_and_board": 13180,
+    "books_supplies": 1200,
+    "other_expenses": 2000
+  },
+  {
+    "school_id": "school-191630",
+    "school_name": "Hobart William Smith Colleges",
+    "room_and_board": 17334,
+    "books_supplies": 1300,
+    "other_expenses": 700
+  },
+  {
+    "school_id": "school-191649",
+    "school_name": "Hofstra University",
+    "room_and_board": 17720,
+    "books_supplies": 1000,
+    "other_expenses": 2050
+  },
+  {
+    "school_id": "school-212984",
+    "school_name": "Holy Family University",
+    "room_and_board": 14694,
+    "books_supplies": 1230,
+    "other_expenses": 1032
+  },
+  {
+    "school_id": "school-131520",
+    "school_name": "Howard University",
+    "room_and_board": 16474,
+    "books_supplies": 1360,
+    "other_expenses": 3452
+  },
+  {
+    "school_id": "school-150941",
+    "school_name": "Huntington University",
+    "room_and_board": 9880,
+    "books_supplies": 1000,
+    "other_expenses": 2620
+  },
+  {
+    "school_id": "school-145725",
+    "school_name": "Illinois Institute of Technology",
+    "room_and_board": 16528,
+    "books_supplies": 1200,
+    "other_expenses": 3500
+  },
+  {
+    "school_id": "school-145646",
+    "school_name": "Illinois Wesleyan University",
+    "room_and_board": 12930,
+    "books_supplies": 800,
+    "other_expenses": 1700
+  },
+  {
+    "school_id": "school-151290",
+    "school_name": "Indiana Institute of Technology",
+    "room_and_board": 12579,
+    "books_supplies": null,
+    "other_expenses": 5019
+  },
+  {
+    "school_id": "school-151388",
+    "school_name": "Indiana University-East",
+    "room_and_board": null,
+    "books_supplies": 644,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-242626",
+    "school_name": "Inter American University of Puerto Rico-Aguadilla",
+    "room_and_board": null,
+    "books_supplies": 2460,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-242635",
+    "school_name": "Inter American University of Puerto Rico-Arecibo",
+    "room_and_board": null,
+    "books_supplies": 2460,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-242705",
+    "school_name": "Inter American University of Puerto Rico-Bayamon",
+    "room_and_board": 7492,
+    "books_supplies": 2460,
+    "other_expenses": 7433
+  },
+  {
+    "school_id": "school-242680",
+    "school_name": "Inter American University of Puerto Rico-Fajardo",
+    "room_and_board": null,
+    "books_supplies": 2460,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-242699",
+    "school_name": "Inter American University of Puerto Rico-Guayama",
+    "room_and_board": null,
+    "books_supplies": 2460,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-242662",
+    "school_name": "Inter American University of Puerto Rico-Ponce",
+    "room_and_board": null,
+    "books_supplies": 2460,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-242617",
+    "school_name": "Inter American University of Puerto Rico-San German",
+    "room_and_board": 5092,
+    "books_supplies": 2460,
+    "other_expenses": 6360
+  },
+  {
+    "school_id": "school-134945",
+    "school_name": "Jacksonville University",
+    "room_and_board": 16550,
+    "books_supplies": 700,
+    "other_expenses": 2626
+  },
+  {
+    "school_id": "school-162928",
+    "school_name": "Johns Hopkins University",
+    "room_and_board": 19910,
+    "books_supplies": 1345,
+    "other_expenses": 1470
+  },
+  {
+    "school_id": "school-460349",
+    "school_name": "Johnson & Wales University-Online",
+    "room_and_board": null,
+    "books_supplies": 1200,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-198756",
+    "school_name": "Johnson C Smith University",
+    "room_and_board": 9014,
+    "books_supplies": 1200,
+    "other_expenses": 5250
+  },
+  {
+    "school_id": "school-213251",
+    "school_name": "Juniata College",
+    "room_and_board": 13546,
+    "books_supplies": null,
+    "other_expenses": 1250
+  },
+  {
+    "school_id": "school-203535",
+    "school_name": "Kenyon College",
+    "room_and_board": 14410,
+    "books_supplies": 1900,
+    "other_expenses": 1950
+  },
+  {
+    "school_id": "school-213385",
+    "school_name": "Lafayette College",
+    "room_and_board": 18640,
+    "books_supplies": 1000,
+    "other_expenses": 1150
+  },
+  {
+    "school_id": "school-146481",
+    "school_name": "Lake Forest College",
+    "room_and_board": 12480,
+    "books_supplies": 1350,
+    "other_expenses": 3318
+  },
+  {
+    "school_id": "school-213507",
+    "school_name": "Lebanon Valley College",
+    "room_and_board": 15340,
+    "books_supplies": 1200,
+    "other_expenses": 2668
+  },
+  {
+    "school_id": "school-220613",
+    "school_name": "Lee University",
+    "room_and_board": 9340,
+    "books_supplies": 1250,
+    "other_expenses": 4020
+  },
+  {
+    "school_id": "school-213543",
+    "school_name": "Lehigh University",
+    "room_and_board": 16470,
+    "books_supplies": 1000,
+    "other_expenses": 1500
+  },
+  {
+    "school_id": "school-226231",
+    "school_name": "LeTourneau University",
+    "room_and_board": 10570,
+    "books_supplies": 3060,
+    "other_expenses": 3128
+  },
+  {
+    "school_id": "school-209056",
+    "school_name": "Lewis & Clark College",
+    "room_and_board": 15002,
+    "books_supplies": 1050,
+    "other_expenses": 2052
+  },
+  {
+    "school_id": "school-146612",
+    "school_name": "Lewis University",
+    "room_and_board": 12140,
+    "books_supplies": 1500,
+    "other_expenses": 2190
+  },
+  {
+    "school_id": "school-220631",
+    "school_name": "Lincoln Memorial University",
+    "room_and_board": 11808,
+    "books_supplies": 1500,
+    "other_expenses": 4100
+  },
+  {
+    "school_id": "school-159391",
+    "school_name": "Louisiana State University and Agricultural & Mechanical College",
+    "room_and_board": 14296,
+    "books_supplies": 1084,
+    "other_expenses": 7884
+  },
+  {
+    "school_id": "school-159647",
+    "school_name": "Louisiana Tech University",
+    "room_and_board": 9447,
+    "books_supplies": 1590,
+    "other_expenses": 3603
+  },
+  {
+    "school_id": "school-117946",
+    "school_name": "Loyola Marymount University",
+    "room_and_board": 20713,
+    "books_supplies": 938,
+    "other_expenses": 3978
+  },
+  {
+    "school_id": "school-226383",
+    "school_name": "Lubbock Christian University",
+    "room_and_board": 8898,
+    "books_supplies": 1300,
+    "other_expenses": 5488
+  },
+  {
+    "school_id": "school-153834",
+    "school_name": "Luther College",
+    "room_and_board": 11180,
+    "books_supplies": 1040,
+    "other_expenses": 3015
+  },
+  {
+    "school_id": "school-132657",
+    "school_name": "Lynn University",
+    "room_and_board": 13750,
+    "books_supplies": 800,
+    "other_expenses": 12338
+  },
+  {
+    "school_id": "school-173902",
+    "school_name": "Macalester College",
+    "room_and_board": 15477,
+    "books_supplies": 926,
+    "other_expenses": 1680
+  },
+  {
+    "school_id": "school-166683",
+    "school_name": "Massachusetts Institute of Technology",
+    "room_and_board": 19390,
+    "books_supplies": 880,
+    "other_expenses": 2304
+  },
+  {
+    "school_id": "school-226587",
+    "school_name": "McMurry University",
+    "room_and_board": 9788,
+    "books_supplies": 200,
+    "other_expenses": 3350
+  },
+  {
+    "school_id": "school-166850",
+    "school_name": "Merrimack College",
+    "room_and_board": 19995,
+    "books_supplies": 1000,
+    "other_expenses": 1500
+  },
+  {
+    "school_id": "school-230959",
+    "school_name": "Middlebury College",
+    "room_and_board": 18600,
+    "books_supplies": 1000,
+    "other_expenses": 1000
+  },
+  {
+    "school_id": "school-147244",
+    "school_name": "Millikin University",
+    "room_and_board": 13330,
+    "books_supplies": 1000,
+    "other_expenses": 2100
+  },
+  {
+    "school_id": "school-174358",
+    "school_name": "Minnesota State University Moorhead",
+    "room_and_board": 10594,
+    "books_supplies": 1000,
+    "other_expenses": 3770
+  },
+  {
+    "school_id": "school-200253",
+    "school_name": "Minot State University",
+    "room_and_board": 8058,
+    "books_supplies": 1100,
+    "other_expenses": 3902
+  },
+  {
+    "school_id": "school-176053",
+    "school_name": "Mississippi College",
+    "room_and_board": 12700,
+    "books_supplies": 1800,
+    "other_expenses": 5167
+  },
+  {
+    "school_id": "school-176044",
+    "school_name": "Mississippi Valley State University",
+    "room_and_board": 8112,
+    "books_supplies": 2000,
+    "other_expenses": 3130
+  },
+  {
+    "school_id": "school-178411",
+    "school_name": "Missouri University of Science and Technology",
+    "room_and_board": 11762,
+    "books_supplies": 886,
+    "other_expenses": 2634
+  },
+  {
+    "school_id": "school-178369",
+    "school_name": "Missouri Valley College",
+    "room_and_board": 10500,
+    "books_supplies": 2000,
+    "other_expenses": 2400
+  },
+  {
+    "school_id": "school-214157",
+    "school_name": "Moravian University",
+    "room_and_board": 15351,
+    "books_supplies": 1284,
+    "other_expenses": 2386
+  },
+  {
+    "school_id": "school-140553",
+    "school_name": "Morehouse College",
+    "room_and_board": 14964,
+    "books_supplies": 2000,
+    "other_expenses": 2934
+  },
+  {
+    "school_id": "school-154004",
+    "school_name": "Morningside University",
+    "room_and_board": 11204,
+    "books_supplies": 1250,
+    "other_expenses": 3026
+  },
+  {
+    "school_id": "school-166939",
+    "school_name": "Mount Holyoke College",
+    "room_and_board": 18838,
+    "books_supplies": 1000,
+    "other_expenses": 1000
+  },
+  {
+    "school_id": "school-204200",
+    "school_name": "Mount St. Joseph University",
+    "room_and_board": 11200,
+    "books_supplies": 1200,
+    "other_expenses": 1000
+  },
+  {
+    "school_id": "school-163462",
+    "school_name": "Mount St. Mary's University",
+    "room_and_board": 14750,
+    "books_supplies": 950,
+    "other_expenses": 1800
+  },
+  {
+    "school_id": "school-217305",
+    "school_name": "New England Institute of Technology",
+    "room_and_board": 17040,
+    "books_supplies": 1200,
+    "other_expenses": 3066
+  },
+  {
+    "school_id": "school-187967",
+    "school_name": "New Mexico Institute of Mining and Technology",
+    "room_and_board": 9614,
+    "books_supplies": 800,
+    "other_expenses": 5728
+  },
+  {
+    "school_id": "school-193900",
+    "school_name": "New York University",
+    "room_and_board": 22786,
+    "books_supplies": 1494,
+    "other_expenses": 3034
+  },
+  {
+    "school_id": "school-199102",
+    "school_name": "North Carolina A & T State University",
+    "room_and_board": 8832,
+    "books_supplies": 1500,
+    "other_expenses": 3600
+  },
+  {
+    "school_id": "school-199193",
+    "school_name": "North Carolina State University at Raleigh",
+    "room_and_board": 13719,
+    "books_supplies": 869,
+    "other_expenses": 3121
+  },
+  {
+    "school_id": "school-147660",
+    "school_name": "North Central College",
+    "room_and_board": 12434,
+    "books_supplies": 1200,
+    "other_expenses": 1934
+  },
+  {
+    "school_id": "school-147679",
+    "school_name": "North Park University",
+    "room_and_board": 10775,
+    "books_supplies": 1000,
+    "other_expenses": 2500
+  },
+  {
+    "school_id": "school-147776",
+    "school_name": "Northeastern Illinois University",
+    "room_and_board": 10742,
+    "books_supplies": 2400,
+    "other_expenses": 7218
+  },
+  {
+    "school_id": "school-167358",
+    "school_name": "Northeastern University",
+    "room_and_board": 18790,
+    "books_supplies": 1000,
+    "other_expenses": 1800
+  },
+  {
+    "school_id": "school-147703",
+    "school_name": "Northern Illinois University",
+    "room_and_board": 12800,
+    "books_supplies": 1300,
+    "other_expenses": 2836
+  },
+  {
+    "school_id": "school-147767",
+    "school_name": "Northwestern University",
+    "room_and_board": 20334,
+    "books_supplies": 1686,
+    "other_expenses": 3273
+  },
+  {
+    "school_id": "school-230995",
+    "school_name": "Norwich University",
+    "room_and_board": 14000,
+    "books_supplies": 1500,
+    "other_expenses": 2760
+  },
+  {
+    "school_id": "school-136215",
+    "school_name": "Nova Southeastern University",
+    "room_and_board": 15950,
+    "books_supplies": 2128,
+    "other_expenses": 4518
+  },
+  {
+    "school_id": "school-171571",
+    "school_name": "Oakland University",
+    "room_and_board": 11309,
+    "books_supplies": 700,
+    "other_expenses": 2600
+  },
+  {
+    "school_id": "school-101912",
+    "school_name": "Oakwood University",
+    "room_and_board": 9384,
+    "books_supplies": 1200,
+    "other_expenses": 8000
+  },
+  {
+    "school_id": "school-204501",
+    "school_name": "Oberlin College",
+    "room_and_board": 18942,
+    "books_supplies": 1908,
+    "other_expenses": 1908
+  },
+  {
+    "school_id": "school-120254",
+    "school_name": "Occidental College",
+    "room_and_board": 18284,
+    "books_supplies": 1240,
+    "other_expenses": 1830
+  },
+  {
+    "school_id": "school-140696",
+    "school_name": "Oglethorpe University",
+    "room_and_board": 15300,
+    "books_supplies": 1200,
+    "other_expenses": 2750
+  },
+  {
+    "school_id": "school-204635",
+    "school_name": "Ohio Northern University",
+    "room_and_board": 13200,
+    "books_supplies": 1200,
+    "other_expenses": 2286
+  },
+  {
+    "school_id": "school-204796",
+    "school_name": "Ohio State University-Main Campus",
+    "room_and_board": 14272,
+    "books_supplies": 1030,
+    "other_expenses": 3070
+  },
+  {
+    "school_id": "school-204909",
+    "school_name": "Ohio Wesleyan University",
+    "room_and_board": 14226,
+    "books_supplies": 1000,
+    "other_expenses": 1800
+  },
+  {
+    "school_id": "school-207403",
+    "school_name": "Oklahoma Baptist University",
+    "room_and_board": 9240,
+    "books_supplies": 1200,
+    "other_expenses": 4410
+  },
+  {
+    "school_id": "school-207458",
+    "school_name": "Oklahoma City University",
+    "room_and_board": 9602,
+    "books_supplies": 1500,
+    "other_expenses": 2750
+  },
+  {
+    "school_id": "school-207388",
+    "school_name": "Oklahoma State University-Main Campus",
+    "room_and_board": 11300,
+    "books_supplies": 1300,
+    "other_expenses": 5400
+  },
+  {
+    "school_id": "school-442356",
+    "school_name": "Pennsylvania College of Health Sciences",
+    "room_and_board": null,
+    "books_supplies": 3500,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-214777",
+    "school_name": "Pennsylvania State University-Main Campus",
+    "room_and_board": 13030,
+    "books_supplies": 1840,
+    "other_expenses": 4788
+  },
+  {
+    "school_id": "school-121150",
+    "school_name": "Pepperdine University",
+    "room_and_board": 23270,
+    "books_supplies": 1000,
+    "other_expenses": 2500
+  },
+  {
+    "school_id": "school-121257",
+    "school_name": "Pitzer College",
+    "room_and_board": 21374,
+    "books_supplies": 1100,
+    "other_expenses": 1300
+  },
+  {
+    "school_id": "school-121345",
+    "school_name": "Pomona College",
+    "room_and_board": 20374,
+    "books_supplies": 1100,
+    "other_expenses": 1500
+  },
+  {
+    "school_id": "school-194578",
+    "school_name": "Pratt Institute-Main",
+    "room_and_board": 16710,
+    "books_supplies": 2100,
+    "other_expenses": 2500
+  },
+  {
+    "school_id": "school-186131",
+    "school_name": "Princeton University",
+    "room_and_board": 19380,
+    "books_supplies": 1050,
+    "other_expenses": 3900
+  },
+  {
+    "school_id": "school-217402",
+    "school_name": "Providence College",
+    "room_and_board": 17150,
+    "books_supplies": 1150,
+    "other_expenses": 1492
+  },
+  {
+    "school_id": "school-490805",
+    "school_name": "Purdue University Northwest",
+    "room_and_board": 9097,
+    "books_supplies": 598,
+    "other_expenses": 4212
+  },
+  {
+    "school_id": "school-243780",
+    "school_name": "Purdue University-Main Campus",
+    "room_and_board": 11650,
+    "books_supplies": 1030,
+    "other_expenses": 2210
+  },
+  {
+    "school_id": "school-186201",
+    "school_name": "Ramapo College of New Jersey",
+    "room_and_board": 15834,
+    "books_supplies": 1226,
+    "other_expenses": 1712
+  },
+  {
+    "school_id": "school-209922",
+    "school_name": "Reed College",
+    "room_and_board": 16820,
+    "books_supplies": 1050,
+    "other_expenses": 1650
+  },
+  {
+    "school_id": "school-231651",
+    "school_name": "Regent University",
+    "room_and_board": 7658,
+    "books_supplies": 1000,
+    "other_expenses": 3488
+  },
+  {
+    "school_id": "school-140872",
+    "school_name": "Reinhardt University",
+    "room_and_board": 12950,
+    "books_supplies": 1500,
+    "other_expenses": 6200
+  },
+  {
+    "school_id": "school-194824",
+    "school_name": "Rensselaer Polytechnic Institute",
+    "room_and_board": 17530,
+    "books_supplies": 1310,
+    "other_expenses": 1680
+  },
+  {
+    "school_id": "school-217493",
+    "school_name": "Rhode Island School of Design",
+    "room_and_board": 15850,
+    "books_supplies": 2700,
+    "other_expenses": 3500
+  },
+  {
+    "school_id": "school-221351",
+    "school_name": "Rhodes College",
+    "room_and_board": 12910,
+    "books_supplies": 1125,
+    "other_expenses": 2619
+  },
+  {
+    "school_id": "school-227757",
+    "school_name": "Rice University",
+    "room_and_board": 15900,
+    "books_supplies": 1400,
+    "other_expenses": 2850
+  },
+  {
+    "school_id": "school-195003",
+    "school_name": "Rochester Institute of Technology",
+    "room_and_board": 15516,
+    "books_supplies": 1100,
+    "other_expenses": 1700
+  },
+  {
+    "school_id": "school-136950",
+    "school_name": "Rollins College",
+    "room_and_board": 16190,
+    "books_supplies": 760,
+    "other_expenses": 3010
+  },
+  {
+    "school_id": "school-152318",
+    "school_name": "Rose-Hulman Institute of Technology",
+    "room_and_board": 17718,
+    "books_supplies": 1500,
+    "other_expenses": 1998
+  },
+  {
+    "school_id": "school-172051",
+    "school_name": "Saginaw Valley State University",
+    "room_and_board": 11700,
+    "books_supplies": 1120,
+    "other_expenses": 1220
+  },
+  {
+    "school_id": "school-154235",
+    "school_name": "Saint Ambrose University",
+    "room_and_board": 12348,
+    "books_supplies": 1320,
+    "other_expenses": 3538
+  },
+  {
+    "school_id": "school-137032",
+    "school_name": "Saint Leo University",
+    "room_and_board": 15724,
+    "books_supplies": 910,
+    "other_expenses": 4754
+  },
+  {
+    "school_id": "school-215798",
+    "school_name": "Saint Vincent College",
+    "room_and_board": 13918,
+    "books_supplies": 1500,
+    "other_expenses": 1800
+  },
+  {
+    "school_id": "school-122409",
+    "school_name": "San Diego State University",
+    "room_and_board": 21630,
+    "books_supplies": 908,
+    "other_expenses": 3244
+  },
+  {
+    "school_id": "school-122931",
+    "school_name": "Santa Clara University",
+    "room_and_board": 18984,
+    "books_supplies": 939,
+    "other_expenses": 3978
+  },
+  {
+    "school_id": "school-195304",
+    "school_name": "Sarah Lawrence College",
+    "room_and_board": 17546,
+    "books_supplies": 600,
+    "other_expenses": 800
+  },
+  {
+    "school_id": "school-123165",
+    "school_name": "Scripps College",
+    "room_and_board": 20998,
+    "books_supplies": 800,
+    "other_expenses": 2000
+  },
+  {
+    "school_id": "school-195474",
+    "school_name": "Siena College",
+    "room_and_board": 16700,
+    "books_supplies": 1293,
+    "other_expenses": 2472
+  },
+  {
+    "school_id": "school-195526",
+    "school_name": "Skidmore College",
+    "room_and_board": 17340,
+    "books_supplies": 1300,
+    "other_expenses": 1600
+  },
+  {
+    "school_id": "school-216038",
+    "school_name": "Slippery Rock University of Pennsylvania",
+    "room_and_board": 10584,
+    "books_supplies": 1992,
+    "other_expenses": 2952
+  },
+  {
+    "school_id": "school-167835",
+    "school_name": "Smith College",
+    "room_and_board": 21310,
+    "books_supplies": 800,
+    "other_expenses": 2352
+  },
+  {
+    "school_id": "school-137564",
+    "school_name": "Southeastern University",
+    "room_and_board": 11020,
+    "books_supplies": 1600,
+    "other_expenses": 7800
+  },
+  {
+    "school_id": "school-160621",
+    "school_name": "Southern University and A & M College",
+    "room_and_board": 9366,
+    "books_supplies": 1300,
+    "other_expenses": 5470
+  },
+  {
+    "school_id": "school-228343",
+    "school_name": "Southwestern University",
+    "room_and_board": 13628,
+    "books_supplies": 1300,
+    "other_expenses": 1620
+  },
+  {
+    "school_id": "school-141060",
+    "school_name": "Spelman College",
+    "room_and_board": 16293,
+    "books_supplies": 1500,
+    "other_expenses": 3515
+  },
+  {
+    "school_id": "school-167899",
+    "school_name": "Springfield College",
+    "room_and_board": 14202,
+    "books_supplies": 1300,
+    "other_expenses": 2350
+  },
+  {
+    "school_id": "school-195216",
+    "school_name": "St Lawrence University",
+    "room_and_board": 16480,
+    "books_supplies": 750,
+    "other_expenses": 900
+  },
+  {
+    "school_id": "school-174844",
+    "school_name": "St Olaf College",
+    "room_and_board": 13000,
+    "books_supplies": 1000,
+    "other_expenses": 900
+  },
+  {
+    "school_id": "school-195544",
+    "school_name": "St. Joseph's University-New York",
+    "room_and_board": null,
+    "books_supplies": 1000,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-446561",
+    "school_name": "Stanbridge University",
+    "room_and_board": null,
+    "books_supplies": null,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-243744",
+    "school_name": "Stanford University",
+    "room_and_board": 19922,
+    "books_supplies": 825,
+    "other_expenses": 4602
+  },
+  {
+    "school_id": "school-196149",
+    "school_name": "State University of New York at Cortland",
+    "room_and_board": 15210,
+    "books_supplies": 1200,
+    "other_expenses": 3050
+  },
+  {
+    "school_id": "school-196176",
+    "school_name": "State University of New York at New Paltz",
+    "room_and_board": 15896,
+    "books_supplies": 1240,
+    "other_expenses": 3700
+  },
+  {
+    "school_id": "school-186867",
+    "school_name": "Stevens Institute of Technology",
+    "room_and_board": 18650,
+    "books_supplies": 1200,
+    "other_expenses": 1050
+  },
+  {
+    "school_id": "school-167996",
+    "school_name": "Stonehill College",
+    "room_and_board": 15300,
+    "books_supplies": 893,
+    "other_expenses": 3312
+  },
+  {
+    "school_id": "school-196097",
+    "school_name": "Stony Brook University",
+    "room_and_board": 17662,
+    "books_supplies": 900,
+    "other_expenses": 3248
+  },
+  {
+    "school_id": "school-196219",
+    "school_name": "SUNY at Purchase College",
+    "room_and_board": 15400,
+    "books_supplies": 1240,
+    "other_expenses": 3450
+  },
+  {
+    "school_id": "school-196121",
+    "school_name": "SUNY Brockport",
+    "room_and_board": 15960,
+    "books_supplies": 980,
+    "other_expenses": 2040
+  },
+  {
+    "school_id": "school-196185",
+    "school_name": "SUNY Oneonta",
+    "room_and_board": 15810,
+    "books_supplies": 1400,
+    "other_expenses": 2900
+  },
+  {
+    "school_id": "school-216287",
+    "school_name": "Swarthmore College",
+    "room_and_board": 18964,
+    "books_supplies": 760,
+    "other_expenses": 1967
+  },
+  {
+    "school_id": "school-196413",
+    "school_name": "Syracuse University",
+    "room_and_board": 18444,
+    "books_supplies": 1690,
+    "other_expenses": 1952
+  },
+  {
+    "school_id": "school-226152",
+    "school_name": "Texas A & M International University",
+    "room_and_board": 9650,
+    "books_supplies": 1270,
+    "other_expenses": 3126
+  },
+  {
+    "school_id": "school-228875",
+    "school_name": "Texas Christian University",
+    "room_and_board": 14800,
+    "books_supplies": 800,
+    "other_expenses": 4240
+  },
+  {
+    "school_id": "school-229115",
+    "school_name": "Texas Tech University",
+    "room_and_board": 10460,
+    "books_supplies": 1200,
+    "other_expenses": 4510
+  },
+  {
+    "school_id": "school-216296",
+    "school_name": "Thaddeus Stevens College of Technology",
+    "room_and_board": 10670,
+    "books_supplies": 2000,
+    "other_expenses": 1656
+  },
+  {
+    "school_id": "school-142294",
+    "school_name": "The College of Idaho",
+    "room_and_board": 11935,
+    "books_supplies": 1200,
+    "other_expenses": 2200
+  },
+  {
+    "school_id": "school-206589",
+    "school_name": "The College of Wooster",
+    "room_and_board": 14000,
+    "books_supplies": 1250,
+    "other_expenses": 1000
+  },
+  {
+    "school_id": "school-137847",
+    "school_name": "The University of Tampa",
+    "room_and_board": 12676,
+    "books_supplies": 1500,
+    "other_expenses": 4130
+  },
+  {
+    "school_id": "school-221759",
+    "school_name": "The University of Tennessee-Knoxville",
+    "room_and_board": 12500,
+    "books_supplies": 1598,
+    "other_expenses": 6096
+  },
+  {
+    "school_id": "school-228778",
+    "school_name": "The University of Texas at Austin",
+    "room_and_board": 14136,
+    "books_supplies": 724,
+    "other_expenses": 5034
+  },
+  {
+    "school_id": "school-221519",
+    "school_name": "The University of the South",
+    "room_and_board": 15338,
+    "books_supplies": 1200,
+    "other_expenses": 1750
+  },
+  {
+    "school_id": "school-221892",
+    "school_name": "Trevecca Nazarene University",
+    "room_and_board": 10150,
+    "books_supplies": null,
+    "other_expenses": 2760
+  },
+  {
+    "school_id": "school-130590",
+    "school_name": "Trinity College",
+    "room_and_board": 17990,
+    "books_supplies": 1000,
+    "other_expenses": 1500
+  },
+  {
+    "school_id": "school-229267",
+    "school_name": "Trinity University",
+    "room_and_board": 14472,
+    "books_supplies": 1000,
+    "other_expenses": 1400
+  },
+  {
+    "school_id": "school-168148",
+    "school_name": "Tufts University",
+    "room_and_board": 17660,
+    "books_supplies": 1000,
+    "other_expenses": 1796
+  },
+  {
+    "school_id": "school-160755",
+    "school_name": "Tulane University of Louisiana",
+    "room_and_board": 18088,
+    "books_supplies": 1200,
+    "other_expenses": 2620
+  },
+  {
+    "school_id": "school-102377",
+    "school_name": "Tuskegee University",
+    "room_and_board": 9844,
+    "books_supplies": 1812,
+    "other_expenses": 8358
+  },
+  {
+    "school_id": "school-196866",
+    "school_name": "Union College",
+    "room_and_board": 16389,
+    "books_supplies": 1500,
+    "other_expenses": 525
+  },
+  {
+    "school_id": "school-221971",
+    "school_name": "Union University",
+    "room_and_board": 12166,
+    "books_supplies": 750,
+    "other_expenses": 7910
+  },
+  {
+    "school_id": "school-128328",
+    "school_name": "United States Air Force Academy",
+    "room_and_board": null,
+    "books_supplies": null,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-130624",
+    "school_name": "United States Coast Guard Academy",
+    "room_and_board": null,
+    "books_supplies": null,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-197036",
+    "school_name": "United States Military Academy",
+    "room_and_board": null,
+    "books_supplies": null,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-164155",
+    "school_name": "United States Naval Academy",
+    "room_and_board": null,
+    "books_supplies": null,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-243443",
+    "school_name": "Universidad del Sagrado Corazon",
+    "room_and_board": 9200,
+    "books_supplies": 2500,
+    "other_expenses": 7500
+  },
+  {
+    "school_id": "school-200800",
+    "school_name": "University of Akron Main Campus",
+    "room_and_board": 11070,
+    "books_supplies": 1200,
+    "other_expenses": 3596
+  },
+  {
+    "school_id": "school-100706",
+    "school_name": "University of Alabama in Huntsville",
+    "room_and_board": 11122,
+    "books_supplies": 2416,
+    "other_expenses": 4462
+  },
+  {
+    "school_id": "school-106397",
+    "school_name": "University of Arkansas",
+    "room_and_board": 13290,
+    "books_supplies": 1154,
+    "other_expenses": 5816
+  },
+  {
+    "school_id": "school-106245",
+    "school_name": "University of Arkansas at Little Rock",
+    "room_and_board": 9352,
+    "books_supplies": 1250,
+    "other_expenses": 6799
+  },
+  {
+    "school_id": "school-106412",
+    "school_name": "University of Arkansas at Pine Bluff",
+    "room_and_board": 9122,
+    "books_supplies": 1120,
+    "other_expenses": 4070
+  },
+  {
+    "school_id": "school-110635",
+    "school_name": "University of California-Berkeley",
+    "room_and_board": 22692,
+    "books_supplies": 1273,
+    "other_expenses": 6238
+  },
+  {
+    "school_id": "school-110644",
+    "school_name": "University of California-Davis",
+    "room_and_board": 19068,
+    "books_supplies": 1381,
+    "other_expenses": 5359
+  },
+  {
+    "school_id": "school-110653",
+    "school_name": "University of California-Irvine",
+    "room_and_board": 18423,
+    "books_supplies": 1550,
+    "other_expenses": 4841
+  },
+  {
+    "school_id": "school-445188",
+    "school_name": "University of California-Merced",
+    "room_and_board": 20293,
+    "books_supplies": 1214,
+    "other_expenses": 5011
+  },
+  {
+    "school_id": "school-110680",
+    "school_name": "University of California-San Diego",
+    "room_and_board": 17198,
+    "books_supplies": 1307,
+    "other_expenses": 4735
+  },
+  {
+    "school_id": "school-110705",
+    "school_name": "University of California-Santa Barbara",
+    "room_and_board": 18684,
+    "books_supplies": 1482,
+    "other_expenses": 5456
+  },
+  {
+    "school_id": "school-132903",
+    "school_name": "University of Central Florida",
+    "room_and_board": 12070,
+    "books_supplies": 1000,
+    "other_expenses": 5230
+  },
+  {
+    "school_id": "school-144050",
+    "school_name": "University of Chicago",
+    "room_and_board": 19221,
+    "books_supplies": 1800,
+    "other_expenses": 2400
+  },
+  {
+    "school_id": "school-129020",
+    "school_name": "University of Connecticut",
+    "room_and_board": 13996,
+    "books_supplies": 990,
+    "other_expenses": 4330
+  },
+  {
+    "school_id": "school-224323",
+    "school_name": "University of Dallas",
+    "room_and_board": 14360,
+    "books_supplies": 1500,
+    "other_expenses": 3120
+  },
+  {
+    "school_id": "school-127060",
+    "school_name": "University of Denver",
+    "room_and_board": 17049,
+    "books_supplies": 1000,
+    "other_expenses": 3147
+  },
+  {
+    "school_id": "school-134130",
+    "school_name": "University of Florida",
+    "room_and_board": 11500,
+    "books_supplies": 1050,
+    "other_expenses": 3670
+  },
+  {
+    "school_id": "school-139959",
+    "school_name": "University of Georgia",
+    "room_and_board": 11246,
+    "books_supplies": 1002,
+    "other_expenses": 4678
+  },
+  {
+    "school_id": "school-145637",
+    "school_name": "University of Illinois Urbana-Champaign",
+    "room_and_board": 13938,
+    "books_supplies": 1200,
+    "other_expenses": 2500
+  },
+  {
+    "school_id": "school-151263",
+    "school_name": "University of Indianapolis",
+    "room_and_board": 15878,
+    "books_supplies": 1068,
+    "other_expenses": 2620
+  },
+  {
+    "school_id": "school-117140",
+    "school_name": "University of La Verne",
+    "room_and_board": 15180,
+    "books_supplies": 1152,
+    "other_expenses": 3122
+  },
+  {
+    "school_id": "school-159993",
+    "school_name": "University of Louisiana at Monroe",
+    "room_and_board": 10182,
+    "books_supplies": 1300,
+    "other_expenses": 5976
+  },
+  {
+    "school_id": "school-163268",
+    "school_name": "University of Maryland-Baltimore County",
+    "room_and_board": 14204,
+    "books_supplies": 1600,
+    "other_expenses": 3414
+  },
+  {
+    "school_id": "school-163286",
+    "school_name": "University of Maryland-College Park",
+    "room_and_board": 15416,
+    "books_supplies": 1250,
+    "other_expenses": 2714
+  },
+  {
+    "school_id": "school-166629",
+    "school_name": "University of Massachusetts-Amherst",
+    "room_and_board": 14869,
+    "books_supplies": 1000,
+    "other_expenses": 1440
+  },
+  {
+    "school_id": "school-135726",
+    "school_name": "University of Miami",
+    "room_and_board": 21580,
+    "books_supplies": 1328,
+    "other_expenses": 5606
+  },
+  {
+    "school_id": "school-170976",
+    "school_name": "University of Michigan-Ann Arbor",
+    "room_and_board": 13856,
+    "books_supplies": 1126,
+    "other_expenses": 2572
+  },
+  {
+    "school_id": "school-171137",
+    "school_name": "University of Michigan-Dearborn",
+    "room_and_board": null,
+    "books_supplies": 1300,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-174075",
+    "school_name": "University of Minnesota-Crookston",
+    "room_and_board": 10400,
+    "books_supplies": 1000,
+    "other_expenses": 2152
+  },
+  {
+    "school_id": "school-178420",
+    "school_name": "University of Missouri-St Louis",
+    "room_and_board": 13104,
+    "books_supplies": 1000,
+    "other_expenses": 6562
+  },
+  {
+    "school_id": "school-101693",
+    "school_name": "University of Mobile",
+    "room_and_board": 10676,
+    "books_supplies": 1800,
+    "other_expenses": 4750
+  },
+  {
+    "school_id": "school-101709",
+    "school_name": "University of Montevallo",
+    "room_and_board": 10768,
+    "books_supplies": 1020,
+    "other_expenses": 3640
+  },
+  {
+    "school_id": "school-199120",
+    "school_name": "University of North Carolina at Chapel Hill",
+    "room_and_board": 13016,
+    "books_supplies": 1290,
+    "other_expenses": 2814
+  },
+  {
+    "school_id": "school-199218",
+    "school_name": "University of North Carolina Wilmington",
+    "room_and_board": 12605,
+    "books_supplies": 1130,
+    "other_expenses": 5978
+  },
+  {
+    "school_id": "school-482680",
+    "school_name": "University of North Georgia",
+    "room_and_board": 12310,
+    "books_supplies": 1460,
+    "other_expenses": 3680
+  },
+  {
+    "school_id": "school-227216",
+    "school_name": "University of North Texas",
+    "room_and_board": 10805,
+    "books_supplies": 1120,
+    "other_expenses": 3898
+  },
+  {
+    "school_id": "school-152080",
+    "school_name": "University of Notre Dame",
+    "room_and_board": 17378,
+    "books_supplies": 1250,
+    "other_expenses": 1950
+  },
+  {
+    "school_id": "school-215062",
+    "school_name": "University of Pennsylvania",
+    "room_and_board": 18496,
+    "books_supplies": 1358,
+    "other_expenses": 3070
+  },
+  {
+    "school_id": "school-215293",
+    "school_name": "University of Pittsburgh-Pittsburgh Campus",
+    "room_and_board": 13420,
+    "books_supplies": 584,
+    "other_expenses": 2918
+  },
+  {
+    "school_id": "school-243212",
+    "school_name": "University of Puerto Rico at Ponce",
+    "room_and_board": null,
+    "books_supplies": 4168,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-243142",
+    "school_name": "University of Puerto Rico-Carolina",
+    "room_and_board": null,
+    "books_supplies": 2793,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-243179",
+    "school_name": "University of Puerto Rico-Humacao",
+    "room_and_board": null,
+    "books_supplies": 4168,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-243197",
+    "school_name": "University of Puerto Rico-Mayaguez",
+    "room_and_board": null,
+    "books_supplies": 4168,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-243221",
+    "school_name": "University of Puerto Rico-Rio Piedras",
+    "room_and_board": null,
+    "books_supplies": 4168,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-233374",
+    "school_name": "University of Richmond",
+    "room_and_board": 16210,
+    "books_supplies": 1000,
+    "other_expenses": 1510
+  },
+  {
+    "school_id": "school-195030",
+    "school_name": "University of Rochester",
+    "room_and_board": 18924,
+    "books_supplies": 1310,
+    "other_expenses": 1380
+  },
+  {
+    "school_id": "school-122436",
+    "school_name": "University of San Diego",
+    "room_and_board": 18084,
+    "books_supplies": 938,
+    "other_expenses": 3978
+  },
+  {
+    "school_id": "school-122612",
+    "school_name": "University of San Francisco",
+    "room_and_board": 17300,
+    "books_supplies": 1152,
+    "other_expenses": 4752
+  },
+  {
+    "school_id": "school-137351",
+    "school_name": "University of South Florida",
+    "room_and_board": 13595,
+    "books_supplies": 770,
+    "other_expenses": 4850
+  },
+  {
+    "school_id": "school-123961",
+    "school_name": "University of Southern California",
+    "room_and_board": 19198,
+    "books_supplies": 1200,
+    "other_expenses": 1818
+  },
+  {
+    "school_id": "school-156541",
+    "school_name": "University of the Cumberlands",
+    "room_and_board": 9300,
+    "books_supplies": null,
+    "other_expenses": 6968
+  },
+  {
+    "school_id": "school-207971",
+    "school_name": "University of Tulsa",
+    "room_and_board": 11192,
+    "books_supplies": null,
+    "other_expenses": 6894
+  },
+  {
+    "school_id": "school-231174",
+    "school_name": "University of Vermont",
+    "room_and_board": 13354,
+    "books_supplies": 1200,
+    "other_expenses": 2354
+  },
+  {
+    "school_id": "school-234076",
+    "school_name": "University of Virginia-Main Campus",
+    "room_and_board": 13940,
+    "books_supplies": 1480,
+    "other_expenses": 3520
+  },
+  {
+    "school_id": "school-236948",
+    "school_name": "University of Washington-Seattle Campus",
+    "room_and_board": 17982,
+    "books_supplies": 900,
+    "other_expenses": 3027
+  },
+  {
+    "school_id": "school-138354",
+    "school_name": "University of West Florida",
+    "room_and_board": 12432,
+    "books_supplies": 1600,
+    "other_expenses": 3024
+  },
+  {
+    "school_id": "school-141334",
+    "school_name": "University of West Georgia",
+    "room_and_board": 11642,
+    "books_supplies": 1275,
+    "other_expenses": 4752
+  },
+  {
+    "school_id": "school-240329",
+    "school_name": "University of Wisconsin-La Crosse",
+    "room_and_board": 7960,
+    "books_supplies": 120,
+    "other_expenses": 2036
+  },
+  {
+    "school_id": "school-240444",
+    "school_name": "University of Wisconsin-Madison",
+    "room_and_board": 13500,
+    "books_supplies": 1100,
+    "other_expenses": 3100
+  },
+  {
+    "school_id": "school-240374",
+    "school_name": "University of Wisconsin-Parkside",
+    "room_and_board": 8286,
+    "books_supplies": 590,
+    "other_expenses": 5164
+  },
+  {
+    "school_id": "school-221999",
+    "school_name": "Vanderbilt University",
+    "room_and_board": 21054,
+    "books_supplies": 1194,
+    "other_expenses": 3396
+  },
+  {
+    "school_id": "school-197133",
+    "school_name": "Vassar College",
+    "room_and_board": 17415,
+    "books_supplies": 900,
+    "other_expenses": 1350
+  },
+  {
+    "school_id": "school-216597",
+    "school_name": "Villanova University",
+    "room_and_board": 16896,
+    "books_supplies": 1100,
+    "other_expenses": 2300
+  },
+  {
+    "school_id": "school-233921",
+    "school_name": "Virginia Polytechnic Institute and State University",
+    "room_and_board": 14888,
+    "books_supplies": 2620,
+    "other_expenses": 4266
+  },
+  {
+    "school_id": "school-234173",
+    "school_name": "Virginia Wesleyan University",
+    "room_and_board": 11513,
+    "books_supplies": 1500,
+    "other_expenses": 3100
+  },
+  {
+    "school_id": "school-240107",
+    "school_name": "Viterbo University",
+    "room_and_board": 10680,
+    "books_supplies": 1000,
+    "other_expenses": 2500
+  },
+  {
+    "school_id": "school-199847",
+    "school_name": "Wake Forest University",
+    "room_and_board": 17848,
+    "books_supplies": 1630,
+    "other_expenses": 3320
+  },
+  {
+    "school_id": "school-154518",
+    "school_name": "Waldorf University",
+    "room_and_board": 9448,
+    "books_supplies": 1578,
+    "other_expenses": 3720
+  },
+  {
+    "school_id": "school-234207",
+    "school_name": "Washington and Lee University",
+    "room_and_board": 17685,
+    "books_supplies": 2290,
+    "other_expenses": 2500
+  },
+  {
+    "school_id": "school-179867",
+    "school_name": "Washington University in St Louis",
+    "room_and_board": 20778,
+    "books_supplies": 1264,
+    "other_expenses": 3464
+  },
+  {
+    "school_id": "school-229780",
+    "school_name": "Wayland Baptist University",
+    "room_and_board": 9356,
+    "books_supplies": 780,
+    "other_expenses": 3300
+  },
+  {
+    "school_id": "school-179894",
+    "school_name": "Webster University",
+    "room_and_board": 12820,
+    "books_supplies": 1000,
+    "other_expenses": 8558
+  },
+  {
+    "school_id": "school-168218",
+    "school_name": "Wellesley College",
+    "room_and_board": 19920,
+    "books_supplies": 800,
+    "other_expenses": 1250
+  },
+  {
+    "school_id": "school-130697",
+    "school_name": "Wesleyan University",
+    "room_and_board": 19034,
+    "books_supplies": 1200,
+    "other_expenses": 1470
+  },
+  {
+    "school_id": "school-237932",
+    "school_name": "West Liberty University",
+    "room_and_board": 10694,
+    "books_supplies": 1140,
+    "other_expenses": 3984
+  },
+  {
+    "school_id": "school-490133",
+    "school_name": "Westcliff University",
+    "room_and_board": null,
+    "books_supplies": 938,
+    "other_expenses": null
+  },
+  {
+    "school_id": "school-168281",
+    "school_name": "Wheaton College (Massachusetts)",
+    "room_and_board": 15430,
+    "books_supplies": 940,
+    "other_expenses": 1060
+  },
+  {
+    "school_id": "school-231624",
+    "school_name": "William & Mary",
+    "room_and_board": 14555,
+    "books_supplies": 1080,
+    "other_expenses": 2360
+  },
+  {
+    "school_id": "school-176479",
+    "school_name": "William Carey University",
+    "room_and_board": 7599,
+    "books_supplies": 1899,
+    "other_expenses": 6885
+  },
+  {
+    "school_id": "school-154590",
+    "school_name": "William Penn University",
+    "room_and_board": 7712,
+    "books_supplies": 1504,
+    "other_expenses": 5834
+  },
+  {
+    "school_id": "school-179964",
+    "school_name": "William Woods University",
+    "room_and_board": 12402,
+    "books_supplies": 1300,
+    "other_expenses": 7915
+  },
+  {
+    "school_id": "school-168342",
+    "school_name": "Williams College",
+    "room_and_board": 16300,
+    "books_supplies": 1000,
+    "other_expenses": 2700
+  },
+  {
+    "school_id": "school-218973",
+    "school_name": "Wofford College",
+    "room_and_board": 15015,
+    "books_supplies": 1200,
+    "other_expenses": 2543
+  },
+  {
+    "school_id": "school-168421",
+    "school_name": "Worcester Polytechnic Institute",
+    "room_and_board": 18072,
+    "books_supplies": 1200,
+    "other_expenses": 1200
+  },
+  {
+    "school_id": "school-160904",
+    "school_name": "Xavier University of Louisiana",
+    "room_and_board": 10086,
+    "books_supplies": 1300,
+    "other_expenses": 2500
+  },
+  {
+    "school_id": "school-130794",
+    "school_name": "Yale University",
+    "room_and_board": 19180,
+    "books_supplies": 1000,
+    "other_expenses": 3420
+  }
+]

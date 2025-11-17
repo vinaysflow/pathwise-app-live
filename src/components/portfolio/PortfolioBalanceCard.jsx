@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import PortfolioStatBox from './PortfolioStatBox';
 import BalanceScoreDisplay from './BalanceScoreDisplay';
-import PortfolioRecommendations from './PortfolioRecommendations';
+import SmartRecommendations from './SmartRecommendations';
 
 /**
  * PortfolioBalanceCard - Container Lego Brick Component
@@ -10,7 +10,7 @@ import PortfolioRecommendations from './PortfolioRecommendations';
  * Assembles all portfolio balance atomic components into a complete widget
  *
  * Design Philosophy: LEGO CONTAINER
- * - Composition: Assembles smaller bricks (StatBox, ScoreDisplay, Recommendations)
+ * - Composition: Assembles smaller bricks (StatBox, ScoreDisplay, SmartRecommendations)
  * - Single responsibility: Display complete portfolio balance
  * - Reusable: Works on Dashboard, Results page, any page
  * - Props down: Accepts portfolioBalance object, passes data to children
@@ -18,17 +18,12 @@ import PortfolioRecommendations from './PortfolioRecommendations';
  * TDD: Built test-first with integration testing
  *
  * @param {Object} portfolioBalance - Portfolio balance data from calculatePortfolioBalance()
- * @param {number} portfolioBalance.safety - Count of safety schools
- * @param {number} portfolioBalance.match - Count of match schools
- * @param {number} portfolioBalance.reach - Count of reach schools
- * @param {number} portfolioBalance.possible - Count of possible match schools
- * @param {number} portfolioBalance.total - Total school count
- * @param {number} portfolioBalance.score - Balance score (0-100)
- * @param {string} portfolioBalance.riskLevel - Risk level text
- * @param {string} portfolioBalance.riskColor - Risk color indicator
- * @param {string[]} portfolioBalance.recommendations - Recommendation strings
+ * @param {Object} student - Student profile with GPA, SAT, etc.
+ * @param {Array} applications - Current applications
+ * @param {Array} allSchools - All available schools from database
+ * @param {Function} onAddSchool - Callback when user adds a school from recommendations
  */
-const PortfolioBalanceCard = ({ portfolioBalance }) => {
+const PortfolioBalanceCard = ({ portfolioBalance, student, applications, allSchools, onAddSchool }) => {
   // Don't render if no data or no schools
   if (!portfolioBalance || portfolioBalance.total === 0) {
     return null;
@@ -80,8 +75,14 @@ const PortfolioBalanceCard = ({ portfolioBalance }) => {
         total={total}
       />
 
-      {/* Recommendations */}
-      <PortfolioRecommendations recommendations={recommendations} />
+      {/* Smart Recommendations */}
+      <SmartRecommendations
+        portfolioBalance={portfolioBalance}
+        student={student}
+        applications={applications}
+        allSchools={allSchools}
+        onAddSchool={onAddSchool}
+      />
     </div>
   );
 };
@@ -97,7 +98,15 @@ PortfolioBalanceCard.propTypes = {
     riskLevel: PropTypes.oneOf(['LOW RISK', 'MODERATE RISK', 'HIGH RISK']).isRequired,
     riskColor: PropTypes.oneOf(['green', 'yellow', 'red']).isRequired,
     recommendations: PropTypes.arrayOf(PropTypes.string)
-  })
+  }),
+  student: PropTypes.shape({
+    gpa: PropTypes.number,
+    satScore: PropTypes.number,
+    actScore: PropTypes.number,
+  }),
+  applications: PropTypes.arrayOf(PropTypes.object),
+  allSchools: PropTypes.arrayOf(PropTypes.object),
+  onAddSchool: PropTypes.func,
 };
 
 export default PortfolioBalanceCard;

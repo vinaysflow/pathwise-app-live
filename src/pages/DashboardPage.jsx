@@ -28,6 +28,43 @@ const DashboardPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  /**
+   * Handle adding a school from portfolio recommendations
+   */
+  const handleAddSchool = async (school) => {
+    try {
+      console.log('➕ Adding school from portfolio:', school.name);
+
+      const isGuest = StorageHelper.isGuest(user);
+
+      // Create application object
+      const newApplication = {
+        user_id: user?.id || 'guest',
+        school_id: school.id || school.name,
+        status: 'Researching',
+        deadline: null,
+      };
+
+      if (isGuest) {
+        // Guest mode: Save to localStorage
+        const currentApps = StorageHelper.load('applications') || [];
+        const updatedApps = [...currentApps, { ...newApplication, id: `guest-${Date.now()}` }];
+        StorageHelper.save('applications', updatedApps);
+        setApplications(updatedApps);
+        console.log('✅ Added to localStorage');
+      } else {
+        // Authenticated: Save to database
+        const created = await ApplicationsService.create(newApplication);
+        setApplications([...applications, created]);
+        console.log('✅ Added to database:', created);
+      }
+    } catch (err) {
+      console.error('Failed to add school:', err);
+      // Show error to user (you could use toast notification here)
+      alert(`Failed to add ${school.name}. Please try again.`);
+    }
+  };
+
   // Load real data on mount
   useEffect(() => {
     async function loadDashboardData() {
@@ -344,7 +381,17 @@ const DashboardPage = () => {
       </div>
 
       {/* Portfolio Balance Widget - New Lego Brick Component */}
-      <PortfolioBalanceCard portfolioBalance={portfolioBalance} />
+      <PortfolioBalanceCard
+        portfolioBalance={portfolioBalance}
+        student={portfolioBalance ? {
+          gpa: (StorageHelper.load('profile') || {}).gpa || 3.5,
+          satScore: (StorageHelper.load('profile') || {}).test_score_range?.max,
+          actScore: (StorageHelper.load('profile') || {}).actScore,
+        } : null}
+        applications={applications}
+        allSchools={schools}
+        onAddSchool={handleAddSchool}
+      />
 
       {/* Upcoming Deadlines */}
       {upcomingDeadlines.length > 0 && (

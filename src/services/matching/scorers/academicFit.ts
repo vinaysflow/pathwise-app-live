@@ -70,6 +70,7 @@ const ACADEMIC_FIT_CONFIG = {
 export function calculateAcademicFit(student: StudentProfile, school: School): number {
   try {
     let score = 0;
+    let hasTestScore = false;
 
     console.log('🔍 AcademicFit Debug for', school.name);
     console.log('  Student SAT:', student.satScore, 'Student GPA:', student.gpa);
@@ -79,38 +80,58 @@ export function calculateAcademicFit(student: StudentProfile, school: School): n
 
     // SAT/ACT score matching (15 points)
     if (student.satScore && school.sat25 && school.sat75) {
+      hasTestScore = true;
       const satMid = (school.sat25 + school.sat75) / 2;
-      const scoreDiff = Math.abs(student.satScore - satMid);
-      console.log('  SAT matching - Mid:', satMid, 'Diff:', scoreDiff);
 
-      if (scoreDiff <= ACADEMIC_FIT_CONFIG.SAT_EXCELLENT_THRESHOLD) {
-        score += ACADEMIC_FIT_CONFIG.SAT_EXCELLENT_POINTS;
-      } else if (scoreDiff <= ACADEMIC_FIT_CONFIG.SAT_GOOD_THRESHOLD) {
-        score += ACADEMIC_FIT_CONFIG.SAT_GOOD_POINTS;
-      } else if (scoreDiff <= ACADEMIC_FIT_CONFIG.SAT_FAIR_THRESHOLD) {
-        score += ACADEMIC_FIT_CONFIG.SAT_FAIR_POINTS;
+      // If student is above 75th percentile, treat as safety school (still good fit)
+      if (student.satScore > school.sat75) {
+        score += ACADEMIC_FIT_CONFIG.SAT_GOOD_POINTS; // 12 points for safety school
+        console.log('  SAT matching - Above range (safety):', student.satScore, '>', school.sat75);
       } else {
-        score += ACADEMIC_FIT_CONFIG.SAT_POOR_POINTS;
+        const scoreDiff = Math.abs(student.satScore - satMid);
+        console.log('  SAT matching - Mid:', satMid, 'Diff:', scoreDiff);
+
+        if (scoreDiff <= ACADEMIC_FIT_CONFIG.SAT_EXCELLENT_THRESHOLD) {
+          score += ACADEMIC_FIT_CONFIG.SAT_EXCELLENT_POINTS;
+        } else if (scoreDiff <= ACADEMIC_FIT_CONFIG.SAT_GOOD_THRESHOLD) {
+          score += ACADEMIC_FIT_CONFIG.SAT_GOOD_POINTS;
+        } else if (scoreDiff <= ACADEMIC_FIT_CONFIG.SAT_FAIR_THRESHOLD) {
+          score += ACADEMIC_FIT_CONFIG.SAT_FAIR_POINTS;
+        } else {
+          score += ACADEMIC_FIT_CONFIG.SAT_POOR_POINTS;
+        }
       }
     } else {
       console.log('  SAT matching skipped - missing data');
     }
 
-    // GPA matching (10 points)
+    // GPA matching (10 points normally, 25 points if test-optional)
     if (student.gpa && school.gpa25 && school.gpa75) {
       const gpaMid = (school.gpa25 + school.gpa75) / 2;
-      const gpaDiff = Math.abs(student.gpa - gpaMid);
-      console.log('  GPA matching - Mid:', gpaMid, 'Diff:', gpaDiff);
 
-      if (gpaDiff <= ACADEMIC_FIT_CONFIG.GPA_EXCELLENT_THRESHOLD) {
-        score += ACADEMIC_FIT_CONFIG.GPA_EXCELLENT_POINTS;
-      } else if (gpaDiff <= ACADEMIC_FIT_CONFIG.GPA_GOOD_THRESHOLD) {
-        score += ACADEMIC_FIT_CONFIG.GPA_GOOD_POINTS;
-      } else if (gpaDiff <= ACADEMIC_FIT_CONFIG.GPA_FAIR_THRESHOLD) {
-        score += ACADEMIC_FIT_CONFIG.GPA_FAIR_POINTS;
+      // If test-optional, reallocate SAT points (15) to GPA weight (25 total)
+      const gpaWeight = hasTestScore ? 1 : 2.5;
+
+      // If student is above 75th percentile, treat as safety school (still good fit)
+      if (student.gpa > school.gpa75) {
+        score += ACADEMIC_FIT_CONFIG.GPA_GOOD_POINTS * gpaWeight; // 8 points (or 20 if test-optional)
+        console.log('  GPA matching - Above range (safety):', student.gpa, '>', school.gpa75);
       } else {
-        score += ACADEMIC_FIT_CONFIG.GPA_POOR_POINTS;
+        const gpaDiff = Math.abs(student.gpa - gpaMid);
+        console.log('  GPA matching - Mid:', gpaMid, 'Diff:', gpaDiff);
+
+        if (gpaDiff <= ACADEMIC_FIT_CONFIG.GPA_EXCELLENT_THRESHOLD) {
+          score += ACADEMIC_FIT_CONFIG.GPA_EXCELLENT_POINTS * gpaWeight;
+        } else if (gpaDiff <= ACADEMIC_FIT_CONFIG.GPA_GOOD_THRESHOLD) {
+          score += ACADEMIC_FIT_CONFIG.GPA_GOOD_POINTS * gpaWeight;
+        } else if (gpaDiff <= ACADEMIC_FIT_CONFIG.GPA_FAIR_THRESHOLD) {
+          score += ACADEMIC_FIT_CONFIG.GPA_FAIR_POINTS * gpaWeight;
+        } else {
+          score += ACADEMIC_FIT_CONFIG.GPA_POOR_POINTS * gpaWeight;
+        }
       }
+
+      console.log('  GPA weight multiplier:', gpaWeight, '(test-optional:', !hasTestScore, ')');
     } else {
       console.log('  GPA matching skipped - missing data');
     }

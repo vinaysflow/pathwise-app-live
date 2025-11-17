@@ -165,7 +165,8 @@ export class ScholarshipMatchingService {
     }
 
     // Major matching (NEW - cross-references student major with scholarship requirements)
-    if (criteria.majors && criteria.majors.length > 0) {
+    // LENIENT: Only filter if scholarship REQUIRES specific major
+    if (criteria.majors && criteria.majors.length > 0 && criteria.major_required === true) {
       const studentMajor = student.major; // Can be string or array from profile
 
       if (studentMajor) {
@@ -195,6 +196,7 @@ export class ScholarshipMatchingService {
     }
 
     // School-specific scholarships (NEW - institutional/school-restricted aid)
+    // LENIENT: Only filter if student has already selected schools (don't filter during exploration)
     if (criteria.applicable_schools && criteria.applicable_schools.length > 0) {
       // Check if student has selected schools or has applications
       const studentSchools = student.selectedSchools || student.applications?.map(app => ({
@@ -203,7 +205,7 @@ export class ScholarshipMatchingService {
       })) || [];
 
       if (studentSchools.length > 0) {
-        // Check if any of student's schools match scholarship's applicable schools
+        // Only filter if student HAS schools - check if any match
         const hasMatchingSchool = studentSchools.some(school =>
           criteria.applicable_schools.some((eligibleSchoolId: string) =>
             school.id === eligibleSchoolId || school.name.toLowerCase().includes(eligibleSchoolId.toLowerCase())
@@ -214,28 +216,30 @@ export class ScholarshipMatchingService {
           const schoolNames = criteria.applicable_school_names || ['specific schools'];
           reasons.push(`Only for students applying to: ${schoolNames.join(', ')}`);
         }
-      } else {
-        // Student hasn't selected any schools yet
-        const schoolNames = criteria.applicable_school_names || ['specific schools'];
-        reasons.push(`Only for students applying to: ${schoolNames.join(', ')}`);
       }
+      // LENIENT: If no schools selected yet, don't filter out (let them see all scholarships)
     }
 
     // Institutional scholarships (university-specific aid)
+    // LENIENT: Only filter if scholarship_type is explicitly 'institutional'
     if (scholarship.scholarship_type === 'institutional' && criteria.institution_id) {
       const studentSchools = student.selectedSchools || student.applications?.map(app => ({
         id: app.school_id,
         name: app.school_name
       })) || [];
 
-      const isApplyingToInstitution = studentSchools.some(school =>
-        school.id === criteria.institution_id
-      );
+      if (studentSchools.length > 0) {
+        // Only check if student has selected schools
+        const isApplyingToInstitution = studentSchools.some(school =>
+          school.id === criteria.institution_id
+        );
 
-      if (!isApplyingToInstitution) {
-        const institutionName = criteria.institution_name || 'this institution';
-        reasons.push(`Only for ${institutionName} students`);
+        if (!isApplyingToInstitution) {
+          const institutionName = criteria.institution_name || 'this institution';
+          reasons.push(`Only for ${institutionName} students`);
+        }
       }
+      // LENIENT: If no schools selected, don't filter out
     }
 
     return {

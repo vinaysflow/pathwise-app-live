@@ -101,10 +101,10 @@ export function calculateEnhancedFinancialFit(
     debtAdjustment = scoreDebtBurden(school.three_year_repayment_rate);
   }
 
-  // Step 5: Combine scores (weighted)
-  // Affordability is more important than debt burden
-  const totalScore = (affordabilityScore * 0.7) + (debtAdjustment * 0.3);
+  // Step 5: Combine scores
+  // Affordability (0-20) + Debt adjustment (-3 to +5) = 0-25 total
+  const totalScore = affordabilityScore + debtAdjustment;
 
-  // Clamp to valid range (0-20)
-  return Math.max(0, Math.min(20, totalScore));
+  // Clamp to valid range (0-25)
+  return Math.max(0, Math.min(25, totalScore));
 }
