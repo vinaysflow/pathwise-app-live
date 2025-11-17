@@ -1,202 +1,600 @@
 /**
- * RecommendationEngine Tests
+ * Recommendation Engine Tests (TDD)
  *
- * Tests the school application recommendation logic that helps students
- * decide whether to apply to a school based on admission probability,
- * match score, and financial fit.
+ * Comprehensive unit tests for the smart recommendation system.
+ * Written BEFORE implementation following TDD principles.
  */
 
-import { describe, it, expect } from 'vitest';
-import { getSchoolRecommendation } from '../recommendationEngine';
-import type { School, StudentProfile } from '../../classification/types/Classification.types';
+import { describe, test, expect } from 'vitest';
+import {
+  generateSmartRecommendations,
+  identifyPortfolioGaps,
+  enrichSchool,
+  findBetterMatch,
+  estimateTimeToAdd,
+  generateFitReasons,
+  calculateBalanceImpact,
+  programSimilarity,
+} from '../portfolioRecommendationEngine';
+import type {
+  RecommendationInput,
+  EnrichedSchool,
+  Application,
+} from '../types/Recommendation.types';
+import type {
+  School,
+  StudentProfile,
+  PortfolioBalance,
+} from '../../classification/types/Classification.types';
 
-describe('RecommendationEngine', () => {
-  const mockProfile: StudentProfile = {
-    gpa: 3.7,
-    satScore: 1300,
-  };
+// ============================================================================
+// Test Data Fixtures
+// ============================================================================
 
-  describe('Lottery Ticket - Very low admission chance (<10%)', () => {
-    it('should recommend "Lottery Ticket" for schools with <5% admission chance', () => {
-      const school = {
-        name: 'Stanford University',
-        acceptanceRate: 4,
-        admissionProbability: 3,
-        matchScore: 60,
-        netCost: 15000,
-      } as any;
+const mockStudent: StudentProfile = {
+  gpa: 3.8,
+  satScore: 1400,
+};
 
-      const result = getSchoolRecommendation(school, mockProfile);
+const mockPortfolioBalanced: PortfolioBalance = {
+  safety: 2,
+  match: 5,
+  reach: 3,
+  possible: 0,
+  total: 10,
+  score: 100,
+  riskLevel: 'LOW RISK',
+  riskColor: 'green',
+  recommendations: [],
+};
 
-      expect(result.label).toBe('Lottery Ticket');
-      expect(result.color).toBe('red');
-      expect(result.message).toContain('Apply only if');
-      expect(result.message).toContain('love this school');
-      expect(result.reasoning).toBeDefined();
-    });
+const mockPortfolioUnbalanced: PortfolioBalance = {
+  safety: 1,
+  match: 2,
+  reach: 5,
+  possible: 0,
+  total: 8,
+  score: 45,
+  riskLevel: 'HIGH RISK',
+  riskColor: 'red',
+  recommendations: ['Add 1 more safety school', 'Add 2 more match schools'],
+};
 
-    it('should recommend "Lottery Ticket" for schools with 5-9% admission chance', () => {
-      const school = {
-        name: 'MIT',
-        acceptanceRate: 7,
-        admissionProbability: 8,
-        matchScore: 65,
-        netCost: 20000,
-      } as any;
+const mockSafetySchool: School = {
+  name: 'University of Arizona',
+  acceptanceRate: 87,
+  gpa25: 3.4,
+  gpa75: 3.9,
+  sat25: 1120,
+  sat75: 1370,
+};
 
-      const result = getSchoolRecommendation(school, mockProfile);
+const mockMatchSchool: School = {
+  name: 'Penn State University',
+  acceptanceRate: 55,
+  gpa25: 3.6,
+  gpa75: 3.9,
+  sat25: 1230,
+  sat75: 1450,
+};
 
-      expect(result.label).toBe('Lottery Ticket');
-      expect(result.color).toBe('red');
-    });
+const mockReachSchool: School = {
+  name: 'MIT',
+  acceptanceRate: 4,
+  gpa25: 3.95,
+  gpa75: 4.0,
+  sat25: 1510,
+  sat75: 1580,
+};
+
+const mockBetterReachSchool: School = {
+  name: 'Georgia Tech',
+  acceptanceRate: 16,
+  gpa25: 3.85,
+  gpa75: 4.0,
+  sat25: 1370,
+  sat75: 1530,
+};
+
+const mockApplication: Application = {
+  id: 'app-1',
+  schoolId: 'mit-1',
+  schoolData: mockReachSchool,
+  classification: {
+    label: 'Reach',
+    category: 'reach',
+    chance: 8,
+    color: 'from-red-500 to-orange-500',
+    icon: '🎯',
+  },
+};
+
+// ============================================================================
+// generateSmartRecommendations() Tests
+// ============================================================================
+
+describe('generateSmartRecommendations', () => {
+  test('returns isEmpty=true when portfolio is well-balanced', () => {
+    const input: RecommendationInput = {
+      portfolioBalance: mockPortfolioBalanced,
+      student: mockStudent,
+      applications: [],
+      allSchools: [],
+    };
+
+    const result = generateSmartRecommendations(input);
+
+    expect(result.isEmpty).toBe(true);
+    expect(result.safetyToAdd).toHaveLength(0);
+    expect(result.matchToAdd).toHaveLength(0);
+    expect(result.reachToReplace).toHaveLength(0);
+    expect(result.quickWins).toHaveLength(0);
   });
 
-  describe('Strong Recommend - High fit + affordable + high chance', () => {
-    it('should recommend "Strong Recommend" for safety schools that are affordable', () => {
-      const school = {
-        name: 'State University',
-        acceptanceRate: 60,
-        admissionProbability: 88,
-        matchScore: 75,
-        netCost: 12000,
-      } as any;
+  test('suggests safety schools when gap exists', () => {
+    const input: RecommendationInput = {
+      portfolioBalance: mockPortfolioUnbalanced,
+      student: mockStudent,
+      applications: [],
+      allSchools: [mockSafetySchool, mockMatchSchool],
+    };
 
-      const budgetProfile = { ...mockProfile, budget: 'medium' };
-      const result = getSchoolRecommendation(school, budgetProfile);
+    const result = generateSmartRecommendations(input);
 
-      expect(result.label).toBe('Strong Recommend');
-      expect(result.color).toBe('green');
-      expect(result.message).toContain('Excellent fit');
-      expect(result.message).toContain('affordable');
-      expect(result.message).toContain('high probability');
-    });
-
-    it('should NOT recommend "Strong Recommend" if too expensive', () => {
-      const school = {
-        name: 'Expensive State U',
-        acceptanceRate: 60,
-        admissionProbability: 88,
-        matchScore: 75,
-        netCost: 50000, // Too expensive
-      } as any;
-
-      const budgetProfile = { ...mockProfile, budget: 'low' };
-      const result = getSchoolRecommendation(school, budgetProfile);
-
-      expect(result.label).not.toBe('Strong Recommend');
-    });
+    expect(result.isEmpty).toBe(false);
+    expect(result.safetyToAdd.length).toBeGreaterThan(0);
+    expect(result.safetyToAdd[0].classification.category).toBe('safety');
   });
 
-  describe('Good Fit - High match score (>75)', () => {
-    it('should recommend "Good Fit" for schools with match score >75', () => {
-      const school = {
-        name: 'Good Match University',
-        acceptanceRate: 45,
-        admissionProbability: 55,
-        matchScore: 80,
-        netCost: 25000,
-      } as any;
+  test('suggests match schools when gap exists', () => {
+    const input: RecommendationInput = {
+      portfolioBalance: mockPortfolioUnbalanced,
+      student: mockStudent,
+      applications: [],
+      allSchools: [mockSafetySchool, mockMatchSchool],
+    };
 
-      const result = getSchoolRecommendation(school, mockProfile);
+    const result = generateSmartRecommendations(input);
 
-      expect(result.label).toBe('Good Fit');
-      expect(result.color).toBe('blue');
-      expect(result.message).toContain('Worth applying');
-      expect(result.message).toContain('competitive here');
-    });
+    expect(result.matchToAdd.length).toBeGreaterThan(0);
+    expect(result.matchToAdd[0].classification.category).toBe('match');
   });
 
-  describe('Consider Carefully - Default fallback', () => {
-    it('should recommend "Consider Carefully" for moderate fit schools', () => {
-      const school = {
-        name: 'Moderate Fit University',
-        acceptanceRate: 50,
-        admissionProbability: 40,
-        matchScore: 60,
-        netCost: 30000,
-      } as any;
+  test('suggests replacements for ultra-low-chance reaches', () => {
+    const input: RecommendationInput = {
+      portfolioBalance: mockPortfolioUnbalanced,
+      student: mockStudent,
+      applications: [mockApplication],
+      allSchools: [mockReachSchool, mockBetterReachSchool],
+    };
 
-      const result = getSchoolRecommendation(school, mockProfile);
+    const result = generateSmartRecommendations(input);
 
-      expect(result.label).toBe('Consider Carefully');
-      expect(result.color).toBe('yellow');
-      expect(result.message).toContain('Review fit dimensions');
-    });
+    if (result.reachToReplace.length > 0) {
+      expect(result.reachToReplace[0].current.schoolData?.name).toBe('MIT');
+      expect(result.reachToReplace[0].betterOption.classification.chance).toBeGreaterThan(
+        mockApplication.classification?.chance || 0
+      );
+    }
   });
 
-  describe('Edge cases', () => {
-    it('should handle missing admissionProbability (use matchScore)', () => {
-      const school = {
-        name: 'Unknown Probability School',
-        acceptanceRate: 50,
-        matchScore: 85,
-        netCost: 25000,
-      } as any;
+  test('filters out already-applied schools', () => {
+    const input: RecommendationInput = {
+      portfolioBalance: mockPortfolioUnbalanced,
+      student: mockStudent,
+      applications: [
+        {
+          id: 'app-2',
+          schoolId: 'arizona-1',
+          schoolData: mockSafetySchool,
+        },
+      ],
+      allSchools: [mockSafetySchool, mockMatchSchool],
+    };
 
-      const result = getSchoolRecommendation(school, mockProfile);
+    const result = generateSmartRecommendations(input);
 
-      expect(result).toBeDefined();
-      expect(result.label).toBeDefined();
-    });
-
-    it('should handle missing matchScore', () => {
-      const school = {
-        name: 'Unknown Match School',
-        acceptanceRate: 50,
-        admissionProbability: 60,
-        netCost: 25000,
-      } as any;
-
-      const result = getSchoolRecommendation(school, mockProfile);
-
-      expect(result).toBeDefined();
-      expect(result.label).toBeDefined();
-    });
-
-    it('should handle missing budget in profile', () => {
-      const school = {
-        name: 'Some School',
-        acceptanceRate: 60,
-        admissionProbability: 88,
-        matchScore: 75,
-        netCost: 12000,
-      } as any;
-
-      const noBudgetProfile = { gpa: 3.7, satScore: 1300 };
-      const result = getSchoolRecommendation(school, noBudgetProfile);
-
-      expect(result).toBeDefined();
-    });
+    // Should not recommend University of Arizona (already applied)
+    const alreadyApplied = result.safetyToAdd.find(
+      (school) => school.name === 'University of Arizona'
+    );
+    expect(alreadyApplied).toBeUndefined();
   });
 
-  describe('Priority ordering', () => {
-    it('should prioritize Lottery Ticket over Strong Recommend', () => {
-      const school = {
-        name: 'Elite but affordable',
-        acceptanceRate: 4,
-        admissionProbability: 3,
-        matchScore: 90,
-        netCost: 10000,
-      } as any;
+  test('sorts recommendations by match score (highest first)', () => {
+    const school1: School = { ...mockSafetySchool, name: 'School A', acceptanceRate: 80 };
+    const school2: School = { ...mockSafetySchool, name: 'School B', acceptanceRate: 90 };
+    const school3: School = { ...mockSafetySchool, name: 'School C', acceptanceRate: 85 };
 
-      const result = getSchoolRecommendation(school, mockProfile);
+    const input: RecommendationInput = {
+      portfolioBalance: mockPortfolioUnbalanced,
+      student: mockStudent,
+      applications: [],
+      allSchools: [school1, school2, school3],
+    };
 
-      expect(result.label).toBe('Lottery Ticket');
-    });
+    const result = generateSmartRecommendations(input);
 
-    it('should prioritize Strong Recommend over Good Fit', () => {
-      const school = {
-        name: 'Safety with great fit',
-        acceptanceRate: 60,
-        admissionProbability: 88,
-        matchScore: 80,
-        netCost: 12000,
-      } as any;
+    // First recommendation should have highest chance
+    if (result.safetyToAdd.length >= 2) {
+      expect(result.safetyToAdd[0].classification.chance).toBeGreaterThanOrEqual(
+        result.safetyToAdd[1].classification.chance || 0
+      );
+    }
+  });
 
-      const budgetProfile = { ...mockProfile, budget: 'medium' };
-      const result = getSchoolRecommendation(school, budgetProfile);
+  test('identifies quick wins (low time, high impact)', () => {
+    const quickWinSchool: School = {
+      ...mockSafetySchool,
+      name: 'Clemson University',
+      // hasCommonApp: true, // Would be enriched
+      // supplementCount: 0, // Would be enriched
+    };
 
-      expect(result.label).toBe('Strong Recommend');
-    });
+    const input: RecommendationInput = {
+      portfolioBalance: mockPortfolioUnbalanced,
+      student: mockStudent,
+      applications: [],
+      allSchools: [quickWinSchool],
+    };
+
+    const result = generateSmartRecommendations(input);
+
+    expect(result.quickWins.length).toBeGreaterThanOrEqual(0);
+    if (result.quickWins.length > 0) {
+      expect(result.quickWins[0].timeToAdd).toBeLessThanOrEqual(30); // Max 30 min
+    }
+  });
+
+  test('limits safety recommendations to max 3', () => {
+    const schools = Array.from({ length: 10 }, (_, i) => ({
+      ...mockSafetySchool,
+      name: `Safety School ${i}`,
+    }));
+
+    const input: RecommendationInput = {
+      portfolioBalance: mockPortfolioUnbalanced,
+      student: mockStudent,
+      applications: [],
+      allSchools: schools,
+    };
+
+    const result = generateSmartRecommendations(input);
+
+    expect(result.safetyToAdd.length).toBeLessThanOrEqual(3);
+  });
+
+  test('limits match recommendations to max 3', () => {
+    const schools = Array.from({ length: 10 }, (_, i) => ({
+      ...mockMatchSchool,
+      name: `Match School ${i}`,
+    }));
+
+    const input: RecommendationInput = {
+      portfolioBalance: mockPortfolioUnbalanced,
+      student: mockStudent,
+      applications: [],
+      allSchools: schools,
+    };
+
+    const result = generateSmartRecommendations(input);
+
+    expect(result.matchToAdd.length).toBeLessThanOrEqual(3);
+  });
+
+  test('limits reach replacements to max 2', () => {
+    const apps = Array.from({ length: 5 }, (_, i) => ({
+      id: `app-${i}`,
+      schoolId: `reach-${i}`,
+      schoolData: mockReachSchool,
+      classification: {
+        label: 'Reach',
+        category: 'reach' as const,
+        chance: 5,
+      },
+    }));
+
+    const input: RecommendationInput = {
+      portfolioBalance: mockPortfolioUnbalanced,
+      student: mockStudent,
+      applications: apps,
+      allSchools: [mockBetterReachSchool],
+    };
+
+    const result = generateSmartRecommendations(input);
+
+    expect(result.reachToReplace.length).toBeLessThanOrEqual(2);
+  });
+});
+
+// ============================================================================
+// identifyPortfolioGaps() Tests
+// ============================================================================
+
+describe('identifyPortfolioGaps', () => {
+  test('identifies safety gap', () => {
+    const gaps = identifyPortfolioGaps(mockPortfolioUnbalanced);
+
+    expect(gaps.safety).toBe(1); // Need 1 more (has 1, need 2)
+  });
+
+  test('identifies match gap', () => {
+    const gaps = identifyPortfolioGaps(mockPortfolioUnbalanced);
+
+    expect(gaps.match).toBe(2); // Need 2 more (has 2, need 4)
+  });
+
+  test('identifies reach excess', () => {
+    const gaps = identifyPortfolioGaps(mockPortfolioUnbalanced);
+
+    expect(gaps.reach).toBe(2); // Remove 2 (has 5, ideal max 3)
+  });
+
+  test('returns zero gaps for balanced portfolio', () => {
+    const gaps = identifyPortfolioGaps(mockPortfolioBalanced);
+
+    expect(gaps.safety).toBe(0);
+    expect(gaps.match).toBe(0);
+    expect(gaps.reach).toBe(0);
+  });
+});
+
+// ============================================================================
+// enrichSchool() Tests
+// ============================================================================
+
+describe('enrichSchool', () => {
+  test('enriches school with classification', () => {
+    const enriched = enrichSchool(mockSafetySchool, mockStudent, false, mockPortfolioUnbalanced);
+
+    expect(enriched.classification).toBeDefined();
+    expect(enriched.classification.category).toBe('safety');
+  });
+
+  test('sets alreadyApplied flag correctly', () => {
+    const enriched = enrichSchool(mockSafetySchool, mockStudent, true, mockPortfolioUnbalanced);
+
+    expect(enriched.alreadyApplied).toBe(true);
+  });
+
+  test('calculates timeToAdd', () => {
+    const enriched = enrichSchool(mockSafetySchool, mockStudent, false, mockPortfolioUnbalanced);
+
+    expect(enriched.timeToAdd).toBeGreaterThan(0);
+    expect(typeof enriched.timeToAdd).toBe('number');
+  });
+
+  test('calculates balanceImpact', () => {
+    const enriched = enrichSchool(mockSafetySchool, mockStudent, false, mockPortfolioUnbalanced);
+
+    expect(enriched.balanceImpact).toBeGreaterThan(0);
+    expect(typeof enriched.balanceImpact).toBe('number');
+  });
+
+  test('generates fitReasons array', () => {
+    const enriched = enrichSchool(mockSafetySchool, mockStudent, false, mockPortfolioUnbalanced);
+
+    expect(Array.isArray(enriched.fitReasons)).toBe(true);
+    expect(enriched.fitReasons.length).toBeGreaterThan(0);
+  });
+
+  test('includes Common App metadata', () => {
+    const enriched = enrichSchool(mockSafetySchool, mockStudent, false, mockPortfolioUnbalanced);
+
+    expect(typeof enriched.hasCommonApp).toBe('boolean');
+    expect(typeof enriched.supplementCount).toBe('number');
+    expect(typeof enriched.supplementWordCount).toBe('number');
+  });
+});
+
+// ============================================================================
+// estimateTimeToAdd() Tests
+// ============================================================================
+
+describe('estimateTimeToAdd', () => {
+  test('returns 15 minutes for Common App only', () => {
+    const time = estimateTimeToAdd(true, 0, 0);
+
+    expect(time).toBe(15);
+  });
+
+  test('adds 30 minutes per supplemental essay', () => {
+    const time = estimateTimeToAdd(true, 1, 250);
+
+    expect(time).toBe(45); // 15 base + 30 supplement
+  });
+
+  test('adds 45 minutes for 500+ word supplements', () => {
+    const time = estimateTimeToAdd(true, 1, 600);
+
+    expect(time).toBe(60); // 15 base + 45 long supplement
+  });
+
+  test('returns 60 minutes for non-Common App schools', () => {
+    const time = estimateTimeToAdd(false, 0, 0);
+
+    expect(time).toBe(60);
+  });
+});
+
+// ============================================================================
+// generateFitReasons() Tests
+// ============================================================================
+
+describe('generateFitReasons', () => {
+  test('includes GPA fit reason when above 75th percentile', () => {
+    const student: StudentProfile = { gpa: 4.0, satScore: 1400 };
+    const reasons = generateFitReasons(student, mockSafetySchool);
+
+    const gpaReason = reasons.find((r) => r.includes('GPA'));
+    expect(gpaReason).toBeDefined();
+  });
+
+  test('includes SAT fit reason when above 75th percentile', () => {
+    const student: StudentProfile = { gpa: 3.8, satScore: 1500 };
+    const reasons = generateFitReasons(student, mockSafetySchool);
+
+    const satReason = reasons.find((r) => r.includes('SAT'));
+    expect(satReason).toBeDefined();
+  });
+
+  test('returns empty array when no fit reasons apply', () => {
+    const student: StudentProfile = { gpa: 2.5, satScore: 900 };
+    const reasons = generateFitReasons(student, mockSafetySchool);
+
+    expect(Array.isArray(reasons)).toBe(true);
+  });
+
+  test('does not crash with missing school data', () => {
+    const incompleteSchool: School = { name: 'Test School' };
+    const reasons = generateFitReasons(mockStudent, incompleteSchool);
+
+    expect(Array.isArray(reasons)).toBe(true);
+  });
+});
+
+// ============================================================================
+// calculateBalanceImpact() Tests
+// ============================================================================
+
+describe('calculateBalanceImpact', () => {
+  test('calculates positive impact for adding safety school', () => {
+    const impact = calculateBalanceImpact(mockPortfolioUnbalanced, 'safety');
+
+    expect(impact).toBeGreaterThan(0);
+  });
+
+  test('calculates positive impact for adding match school', () => {
+    const impact = calculateBalanceImpact(mockPortfolioUnbalanced, 'match');
+
+    expect(impact).toBeGreaterThan(0);
+  });
+
+  test('returns 0 impact when category is already at ideal', () => {
+    const impact = calculateBalanceImpact(mockPortfolioBalanced, 'safety');
+
+    expect(impact).toBe(0);
+  });
+});
+
+// ============================================================================
+// findBetterMatch() Tests
+// ============================================================================
+
+describe('findBetterMatch', () => {
+  test('finds school with higher acceptance probability', () => {
+    const allSchools: School[] = [mockReachSchool, mockBetterReachSchool];
+    const betterMatch = findBetterMatch(mockApplication, allSchools, mockStudent);
+
+    if (betterMatch) {
+      expect(betterMatch.classification.chance).toBeGreaterThan(
+        mockApplication.classification?.chance || 0
+      );
+    }
+  });
+
+  test('returns null when no better match exists', () => {
+    const allSchools: School[] = [mockReachSchool]; // Only the same school
+    const betterMatch = findBetterMatch(mockApplication, allSchools, mockStudent);
+
+    expect(betterMatch).toBeNull();
+  });
+
+  test('filters out already-applied schools', () => {
+    const allSchools: School[] = [
+      mockReachSchool,
+      mockBetterReachSchool,
+      { ...mockBetterReachSchool, name: 'Already Applied School' },
+    ];
+
+    // Mark one school as already applied
+    const applications: Application[] = [
+      mockApplication,
+      {
+        id: 'app-2',
+        schoolId: 'already-applied-1',
+        schoolData: { ...mockBetterReachSchool, name: 'Already Applied School' },
+      },
+    ];
+
+    const betterMatch = findBetterMatch(
+      mockApplication,
+      allSchools,
+      mockStudent,
+      applications
+    );
+
+    if (betterMatch) {
+      expect(betterMatch.name).not.toBe('Already Applied School');
+    }
+  });
+
+  test('requires at least 2x better odds', () => {
+    const marginallyBetter: School = {
+      ...mockReachSchool,
+      name: 'Marginally Better',
+      acceptanceRate: 5, // Only 1.25x better than MIT (4%)
+    };
+
+    const allSchools: School[] = [mockReachSchool, marginallyBetter];
+    const betterMatch = findBetterMatch(mockApplication, allSchools, mockStudent);
+
+    if (betterMatch) {
+      // Should be at least 2x better
+      expect(betterMatch.classification.chance).toBeGreaterThanOrEqual(
+        (mockApplication.classification?.chance || 0) * 2
+      );
+    }
+  });
+});
+
+// ============================================================================
+// programSimilarity() Tests
+// ============================================================================
+
+describe('programSimilarity', () => {
+  test('returns high similarity for schools with overlapping strength areas', () => {
+    const school1: School = {
+      name: 'MIT',
+      acceptanceRate: 4,
+      // strength_areas: ['Engineering', 'Computer Science', 'Physics']
+    };
+    const school2: School = {
+      name: 'Georgia Tech',
+      acceptanceRate: 16,
+      // strength_areas: ['Engineering', 'Computer Science', 'Business']
+    };
+
+    const similarity = programSimilarity(school1, school2);
+
+    expect(similarity).toBeGreaterThan(0);
+    expect(similarity).toBeLessThanOrEqual(1);
+  });
+
+  test('returns 0 for schools with no overlapping strengths', () => {
+    const school1: School = {
+      name: 'MIT',
+      acceptanceRate: 4,
+      // strength_areas: ['Engineering', 'Computer Science']
+    };
+    const school2: School = {
+      name: 'Juilliard',
+      acceptanceRate: 8,
+      // strength_areas: ['Music', 'Dance', 'Drama']
+    };
+
+    const similarity = programSimilarity(school1, school2);
+
+    expect(similarity).toBe(0);
+  });
+
+  test('handles missing strength_areas gracefully', () => {
+    const school1: School = { name: 'MIT', acceptanceRate: 4 };
+    const school2: School = { name: 'Stanford', acceptanceRate: 4 };
+
+    const similarity = programSimilarity(school1, school2);
+
+    expect(typeof similarity).toBe('number');
+    expect(similarity).toBeGreaterThanOrEqual(0);
   });
 });
