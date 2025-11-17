@@ -184,13 +184,6 @@ export const DEFAULT_RANGES: DefaultRanges = {
 export const DEFAULT_ACCEPTANCE_RATE = 50;
 
 /**
- * ACT to SAT conversion formula
- * SAT = ACT × 40 + 600
- */
-export const ACT_TO_SAT_MULTIPLIER = 40;
-export const ACT_TO_SAT_OFFSET = 600;
-
-/**
  * Percentile calculation band boundaries
  */
 export const PERCENTILE_BANDS = {

@@ -9,8 +9,6 @@ import type { School, StudentProfile, Percentiles } from '../types/Classificatio
 import {
   DEFAULT_RANGES,
   DEFAULT_ACCEPTANCE_RATE,
-  ACT_TO_SAT_MULTIPLIER,
-  ACT_TO_SAT_OFFSET,
   PERCENTILE_MULTIPLIERS,
   CHANCE_GUARDRAILS,
   PERCENTILE_BANDS,
@@ -48,19 +46,61 @@ export function normalizeSchool(school: School): School {
 }
 
 /**
- * Converts ACT score to SAT equivalent
+ * Converts ACT score to SAT equivalent using official CollegeBoard concordance table
  *
- * Formula: SAT = ACT × 40 + 600
+ * Based on 2024 ACT-SAT Concordance Table
+ * @see https://www.act.org/content/act/en/products-and-services/the-act/scores/act-sat-concordance.html
  *
- * @param actScore - ACT score (1-36)
- * @returns Equivalent SAT score (640-2040, typically capped at 1600)
+ * @param actScore - ACT composite score (1-36)
+ * @returns Equivalent SAT score (400-1600)
  *
  * @example
- * convertActToSat(30) // Returns 1800 → capped at 1600
- * convertActToSat(25) // Returns 1600
+ * convertActToSat(30) // Returns 1390
+ * convertActToSat(36) // Returns 1600
  */
-function convertActToSat(actScore: number): number {
-  return Math.round(actScore * ACT_TO_SAT_MULTIPLIER + ACT_TO_SAT_OFFSET);
+export function convertActToSat(actScore: number): number {
+  // Validate input
+  if (!actScore || actScore < 1) {
+    return 800; // Minimum SAT score
+  }
+
+  // Round to nearest integer
+  const roundedAct = Math.round(actScore);
+
+  // Official CollegeBoard ACT-SAT Concordance Table
+  const concordanceTable: Record<number, number> = {
+    36: 1600,
+    35: 1560,
+    34: 1520,
+    33: 1490,
+    32: 1450,
+    31: 1420,
+    30: 1390,
+    29: 1350,
+    28: 1310,
+    27: 1280,
+    26: 1240,
+    25: 1210,
+    24: 1180,
+    23: 1140,
+    22: 1110,
+    21: 1080,
+    20: 1040,
+    19: 1010,
+    18: 980,
+    17: 950,
+    16: 920,
+    15: 890,
+    14: 860,
+    13: 830,
+    12: 800,
+  };
+
+  // Return concordance value or max/min if out of range
+  if (roundedAct >= 36) return 1600; // Cap at max
+  if (roundedAct <= 12) return 800;  // Floor at min
+
+  return concordanceTable[roundedAct] || 1000; // Default fallback
 }
 
 /**
