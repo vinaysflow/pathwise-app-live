@@ -5,6 +5,8 @@ import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
 import { StorageHelper } from '../utils/storage';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
+import { useEmailGate } from '../hooks/useEmailGate';
+import EmailGateModal from '../components/auth/EmailGateModal';
 
 /**
  * School Search Page
@@ -25,6 +27,9 @@ const SchoolSearchPage = () => {
   const [savingSchool, setSavingSchool] = useState(null);
   const [addedApplications, setAddedApplications] = useState(new Set());
   const [addingApplication, setAddingApplication] = useState(null);
+
+  // ✨ Email gate for adding schools (High-impact Gate #3)
+  const addSchoolGate = useEmailGate();
 
   // Fetch all schools on mount
   useEffect(() => {
@@ -119,6 +124,30 @@ const SchoolSearchPage = () => {
       return;
     }
 
+    // Check if guest mode
+    const isGuest = StorageHelper.isGuest(user);
+
+    if (isGuest) {
+      // ✨ GUEST: Show email gate before adding
+      addSchoolGate.gateAction(
+        () => executeAddToApplication(school, schoolId),
+        {
+          feature: 'Add to Applications',
+          metadata: {
+            school_name: school.name,
+            location: school.location
+          }
+        }
+      );
+      return; // Stop here - will continue after signup
+    }
+
+    // Authenticated: Add immediately
+    executeAddToApplication(school, schoolId);
+  };
+
+  // Actual add logic (called after gate or immediately for authenticated users)
+  const executeAddToApplication = async (school, schoolId) => {
     try {
       setAddingApplication(schoolId);
 
@@ -449,6 +478,11 @@ const SchoolSearchPage = () => {
           )}
         </div>
       </div>
+
+      {/* Email Gate Modal - Add to Applications */}
+      {addSchoolGate.showEmailGate && (
+        <EmailGateModal {...addSchoolGate.emailGateProps} />
+      )}
     </div>
   );
 };

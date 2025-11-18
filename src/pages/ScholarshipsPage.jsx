@@ -4,6 +4,8 @@ import { ScholarshipMatchingService } from '../services/scholarships/Scholarship
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { SchoolService } from '../services/schools/SchoolService';
 import { useAuth } from '../contexts/AuthContext';
+import { useEmailGate } from '../hooks/useEmailGate';
+import EmailGateModal from '../components/auth/EmailGateModal';
 
 /**
  * Scholarships Page - Find and track scholarship opportunities
@@ -19,6 +21,9 @@ const ScholarshipsPage = () => {
   const [error, setError] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
+
+  // ✨ Email gate for scholarship filtering (High-impact Gate #1)
+  const scholarshipGate = useEmailGate();
 
   // Fetch scholarships and run matching algorithm on mount
   useEffect(() => {
@@ -205,6 +210,31 @@ const ScholarshipsPage = () => {
     return scholarships;
   };
 
+  // ✨ Handler for gated category change
+  const handleCategoryChange = (category) => {
+    // Don't gate "all" category - let users browse freely
+    if (category === 'all') {
+      setActiveCategory(category);
+      return;
+    }
+
+    // Gate filtered categories (likely, priority, reach)
+    scholarshipGate.gateAction(
+      () => setActiveCategory(category),
+      {
+        feature: 'Filter Scholarships',
+        metadata: {
+          category,
+          total_scholarships: matchedBundle?.allMatches?.length || 0,
+          category_count:
+            category === 'likely' ? matchedBundle?.likelyAid.items.length :
+            category === 'priority' ? matchedBundle?.priorityApplications.items.length :
+            matchedBundle?.reachOpportunities.items.length
+        }
+      }
+    );
+  };
+
   const displayScholarships = getDisplayScholarships();
 
   // Format amount for display
@@ -292,7 +322,7 @@ const ScholarshipsPage = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
           <div
             className={`glass rounded-xl p-6 cursor-pointer transition-all ${activeCategory === 'likely' ? 'ring-2 ring-green-400' : 'hover:bg-white/10'}`}
-            onClick={() => setActiveCategory('likely')}
+            onClick={() => handleCategoryChange('likely')}
           >
             <div className="text-3xl mb-2">🎯</div>
             <div className="text-3xl font-bold text-white mb-1">
@@ -302,7 +332,7 @@ const ScholarshipsPage = () => {
           </div>
           <div
             className={`glass rounded-xl p-6 cursor-pointer transition-all ${activeCategory === 'priority' ? 'ring-2 ring-blue-400' : 'hover:bg-white/10'}`}
-            onClick={() => setActiveCategory('priority')}
+            onClick={() => handleCategoryChange('priority')}
           >
             <div className="text-3xl mb-2">⭐</div>
             <div className="text-3xl font-bold text-white mb-1">
@@ -312,7 +342,7 @@ const ScholarshipsPage = () => {
           </div>
           <div
             className={`glass rounded-xl p-6 cursor-pointer transition-all ${activeCategory === 'reach' ? 'ring-2 ring-purple-400' : 'hover:bg-white/10'}`}
-            onClick={() => setActiveCategory('reach')}
+            onClick={() => handleCategoryChange('reach')}
           >
             <div className="text-3xl mb-2">🚀</div>
             <div className="text-3xl font-bold text-white mb-1">
@@ -327,7 +357,7 @@ const ScholarshipsPage = () => {
       {matchedBundle && (
         <div className="flex gap-2 mb-6 overflow-x-auto">
           <button
-            onClick={() => setActiveCategory('all')}
+            onClick={() => handleCategoryChange('all')}
             className={`px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-colors ${
               activeCategory === 'all'
                 ? 'bg-white text-purple-600'
@@ -337,7 +367,7 @@ const ScholarshipsPage = () => {
             All ({matchedBundle.allMatches.length})
           </button>
           <button
-            onClick={() => setActiveCategory('likely')}
+            onClick={() => handleCategoryChange('likely')}
             className={`px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-colors ${
               activeCategory === 'likely'
                 ? 'bg-green-500 text-white'
@@ -347,7 +377,7 @@ const ScholarshipsPage = () => {
             🎯 Likely Aid ({matchedBundle.likelyAid.items.length})
           </button>
           <button
-            onClick={() => setActiveCategory('priority')}
+            onClick={() => handleCategoryChange('priority')}
             className={`px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-colors ${
               activeCategory === 'priority'
                 ? 'bg-blue-500 text-white'
@@ -357,7 +387,7 @@ const ScholarshipsPage = () => {
             ⭐ Priority ({matchedBundle.priorityApplications.items.length})
           </button>
           <button
-            onClick={() => setActiveCategory('reach')}
+            onClick={() => handleCategoryChange('reach')}
             className={`px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-colors ${
               activeCategory === 'reach'
                 ? 'bg-purple-500 text-white'
@@ -479,6 +509,11 @@ const ScholarshipsPage = () => {
           </div>
         )}
       </div>
+
+      {/* Email Gate Modal - Scholarship Filtering */}
+      {scholarshipGate.showEmailGate && (
+        <EmailGateModal {...scholarshipGate.emailGateProps} />
+      )}
     </div>
   );
 };

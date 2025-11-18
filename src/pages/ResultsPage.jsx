@@ -11,6 +11,8 @@ import { StorageHelper } from '../utils/storage';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
 import Modal from '../components/ui/Modal';
 import EnhancementEngagementCard from '../components/engagement/EnhancementEngagementCard';
+import EmailGateModal from '../components/auth/EmailGateModal';
+import { useEmailGate } from '../hooks/useEmailGate';
 import toast from 'react-hot-toast';
 import { useStatePersistence } from '../hooks/useStatePersistence';
 
@@ -87,6 +89,13 @@ const ResultsPage = () => {
 
   // School detail modal state
   const [selectedSchool, setSelectedSchool] = useState(null);
+
+  // Email gate modal state (Feature 6 - legacy for Add to Applications)
+  const [showEmailGate, setShowEmailGate] = useState(false);
+  const [pendingSchool, setPendingSchool] = useState(null);
+
+  // Email gate hook (Feature 6 - reusable for other features)
+  const detailsGate = useEmailGate();
 
   // Load data and run matching
   useEffect(() => {
@@ -471,12 +480,93 @@ const ResultsPage = () => {
     // The useEffect will trigger when showLimitedResults changes
   };
 
+  // ============================================
+  // Email Gate Success Handler (Feature 6)
+  // ============================================
+  const handleEmailGateSuccess = async (newUser) => {
+    console.log('✅ Email gate signup successful:', newUser.email);
+
+    // Track conversion in Google Analytics
+    if (window.trackGAEvent) {
+      window.trackGAEvent('email_gate', 'signup_success', pendingSchool?.name);
+      window.trackGAEvent('conversion', 'guest_to_user', newUser.email);
+    }
+
+    // Close modal
+    setShowEmailGate(false);
+
+    // Add the pending school to applications (now as authenticated user)
+    if (pendingSchool) {
+      console.log('📥 Adding pending school to applications:', pendingSchool.name);
+
+      try {
+        await ApplicationsService.create({
+          user_id: newUser.id,
+          school_id: pendingSchool.id,
+          school_name: pendingSchool.name,
+          status: 'not_started',
+          progress_percentage: 0,
+          category: pendingSchool.category || 'match',
+          admission_probability: pendingSchool.admissionProbability || 50
+        });
+
+        // Remove from matched schools
+        const normalizedSchoolId = typeof pendingSchool.id === 'string' && !isNaN(pendingSchool.id)
+          ? Number(pendingSchool.id)
+          : pendingSchool.id;
+
+        setMatchedSchools(prev => ({
+          reach: prev.reach.filter(s => {
+            const sId = typeof s.id === 'string' && !isNaN(s.id) ? Number(s.id) : s.id;
+            return sId !== normalizedSchoolId;
+          }),
+          match: prev.match.filter(s => {
+            const sId = typeof s.id === 'string' && !isNaN(s.id) ? Number(s.id) : s.id;
+            return sId !== normalizedSchoolId;
+          }),
+          safety: prev.safety.filter(s => {
+            const sId = typeof s.id === 'string' && !isNaN(s.id) ? Number(s.id) : s.id;
+            return sId !== normalizedSchoolId;
+          })
+        }));
+
+        toast.success(`${pendingSchool.name} added to your applications!`, {
+          duration: 3000,
+          icon: '✓',
+        });
+
+        // Clear pending school
+        setPendingSchool(null);
+
+        // Reload data to sync with new user account
+        loadDataAndMatch();
+      } catch (err) {
+        console.error('❌ Failed to add pending school:', err);
+        toast.error('Failed to add school. Please try again.', {
+          duration: 3000,
+        });
+      }
+    }
+  };
+
   const handleAddToApplications = async (school) => {
     try {
       // Check if guest mode
       const isGuest = StorageHelper.isGuest(user);
 
       if (isGuest) {
+        // ✨ Feature 6: Email Gate - Intercept and show signup modal
+        console.log('🚪 Guest user trying to add school - showing email gate');
+        setPendingSchool(school);
+        setShowEmailGate(true);
+
+        // Track with Google Analytics
+        if (window.trackGAEvent) {
+          window.trackGAEvent('email_gate', 'show', school.name);
+        }
+
+        return; // Stop here - will resume after signup
+
         // GUEST MODE: Save to localStorage
         console.log('💾 Guest mode - saving application to localStorage');
         console.log('🏫 School being added:', school.name, 'ID:', school.id);
@@ -596,8 +686,21 @@ const ResultsPage = () => {
   };
 
   const handleViewDetails = (school) => {
-    // Open modal with school details (from alpha)
-    setSelectedSchool(school);
+    // ✨ Feature 6: Email gate on View Details for guests
+    detailsGate.gateAction(
+      () => {
+        // Action to execute after signup (or immediately if authenticated)
+        setSelectedSchool(school);
+      },
+      {
+        feature: 'View School Details',
+        metadata: {
+          school_name: school.name,
+          category: school.category,
+          match_score: school.matchScore
+        }
+      }
+    );
   };
 
   // Loading state
@@ -845,6 +948,33 @@ const ResultsPage = () => {
           scholarships={scholarships}
           isOpen={!!selectedSchool}
           onClose={() => setSelectedSchool(null)}
+        />
+      )}
+
+      {/* Email Gate Modal - Feature 6 (Add to Applications) */}
+      {showEmailGate && pendingSchool && (
+        <EmailGateModal
+          isOpen={showEmailGate}
+          onClose={() => {
+            setShowEmailGate(false);
+            setPendingSchool(null);
+
+            // Track dismissal in Google Analytics
+            if (window.trackGAEvent) {
+              window.trackGAEvent('email_gate', 'dismiss', pendingSchool?.name);
+            }
+          }}
+          onSuccess={handleEmailGateSuccess}
+          schoolName={pendingSchool.name}
+          feature="Add to Applications"
+          metadata={{ school_name: pendingSchool.name }}
+        />
+      )}
+
+      {/* Email Gate Modal - Feature 6 (View Details) */}
+      {detailsGate.showEmailGate && (
+        <EmailGateModal
+          {...detailsGate.emailGateProps}
         />
       )}
     </div>
