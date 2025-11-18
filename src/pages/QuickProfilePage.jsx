@@ -28,8 +28,8 @@ export default function QuickProfilePage() {
   const [savedProfileData, setSavedProfileData] = useState(null);
   const [startingFresh, setStartingFresh] = useState(false);
 
-  // Feature flag for Start Fresh button (enabled for testing)
-  const ENABLE_START_FRESH = true;
+  // Feature flag for Start Fresh button (DISABLED - routing issue in production)
+  const ENABLE_START_FRESH = false;
 
   const [formData, setFormData] = useState({
     grade: '',
@@ -255,7 +255,7 @@ export default function QuickProfilePage() {
 
       // Reload to Quick Profile (consent flags preserved, skip onboarding)
       // User goes directly to profile without re-consenting
-      window.location.href = '/quick-profile';
+      window.location.reload();
 
     } catch (error) {
       console.error('❌ Start Fresh failed:', error);
