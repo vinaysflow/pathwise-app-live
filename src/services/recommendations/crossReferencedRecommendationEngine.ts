@@ -167,31 +167,34 @@ export async function generateCrossReferencedRecommendations(
 
     // 3c. Filter scholarships applicable to THIS school
     // CRITICAL FIX: Only show scholarships that apply to this specific school
+    const schoolName = school.name.toLowerCase();
+    const schoolState = (school as any).stateCode || (school as any).state;
+
     const applicableScholarships = allMatchedScholarships
       .filter(match => match.eligibilityMet)
       .filter(match => {
         const scholarship = match.scholarship as any; // Type cast for flexibility
 
-        // If scholarship has school restrictions, check if this school qualifies
-        if (scholarship.schoolRestrictions && scholarship.schoolRestrictions.length > 0) {
-          const schoolNameLower = school.name.toLowerCase();
-          return scholarship.schoolRestrictions.some((restriction: string) =>
-            schoolNameLower.includes(restriction.toLowerCase()) ||
-            restriction.toLowerCase().includes(schoolNameLower)
-          );
+        // SCHOOL-SPECIFIC scholarships: Only show if the scholarship name contains the school name
+        if (scholarship.scholarship_type === 'school-specific' || scholarship.type === 'school-specific') {
+          // Extract school name from scholarship name (e.g., "UC Berkeley Regents Scholarship" → "UC Berkeley")
+          const scholarshipName = scholarship.name.toLowerCase();
+
+          // Check if scholarship name contains any part of the school name
+          // This handles cases like "University of California, Berkeley" vs "UC Berkeley"
+          const schoolNameParts = schoolName.split(/[\s,]+/).filter((part: string) => part.length > 2);
+          const isMatch = schoolNameParts.some((part: string) => scholarshipName.includes(part));
+
+          if (!isMatch) {
+            return false; // Don't show UC Berkeley scholarships for Grove City College
+          }
         }
 
-        // If scholarship is marked as school-specific but no restrictions list, skip it
-        if (scholarship.type === 'school-specific' && !scholarship.schoolRestrictions) {
-          return false; // Don't show school-specific scholarships without clear applicability
-        }
-
-        // CRITICAL FIX: State scholarships only apply to schools IN THAT STATE
+        // STATE scholarships: Only apply to schools IN THAT STATE
         if (scholarship.scholarship_type === 'state' || scholarship.type === 'state') {
           const scholarshipStates = scholarship.eligibility_criteria?.states ||
                                    scholarship.eligibility?.states ||
                                    [];
-          const schoolState = (school as any).stateCode || (school as any).state;
 
           // If scholarship has state restrictions, check if school is in that state
           if (scholarshipStates.length > 0 && schoolState) {
@@ -205,7 +208,7 @@ export async function generateCrossReferencedRecommendations(
           return false;
         }
 
-        // For national/federal scholarships, they apply to all schools
+        // Federal/national/institutional scholarships apply to all schools
         return true;
       })
       .map(match => ({

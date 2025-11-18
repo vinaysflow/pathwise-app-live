@@ -1174,8 +1174,25 @@ const SchoolDetailModal = ({ school, userProfile, scholarships, isOpen, onClose 
 
       // CRITICAL FIX: Filter scholarships applicable to THIS school first
       const schoolState = school.state_code || school.state;
+      const schoolName = school.name.toLowerCase();
+
       const applicableScholarships = scholarships.filter(scholarship => {
-        // State scholarships only apply to schools IN THAT STATE
+        // SCHOOL-SPECIFIC scholarships: Only show if the scholarship name contains the school name
+        if (scholarship.scholarship_type === 'school-specific' || scholarship.type === 'school-specific') {
+          // Extract school name from scholarship name (e.g., "UC Berkeley Regents Scholarship" → "UC Berkeley")
+          const scholarshipName = scholarship.name.toLowerCase();
+
+          // Check if scholarship name contains any part of the school name
+          // This handles cases like "University of California, Berkeley" vs "UC Berkeley"
+          const schoolNameParts = schoolName.split(/[\s,]+/).filter(part => part.length > 2);
+          const isMatch = schoolNameParts.some(part => scholarshipName.includes(part));
+
+          if (!isMatch) {
+            return false; // Don't show UC Berkeley scholarships for Grove City College
+          }
+        }
+
+        // STATE scholarships: Only apply to schools IN THAT STATE
         if (scholarship.scholarship_type === 'state' || scholarship.type === 'state') {
           const scholarshipStates = scholarship.eligibility_criteria?.states ||
                                    scholarship.eligibility?.states ||
@@ -1192,7 +1209,7 @@ const SchoolDetailModal = ({ school, userProfile, scholarships, isOpen, onClose 
           return false;
         }
 
-        // Federal/national scholarships apply to all schools
+        // Federal/national/institutional scholarships apply to all schools
         return true;
       });
 
