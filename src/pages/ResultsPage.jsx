@@ -1184,7 +1184,8 @@ const SchoolDetailModal = ({ school, userProfile, scholarships, isOpen, onClose 
 
           // Check if scholarship name contains any part of the school name
           // This handles cases like "University of California, Berkeley" vs "UC Berkeley"
-          const schoolNameParts = schoolName.split(/[\s,]+/).filter(part => part.length > 2);
+          // Split on spaces, commas, AND hyphens to handle "California-Berkeley" → ["California", "Berkeley"]
+          const schoolNameParts = schoolName.split(/[\s,\-]+/).filter(part => part.length > 2);
           const isMatch = schoolNameParts.some(part => scholarshipName.includes(part));
 
           if (!isMatch) {
