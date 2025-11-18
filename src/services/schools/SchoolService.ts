@@ -38,9 +38,16 @@ function transformToSchool(row: any): School {
     name: row.name,
     location: row.city && row.state ? `${row.city}, ${row.state}` : row.city || row.state || 'Unknown',
     state: row.state, // ✅ HYBRID: Add state field
-    type: null, // Not in actual schema
+    type: row.school_type ?? (
+      // Infer school type from tuition data if not in DB
+      row.tuition_in_state && row.tuition_out_of_state && row.tuition_in_state !== row.tuition_out_of_state
+        ? 'public'
+        : row.tuition_in_state && row.tuition_out_of_state && row.tuition_in_state === row.tuition_out_of_state
+        ? 'private'
+        : null
+    ),
     region: null, // Not in actual schema
-    urbanType: null, // Not in actual schema
+    urbanType: row.location ?? null, // ✅ From College Scorecard API (urban/suburban/town/rural)
     website: row.website,
     tour: null, // Not in actual schema
 

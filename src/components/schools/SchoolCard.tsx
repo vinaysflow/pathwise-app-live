@@ -171,7 +171,7 @@ export const SchoolCard: React.FC<SchoolCardProps> = ({
               <div className="text-green-400 font-semibold text-sm">
                 💰 ${school.tuitionInState.toLocaleString()} tuition
               </div>
-            ) : school.type === 'Public' ? (
+            ) : school.type?.toLowerCase() === 'public' ? (
               // Out-of-state student at public school
               <div className="flex items-center gap-2">
                 <div className="text-white/60 text-sm line-through">

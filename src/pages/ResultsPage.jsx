@@ -784,6 +784,7 @@ const ResultsPage = () => {
           setShowMore={setShowMoreMatch}
           onAddToApplications={handleAddToApplications}
           onViewDetails={handleViewDetails}
+          userProfile={userProfile}
           color="yellow"
         />
       )}
@@ -798,6 +799,7 @@ const ResultsPage = () => {
           setShowMore={setShowMoreReach}
           onAddToApplications={handleAddToApplications}
           onViewDetails={handleViewDetails}
+          userProfile={userProfile}
           color="red"
         />
       )}
@@ -812,6 +814,7 @@ const ResultsPage = () => {
           setShowMore={setShowMoreSafety}
           onAddToApplications={handleAddToApplications}
           onViewDetails={handleViewDetails}
+          userProfile={userProfile}
           color="green"
         />
       )}
@@ -860,6 +863,7 @@ const SchoolSection = ({
   setShowMore,
   onAddToApplications,
   onViewDetails,
+  userProfile,
   color
 }) => {
   const displayCount = showMore ? schools.length : Math.min(3, schools.length);
@@ -885,6 +889,7 @@ const SchoolSection = ({
           <SchoolCard
             key={school.id}
             school={school}
+            userProfile={userProfile}
             onAddToApplications={onAddToApplications}
             onViewDetails={onViewDetails}
           />
@@ -909,13 +914,56 @@ const SchoolSection = ({
  * School Card Component - P1.11 Enhanced
  * Individual school display with scholarship info and mobile-responsive design
  */
-const SchoolCard = ({ school, onAddToApplications, onViewDetails }) => {
+const SchoolCard = ({ school, userProfile, onAddToApplications, onViewDetails }) => {
   const [adding, setAdding] = useState(false);
 
   const handleAdd = async () => {
     setAdding(true);
     await onAddToApplications(school);
     setAdding(false);
+  };
+
+  // Helper function: Get residency-aware tuition display
+  const getTuitionDisplay = () => {
+    // Return null if no tuition data
+    if (!school.tuition_in_state && !school.tuition_out_state) {
+      return null;
+    }
+
+    // Determine residency
+    const userHomeState = userProfile?.state?.toUpperCase();
+    const schoolState = school.state?.toUpperCase();
+    const isInState = userHomeState && schoolState && userHomeState === schoolState;
+
+    // Select tuition and label
+    let tuition = null;
+    let label = 'Tuition';
+    let badge = null;
+
+    if (isInState && school.tuition_in_state) {
+      tuition = school.tuition_in_state;
+      label = 'In-State Tuition';
+      badge = <span className="ml-1 text-[10px] px-1.5 py-0.5 bg-blue-500/20 text-blue-300 rounded">In-State</span>;
+    } else if (!isInState && school.tuition_out_state) {
+      tuition = school.tuition_out_state;
+      label = 'Out-of-State Tuition';
+      badge = <span className="ml-1 text-[10px] px-1.5 py-0.5 bg-orange-500/20 text-orange-300 rounded">Out-of-State</span>;
+    } else {
+      // Fallback: use whatever is available
+      tuition = school.tuition_in_state || school.tuition_out_state;
+    }
+
+    if (!tuition) return null;
+
+    return (
+      <div className="flex justify-between items-center text-white/60">
+        <span className="flex items-center gap-1">
+          {label}
+          {badge}
+        </span>
+        <span className="font-medium text-white/90">${(tuition / 1000).toFixed(0)}K/year</span>
+      </div>
+    );
   };
 
   const getCategoryColor = () => {
@@ -971,7 +1019,21 @@ const SchoolCard = ({ school, onAddToApplications, onViewDetails }) => {
     <div className="bg-white/5 rounded-xl p-4 md:p-5 hover:bg-white/10 transition-all hover:scale-105 duration-200 border border-white/10">
       {/* School Name & Location */}
       <div className="mb-3">
-        <h3 className="text-base md:text-lg font-semibold text-white mb-1 line-clamp-2">{school.name}</h3>
+        <div className="flex items-start justify-between gap-2 mb-1">
+          <h3 className="text-base md:text-lg font-semibold text-white line-clamp-2 flex-1">{school.name}</h3>
+          {/* School Type Badge */}
+          {school.type && (
+            <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold uppercase shrink-0 ${
+              school.type === 'public'
+                ? 'bg-blue-500/20 text-blue-300 border border-blue-500/30'
+                : school.type === 'private'
+                ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30'
+                : 'bg-gray-500/20 text-gray-300 border border-gray-500/30'
+            }`}>
+              {school.type}
+            </span>
+          )}
+        </div>
         <p className="text-white/60 text-xs md:text-sm flex items-center gap-1">
           <span>📍</span>
           {school.city}, {school.state}
@@ -1004,12 +1066,7 @@ const SchoolCard = ({ school, onAddToApplications, onViewDetails }) => {
             <span className="font-medium text-white/90">{(school.acceptance_rate * 100).toFixed(1)}%</span>
           </div>
         )}
-        {school.tuition_in_state && (
-          <div className="flex justify-between text-white/60">
-            <span>Tuition:</span>
-            <span className="font-medium text-white/90">${(school.tuition_in_state / 1000).toFixed(0)}K/year</span>
-          </div>
-        )}
+        {getTuitionDisplay()}
 
         {/* P1.11: Scholarship Estimate */}
         {scholarshipEstimate && (

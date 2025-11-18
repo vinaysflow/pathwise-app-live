@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { StorageHelper } from '../utils/storage';
 import { EmailService } from '../services/emailService';
+import { StartFreshService } from '../services/data/StartFreshService';
 
 /**
  * Quick Profile Page - Lightweight onboarding
@@ -25,6 +26,10 @@ export default function QuickProfilePage() {
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState('');
   const [savedProfileData, setSavedProfileData] = useState(null);
+  const [startingFresh, setStartingFresh] = useState(false);
+
+  // Feature flag for Start Fresh button (enabled for testing)
+  const ENABLE_START_FRESH = true;
 
   const [formData, setFormData] = useState({
     grade: '',
@@ -216,6 +221,49 @@ export default function QuickProfilePage() {
     navigate('/results');
   };
 
+  const handleStartFresh = async () => {
+    if (!ENABLE_START_FRESH) {
+      console.log('⚠️ Start Fresh is disabled');
+      return;
+    }
+
+    if (!user?.id) {
+      console.error('❌ No user ID available');
+      return;
+    }
+
+    // Confirm with user
+    const confirmed = window.confirm(
+      '⚠️ This will delete ALL your data (applications, essays, profile, etc.) and start completely fresh.\n\n' +
+      'This action cannot be undone.\n\n' +
+      'Are you sure you want to continue?'
+    );
+
+    if (!confirmed) {
+      console.log('User cancelled Start Fresh');
+      return;
+    }
+
+    try {
+      setStartingFresh(true);
+      console.log('🧹 Starting fresh...');
+
+      // Call the safe cleanup service
+      const result = await StartFreshService.startFresh(user.id);
+
+      console.log('✅ Start Fresh completed:', result);
+
+      // Reload to Quick Profile (consent flags preserved, skip onboarding)
+      // User goes directly to profile without re-consenting
+      window.location.href = '/quick-profile';
+
+    } catch (error) {
+      console.error('❌ Start Fresh failed:', error);
+      alert('Something went wrong. Please try refreshing the page manually.');
+      setStartingFresh(false);
+    }
+  };
+
   return (
     <div className="gradient-bg min-h-screen flex items-center justify-center p-4 md:p-6">
       <div className="glass rounded-2xl p-6 md:p-8 max-w-4xl w-full">
@@ -228,6 +276,20 @@ export default function QuickProfilePage() {
           <p className="text-white/70 text-sm md:text-base">
             Just 6 quick questions to find your perfect college matches
           </p>
+
+          {/* Start Fresh Button - Feature Flagged (disabled by default) */}
+          {ENABLE_START_FRESH && (
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={handleStartFresh}
+                disabled={startingFresh}
+                className="text-xs text-white/40 hover:text-white/60 underline transition-colors disabled:opacity-50"
+              >
+                {startingFresh ? '🧹 Clearing data...' : 'Start Fresh (Clear All Data)'}
+              </button>
+            </div>
+          )}
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6 md:space-y-8">
