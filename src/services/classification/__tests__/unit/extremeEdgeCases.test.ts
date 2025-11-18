@@ -258,7 +258,9 @@ describe('Extreme Edge Cases - School Data', () => {
       };
 
       const result = classifySchool(student, school);
-      expect(result.chance).toBeLessThanOrEqual(90); // Should hit 90% guardrail
+      // Auto-admit schools (95%+) return 95 to properly classify as Safety
+      expect(result.chance).toBe(95); // Should return 95 for 100% acceptance
+      expect(result.category).toBe('safety'); // Should be classified as Safety
     });
   });
 
@@ -384,7 +386,7 @@ describe('Extreme Edge Cases - Boundary Precision', () => {
       expect(result.chance).toBeGreaterThanOrEqual(1);
     });
 
-    it('should never return chance > 90%', () => {
+    it('should return 95% for auto-admit schools (100% acceptance)', () => {
       const student = { gpa: 4.0, satScore: 1600 };
       const easySchool = {
         name: 'Open Admission',
@@ -396,7 +398,9 @@ describe('Extreme Edge Cases - Boundary Precision', () => {
       };
 
       const result = classifySchool(student, easySchool);
-      expect(result.chance).toBeLessThanOrEqual(90);
+      // Auto-admit schools (95%+) return 95 to properly classify as Safety
+      expect(result.chance).toBe(95);
+      expect(result.category).toBe('safety');
     });
   });
 });

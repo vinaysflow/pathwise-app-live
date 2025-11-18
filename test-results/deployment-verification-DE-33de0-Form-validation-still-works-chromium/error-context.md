@@ -6,26 +6,25 @@
     - generic [ref=e6]: ✨
     - heading "Tell Us About Yourself" [level=1] [ref=e7]
     - paragraph [ref=e8]: Just 6 quick questions to find your perfect college matches
-    - button "Start Fresh (Clear All Data)" [ref=e10] [cursor=pointer]
-  - generic [ref=e11]:
-    - generic [ref=e12]:
-      - generic [ref=e13]: 🎓 What grade are you in?
-      - generic [ref=e14]:
-        - button "🎒 9th Grade" [ref=e15] [cursor=pointer]:
-          - generic [ref=e16]: 🎒
-          - generic [ref=e17]: 9th Grade
-        - button "📚 10th Grade" [ref=e18] [cursor=pointer]:
-          - generic [ref=e19]: 📚
-          - generic [ref=e20]: 10th Grade
-        - button "📖 11th Grade" [ref=e21] [cursor=pointer]:
-          - generic [ref=e22]: 📖
-          - generic [ref=e23]: 11th Grade
-        - button "🎓 12th Grade" [ref=e24] [cursor=pointer]:
-          - generic [ref=e25]: 🎓
-          - generic [ref=e26]: 12th Grade
-    - generic [ref=e27]:
-      - generic [ref=e28]: 📍 What state do you live in?
-      - combobox [active] [ref=e29]:
+  - generic [ref=e9]:
+    - generic [ref=e10]:
+      - generic [ref=e11]: 🎓 What grade are you in?
+      - generic [ref=e12]:
+        - button "🎒 9th Grade" [ref=e13] [cursor=pointer]:
+          - generic [ref=e14]: 🎒
+          - generic [ref=e15]: 9th Grade
+        - button "📚 10th Grade" [ref=e16] [cursor=pointer]:
+          - generic [ref=e17]: 📚
+          - generic [ref=e18]: 10th Grade
+        - button "📖 11th Grade" [ref=e19] [cursor=pointer]:
+          - generic [ref=e20]: 📖
+          - generic [ref=e21]: 11th Grade
+        - button "🎓 12th Grade" [ref=e22] [cursor=pointer]:
+          - generic [ref=e23]: 🎓
+          - generic [ref=e24]: 12th Grade
+    - generic [ref=e25]:
+      - generic [ref=e26]: 📍 What state do you live in?
+      - combobox [active] [ref=e27]:
         - option "Select your state" [selected]
         - option "AL"
         - option "AK"
@@ -77,83 +76,83 @@
         - option "WV"
         - option "WI"
         - option "WY"
-    - generic [ref=e30]:
-      - generic [ref=e31]: 📊 What's your GPA range?
-      - generic [ref=e32]:
-        - button "🌟 4.0+" [ref=e33] [cursor=pointer]:
-          - generic [ref=e34]: 🌟
-          - generic [ref=e35]: 4.0+
-        - button "⭐ 3.5-3.9" [ref=e36] [cursor=pointer]:
-          - generic [ref=e37]: ⭐
-          - generic [ref=e38]: 3.5-3.9
-        - button "✨ 3.0-3.4" [ref=e39] [cursor=pointer]:
-          - generic [ref=e40]: ✨
-          - generic [ref=e41]: 3.0-3.4
-        - button "💫 2.5-2.9" [ref=e42] [cursor=pointer]:
-          - generic [ref=e43]: 💫
-          - generic [ref=e44]: 2.5-2.9
-        - button "📚 Below 2.5" [ref=e45] [cursor=pointer]:
-          - generic [ref=e46]: 📚
-          - generic [ref=e47]: Below 2.5
-    - generic [ref=e48]:
-      - generic [ref=e49]: 🎯 What's your test score range?
-      - generic [ref=e50]:
-        - button "🎯 1400+ SAT / 32+ ACT" [ref=e51] [cursor=pointer]:
-          - generic [ref=e52]: 🎯
-          - generic [ref=e53]: 1400+ SAT / 32+ ACT
-        - button "📊 1200-1390 SAT / 26-31 ACT" [ref=e54] [cursor=pointer]:
-          - generic [ref=e55]: 📊
-          - generic [ref=e56]: 1200-1390 SAT / 26-31 ACT
-        - button "📈 1000-1190 SAT / 20-25 ACT" [ref=e57] [cursor=pointer]:
-          - generic [ref=e58]: 📈
-          - generic [ref=e59]: 1000-1190 SAT / 20-25 ACT
-        - button "📝 800-990 SAT / 14-19 ACT" [ref=e60] [cursor=pointer]:
-          - generic [ref=e61]: 📝
-          - generic [ref=e62]: 800-990 SAT / 14-19 ACT
-        - button "⏳ Haven't taken yet" [ref=e63] [cursor=pointer]:
-          - generic [ref=e64]: ⏳
-          - generic [ref=e65]: Haven't taken yet
-    - generic [ref=e66]:
-      - generic [ref=e67]: 💰 What's your annual college budget?
-      - generic [ref=e68]:
-        - button "💵 Need Aid Under $20K/year" [ref=e69] [cursor=pointer]:
-          - generic [ref=e70]: 💵
-          - generic [ref=e71]: Need Aid
-          - generic [ref=e72]: Under $20K/year
-        - button "💰 Moderate $20K-$50K/year" [ref=e73] [cursor=pointer]:
-          - generic [ref=e74]: 💰
-          - generic [ref=e75]: Moderate
-          - generic [ref=e76]: $20K-$50K/year
-        - button "💎 Full Pay $50K+/year" [ref=e77] [cursor=pointer]:
-          - generic [ref=e78]: 💎
-          - generic [ref=e79]: Full Pay
-          - generic [ref=e80]: $50K+/year
-    - generic [ref=e81]:
-      - generic [ref=e82]: 💡 What are you interested in studying?
-      - generic [ref=e83]:
-        - button "💻 Technology" [ref=e84] [cursor=pointer]:
-          - generic [ref=e85]: 💻
-          - generic [ref=e86]: Technology
-        - button "💼 Business" [ref=e87] [cursor=pointer]:
-          - generic [ref=e88]: 💼
-          - generic [ref=e89]: Business
-        - button "🎨 Arts" [ref=e90] [cursor=pointer]:
-          - generic [ref=e91]: 🎨
-          - generic [ref=e92]: Arts
-        - button "🔬 Science" [ref=e93] [cursor=pointer]:
-          - generic [ref=e94]: 🔬
-          - generic [ref=e95]: Science
-        - button "🏥 Health" [ref=e96] [cursor=pointer]:
-          - generic [ref=e97]: 🏥
-          - generic [ref=e98]: Health
-        - button "📚 Education" [ref=e99] [cursor=pointer]:
-          - generic [ref=e100]: 📚
-          - generic [ref=e101]: Education
-        - button "⚙️ Engineering" [ref=e102] [cursor=pointer]:
-          - generic [ref=e103]: ⚙️
-          - generic [ref=e104]: Engineering
-        - button "🤔 Undecided" [ref=e105] [cursor=pointer]:
-          - generic [ref=e106]: 🤔
-          - generic [ref=e107]: Undecided
-    - button "🎯 Find My Perfect Colleges" [ref=e108] [cursor=pointer]
+    - generic [ref=e28]:
+      - generic [ref=e29]: 📊 What's your GPA range?
+      - generic [ref=e30]:
+        - button "🌟 4.0+" [ref=e31] [cursor=pointer]:
+          - generic [ref=e32]: 🌟
+          - generic [ref=e33]: 4.0+
+        - button "⭐ 3.5-3.9" [ref=e34] [cursor=pointer]:
+          - generic [ref=e35]: ⭐
+          - generic [ref=e36]: 3.5-3.9
+        - button "✨ 3.0-3.4" [ref=e37] [cursor=pointer]:
+          - generic [ref=e38]: ✨
+          - generic [ref=e39]: 3.0-3.4
+        - button "💫 2.5-2.9" [ref=e40] [cursor=pointer]:
+          - generic [ref=e41]: 💫
+          - generic [ref=e42]: 2.5-2.9
+        - button "📚 Below 2.5" [ref=e43] [cursor=pointer]:
+          - generic [ref=e44]: 📚
+          - generic [ref=e45]: Below 2.5
+    - generic [ref=e46]:
+      - generic [ref=e47]: 🎯 What's your test score range?
+      - generic [ref=e48]:
+        - button "🎯 1400+ SAT / 32+ ACT" [ref=e49] [cursor=pointer]:
+          - generic [ref=e50]: 🎯
+          - generic [ref=e51]: 1400+ SAT / 32+ ACT
+        - button "📊 1200-1390 SAT / 26-31 ACT" [ref=e52] [cursor=pointer]:
+          - generic [ref=e53]: 📊
+          - generic [ref=e54]: 1200-1390 SAT / 26-31 ACT
+        - button "📈 1000-1190 SAT / 20-25 ACT" [ref=e55] [cursor=pointer]:
+          - generic [ref=e56]: 📈
+          - generic [ref=e57]: 1000-1190 SAT / 20-25 ACT
+        - button "📝 800-990 SAT / 14-19 ACT" [ref=e58] [cursor=pointer]:
+          - generic [ref=e59]: 📝
+          - generic [ref=e60]: 800-990 SAT / 14-19 ACT
+        - button "⏳ Haven't taken yet" [ref=e61] [cursor=pointer]:
+          - generic [ref=e62]: ⏳
+          - generic [ref=e63]: Haven't taken yet
+    - generic [ref=e64]:
+      - generic [ref=e65]: 💰 What's your annual college budget?
+      - generic [ref=e66]:
+        - button "💵 Need Aid Under $20K/year" [ref=e67] [cursor=pointer]:
+          - generic [ref=e68]: 💵
+          - generic [ref=e69]: Need Aid
+          - generic [ref=e70]: Under $20K/year
+        - button "💰 Moderate $20K-$50K/year" [ref=e71] [cursor=pointer]:
+          - generic [ref=e72]: 💰
+          - generic [ref=e73]: Moderate
+          - generic [ref=e74]: $20K-$50K/year
+        - button "💎 Full Pay $50K+/year" [ref=e75] [cursor=pointer]:
+          - generic [ref=e76]: 💎
+          - generic [ref=e77]: Full Pay
+          - generic [ref=e78]: $50K+/year
+    - generic [ref=e79]:
+      - generic [ref=e80]: 💡 What are you interested in studying?
+      - generic [ref=e81]:
+        - button "💻 Technology" [ref=e82] [cursor=pointer]:
+          - generic [ref=e83]: 💻
+          - generic [ref=e84]: Technology
+        - button "💼 Business" [ref=e85] [cursor=pointer]:
+          - generic [ref=e86]: 💼
+          - generic [ref=e87]: Business
+        - button "🎨 Arts" [ref=e88] [cursor=pointer]:
+          - generic [ref=e89]: 🎨
+          - generic [ref=e90]: Arts
+        - button "🔬 Science" [ref=e91] [cursor=pointer]:
+          - generic [ref=e92]: 🔬
+          - generic [ref=e93]: Science
+        - button "🏥 Health" [ref=e94] [cursor=pointer]:
+          - generic [ref=e95]: 🏥
+          - generic [ref=e96]: Health
+        - button "📚 Education" [ref=e97] [cursor=pointer]:
+          - generic [ref=e98]: 📚
+          - generic [ref=e99]: Education
+        - button "⚙️ Engineering" [ref=e100] [cursor=pointer]:
+          - generic [ref=e101]: ⚙️
+          - generic [ref=e102]: Engineering
+        - button "🤔 Undecided" [ref=e103] [cursor=pointer]:
+          - generic [ref=e104]: 🤔
+          - generic [ref=e105]: Undecided
+    - button "🎯 Find My Perfect Colleges" [ref=e106] [cursor=pointer]
 ```

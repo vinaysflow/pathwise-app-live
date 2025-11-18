@@ -65,6 +65,21 @@ export function classifySchool(
       };
     }
 
+    // CRITICAL FIX: Auto-admit schools (95%+ acceptance) are always Safety
+    // This prevents the bug where 100% acceptance schools get classified as Match
+    // due to probability capping in the multiplier logic
+    if (acceptanceRate >= 95) {
+      return {
+        label: DISPLAY_CONFIG.safety.label,
+        category: DISPLAY_CONFIG.safety.category,
+        ...(includeDisplay && {
+          color: DISPLAY_CONFIG.safety.color,
+          icon: DISPLAY_CONFIG.safety.icon,
+        }),
+        chance: Math.min(95, acceptanceRate), // Use actual acceptance rate, capped at 95
+      };
+    }
+
     // Calculate admission probability
     const chance = getAdmissionProbability(student, normalized);
 

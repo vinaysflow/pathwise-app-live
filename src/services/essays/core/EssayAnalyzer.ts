@@ -1,15 +1,42 @@
 import { EssayAnalysis, EssayIssue, ESSAY_LIMITS } from '../types';
+import { detectCliches } from '../data/cliches';
+import { showVsTellAnalyzer } from '../analyzers/ShowVsTellAnalyzer';
+import { sentenceComplexityAnalyzer } from '../analyzers/SentenceComplexityAnalyzer';
+
+/**
+ * Analysis options for enhanced features
+ */
+export interface AnalysisOptions {
+  enableClicheDetection?: boolean;
+  enableShowVsTell?: boolean;
+  enableSentenceComplexity?: boolean;
+  enableExpandedWordLists?: boolean;
+}
+
+/**
+ * Extended essay analysis with optional enhanced features
+ */
+export interface ExtendedEssayAnalysis extends EssayAnalysis {
+  clicheCount?: number;
+  showVsTellScore?: number;
+  sentenceComplexityScore?: number;
+}
 
 /**
  * EssayAnalyzer - Basic essay analysis tools
  * Provides word count, readability, and basic issue detection
+ *
+ * Enhanced with optional features:
+ * - Cliché detection
+ * - Show vs Tell analysis
+ * - Sentence complexity analysis
  */
 export class EssayAnalyzer {
 
   /**
-   * Analyze essay content
+   * Analyze essay content with optional enhanced features
    */
-  analyze(content: string, wordLimit?: number): EssayAnalysis {
+  analyze(content: string, wordLimit?: number, options?: AnalysisOptions): ExtendedEssayAnalysis {
     const wordCount = this.countWords(content);
     const characterCount = content.length;
     const sentences = this.getSentences(content);
@@ -20,7 +47,8 @@ export class EssayAnalyzer {
     const suggestions = this.generateSuggestions(content, wordCount, issues);
     const strengths = this.identifyStrengths(content, wordCount, sentences.length);
 
-    return {
+    // Initialize extended analysis result
+    const result: ExtendedEssayAnalysis = {
       essayId: '',
       wordCount,
       characterCount,
@@ -33,6 +61,59 @@ export class EssayAnalyzer {
       suggestions,
       strengths
     };
+
+    // Enhanced Feature 1: Cliché Detection
+    if (options?.enableClicheDetection) {
+      const cliches = detectCliches(content);
+      result.clicheCount = cliches.length;
+
+      cliches.forEach(cliche => {
+        result.issues.push({
+          type: 'other',
+          severity: cliche.severity === 'high' ? 'critical' : 'warning',
+          message: `Cliché detected: "${cliche.phrase}"`,
+          suggestion: cliche.alternatives[0]
+        });
+      });
+    }
+
+    // Enhanced Feature 2: Show vs Tell Analysis
+    if (options?.enableShowVsTell) {
+      const showVsTellIssues = showVsTellAnalyzer.analyze(content);
+      result.showVsTellScore = showVsTellAnalyzer.getShowVsTellScore(content);
+
+      showVsTellIssues.forEach(issue => {
+        result.issues.push({
+          type: 'other',
+          severity: issue.severity === 'high' ? 'critical' : 'warning',
+          message: issue.reason,
+          suggestion: issue.showingExample
+        });
+      });
+
+      const showVsTellSuggestions = showVsTellAnalyzer.getSuggestions(showVsTellIssues);
+      result.suggestions.push(...showVsTellSuggestions);
+    }
+
+    // Enhanced Feature 3: Sentence Complexity Analysis
+    if (options?.enableSentenceComplexity) {
+      const complexityIssues = sentenceComplexityAnalyzer.analyze(content);
+      result.sentenceComplexityScore = sentenceComplexityAnalyzer.getComplexityScore(content);
+
+      complexityIssues.forEach(issue => {
+        result.issues.push({
+          type: 'structure',
+          severity: issue.severity === 'high' ? 'critical' : 'warning',
+          message: issue.reason,
+          suggestion: issue.reason // Using reason as suggestion for now
+        });
+      });
+
+      const complexitySuggestions = sentenceComplexityAnalyzer.getSuggestions(complexityIssues);
+      result.suggestions.push(...complexitySuggestions);
+    }
+
+    return result;
   }
 
   /**
