@@ -1172,8 +1172,34 @@ const SchoolDetailModal = ({ school, userProfile, scholarships, isOpen, onClose 
         demographics: userProfile.demographics || {}
       };
 
-      // Run matching algorithm
-      const matched = ScholarshipMatchingService.matchToProfile(studentProfile, scholarships);
+      // CRITICAL FIX: Filter scholarships applicable to THIS school first
+      const schoolState = school.state_code || school.state;
+      const applicableScholarships = scholarships.filter(scholarship => {
+        // State scholarships only apply to schools IN THAT STATE
+        if (scholarship.scholarship_type === 'state' || scholarship.type === 'state') {
+          const scholarshipStates = scholarship.eligibility_criteria?.states ||
+                                   scholarship.eligibility?.states ||
+                                   [];
+
+          // If scholarship has state restrictions, check if school is in that state
+          if (scholarshipStates.length > 0 && schoolState) {
+            return scholarshipStates.some(state =>
+              state.toUpperCase() === schoolState.toUpperCase()
+            );
+          }
+
+          // If state scholarship has no state data, skip it (data quality issue)
+          return false;
+        }
+
+        // Federal/national scholarships apply to all schools
+        return true;
+      });
+
+      console.log(`✅ Filtered to ${applicableScholarships.length} scholarships applicable to ${school.name} (${schoolState})`);
+
+      // Run matching algorithm with filtered scholarships
+      const matched = ScholarshipMatchingService.matchToProfile(studentProfile, applicableScholarships);
 
       console.log('✅ Scholarship matching complete:', {
         likelyAid: matched.likelyAid.items.length,

@@ -186,7 +186,26 @@ export async function generateCrossReferencedRecommendations(
           return false; // Don't show school-specific scholarships without clear applicability
         }
 
-        // For national and state scholarships, they apply to all schools
+        // CRITICAL FIX: State scholarships only apply to schools IN THAT STATE
+        if (scholarship.scholarship_type === 'state' || scholarship.type === 'state') {
+          const scholarshipStates = scholarship.eligibility_criteria?.states ||
+                                   scholarship.eligibility?.states ||
+                                   [];
+          const schoolState = (school as any).stateCode || (school as any).state;
+
+          // If scholarship has state restrictions, check if school is in that state
+          if (scholarshipStates.length > 0 && schoolState) {
+            const schoolStateUpper = schoolState.toUpperCase();
+            return scholarshipStates.some((state: string) =>
+              state.toUpperCase() === schoolStateUpper
+            );
+          }
+
+          // If state scholarship has no state data, skip it (data quality issue)
+          return false;
+        }
+
+        // For national/federal scholarships, they apply to all schools
         return true;
       })
       .map(match => ({
