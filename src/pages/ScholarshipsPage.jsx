@@ -4,8 +4,6 @@ import { ScholarshipMatchingService } from '../services/scholarships/Scholarship
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { SchoolService } from '../services/schools/SchoolService';
 import { useAuth } from '../contexts/AuthContext';
-import { useEmailGate } from '../hooks/useEmailGate';
-import EmailGateModal from '../components/auth/EmailGateModal';
 
 /**
  * Scholarships Page - Find and track scholarship opportunities
@@ -21,9 +19,6 @@ const ScholarshipsPage = () => {
   const [error, setError] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
-
-  // ✨ Email gate for scholarship filtering (High-impact Gate #1)
-  const scholarshipGate = useEmailGate();
 
   // Fetch scholarships and run matching algorithm on mount
   useEffect(() => {
@@ -210,29 +205,9 @@ const ScholarshipsPage = () => {
     return scholarships;
   };
 
-  // ✨ Handler for gated category change
+  // Handler for category change
   const handleCategoryChange = (category) => {
-    // Don't gate "all" category - let users browse freely
-    if (category === 'all') {
-      setActiveCategory(category);
-      return;
-    }
-
-    // Gate filtered categories (likely, priority, reach)
-    scholarshipGate.gateAction(
-      () => setActiveCategory(category),
-      {
-        feature: 'Filter Scholarships',
-        metadata: {
-          category,
-          total_scholarships: matchedBundle?.allMatches?.length || 0,
-          category_count:
-            category === 'likely' ? matchedBundle?.likelyAid.items.length :
-            category === 'priority' ? matchedBundle?.priorityApplications.items.length :
-            matchedBundle?.reachOpportunities.items.length
-        }
-      }
-    );
+    setActiveCategory(category);
   };
 
   const displayScholarships = getDisplayScholarships();
@@ -509,11 +484,6 @@ const ScholarshipsPage = () => {
           </div>
         )}
       </div>
-
-      {/* Email Gate Modal - Scholarship Filtering */}
-      {scholarshipGate.showEmailGate && (
-        <EmailGateModal {...scholarshipGate.emailGateProps} />
-      )}
     </div>
   );
 };
