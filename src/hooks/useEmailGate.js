@@ -39,7 +39,12 @@ export const useEmailGate = () => {
   const gateAction = useCallback((action, context = {}) => {
     const isGuest = StorageHelper.isGuest(user);
 
-    if (isGuest) {
+    // ADDITIONAL CHECK: If user has completed profile (has email in localStorage), don't gate
+    const hasCompletedProfile = localStorage.getItem('pathwise-userEmail') ||
+                                 localStorage.getItem('userEmail') ||
+                                 localStorage.getItem('pathwise-profile');
+
+    if (isGuest && !hasCompletedProfile) {
       // GUEST: Show email gate
       console.log('🚪 Email gate triggered for:', context.feature);
 
@@ -53,8 +58,8 @@ export const useEmailGate = () => {
       setGateContext(context);
       setShowEmailGate(true);
     } else {
-      // AUTHENTICATED: Execute immediately
-      console.log('✅ User authenticated - executing action directly');
+      // AUTHENTICATED or HAS COMPLETED PROFILE: Execute immediately
+      console.log('✅ User authenticated or has profile - executing action directly');
 
       // Track authenticated action in Google Analytics
       if (window.trackGAEvent) {
