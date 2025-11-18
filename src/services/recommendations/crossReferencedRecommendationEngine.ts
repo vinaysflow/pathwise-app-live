@@ -1,5 +1,16 @@
 /**
- * Cross-Referenced Recommendation Engine
+ * ============================================================================
+ * MyPathWiz Cross-Referenced Recommendation Engine
+ * ============================================================================
+ *
+ * Copyright (c) 2025 MyPathWiz. All Rights Reserved.
+ *
+ * PROPRIETARY AND CONFIDENTIAL
+ *
+ * This code contains proprietary algorithms and intellectual property of
+ * MyPathWiz. Unauthorized copying, distribution, modification, or use of
+ * this code, via any medium, is strictly prohibited without explicit written
+ * permission from MyPathWiz.
  *
  * THE MOAT FEATURE: Combines school matching + scholarship matching + portfolio balancing
  * in ONE recommendation system.

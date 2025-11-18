@@ -1,4 +1,17 @@
 /**
+ * ============================================================================
+ * MyPathWiz Academic Fit Scoring Algorithm
+ * ============================================================================
+ *
+ * Copyright (c) 2025 MyPathWiz. All Rights Reserved.
+ *
+ * PROPRIETARY AND CONFIDENTIAL
+ *
+ * This code contains proprietary algorithms and intellectual property of
+ * MyPathWiz. Unauthorized copying, distribution, modification, or use of
+ * this code, via any medium, is strictly prohibited without explicit written
+ * permission from MyPathWiz.
+ *
  * Academic Fit Scorer
  *
  * Calculates academic fit score based on test scores, GPA, and admission rates.

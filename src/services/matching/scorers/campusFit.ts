@@ -1,4 +1,19 @@
 /**
+ * ============================================================================
+ * MyPathWiz Proprietary Matching Algorithm
+ * ============================================================================
+ *
+ * Copyright (c) 2025 MyPathWiz. All Rights Reserved.
+ *
+ * PROPRIETARY AND CONFIDENTIAL
+ *
+ * This code contains proprietary algorithms and intellectual property of
+ * MyPathWiz. Unauthorized copying, distribution, modification, or use of
+ * this code, via any medium, is strictly prohibited without explicit written
+ * permission from MyPathWiz.
+ */
+
+/**
  * Campus Fit Scorer
  *
  * Calculates campus fit score based on size, class size, and support services.
