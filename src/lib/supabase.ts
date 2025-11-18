@@ -49,9 +49,11 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   }
 });
 
-// Expose to window for debugging
-if (typeof window !== 'undefined') {
+// Expose to window for debugging (DEVELOPMENT ONLY)
+// SECURITY: Never expose database client in production
+if (typeof window !== 'undefined' && import.meta.env.MODE === 'development') {
   (window as any).supabase = supabase;
+  console.log('🔧 DEV MODE: Supabase client exposed to window for debugging');
 }
 
 /**

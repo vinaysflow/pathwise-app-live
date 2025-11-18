@@ -116,37 +116,37 @@ const FIELD_MAPPINGS = {
 
   // ============================================
   // SCHOOL TYPE & LOCATION
-  // ✅ COMMENTED OUT - Already in database
+  // ✅ UNCOMMENTED - Fetching from College Scorecard API
   // ============================================
-  // metadata: {
-  //   school_type: {
-  //     api: 'latest.school.ownership',
-  //     db: 'school_type',
-  //     required: false,
-  //     scorer: 'Multiple',
-  //     validator: (val) => [1, 2, 3].includes(val),
-  //     transform: (val) => {
-  //       if (val === 1) return 'public';
-  //       if (val === 2) return 'private';
-  //       if (val === 3) return 'for-profit';
-  //       return null;
-  //     },
-  //   },
-  //   location_type: {
-  //     api: 'latest.school.locale',
-  //     db: 'location',
-  //     required: false,
-  //     scorer: 'CampusFit',
-  //     validator: (val) => val >= 11 && val <= 43,
-  //     transform: (val) => {
-  //       if (val >= 11 && val <= 13) return 'urban';
-  //       if (val >= 21 && val <= 23) return 'suburban';
-  //       if (val >= 31 && val <= 33) return 'town';
-  //       if (val >= 41 && val <= 43) return 'rural';
-  //       return null;
-  //     },
-  //   },
-  // },
+  metadata: {
+    school_type: {
+      api: 'latest.school.ownership',
+      db: 'school_type',
+      required: false,
+      scorer: 'Multiple',
+      validator: (val) => [1, 2, 3].includes(val),
+      transform: (val) => {
+        if (val === 1) return 'public';
+        if (val === 2) return 'private';
+        if (val === 3) return 'for-profit';
+        return null;
+      },
+    },
+    location_type: {
+      api: 'latest.school.locale',
+      db: 'location',
+      required: false,
+      scorer: 'CampusFit',
+      validator: (val) => val >= 11 && val <= 43,
+      transform: (val) => {
+        if (val >= 11 && val <= 13) return 'urban';
+        if (val >= 21 && val <= 23) return 'suburban';
+        if (val >= 31 && val <= 33) return 'town';
+        if (val >= 41 && val <= 43) return 'rural';
+        return null;
+      },
+    },
+  },
 };
 
 /**

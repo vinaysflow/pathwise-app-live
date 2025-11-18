@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { FinancialAidService } from '../services/financial/FinancialAidService';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
+import { StorageHelper } from '../utils/storage';
 
 /**
  * Financial Aid Page - EFC calculator and net price estimator
@@ -32,38 +33,114 @@ const FinancialAidPage = () => {
 
   // Load existing profile and applications
   useEffect(() => {
-    if (user?.id) {
+    if (user) {
       loadExistingData();
     }
-  }, [user?.id]);
+  }, [user]);
 
   const loadExistingData = async () => {
     try {
-      // Load existing financial profile
-      const profile = await FinancialAidService.getProfile(user.id);
-      if (profile) {
-        setExistingProfile(profile);
-        // Pre-fill form with existing data
-        setFormData({
-          parentIncome: profile.annualIncome?.toString() || '',
-          studentIncome: '0',
-          parentAssets: profile.parentAssets?.toString() || '',
-          studentAssets: profile.assets?.toString() || '',
-          householdSize: profile.householdSize || 4,
-          numInCollege: profile.numInCollege || 1,
-        });
-        // Pre-calculate if we have data
-        if (profile.calculatedEFC) {
-          setEfcResult({
-            estimatedEFC: profile.calculatedEFC,
-            methodology: 'federal'
+      const isGuest = StorageHelper.isGuest(user);
+      console.log(`💰 FinancialAidPage: Loading data (Guest mode: ${isGuest})`);
+
+      // Load user profile to get home state (for in-state tuition calculation)
+      let userProfile = null;
+      if (isGuest) {
+        userProfile = StorageHelper.load('profile');
+      } else if (user?.id) {
+        // For authenticated users, load from database (would need ProfileService)
+        // For now, check localStorage as fallback
+        userProfile = StorageHelper.load('profile');
+      }
+
+      const userHomeState = userProfile?.homeState || null;
+      console.log(`🏠 User home state: ${userHomeState || 'Not set'}`);
+
+      // Load existing financial profile (only for authenticated users)
+      if (!isGuest && user?.id) {
+        const profile = await FinancialAidService.getProfile(user.id);
+        if (profile) {
+          setExistingProfile(profile);
+          // Pre-fill form with existing data
+          setFormData({
+            parentIncome: profile.annualIncome?.toString() || '',
+            studentIncome: '0',
+            parentAssets: profile.parentAssets?.toString() || '',
+            studentAssets: profile.assets?.toString() || '',
+            householdSize: profile.householdSize || 4,
+            numInCollege: profile.numInCollege || 1,
           });
+          // Pre-calculate if we have data
+          if (profile.calculatedEFC) {
+            setEfcResult({
+              estimatedEFC: profile.calculatedEFC,
+              methodology: 'federal'
+            });
+          }
         }
       }
 
-      // Load user's applications
-      const apps = await ApplicationsService.getAll(user.id);
-      setApplications(apps);
+      // Load user's applications WITH school cost data
+      let apps = [];
+
+      if (isGuest) {
+        // GUEST MODE: Load from localStorage
+        console.log('💾 Loading applications from localStorage');
+        apps = StorageHelper.load('applications') || [];
+        console.log(`✅ Found ${apps.length} applications in localStorage`);
+      } else {
+        // AUTHENTICATED MODE: Load from database
+        console.log('🔐 Loading applications from database');
+        apps = await ApplicationsService.getAll(user.id);
+        console.log(`✅ Found ${apps.length} applications in database`);
+      }
+
+      // Fetch school details for each application (including cost data + state)
+      const appsWithSchoolData = await Promise.all(
+        apps.map(async (app) => {
+          try {
+            // Fetch school data from database (including state for residency check)
+            const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+            const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+            const schoolResponse = await fetch(
+              `${SUPABASE_URL}/rest/v1/schools?id=eq.${app.school_id}&select=id,name,state,total_cost_of_attendance,average_net_price_by_income,in_state_tuition,out_of_state_tuition`,
+              {
+                headers: {
+                  'apikey': SUPABASE_KEY,
+                  'Authorization': `Bearer ${SUPABASE_KEY}`,
+                }
+              }
+            );
+
+            if (schoolResponse.ok) {
+              const schoolData = await schoolResponse.json();
+              if (schoolData.length > 0) {
+                const school = schoolData[0];
+
+                // Determine if user is in-state for this school
+                const isInState = userHomeState && school.state &&
+                                  userHomeState.toUpperCase() === school.state.toUpperCase();
+
+                return {
+                  ...app,
+                  school: school,
+                  isInState: isInState // Add residency flag
+                };
+              }
+            }
+          } catch (err) {
+            console.error(`Failed to fetch school data for ${app.school_name}:`, err);
+          }
+
+          // Return original app if school fetch fails
+          return app;
+        })
+      );
+
+      setApplications(appsWithSchoolData);
+      console.log('✅ Loaded applications with school cost data:', appsWithSchoolData);
+
     } catch (err) {
       console.error('Failed to load data:', err);
     }
@@ -346,22 +423,91 @@ const FinancialAidPage = () => {
 
           <div className="space-y-4">
             {applications.map((app) => {
-              // Mock tuition data - in real app, would come from schools database
-              const estimatedTuition = 50000; // Default estimate
-              const financialNeed = Math.max(0, estimatedTuition - efcResult.estimatedEFC);
-              const estimatedGrants = financialNeed * 0.7; // Assume 70% need met
-              const estimatedNetCost = estimatedTuition - estimatedGrants;
+              // Use REAL school cost data from database
+              const schoolData = app.school;
+              const isInState = app.isInState;
+
+              // Determine tuition based on residency
+              let tuition = null;
+              let tuitionLabel = 'Tuition & Fees';
+
+              if (isInState && schoolData?.in_state_tuition) {
+                tuition = schoolData.in_state_tuition;
+                tuitionLabel = 'In-State Tuition';
+              } else if (!isInState && schoolData?.out_of_state_tuition) {
+                tuition = schoolData.out_of_state_tuition;
+                tuitionLabel = 'Out-of-State Tuition';
+              }
+
+              // Use total_cost_of_attendance if specific tuition not available
+              const totalCost = tuition || schoolData?.total_cost_of_attendance || 50000; // Fallback to $50k if data missing
+
+              // Get net price by income bracket (if available)
+              let averageNetPrice = null;
+              if (schoolData?.average_net_price_by_income && formData.parentIncome) {
+                const income = parseInt(formData.parentIncome);
+                const netPriceData = schoolData.average_net_price_by_income;
+
+                // Determine income bracket
+                if (income < 30000 && netPriceData['0-30000']) {
+                  averageNetPrice = netPriceData['0-30000'];
+                } else if (income < 48000 && netPriceData['30001-48000']) {
+                  averageNetPrice = netPriceData['30001-48000'];
+                } else if (income < 75000 && netPriceData['48001-75000']) {
+                  averageNetPrice = netPriceData['48001-75000'];
+                } else if (income < 110000 && netPriceData['75001-110000']) {
+                  averageNetPrice = netPriceData['75001-110000'];
+                } else if (netPriceData['110001+']) {
+                  averageNetPrice = netPriceData['110001+'];
+                }
+              }
+
+              // Calculate financial aid breakdown
+              const financialNeed = Math.max(0, totalCost - efcResult.estimatedEFC);
+
+              // If we have real net price data, use it to estimate grants
+              let estimatedGrants;
+              let estimatedNetCost;
+
+              if (averageNetPrice) {
+                // Use real data: average net price tells us what students actually pay
+                estimatedNetCost = averageNetPrice;
+                estimatedGrants = totalCost - averageNetPrice; // Total aid/grants = sticker - net
+              } else {
+                // Fallback: assume 60% of need is met with grants
+                estimatedGrants = financialNeed * 0.6;
+                estimatedNetCost = totalCost - estimatedGrants;
+              }
 
               return (
                 <div key={app.id} className="bg-white/5 rounded-lg p-4">
-                  <h3 className="text-lg font-semibold text-white mb-3">
-                    {app.school_name || 'Unknown School'}
-                  </h3>
+                  <div className="flex items-start justify-between mb-3">
+                    <div>
+                      <h3 className="text-lg font-semibold text-white">
+                        {app.school_name || 'Unknown School'}
+                      </h3>
+                      {schoolData?.state && (
+                        <p className="text-xs text-white/50 mt-1">
+                          {schoolData.state}
+                          {isInState !== undefined && (
+                            <span className={`ml-2 px-2 py-0.5 rounded ${isInState ? 'bg-blue-500/20 text-blue-300' : 'bg-orange-500/20 text-orange-300'}`}>
+                              {isInState ? 'In-State' : 'Out-of-State'}
+                            </span>
+                          )}
+                        </p>
+                      )}
+                    </div>
+                    {averageNetPrice && (
+                      <span className="text-xs bg-green-500/20 text-green-300 px-2 py-1 rounded">
+                        Real Data
+                      </span>
+                    )}
+                  </div>
 
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
-                      <p className="text-white/60">Total Cost</p>
-                      <p className="text-white font-medium">{formatCurrency(estimatedTuition)}</p>
+                      <p className="text-white/60">{tuitionLabel}</p>
+                      <p className="text-white font-medium">{formatCurrency(totalCost)}</p>
                     </div>
                     <div>
                       <p className="text-white/60">Your EFC</p>
@@ -372,17 +518,19 @@ const FinancialAidPage = () => {
                       <p className="text-blue-300 font-medium">{formatCurrency(financialNeed)}</p>
                     </div>
                     <div>
-                      <p className="text-white/60">Est. Grants/Aid</p>
+                      <p className="text-white/60">Est. Grants/Scholarships</p>
                       <p className="text-green-300 font-medium">-{formatCurrency(estimatedGrants)}</p>
                     </div>
                     <div className="col-span-2 pt-2 border-t border-white/10">
-                      <p className="text-white/80 font-semibold">Estimated Net Cost</p>
+                      <p className="text-white/80 font-semibold">Your Estimated Net Cost</p>
                       <p className="text-2xl font-bold text-white">{formatCurrency(estimatedNetCost)}</p>
                     </div>
                   </div>
 
                   <p className="text-white/50 text-xs mt-3">
-                    * Actual costs and aid will vary. Complete FAFSA and use school's net price calculator for accuracy.
+                    {averageNetPrice
+                      ? '✓ Based on real student data for your income bracket'
+                      : '* Estimated based on typical aid packages. Complete FAFSA for accurate figures.'}
                   </p>
                 </div>
               );

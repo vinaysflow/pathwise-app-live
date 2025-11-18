@@ -6,7 +6,7 @@
  * Component #48: Data Management System
  */
 
-import { supabase } from '../../lib/supabaseClient';
+import { supabase } from '../../lib/supabase';
 
 export interface DataExport {
   id: string;

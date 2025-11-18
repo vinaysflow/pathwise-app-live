@@ -1,0 +1,238 @@
+[
+  {
+    "name": "Landing Page",
+    "path": "/",
+    "critical": true,
+    "passed": [
+      "Page loads",
+      "Has content",
+      "Button clickable"
+    ],
+    "failed": [
+      "1 critical errors"
+    ],
+    "warnings": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "name": "Profile Setup",
+    "path": "/profile-setup",
+    "critical": true,
+    "passed": [
+      "Page loads",
+      "Has content",
+      "Button clickable"
+    ],
+    "failed": [
+      "1 critical errors",
+      "Profile form incomplete"
+    ],
+    "warnings": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "name": "Profile Enhance",
+    "path": "/profile-enhance",
+    "critical": true,
+    "passed": [
+      "Page loads",
+      "Has content",
+      "Button clickable"
+    ],
+    "failed": [
+      "1 critical errors"
+    ],
+    "warnings": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "name": "Dashboard",
+    "path": "/dashboard",
+    "critical": false,
+    "passed": [
+      "Has content",
+      "Button clickable"
+    ],
+    "failed": [
+      "1 critical errors"
+    ],
+    "warnings": [
+      "Redirected to http://localhost:3001/profile-setup"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "name": "Results",
+    "path": "/results",
+    "critical": true,
+    "passed": [
+      "Has content",
+      "Button clickable"
+    ],
+    "failed": [
+      "1 critical errors",
+      "No schools displayed",
+      "Add to Apps button missing"
+    ],
+    "warnings": [
+      "Redirected to http://localhost:3001/profile-setup"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "name": "Schools",
+    "path": "/schools",
+    "critical": false,
+    "passed": [
+      "Has content",
+      "Button clickable"
+    ],
+    "failed": [
+      "1 critical errors"
+    ],
+    "warnings": [
+      "Redirected to http://localhost:3001/profile-setup"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "name": "Applications",
+    "path": "/applications",
+    "critical": true,
+    "passed": [
+      "Has content",
+      "Button clickable"
+    ],
+    "failed": [
+      "1 critical errors"
+    ],
+    "warnings": [
+      "Redirected to http://localhost:3001/profile-setup"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "name": "Scholarships",
+    "path": "/scholarships",
+    "critical": true,
+    "passed": [
+      "Has content",
+      "Button clickable"
+    ],
+    "failed": [
+      "1 critical errors"
+    ],
+    "warnings": [
+      "Redirected to http://localhost:3001/profile-setup",
+      "No scholarships displayed"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "name": "Essays",
+    "path": "/essays",
+    "critical": false,
+    "passed": [
+      "Has content",
+      "Button clickable"
+    ],
+    "failed": [
+      "1 critical errors"
+    ],
+    "warnings": [
+      "Redirected to http://localhost:3001/profile-setup",
+      "No essays"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "name": "Financial Aid",
+    "path": "/financial-aid",
+    "critical": false,
+    "passed": [
+      "Has content",
+      "Button clickable"
+    ],
+    "failed": [
+      "1 critical errors"
+    ],
+    "warnings": [
+      "Redirected to http://localhost:3001/profile-setup"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "name": "Recommendations",
+    "path": "/recommendations",
+    "critical": false,
+    "passed": [
+      "Has content",
+      "Button clickable"
+    ],
+    "failed": [
+      "1 critical errors"
+    ],
+    "warnings": [
+      "Redirected to http://localhost:3001/profile-setup"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "name": "Settings",
+    "path": "/settings",
+    "critical": false,
+    "passed": [
+      "Has content",
+      "Button clickable"
+    ],
+    "failed": [
+      "1 critical errors"
+    ],
+    "warnings": [
+      "Redirected to http://localhost:3001/profile-setup"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "name": "More",
+    "path": "/more",
+    "critical": false,
+    "passed": [
+      "Has content",
+      "Button clickable"
+    ],
+    "failed": [
+      "1 critical errors"
+    ],
+    "warnings": [
+      "Redirected to http://localhost:3001/profile-setup"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  }
+]

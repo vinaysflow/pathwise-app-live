@@ -74,19 +74,20 @@ export const AuthProvider = ({ children }) => {
    // ALWAYS create guest user (don't require email)
 const guestEmail = localStorage.getItem('pathwise_beta_email') || 'guest-student@mypathwiz.com';
 
-// ✅ FIX: Generate unique guest ID for each user (UUID format for Supabase compatibility)
-// Check if guest already has an ID stored
-let guestId = localStorage.getItem('pathwise_guest_id');
+// ✅ FIX: Generate unique guest ID for each SESSION (not persistent across browser closes)
+// SECURITY: Use sessionStorage to prevent UUID collision on shared devices
+// Each browser tab/window gets its own isolated session
+let guestId = sessionStorage.getItem('pathwise_guest_id');
 
 if (!guestId) {
-  // Generate new UUID for guest user (Supabase requires UUID format)
+  // Generate new UUID for this session (Supabase requires UUID format)
   guestId = uuidv4();
 
-  // Store for this user's future visits
-  localStorage.setItem('pathwise_guest_id', guestId);
-  console.log('✅ AuthContext: Generated NEW guest UUID:', guestId);
+  // Store in sessionStorage (auto-cleared when tab closes)
+  sessionStorage.setItem('pathwise_guest_id', guestId);
+  console.log('✅ AuthContext: Generated NEW session UUID:', guestId);
 } else {
-  console.log('✅ AuthContext: Using EXISTING guest ID:', guestId);
+  console.log('✅ AuthContext: Using EXISTING session ID:', guestId);
 }
 
 console.log('✅ AuthContext: Creating guest user', { email: guestEmail, id: guestId });
@@ -98,8 +99,9 @@ const guestUser = {
   isGuest: true  // FIX: Mark as guest user so ProtectedRoute can detect it
 };
 
-// Also set localStorage flag for isGuest() function check
-localStorage.setItem('guestUser', 'true');
+// Also set sessionStorage flag for isGuest() function check
+// SECURITY: Use sessionStorage for session isolation
+sessionStorage.setItem('guestUser', 'true');
 
 setUser(guestUser);
 setSession({ user: guestUser });
