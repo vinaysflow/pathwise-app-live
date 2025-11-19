@@ -1,0 +1,65 @@
+{
+  "timestamp": "2025-11-19T20:49:05.109Z",
+  "total_schools": 1000,
+  "field_coverage": {
+    "net_price_0_30k": {
+      "non_null": 207,
+      "percentage": "20.7"
+    },
+    "net_price_30_48k": {
+      "non_null": 207,
+      "percentage": "20.7"
+    },
+    "net_price_48_75k": {
+      "non_null": 207,
+      "percentage": "20.7"
+    },
+    "net_price_75_110k": {
+      "non_null": 206,
+      "percentage": "20.6"
+    },
+    "net_price_110k_plus": {
+      "non_null": 205,
+      "percentage": "20.5"
+    },
+    "tuition_in_state": {
+      "non_null": 856,
+      "percentage": "85.6"
+    },
+    "tuition_out_of_state": {
+      "non_null": 856,
+      "percentage": "85.6"
+    },
+    "retention_rate": {
+      "non_null": 211,
+      "percentage": "21.1"
+    }
+  },
+  "sample_schools": [
+    {
+      "id": "school-100654",
+      "name": "Alabama A & M University",
+      "type": "Public"
+    },
+    {
+      "id": "school-100663",
+      "name": "University of Alabama at Birmingham",
+      "type": "Public"
+    },
+    {
+      "id": "school-100690",
+      "name": "Amridge University",
+      "type": "Private"
+    },
+    {
+      "id": "school-100706",
+      "name": "University of Alabama in Huntsville",
+      "type": "Public"
+    },
+    {
+      "id": "school-100724",
+      "name": "Alabama State University",
+      "type": "Public"
+    }
+  ]
+}

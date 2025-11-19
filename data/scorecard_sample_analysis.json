@@ -229,7 +229,12 @@
         "state_code": "AL",
         "type": "Public",
         "tuition_in_state": 10024,
-        "tuition_out_of_state": 18634
+        "tuition_out_of_state": 18634,
+        "net_price_public": 14559,
+        "net_price_private": null,
+        "cost_of_attendance": 23751,
+        "graduation_rate": 0.2874,
+        "pct_with_federal_loans": 0.5859
       }
     },
     {
@@ -265,7 +270,12 @@
         "state_code": "AL",
         "type": "Public",
         "tuition_in_state": 8832,
-        "tuition_out_of_state": 21864
+        "tuition_out_of_state": 21864,
+        "net_price_public": 17727,
+        "net_price_private": null,
+        "cost_of_attendance": 27826,
+        "graduation_rate": 0.626,
+        "pct_with_federal_loans": 0.4097
       }
     },
     {
@@ -301,7 +311,12 @@
         "state_code": "AL",
         "type": "Public",
         "tuition_in_state": 11770,
-        "tuition_out_of_state": 24662
+        "tuition_out_of_state": 24662,
+        "net_price_public": 19880,
+        "net_price_private": null,
+        "cost_of_attendance": 27098,
+        "graduation_rate": 0.6191,
+        "pct_with_federal_loans": 0.3391
       }
     }
   ],

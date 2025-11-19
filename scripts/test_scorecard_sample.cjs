@@ -318,7 +318,12 @@ function mapScorecardToSchema(scorecardRow) {
     state_code: scorecardRow.STABBR || null,
     type: schoolType,
     tuition_in_state: parseInt_(scorecardRow.TUITIONFEE_IN),
-    tuition_out_of_state: parseInt_(scorecardRow.TUITIONFEE_OUT)
+    tuition_out_of_state: parseInt_(scorecardRow.TUITIONFEE_OUT),
+    net_price_public: parseNumber(scorecardRow.NPT4_PUB),
+    net_price_private: parseNumber(scorecardRow.NPT4_PRIV),
+    cost_of_attendance: parseNumber(scorecardRow.COSTT4_A),
+    graduation_rate: parseNumber(scorecardRow.C150_4),
+    pct_with_federal_loans: parseNumber(scorecardRow.PCTFLOAN)
   };
 }
 
