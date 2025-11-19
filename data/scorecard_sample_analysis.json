@@ -1,0 +1,314 @@
+{
+  "total_sampled": 100,
+  "four_year_count": 42,
+  "field_mapping": {
+    "INSTNM": {
+      "our_field": "name",
+      "description": "Institution name",
+      "non_null": 42,
+      "total": 42,
+      "percentage": 100,
+      "sample_values": [
+        "Alabama A & M University",
+        "University of Alabama at Birmingham",
+        "Amridge University"
+      ]
+    },
+    "UNITID": {
+      "our_field": "college_scorecard_id",
+      "description": "Unique ID",
+      "non_null": 42,
+      "total": 42,
+      "percentage": 100,
+      "sample_values": [
+        "100654",
+        "100663",
+        "100690"
+      ]
+    },
+    "ADM_RATE": {
+      "our_field": "acceptance_rate",
+      "description": "Admission rate (decimal)",
+      "non_null": 42,
+      "total": 42,
+      "percentage": 100,
+      "sample_values": [
+        "0.6622",
+        "0.8842",
+        "NA"
+      ]
+    },
+    "SATVR25": {
+      "our_field": "sat_25th_reading",
+      "description": "SAT Reading 25th",
+      "non_null": 42,
+      "total": 42,
+      "percentage": 100,
+      "sample_values": [
+        "420",
+        "570",
+        "NA"
+      ]
+    },
+    "SATVR75": {
+      "our_field": "sat_75th_reading",
+      "description": "SAT Reading 75th",
+      "non_null": 42,
+      "total": 42,
+      "percentage": 100,
+      "sample_values": [
+        "540",
+        "700",
+        "NA"
+      ]
+    },
+    "SATMT25": {
+      "our_field": "sat_25th_math",
+      "description": "SAT Math 25th",
+      "non_null": 42,
+      "total": 42,
+      "percentage": 100,
+      "sample_values": [
+        "390",
+        "560",
+        "NA"
+      ]
+    },
+    "SATMT75": {
+      "our_field": "sat_75th_math",
+      "description": "SAT Math 75th",
+      "non_null": 42,
+      "total": 42,
+      "percentage": 100,
+      "sample_values": [
+        "520",
+        "700",
+        "NA"
+      ]
+    },
+    "SAT_AVG": {
+      "our_field": "sat_avg",
+      "description": "Average SAT",
+      "non_null": 42,
+      "total": 42,
+      "percentage": 100,
+      "sample_values": [
+        "947",
+        "1251",
+        "NA"
+      ]
+    },
+    "ACTCM25": {
+      "our_field": "act_25th",
+      "description": "ACT Composite 25th",
+      "non_null": 42,
+      "total": 42,
+      "percentage": 100,
+      "sample_values": [
+        "14",
+        "22",
+        "NA"
+      ]
+    },
+    "ACTCM75": {
+      "our_field": "act_75th",
+      "description": "ACT Composite 75th",
+      "non_null": 42,
+      "total": 42,
+      "percentage": 100,
+      "sample_values": [
+        "19",
+        "30",
+        "NA"
+      ]
+    },
+    "UGDS": {
+      "our_field": "enrollment",
+      "description": "Undergraduate enrollment",
+      "non_null": 42,
+      "total": 42,
+      "percentage": 100,
+      "sample_values": [
+        "5726",
+        "12118",
+        "226"
+      ]
+    },
+    "CITY": {
+      "our_field": "city",
+      "description": "City",
+      "non_null": 42,
+      "total": 42,
+      "percentage": 100,
+      "sample_values": [
+        "Normal",
+        "Birmingham",
+        "Montgomery"
+      ]
+    },
+    "STABBR": {
+      "our_field": "state_code",
+      "description": "State abbreviation",
+      "non_null": 42,
+      "total": 42,
+      "percentage": 100,
+      "sample_values": [
+        "AL",
+        "AL",
+        "AL"
+      ]
+    },
+    "CONTROL": {
+      "our_field": "type",
+      "description": "Control (1=Public, 2=Private, 3=For-profit)",
+      "non_null": 42,
+      "total": 42,
+      "percentage": 100,
+      "sample_values": [
+        "1",
+        "1",
+        "2"
+      ]
+    },
+    "TUITIONFEE_IN": {
+      "our_field": "tuition_in_state",
+      "description": "In-state tuition",
+      "non_null": 42,
+      "total": 42,
+      "percentage": 100,
+      "sample_values": [
+        "10024",
+        "8832",
+        "NA"
+      ]
+    },
+    "TUITIONFEE_OUT": {
+      "our_field": "tuition_out_of_state",
+      "description": "Out-of-state tuition",
+      "non_null": 42,
+      "total": 42,
+      "percentage": 100,
+      "sample_values": [
+        "18634",
+        "21864",
+        "NA"
+      ]
+    }
+  },
+  "sample_schools": [
+    {
+      "scorecard": {
+        "INSTNM": "Alabama A & M University",
+        "UNITID": "100654",
+        "ADM_RATE": "0.6622",
+        "SATVR25": "420",
+        "SATMT25": "390",
+        "SATVR75": "540",
+        "SATMT75": "520",
+        "ACTCM25": "14",
+        "ACTCM75": "19",
+        "UGDS": "5726",
+        "CITY": "Normal",
+        "STABBR": "AL",
+        "CONTROL": "1"
+      },
+      "mapped": {
+        "college_scorecard_id": 100654,
+        "name": "Alabama A & M University",
+        "acceptance_rate": 66.22,
+        "sat_25th": 810,
+        "sat_75th": 1060,
+        "sat_25th_reading": 420,
+        "sat_75th_reading": 540,
+        "sat_25th_math": 390,
+        "sat_75th_math": 520,
+        "act_25th": 14,
+        "act_75th": 19,
+        "enrollment": 5726,
+        "city": "Normal",
+        "state_code": "AL",
+        "type": "Public",
+        "tuition_in_state": 10024,
+        "tuition_out_of_state": 18634
+      }
+    },
+    {
+      "scorecard": {
+        "INSTNM": "University of Alabama at Birmingham",
+        "UNITID": "100663",
+        "ADM_RATE": "0.8842",
+        "SATVR25": "570",
+        "SATMT25": "560",
+        "SATVR75": "700",
+        "SATMT75": "700",
+        "ACTCM25": "22",
+        "ACTCM75": "30",
+        "UGDS": "12118",
+        "CITY": "Birmingham",
+        "STABBR": "AL",
+        "CONTROL": "1"
+      },
+      "mapped": {
+        "college_scorecard_id": 100663,
+        "name": "University of Alabama at Birmingham",
+        "acceptance_rate": 88.42,
+        "sat_25th": 1130,
+        "sat_75th": 1400,
+        "sat_25th_reading": 570,
+        "sat_75th_reading": 700,
+        "sat_25th_math": 560,
+        "sat_75th_math": 700,
+        "act_25th": 22,
+        "act_75th": 30,
+        "enrollment": 12118,
+        "city": "Birmingham",
+        "state_code": "AL",
+        "type": "Public",
+        "tuition_in_state": 8832,
+        "tuition_out_of_state": 21864
+      }
+    },
+    {
+      "scorecard": {
+        "INSTNM": "University of Alabama in Huntsville",
+        "UNITID": "100706",
+        "ADM_RATE": "0.7425",
+        "SATVR25": "595",
+        "SATMT25": "600",
+        "SATVR75": "700",
+        "SATMT75": "740",
+        "ACTCM25": "25",
+        "ACTCM75": "31",
+        "UGDS": "6650",
+        "CITY": "Huntsville",
+        "STABBR": "AL",
+        "CONTROL": "1"
+      },
+      "mapped": {
+        "college_scorecard_id": 100706,
+        "name": "University of Alabama in Huntsville",
+        "acceptance_rate": 74.25,
+        "sat_25th": 1195,
+        "sat_75th": 1440,
+        "sat_25th_reading": 595,
+        "sat_75th_reading": 700,
+        "sat_25th_math": 600,
+        "sat_75th_math": 740,
+        "act_25th": 25,
+        "act_75th": 31,
+        "enrollment": 6650,
+        "city": "Huntsville",
+        "state_code": "AL",
+        "type": "Public",
+        "tuition_in_state": 11770,
+        "tuition_out_of_state": 24662
+      }
+    }
+  ],
+  "data_quality": {
+    "acceptance_rate_out_of_range": 0,
+    "sat_invalid": 0,
+    "act_invalid": 0,
+    "missing_name": 0
+  }
+}
