@@ -1,0 +1,30 @@
+{
+  "timestamp": "2025-11-19T05:34:06.223Z",
+  "total_schools": 379,
+  "schools_with_acceptance_rate": 379,
+  "schools_with_sat_25th": 0,
+  "schools_with_sat_75th": 0,
+  "schools_with_sat_average": 379,
+  "schools_with_act_25th": 285,
+  "schools_with_act_75th": 285,
+  "schools_with_enrollment": 379,
+  "schools_with_gpa_lower": 0,
+  "schools_with_gpa_upper": 0,
+  "acceptance_rate_coverage": "100.0",
+  "sat_score_coverage": "100.0",
+  "act_score_coverage": "75.2",
+  "test_score_coverage": "100.0",
+  "enrollment_coverage": "100.0",
+  "gpa_coverage": "0.0",
+  "avg_acceptance_rate": "0.5",
+  "avg_sat_average": null,
+  "avg_act_composite": "27.9",
+  "avg_enrollment": null,
+  "validation": {
+    "duplicate_ids": [],
+    "invalid_acceptance_rates": [],
+    "invalid_sat_scores": [],
+    "invalid_act_scores": [],
+    "missing_required_fields": []
+  }
+}
