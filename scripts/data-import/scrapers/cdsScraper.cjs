@@ -224,6 +224,14 @@ class CDSScraper {
 
   /**
    * Extract data from CDS text
+   *
+   * IMPROVED VERSION - Handles real-world CDS PDF formats including:
+   * - Table-based test scores with space-separated columns (Yale format)
+   * - Concatenated number formats without spaces (Harvard/UNC format)
+   * - Multi-line admission statistics with numbers before/after labels
+   * - Various text pattern variations across universities
+   *
+   * Tested on: Yale, Harvard, UNC Chapel Hill CDSfiles
    */
   extractCDSData(cdsText) {
     const data = {
@@ -240,29 +248,159 @@ class CDSScraper {
       return data;
     }
 
-    // Extract acceptance rate from Section C1
-    const applicantsMatch = cdsText.match(/Number of (?:first-time, first-year )?students who applied[:\s]+([0-9,]+)/i);
-    const admittedMatch = cdsText.match(/Number of applicants who were offered admission[:\s]+([0-9,]+)/i);
+    // ==========================================================================
+    // ACCEPTANCE RATE EXTRACTION
+    // ==========================================================================
 
-    if (applicantsMatch && admittedMatch) {
-      const applicants = parseInt(applicantsMatch[1].replace(/,/g, ''));
-      const admitted = parseInt(admittedMatch[1].replace(/,/g, ''));
+    // Define patterns for finding "applied" and "admitted" numbers
+    const appliedPatterns = [
+      // Match: "Total first-time, first-year men who applied 24951"
+      /Total first-time,?\s*first-year\s+(?:men|women|who|students|)\s*(?:who\s+)?applied\s+([0-9,]+)/gi,
+      // Match: "Number of first-time, first-year students who applied: 24951"
+      /Number of (?:first-time,?\s*first-year\s+)?(?:students|applicants)\s+(?:who\s+)?applied[:\s]+([0-9,]+)/gi
+    ];
 
-      if (!isNaN(applicants) && !isNaN(admitted) && applicants > 0) {
-        data.acceptance_rate = Math.round((admitted / applicants) * 1000) / 10; // percentage with 1 decimal
+    const admittedPatterns = [
+      // Match: "Total first-time, first-year men who were admitted 1136"
+      /Total first-time,?\s*first-year\s+(?:men|women|who|students|)\s*(?:who\s+)?(?:were\s+)?admitted\s+([0-9,]+)/gi,
+      // Match: "Number of applicants who were offered admission: 1136"
+      /Number of (?:applicants|students)\s+(?:who\s+)?(?:were\s+)?(?:offered\s+)?admission[:\s]+([0-9,]+)/gi,
+      // Match: "Total first-time, first-year who were admitted 1136"
+      /Total\s+first-time,?\s*first-year\s+who\s+were\s+admitted\s+([0-9,]+)/gi
+    ];
+
+    let applicantNums = [];
+    let admittedNums = [];
+
+    // Strategy 1: Extract numbers that appear AFTER labels (Yale format)
+    for (const pattern of appliedPatterns) {
+      let match;
+      while ((match = pattern.exec(cdsText)) !== null) {
+        const num = parseInt(match[1].replace(/,/g, ''));
+        if (!isNaN(num) && num > 0) {
+          applicantNums.push(num);
+        }
       }
     }
 
-    // Extract SAT scores from Section C9
-    const sat25Match = cdsText.match(/SAT Composite[\s\S]*?25th percentile[:\s]+([0-9]+)/i);
-    const sat75Match = cdsText.match(/SAT Composite[\s\S]*?75th percentile[:\s]+([0-9]+)/i);
-
-    if (sat25Match) {
-      data.sat_25th = parseInt(sat25Match[1]);
+    for (const pattern of admittedPatterns) {
+      let match;
+      while ((match = pattern.exec(cdsText)) !== null) {
+        const num = parseInt(match[1].replace(/,/g, ''));
+        if (!isNaN(num) && num > 0) {
+          admittedNums.push(num);
+        }
+      }
     }
 
-    if (sat75Match) {
-      data.sat_75th = parseInt(sat75Match[1]);
+    // Strategy 2: Extract from table format where numbers appear BEFORE labels (UNC format)
+    // Some PDFs have data rows above label rows in table format
+    if (applicantNums.length === 0 || admittedNums.length === 0) {
+      const appliedLabelMatch = cdsText.match(/Total\s+first-time,?\s*first-year\s+who\s+applied/i);
+      const admittedLabelMatch = cdsText.match(/Total\s+first-time,?\s*first-year\s+who\s+were\s+admitted/i);
+      const enrolledLabelMatch = cdsText.match(/Total\s+first-time,?\s*first-year\s+who\s+enrolled/i);
+
+      if (appliedLabelMatch && admittedLabelMatch && enrolledLabelMatch) {
+        // Extract section containing the table
+        const startIdx = Math.max(0, enrolledLabelMatch.index - 300);
+        const endIdx = appliedLabelMatch.index + 50;
+        const section = cdsText.substring(startIdx, endIdx);
+
+        // Find lines containing only numbers and commas
+        const lines = section.split('\n');
+        const numberLines = [];
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (/^[0-9,]+$/.test(trimmed) && trimmed.length > 5) {
+            numberLines.push(trimmed);
+          }
+        }
+
+        if (numberLines.length >= 2) {
+          // Parse concatenated format: "4,2565,95310,209"
+          // This represents: "4,256" "5,953" "10,209" (columns without spaces)
+          const parseLine = (line) => {
+            // Extract all properly formatted numbers (1-3 digits, comma, 3 digits)
+            const matches = line.match(/\d{1,3},\d{3}(?:,\d{3})*/g);
+            if (matches && matches.length > 0) {
+              // Return rightmost number (Total column)
+              return parseInt(matches[matches.length - 1].replace(/,/g, ''));
+            }
+            return null;
+          };
+
+          // Parse all number lines and use heuristic: largest = applied, second largest = admitted
+          const nums = numberLines.slice(0, 3).map(parseLine).filter(n => n && n > 100);
+          if (nums.length >= 2) {
+            nums.sort((a, b) => b - a); // Sort descending
+            if (applicantNums.length === 0) {
+              applicantNums.push(nums[0]); // Largest = applied
+            }
+            if (admittedNums.length === 0) {
+              admittedNums.push(nums[1]); // Second largest = admitted
+            }
+          }
+        }
+      }
+    }
+
+    // Calculate acceptance rate
+    if (applicantNums.length > 0 && admittedNums.length > 0) {
+      const totalApplicants = applicantNums.reduce((a, b) => a + b, 0);
+      const totalAdmitted = admittedNums.reduce((a, b) => a + b, 0);
+
+      if (totalApplicants > 0 && totalAdmitted > 0) {
+        data.acceptance_rate = Math.round((totalAdmitted / totalApplicants) * 1000) / 10;
+      }
+    }
+
+    // ==========================================================================
+    // SAT SCORE EXTRACTION
+    // ==========================================================================
+
+    // Strategy 1: Table format with space-separated columns
+    // Pattern: "SAT Composite 1480 1530 1560" (Yale format)
+    let satMatch = cdsText.match(/SAT Composite\s+([0-9]{3,4})\s+([0-9]{3,4})?\s*([0-9]{3,4})/i);
+
+    if (satMatch) {
+      if (satMatch[3]) {
+        // Three values: use 1st and 3rd (25th and 75th percentiles)
+        data.sat_25th = parseInt(satMatch[1]);
+        data.sat_75th = parseInt(satMatch[3]);
+      } else if (satMatch[2]) {
+        // Two values: treat as 25th and 75th
+        data.sat_25th = parseInt(satMatch[1]);
+        data.sat_75th = parseInt(satMatch[2]);
+      }
+    }
+
+    // Strategy 2: Concatenated format without spaces
+    // Pattern: "140014701530" (12 digits representing three 4-digit scores)
+    if (!data.sat_25th || !data.sat_75th) {
+      const satConcatMatch = cdsText.match(/(?:SAT Composite|25th Percentile.*?75th Percentile)\s*\n?\s*([1][0-9]{11})/i);
+
+      if (satConcatMatch) {
+        const scores = satConcatMatch[1];
+        // Split into three 4-digit scores
+        data.sat_25th = parseInt(scores.substring(0, 4));
+        data.sat_75th = parseInt(scores.substring(8, 12));
+      }
+    }
+
+    // Strategy 3: Explicit labeled format
+    // Pattern: "SAT Composite\n25th percentile: 1480"
+    if (!data.sat_25th) {
+      const sat25Match = cdsText.match(/SAT\s+(?:Composite|Total|Evidence-Based)[\s\S]{0,100}?25th\s+percentile[:\s]+([0-9]{3,4})/i);
+      if (sat25Match) {
+        data.sat_25th = parseInt(sat25Match[1]);
+      }
+    }
+
+    if (!data.sat_75th) {
+      const sat75Match = cdsText.match(/SAT\s+(?:Composite|Total|Evidence-Based)[\s\S]{0,100}?75th\s+percentile[:\s]+([0-9]{3,4})/i);
+      if (sat75Match) {
+        data.sat_75th = parseInt(sat75Match[1]);
+      }
     }
 
     // Calculate SAT average
@@ -270,23 +408,84 @@ class CDSScraper {
       data.sat_average = Math.round((data.sat_25th + data.sat_75th) / 2);
     }
 
-    // Extract ACT scores
-    const act25Match = cdsText.match(/ACT Composite[\s\S]*?25th percentile[:\s]+([0-9]+)/i);
-    const act75Match = cdsText.match(/ACT Composite[\s\S]*?75th percentile[:\s]+([0-9]+)/i);
+    // ==========================================================================
+    // ACT SCORE EXTRACTION
+    // ==========================================================================
 
-    if (act25Match) {
-      data.act_25th = parseInt(act25Match[1]);
+    // Strategy 1: Table format with space-separated columns
+    // Pattern: "ACT Composite 33 34 35" (Yale format)
+    let actMatch = cdsText.match(/ACT Composite\s+([0-9]{1,2})\s+([0-9]{1,2})?\s*([0-9]{1,2})/i);
+
+    if (actMatch) {
+      if (actMatch[3]) {
+        // Three values: use 1st and 3rd (25th and 75th percentiles)
+        data.act_25th = parseInt(actMatch[1]);
+        data.act_75th = parseInt(actMatch[3]);
+      } else if (actMatch[2]) {
+        // Two values: treat as 25th and 75th
+        data.act_25th = parseInt(actMatch[1]);
+        data.act_75th = parseInt(actMatch[2]);
+      }
     }
 
-    if (act75Match) {
-      data.act_75th = parseInt(act75Match[1]);
+    // Strategy 2: Concatenated format without spaces
+    // Pattern: "303335" (6 digits representing three 2-digit scores)
+    if (!data.act_25th || !data.act_75th) {
+      const actConcatMatch = cdsText.match(/(?:ACT Composite|25th Percentile.*?75th Percentile)[\s\S]{0,200}?([2-3][0-9][2-3][0-9][2-3][0-9])(?!\d)/i);
+
+      if (actConcatMatch) {
+        const scores = actConcatMatch[1];
+        const first = parseInt(scores.substring(0, 2));
+        const third = parseInt(scores.substring(4, 6));
+
+        // Verify scores are in valid ACT range (20-36)
+        if (first >= 20 && first <= 36 && third >= 20 && third <= 36) {
+          data.act_25th = first;
+          data.act_75th = third;
+        }
+      }
     }
 
-    // Extract enrollment from Section B1
-    const enrollmentMatch = cdsText.match(/Total degree-seeking undergraduate students[:\s]+([0-9,]+)/i);
+    // Strategy 3: Explicit labeled format
+    if (!data.act_25th) {
+      const act25Match = cdsText.match(/ACT\s+Composite[\s\S]{0,100}?25th\s+percentile[:\s]+([0-9]{1,2})/i);
+      if (act25Match) {
+        const score = parseInt(act25Match[1]);
+        if (score >= 1 && score <= 36) {
+          data.act_25th = score;
+        }
+      }
+    }
 
-    if (enrollmentMatch) {
-      data.total_enrollment = parseInt(enrollmentMatch[1].replace(/,/g, ''));
+    if (!data.act_75th) {
+      const act75Match = cdsText.match(/ACT\s+Composite[\s\S]{0,100}?75th\s+percentile[:\s]+([0-9]{1,2})/i);
+      if (act75Match) {
+        const score = parseInt(act75Match[1]);
+        if (score >= 1 && score <= 36) {
+          data.act_75th = score;
+        }
+      }
+    }
+
+    // ==========================================================================
+    // ENROLLMENT EXTRACTION
+    // ==========================================================================
+
+    const enrollmentPatterns = [
+      /Total degree-seeking undergraduate students[:\s]+([0-9,]+)/i,
+      /Total\s+(?:All\s+)?Undergraduates[:\s]+([0-9,]+)/i,
+      /GRAND TOTAL.*?Undergraduates?[:\s]+([0-9,]+)/i
+    ];
+
+    for (const pattern of enrollmentPatterns) {
+      const match = cdsText.match(pattern);
+      if (match) {
+        const num = parseInt(match[1].replace(/,/g, ''));
+        if (!isNaN(num) && num > 0) {
+          data.total_enrollment = num;
+          break;
+        }
+      }
     }
 
     return data;

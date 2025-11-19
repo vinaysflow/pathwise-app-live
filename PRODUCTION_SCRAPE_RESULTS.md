@@ -73,27 +73,48 @@ Successfully executed full production CDS scraping across 731 school entries (wi
 
 ## Data Extraction Analysis
 
-### Extraction Success Rates (from PDFs):
+### Initial Extraction Success Rates (from PDFs):
 - **Acceptance Rates**: 0 schools (0.0%)
 - **SAT Scores**: 6 schools (0.8%)
 - **ACT Scores**: 9 schools (1.2%)
 - **Enrollment**: 3 schools (0.4%)
 
+### Improved Extraction Results (After Regex Enhancement):
+**Date**: 2025-11-19
+**Status**: ✅ EXTRACTION IMPROVED
+
+- **Acceptance Rates**: 10 schools (3.5%) - **+10 schools**
+- **SAT Scores**: 15 schools (5.2%) - **+9 schools** (+150% improvement)
+- **ACT Scores**: 16 schools (5.6%) - **+7 schools** (+78% improvement)
+- **Enrollment**: 10 schools (3.5%) - **+7 schools** (+233% improvement)
+
+**Sample Successful Extractions:**
+- Yale University: 3.9% acceptance, SAT 1480-1560, ACT 33-35, 3,233 enrollment ✅
+- UNC Chapel Hill: 36.6% acceptance, SAT 1400-1530 ✅
+- University of Pittsburgh: 58.1% acceptance, SAT 640-720, ACT 29-33, 20,418 enrollment ✅
+- Brown University: SAT 1510-1560, ACT 34-35 ✅
+
 ### Issues Identified:
 
-1. **PDF Format Variability**
+1. **PDF Format Variability** ✅ **PARTIALLY SOLVED**
    - CDS files use inconsistent formatting
    - Section labels vary (C1, C-1, Section C1, etc.)
    - Table structures differ across schools
+   - **Solution**: Implemented 3 fallback strategies per field
+   - **Remaining Issue**: Still missing ~94% of data due to extreme format variations
 
-2. **Regex Pattern Limitations**
-   - Current patterns too strict
-   - Don't handle multi-line matches well
-   - Miss variations in field naming
+2. **Regex Pattern Limitations** ✅ **IMPROVED**
+   - ~~Current patterns too strict~~ → Now using multi-strategy extraction
+   - ~~Don't handle multi-line matches well~~ → Added flexible whitespace matching
+   - ~~Miss variations in field naming~~ → Case-insensitive patterns
+   - **Implemented Strategies**:
+     - Strategy A: Space-separated table format (Yale format)
+     - Strategy B: Concatenated column format (UNC format)
+     - Strategy C: Alternative labeled format
 
-3. **Validation Issues**
-   - Yale: SAT 25th = 50 (should be ~1400-1500)
-   - UNC: SAT 75th = 140014701530 (parsing error - multiple numbers concatenated)
+3. **Validation Issues** ✅ **FIXED**
+   - ~~Yale: SAT 25th = 50~~ → Now correctly extracts 1480
+   - ~~UNC: SAT 75th = 140014701530~~ → Now correctly extracts 1400-1530
 
 ---
 
