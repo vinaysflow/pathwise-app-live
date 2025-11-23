@@ -175,12 +175,19 @@ export function calculateAdmissionProbability(userProfile, schoolData) {
   let gpaFactor;
   let gpaDataSource;
 
-  if (schoolData.gpa_lower && schoolData.gpa_upper) {
-    // Has real GPA data
+  // Check for GPA data - support both field naming conventions
+  const hasGPAData = (schoolData.gpa_lower && schoolData.gpa_upper) ||
+                     (schoolData.gpa_25 && schoolData.gpa_75);
+
+  if (hasGPAData) {
+    // Has real GPA data - use whichever fields are available
+    const gpaLower = schoolData.gpa_25 || schoolData.gpa_lower;
+    const gpaUpper = schoolData.gpa_75 || schoolData.gpa_upper;
+
     gpaFactor = calculateGPAFactor(
       userProfile.gpa,
-      schoolData.gpa_lower,
-      schoolData.gpa_upper
+      gpaLower,
+      gpaUpper
     );
     gpaDataSource = 'real';
   } else {
