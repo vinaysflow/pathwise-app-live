@@ -67,8 +67,8 @@ export function getFeatureFlags(): FeatureFlags {
       }
     }
 
-    // Default: All flags OFF (safe)
-    console.log('🎛️ Feature flags: Using defaults (old algorithm)');
+    // Default: New algorithm enabled
+    console.log('🎛️ Feature flags: Using defaults (NEW v2 algorithm with fixes)');
     return DEFAULT_FLAGS;
   } catch (error) {
     console.error('❌ Failed to load feature flags:', error);

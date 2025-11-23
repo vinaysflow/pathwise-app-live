@@ -158,6 +158,13 @@ export const SchoolCard: React.FC<SchoolCardProps> = ({
               {school.prediction?.isDataDriven && school.prediction?.insight && (
                 <div className="text-xs text-white/80 italic text-right">{school.prediction.insight}</div>
               )}
+
+              {/* Disclaimer */}
+              {school.admissionProbability !== undefined && (
+                <div className="text-[10px] text-white/60 italic text-right mt-1">
+                  Based on academic metrics only
+                </div>
+              )}
             </div>
           )}
         </div>

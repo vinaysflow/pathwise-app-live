@@ -241,7 +241,9 @@ class CDSScraper {
       sat_average: null,
       act_25th: null,
       act_75th: null,
-      total_enrollment: null
+      total_enrollment: null,
+      gpa_25: null,
+      gpa_75: null
     };
 
     if (!cdsText) {
@@ -387,6 +389,25 @@ class CDSScraper {
       }
     }
 
+    // Strategy 2b: Harvard-style separate sections (concatenated without SAT Composite line)
+    // Pattern: "SAT Evidence-Based Reading 740760780" and "SAT Math770790800"
+    if (!data.sat_25th || !data.sat_75th) {
+      const satReadingMatch = cdsText.match(/SAT Evidence-Based Reading\s*([0-9]{9})/i);
+      const satMathMatch = cdsText.match(/SAT Math\s*([0-9]{9})/i);
+
+      if (satReadingMatch && satMathMatch) {
+        // Extract 25th and 75th percentiles from each section
+        const reading25 = parseInt(satReadingMatch[1].substring(0, 3));
+        const reading75 = parseInt(satReadingMatch[1].substring(6, 9));
+        const math25 = parseInt(satMathMatch[1].substring(0, 3));
+        const math75 = parseInt(satMathMatch[1].substring(6, 9));
+
+        // Composite = Reading + Math
+        data.sat_25th = reading25 + math25;
+        data.sat_75th = reading75 + math75;
+      }
+    }
+
     // Strategy 3: Explicit labeled format
     // Pattern: "SAT Composite\n25th percentile: 1480"
     if (!data.sat_25th) {
@@ -485,6 +506,145 @@ class CDSScraper {
           data.total_enrollment = num;
           break;
         }
+      }
+    }
+
+    // ==========================================================================
+    // GPA EXTRACTION (Section C11)
+    // ==========================================================================
+
+    // Strategy 1: Extract GPA distribution from Section C11
+    // Common format: Percentage of students in each GPA range
+    // Ranges: 4.00, 3.75-3.99, 3.50-3.74, 3.25-3.49, 3.00-3.24, 2.50-2.99, etc.
+
+    const gpaRanges = [
+      { label: '4.00', lower: 4.00, upper: 4.00, pattern: /4\.00?\s+([0-9.]+)%?/ },
+      { label: '3.75-3.99', lower: 3.75, upper: 3.99, pattern: /3\.75[\s-]+(?:to\s+)?3\.99\s+([0-9.]+)%?/ },
+      { label: '3.50-3.74', lower: 3.50, upper: 3.74, pattern: /3\.50[\s-]+(?:to\s+)?3\.74\s+([0-9.]+)%?/ },
+      { label: '3.25-3.49', lower: 3.25, upper: 3.49, pattern: /3\.25[\s-]+(?:to\s+)?3\.49\s+([0-9.]+)%?/ },
+      { label: '3.00-3.24', lower: 3.00, upper: 3.24, pattern: /3\.00[\s-]+(?:to\s+)?3\.24\s+([0-9.]+)%?/ },
+      { label: '2.50-2.99', lower: 2.50, upper: 2.99, pattern: /2\.50[\s-]+(?:to\s+)?2\.99\s+([0-9.]+)%?/ },
+      { label: '2.00-2.49', lower: 2.00, upper: 2.49, pattern: /2\.00[\s-]+(?:to\s+)?2\.49\s+([0-9.]+)%?/ },
+      { label: 'Below 2.00', lower: 0.00, upper: 2.00, pattern: /(?:Below|Under|Less than)\s+2\.00?\s+([0-9.]+)%?/ }
+    ];
+
+    // Extract Section C11 or GPA-related section
+    const c11Match = cdsText.match(/C11[\s\S]{0,1500}?(?=C12|C13|\n\n\n)/i) ||
+                     cdsText.match(/Percent.*?(?:high school|HS)\s+(?:grade|GPA)[\s\S]{0,1500}?(?=C12|C13|\n\n\n)/i);
+
+    if (c11Match) {
+      const c11Text = c11Match[0];
+      const distribution = [];
+      let totalPercent = 0;
+
+      // Extract percentage for each GPA range
+      for (const range of gpaRanges) {
+        const match = c11Text.match(range.pattern);
+        if (match) {
+          let percent = parseFloat(match[1]);
+
+          // Handle both percentage (85.5) and decimal (0.855) formats
+          if (percent <= 1.0 && percent > 0) {
+            percent = percent * 100;
+          }
+
+          if (percent > 0 && percent <= 100) {
+            distribution.push({
+              label: range.label,
+              lower: range.lower,
+              upper: range.upper,
+              percent: percent
+            });
+            totalPercent += percent;
+          }
+        }
+      }
+
+      // Calculate percentiles from distribution if we have valid data
+      // Allow single range if it's 100% (edge case: all students same GPA)
+      if ((distribution.length >= 3 && totalPercent > 20) || (distribution.length >= 1 && totalPercent >= 90)) {
+        // Normalize percentages if total is significantly different from 100
+        if (totalPercent < 90 || totalPercent > 110) {
+          distribution.forEach(d => {
+            d.percent = (d.percent / totalPercent) * 100;
+          });
+        }
+
+        // Sort by GPA descending (highest first)
+        distribution.sort((a, b) => b.lower - a.lower);
+
+        // Calculate cumulative distribution
+        let cumulative = 0;
+        const cumulativeDistribution = distribution.map(d => {
+          cumulative += d.percent;
+          return {
+            ...d,
+            cumulative: cumulative
+          };
+        });
+
+        // Find 25th percentile (top 25% of students)
+        let gpa_25th = null;
+        for (const d of cumulativeDistribution) {
+          if (d.cumulative >= 25) {
+            gpa_25th = (d.lower + d.upper) / 2; // Use midpoint of range
+            break;
+          }
+        }
+
+        // Find 75th percentile (top 75% of students)
+        let gpa_75th = null;
+        for (const d of cumulativeDistribution) {
+          if (d.cumulative >= 75) {
+            gpa_75th = (d.lower + d.upper) / 2; // Use midpoint of range
+            break;
+          }
+        }
+
+        // If we found both, assign them
+        if (gpa_25th && gpa_75th && gpa_25th >= gpa_75th) {
+          data.gpa_25 = gpa_25th;
+          data.gpa_75 = gpa_75th;
+        }
+      }
+    }
+
+    // Strategy 2: Extract average/median GPA if percentiles not found
+    if (!data.gpa_25 && !data.gpa_75) {
+      const avgGPAPatterns = [
+        /Average\s+(?:High\s+School\s+)?GPA[:\s]+([0-9.]+)/i,
+        /Mean\s+(?:High\s+School\s+)?GPA[:\s]+([0-9.]+)/i,
+        /Median\s+(?:High\s+School\s+)?GPA[:\s]+([0-9.]+)/i,
+        /(?:High\s+School\s+)?GPA[:\s]+([0-9.]+)\s+(?:average|mean|median)/i,
+        /GPA:\s*([0-9.]+)/i
+      ];
+
+      for (const pattern of avgGPAPatterns) {
+        const match = cdsText.match(pattern);
+        if (match) {
+          const avgGPA = parseFloat(match[1]);
+          if (avgGPA >= 0.0 && avgGPA <= 4.0) {
+            // Estimate 25th and 75th percentiles from average
+            // Typical spread is ±0.3-0.4 from average
+            data.gpa_25 = Math.min(4.0, Math.max(0.0, Math.round((avgGPA + 0.35) * 100) / 100));
+            data.gpa_75 = Math.max(0.0, Math.round((avgGPA - 0.35) * 100) / 100);
+            break;
+          }
+        }
+      }
+    }
+
+    // Validate GPA values
+    if (data.gpa_25 && data.gpa_75) {
+      // Ensure values are in valid range
+      if (data.gpa_25 < 0 || data.gpa_25 > 4.0 || data.gpa_75 < 0 || data.gpa_75 > 4.0) {
+        data.gpa_25 = null;
+        data.gpa_75 = null;
+      }
+      // Ensure 25th percentile is >= 75th percentile (higher percentile = higher rank)
+      else if (data.gpa_25 < data.gpa_75) {
+        data.gpa_25 = null;
+        data.gpa_75 = null;
       }
     }
 

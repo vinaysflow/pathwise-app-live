@@ -107,6 +107,9 @@ const SchoolRecommendationCard = ({ school, category, onAdd }) => {
             {chance}% match
           </span> for your profile
         </div>
+        <div className="text-[10px] text-white/50 italic mt-0.5">
+          Based on academic metrics only
+        </div>
       </div>
 
       {/* Fit Reasons (max 2) */}

@@ -11,6 +11,7 @@ import ProtectedRoute from './components/auth/ProtectedRoute';
 
 // Pages
 import LandingPage from './pages/LandingPage';
+import MarketingLandingPage from './pages/MarketingLandingPage';
 import AuthPage from './pages/AuthPage';
 import ProfileSetupPage from './pages/QuickProfilePage'; // Lightweight 6-field quick profile
 import ProfileEnhancementPage from './pages/ProfileSetupPageEnhanced'; // Optional enhanced profile with ECAs
@@ -72,6 +73,7 @@ function App() {
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<LandingPage />} />
+          <Route path="/welcome" element={<MarketingLandingPage />} />
           <Route path="/auth" element={<AuthPage />} />
           <Route path="/test-profile" element={<TestProfileForm />} />
           <Route path="/test-scores" element={<TestScoreBreakdown />} />
