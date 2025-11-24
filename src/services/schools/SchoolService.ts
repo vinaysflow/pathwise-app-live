@@ -36,8 +36,8 @@ function transformToSchool(row: any): School {
 
     // Basic Info
     name: row.name,
-    location: row.city && row.state ? `${row.city}, ${row.state}` : row.city || row.state || 'Unknown',
-    state: row.state, // ✅ HYBRID: Add state field
+    location: row.city && (row.state || row.state_code) ? `${row.city}, ${row.state || row.state_code}` : row.city || row.state || row.state_code || 'Unknown',
+    state: row.state_code || row.state, // ✅ FIXED: Use state_code as primary (CA, NY, etc.)
     type: row.school_type ?? (
       // Infer school type from tuition data if not in DB
       row.tuition_in_state && row.tuition_out_of_state && row.tuition_in_state !== row.tuition_out_of_state
