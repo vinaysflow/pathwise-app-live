@@ -71,6 +71,16 @@ function transformToSchool(row: any): School {
     testOptional: null, // Not in actual schema
     yieldRate: null, // Not in actual schema
 
+    // Inferred Admission Data (for schools missing real data)
+    gpa_25_inferred: row.gpa_25_inferred ?? null,
+    gpa_75_inferred: row.gpa_75_inferred ?? null,
+    sat_25th_inferred: row.sat_25th_inferred ?? null,
+    sat_75th_inferred: row.sat_75th_inferred ?? null,
+    inference_confidence: row.inference_confidence ?? null,
+    inference_source: row.inference_source ?? null,
+    inference_date: row.inference_date ?? null,
+    similar_school_count: row.similar_school_count ?? null,
+
     // Financial Info - HYBRID NAMING
     tuition: row.tuition,
     tuitionInState: row.tuition_in_state ?? row.tuition, // Traditional scorers

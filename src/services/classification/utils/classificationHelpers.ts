@@ -189,11 +189,11 @@ export function computePercentiles(student: StudentProfile, school: School): Per
     sat = convertActToSat(parseInt(String(student.actScore)));
   }
 
-  // Extract school ranges
-  const schoolGpa25 = school?.gpa25;
-  const schoolGpa75 = school?.gpa75;
-  const schoolSat25 = school?.sat25;
-  const schoolSat75 = school?.sat75;
+  // Extract school ranges - use real data if available, fallback to inferred
+  const schoolGpa25 = school?.gpa25 || school?.gpa_25_inferred;
+  const schoolGpa75 = school?.gpa75 || school?.gpa_75_inferred;
+  const schoolSat25 = school?.sat25 || school?.sat_25th_inferred;
+  const schoolSat75 = school?.sat75 || school?.sat_75th_inferred;
 
   // ✅ CRITICAL FIX: Don't estimate - return null if missing data
   // This prevents nonsensical classifications like "Holy Apostles is a Reach"

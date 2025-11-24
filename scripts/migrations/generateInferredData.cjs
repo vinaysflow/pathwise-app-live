@@ -240,12 +240,13 @@ async function generateInferences(options = {}) {
   console.log('\n' + '═'.repeat(60) + '\n');
 
   try {
-    // Get schools needing inferred data
+    // Get schools needing inferred data (skip those already inferred)
     let query = supabase
       .from('schools')
       .select('id, name, acceptance_rate, type, state, enrollment, strengths')
       .is('gpa_25', null)
-      .is('sat_25th', null);
+      .is('sat_25th', null)
+      .is('gpa_25_inferred', null);
 
     if (limit) {
       query = query.limit(limit);
