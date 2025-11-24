@@ -252,7 +252,17 @@ const ResultsPage = () => {
       console.log(`📊 GPA Range: ${gpaRange.display} → Using ${gpaRange.min}-${gpaRange.max} (mid: ${matchingProfile.gpa})`);
     }
 
-    if (profile.test_score_range) {
+    // Handle SAT score (both exact and range formats)
+    if (profile.satScore) {
+      // Exact SAT score provided
+      matchingProfile.satScore = profile.satScore;
+      console.log(`📊 SAT Score: ${profile.satScore}`);
+    } else if (profile.sat) {
+      // Alternative field name
+      matchingProfile.satScore = profile.sat;
+      console.log(`📊 SAT Score: ${profile.sat}`);
+    } else if (profile.test_score_range) {
+      // Range format (from quick profile)
       const testRange = profile.test_score_range;
       if (testRange.min !== null) {
         matchingProfile.satScore = (testRange.min + testRange.max) / 2;
@@ -262,6 +272,8 @@ const ResultsPage = () => {
       } else {
         matchingProfile.satScore = null;
       }
+    } else {
+      matchingProfile.satScore = null;
     }
 
     console.log('👤 Transformed Profile for Matching:', matchingProfile);
