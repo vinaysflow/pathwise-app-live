@@ -1,0 +1,11 @@
+{
+  "total": 500,
+  "processed": 500,
+  "successful": 240,
+  "failed": 260,
+  "startTime": 1763593459025,
+  "elapsed_seconds": 73,
+  "elapsed_minutes": 1,
+  "coverage_percent": 48,
+  "success_rate": 48
+}

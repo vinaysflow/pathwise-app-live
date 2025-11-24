@@ -1,0 +1,28 @@
+{
+  "total": 472,
+  "processed": 472,
+  "buckets": {
+    "tier_1_verified": 0,
+    "tier_2_web_research": 91,
+    "tier_3_estimated": 381,
+    "tier_4_no_data": 0
+  },
+  "sources": {
+    "niche": 0,
+    "google": 0,
+    "reddit": 0,
+    "estimated": 381,
+    "reddit_aggregated": null
+  },
+  "confidence": {
+    "high": 30,
+    "medium": 61,
+    "low": 381
+  },
+  "success_rate": "100.0%",
+  "tier_breakdown": {
+    "tier_1": "0.0%",
+    "tier_2": "19.3%",
+    "tier_3": "80.7%"
+  }
+}

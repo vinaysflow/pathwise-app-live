@@ -1,0 +1,1714 @@
+{
+  "summary": {
+    "total_schools": 731,
+    "cds_urls_found": 287,
+    "data_extracted": 32,
+    "scores_extracted": 6,
+    "extraction_efficiency": {
+      "url_to_data": 11,
+      "data_to_scores": 19,
+      "url_to_scores": 2
+    }
+  },
+  "gaps": {
+    "urls_no_data": [
+      {
+        "id": "school-110404",
+        "name": "California Institute of Technology",
+        "url": "https://www.caltech.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-110635",
+        "name": "University of California-Berkeley",
+        "url": "https://opa.berkeley.edu/campus-data/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-110644",
+        "name": "University of California-Davis",
+        "url": "https://obia.ucdavis.edu/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-110653",
+        "name": "University of California-Irvine",
+        "url": "https://www.oir.uci.edu/common-data-set.html",
+        "error": null
+      },
+      {
+        "id": "school-110662",
+        "name": "University of California-Los Angeles",
+        "url": "https://www.aim.ucla.edu/data",
+        "error": null
+      },
+      {
+        "id": "school-110680",
+        "name": "University of California-San Diego",
+        "url": "https://ir.ucsd.edu/undergrad/sources/cds.html",
+        "error": null
+      },
+      {
+        "id": "school-110705",
+        "name": "University of California-Santa Barbara",
+        "url": "https://bap.ucsb.edu/institutional.research/cds.home",
+        "error": null
+      },
+      {
+        "id": "school-123961",
+        "name": "University of Southern California",
+        "url": "https://about.usc.edu/facts/",
+        "error": null
+      },
+      {
+        "id": "school-131496",
+        "name": "Georgetown University",
+        "url": "https://opir.georgetown.edu/common-data-set/",
+        "error": null
+      },
+      {
+        "id": "school-134130",
+        "name": "University of Florida",
+        "url": "https://ir.aa.ufl.edu/facts/common-data-set/",
+        "error": null
+      },
+      {
+        "id": "school-139658",
+        "name": "Emory University",
+        "url": "https://www.emory.edu/about/mission-facts/index.html",
+        "error": null
+      },
+      {
+        "id": "school-139755",
+        "name": "Georgia Institute of Technology-Main Campus",
+        "url": "https://ire.gatech.edu/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-139959",
+        "name": "University of Georgia",
+        "url": "https://oir.uga.edu/",
+        "error": null
+      },
+      {
+        "id": "school-145637",
+        "name": "University of Illinois Urbana-Champaign",
+        "url": "https://www.dmi.illinois.edu/stuenr/#CDS",
+        "error": null
+      },
+      {
+        "id": "school-147767",
+        "name": "Northwestern University",
+        "url": "https://www.adminplan.northwestern.edu/ir/data-book/common-data-set/",
+        "error": null
+      },
+      {
+        "id": "school-152080",
+        "name": "University of Notre Dame",
+        "url": "https://www.nd.edu/about/facts/",
+        "error": null
+      },
+      {
+        "id": "school-163286",
+        "name": "University of Maryland-College Park",
+        "url": "https://irpa.umd.edu/CDS/",
+        "error": null
+      },
+      {
+        "id": "school-164924",
+        "name": "Boston College",
+        "url": "https://www.bc.edu/bc-web/about/facts.html",
+        "error": null
+      },
+      {
+        "id": "school-166683",
+        "name": "Massachusetts Institute of Technology",
+        "url": "https://ir.mit.edu/cds",
+        "error": null
+      },
+      {
+        "id": "school-170976",
+        "name": "University of Michigan-Ann Arbor",
+        "url": "https://obp.umich.edu/campus-statistics/common-data-set/",
+        "error": null
+      },
+      {
+        "id": "school-182670",
+        "name": "Dartmouth College",
+        "url": "https://provost.dartmouth.edu/institutional-research/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-186131",
+        "name": "Princeton University",
+        "url": "https://registrar.princeton.edu/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-190150",
+        "name": "Columbia University in the City of New York",
+        "url": "https://opir.columbia.edu/content/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-193900",
+        "name": "New York University",
+        "url": "https://www.nyu.edu/about/facts.html",
+        "error": null
+      },
+      {
+        "id": "school-195030",
+        "name": "University of Rochester",
+        "url": "https://www.rochester.edu/institutionalresearch/university-facts/",
+        "error": null
+      },
+      {
+        "id": "school-198419",
+        "name": "Duke University",
+        "url": "https://provost.duke.edu/institutional-research/common-data-set/",
+        "error": null
+      },
+      {
+        "id": "school-204796",
+        "name": "Ohio State University-Main Campus",
+        "url": "https://oaa.osu.edu/cds",
+        "error": null
+      },
+      {
+        "id": "school-211440",
+        "name": "Carnegie Mellon University",
+        "url": "https://www.cmu.edu/ira/CDS/",
+        "error": null
+      },
+      {
+        "id": "school-214777",
+        "name": "Pennsylvania State University-Main Campus",
+        "url": "https://budget.psu.edu/FactBook/",
+        "error": null
+      },
+      {
+        "id": "school-215062",
+        "name": "University of Pennsylvania",
+        "url": "https://www.upenn.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-221999",
+        "name": "Vanderbilt University",
+        "url": "https://virg.vanderbilt.edu/",
+        "error": null
+      },
+      {
+        "id": "school-227757",
+        "name": "Rice University",
+        "url": "https://oir.rice.edu/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-233921",
+        "name": "Virginia Polytechnic Institute and State University",
+        "url": "https://irweb.ir.vt.edu/",
+        "error": null
+      },
+      {
+        "id": "school-234076",
+        "name": "University of Virginia-Main Campus",
+        "url": "https://ira.virginia.edu/university-stats-facts/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-236948",
+        "name": "University of Washington-Seattle Campus",
+        "url": "https://opb.washington.edu/content/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-240444",
+        "name": "University of Wisconsin-Madison",
+        "url": "https://apir.wisc.edu/data-digest/",
+        "error": null
+      },
+      {
+        "id": "school-243744",
+        "name": "Stanford University",
+        "url": "https://irds.stanford.edu/data-findings/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-243780",
+        "name": "Purdue University-Main Campus",
+        "url": "https://www.purdue.edu/datadigest/",
+        "error": null
+      },
+      {
+        "id": "school-106397",
+        "name": "University of Arkansas",
+        "url": "https://www.uark.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-110097",
+        "name": "Biola University",
+        "url": "https://www.biola.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-110404",
+        "name": "California Institute of Technology",
+        "url": "https://www.caltech.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-110422",
+        "name": "California Polytechnic State University-San Luis Obispo",
+        "url": "https://ir.calpoly.edu",
+        "error": null
+      },
+      {
+        "id": "school-110583",
+        "name": "California State University-Long Beach",
+        "url": "https://www.csulb.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-110635",
+        "name": "University of California-Berkeley",
+        "url": "https://opa.berkeley.edu/campus-data/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-110644",
+        "name": "University of California-Davis",
+        "url": "https://obia.ucdavis.edu/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-110653",
+        "name": "University of California-Irvine",
+        "url": "https://www.oir.uci.edu/common-data-set.html",
+        "error": null
+      },
+      {
+        "id": "school-110662",
+        "name": "University of California-Los Angeles",
+        "url": "https://www.aim.ucla.edu/data",
+        "error": null
+      },
+      {
+        "id": "school-110680",
+        "name": "University of California-San Diego",
+        "url": "https://ir.ucsd.edu/undergrad/sources/cds.html",
+        "error": null
+      },
+      {
+        "id": "school-110705",
+        "name": "University of California-Santa Barbara",
+        "url": "https://bap.ucsb.edu/institutional.research/cds.home",
+        "error": null
+      },
+      {
+        "id": "school-111948",
+        "name": "Chapman University",
+        "url": "https://www.chapman.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-117140",
+        "name": "University of La Verne",
+        "url": "https://www.laverne.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-120254",
+        "name": "Occidental College",
+        "url": "https://www.oxy.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-121257",
+        "name": "Pitzer College",
+        "url": "https://www.pitzer.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-122931",
+        "name": "Santa Clara University",
+        "url": "https://www.scu.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-123165",
+        "name": "Scripps College",
+        "url": "https://www.scrippscollege.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-123961",
+        "name": "University of Southern California",
+        "url": "https://about.usc.edu/facts/",
+        "error": null
+      },
+      {
+        "id": "school-126775",
+        "name": "Colorado School of Mines",
+        "url": "https://www.mines.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-128902",
+        "name": "Connecticut College",
+        "url": "https://www.conncoll.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-129020",
+        "name": "University of Connecticut",
+        "url": "https://uconn.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-131159",
+        "name": "American University",
+        "url": "https://www.american.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-131496",
+        "name": "Georgetown University",
+        "url": "https://opir.georgetown.edu/common-data-set/",
+        "error": null
+      },
+      {
+        "id": "school-132471",
+        "name": "Barry University",
+        "url": "https://www.barry.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-134130",
+        "name": "University of Florida",
+        "url": "https://ir.aa.ufl.edu/facts/common-data-set/",
+        "error": null
+      },
+      {
+        "id": "school-134945",
+        "name": "Jacksonville University",
+        "url": "https://www.ju.edu/index.php/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-138354",
+        "name": "University of West Florida",
+        "url": "https://uwf.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-139311",
+        "name": "Clayton  State University",
+        "url": "https://www.clayton.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-139658",
+        "name": "Emory University",
+        "url": "https://www.emory.edu/about/mission-facts/index.html",
+        "error": null
+      },
+      {
+        "id": "school-139755",
+        "name": "Georgia Institute of Technology-Main Campus",
+        "url": "https://ire.gatech.edu/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-139959",
+        "name": "University of Georgia",
+        "url": "https://oir.uga.edu/",
+        "error": null
+      },
+      {
+        "id": "school-141334",
+        "name": "University of West Georgia",
+        "url": "https://www.westga.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-145637",
+        "name": "University of Illinois Urbana-Champaign",
+        "url": "https://www.dmi.illinois.edu/stuenr/#CDS",
+        "error": null
+      },
+      {
+        "id": "school-146612",
+        "name": "Lewis University",
+        "url": "https://www.lewisu.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-147679",
+        "name": "North Park University",
+        "url": "https://www.northpark.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-147767",
+        "name": "Northwestern University",
+        "url": "https://www.adminplan.northwestern.edu/ir/data-book/common-data-set/",
+        "error": null
+      },
+      {
+        "id": "school-150066",
+        "name": "Anderson University",
+        "url": "https://anderson.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-151263",
+        "name": "University of Indianapolis",
+        "url": "https://uindy.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-152080",
+        "name": "University of Notre Dame",
+        "url": "https://www.nd.edu/about/facts/",
+        "error": null
+      },
+      {
+        "id": "school-152318",
+        "name": "Rose-Hulman Institute of Technology",
+        "url": "https://www.rose-hulman.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-160621",
+        "name": "Southern University and A & M College",
+        "url": "https://www.subr.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-160977",
+        "name": "Bates College",
+        "url": "https://www.bates.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-163268",
+        "name": "University of Maryland-Baltimore County",
+        "url": "https://umbc.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-163286",
+        "name": "University of Maryland-College Park",
+        "url": "https://irpa.umd.edu/CDS/",
+        "error": null
+      },
+      {
+        "id": "school-163462",
+        "name": "Mount St. Mary's University",
+        "url": "https://msmary.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-164924",
+        "name": "Boston College",
+        "url": "https://www.bc.edu/bc-web/about/facts.html",
+        "error": null
+      },
+      {
+        "id": "school-165015",
+        "name": "Brandeis University",
+        "url": "https://www.brandeis.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-165334",
+        "name": "Clark University",
+        "url": "https://www.clarku.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-166683",
+        "name": "Massachusetts Institute of Technology",
+        "url": "https://ir.mit.edu/cds",
+        "error": null
+      },
+      {
+        "id": "school-166939",
+        "name": "Mount Holyoke College",
+        "url": "https://www.mtholyoke.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-168421",
+        "name": "Worcester Polytechnic Institute",
+        "url": "https://www.wpi.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-168786",
+        "name": "Aquinas College",
+        "url": "https://www.aquinas.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-170286",
+        "name": "Hillsdale College",
+        "url": "https://www.hillsdale.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-170976",
+        "name": "University of Michigan-Ann Arbor",
+        "url": "https://obp.umich.edu/campus-statistics/common-data-set/",
+        "error": null
+      },
+      {
+        "id": "school-173124",
+        "name": "Bemidji State University",
+        "url": "https://www.bemidjistate.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-173902",
+        "name": "Macalester College",
+        "url": "https://www.macalester.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-174358",
+        "name": "Minnesota State University Moorhead",
+        "url": "https://www.mnstate.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-178697",
+        "name": "College of the Ozarks",
+        "url": "https://www.cofo.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-182670",
+        "name": "Dartmouth College",
+        "url": "https://provost.dartmouth.edu/institutional-research/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-186131",
+        "name": "Princeton University",
+        "url": "https://registrar.princeton.edu/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-106397",
+        "name": "University of Arkansas",
+        "url": "https://www.uark.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-110422",
+        "name": "California Polytechnic State University-San Luis Obispo",
+        "url": "https://ir.calpoly.edu",
+        "error": null
+      },
+      {
+        "id": "school-110583",
+        "name": "California State University-Long Beach",
+        "url": "https://www.csulb.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-110635",
+        "name": "University of California-Berkeley",
+        "url": "https://opa.berkeley.edu/campus-data/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-110644",
+        "name": "University of California-Davis",
+        "url": "https://obia.ucdavis.edu/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-110653",
+        "name": "University of California-Irvine",
+        "url": "https://www.oir.uci.edu/common-data-set.html",
+        "error": null
+      },
+      {
+        "id": "school-110662",
+        "name": "University of California-Los Angeles",
+        "url": "https://www.aim.ucla.edu/data",
+        "error": null
+      },
+      {
+        "id": "school-110680",
+        "name": "University of California-San Diego",
+        "url": "https://ir.ucsd.edu/undergrad/sources/cds.html",
+        "error": null
+      },
+      {
+        "id": "school-110705",
+        "name": "University of California-Santa Barbara",
+        "url": "https://bap.ucsb.edu/institutional.research/cds.home",
+        "error": null
+      },
+      {
+        "id": "school-117140",
+        "name": "University of La Verne",
+        "url": "https://www.laverne.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-123961",
+        "name": "University of Southern California",
+        "url": "https://about.usc.edu/facts/",
+        "error": null
+      },
+      {
+        "id": "school-129020",
+        "name": "University of Connecticut",
+        "url": "https://uconn.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-134130",
+        "name": "University of Florida",
+        "url": "https://ir.aa.ufl.edu/facts/common-data-set/",
+        "error": null
+      },
+      {
+        "id": "school-138354",
+        "name": "University of West Florida",
+        "url": "https://uwf.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-139311",
+        "name": "Clayton  State University",
+        "url": "https://www.clayton.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-139959",
+        "name": "University of Georgia",
+        "url": "https://oir.uga.edu/",
+        "error": null
+      },
+      {
+        "id": "school-141334",
+        "name": "University of West Georgia",
+        "url": "https://www.westga.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-145637",
+        "name": "University of Illinois Urbana-Champaign",
+        "url": "https://www.dmi.illinois.edu/stuenr/#CDS",
+        "error": null
+      },
+      {
+        "id": "school-151263",
+        "name": "University of Indianapolis",
+        "url": "https://uindy.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-152080",
+        "name": "University of Notre Dame",
+        "url": "https://www.nd.edu/about/facts/",
+        "error": null
+      },
+      {
+        "id": "school-163268",
+        "name": "University of Maryland-Baltimore County",
+        "url": "https://umbc.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-163286",
+        "name": "University of Maryland-College Park",
+        "url": "https://irpa.umd.edu/CDS/",
+        "error": null
+      },
+      {
+        "id": "school-170976",
+        "name": "University of Michigan-Ann Arbor",
+        "url": "https://obp.umich.edu/campus-statistics/common-data-set/",
+        "error": null
+      },
+      {
+        "id": "school-173124",
+        "name": "Bemidji State University",
+        "url": "https://www.bemidjistate.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-174358",
+        "name": "Minnesota State University Moorhead",
+        "url": "https://www.mnstate.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-195030",
+        "name": "University of Rochester",
+        "url": "https://www.rochester.edu/institutionalresearch/university-facts/",
+        "error": null
+      },
+      {
+        "id": "school-196185",
+        "name": "SUNY Oneonta",
+        "url": "https://suny.oneonta.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-199102",
+        "name": "North Carolina A & T State University",
+        "url": "https://www.ncat.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-199218",
+        "name": "University of North Carolina Wilmington",
+        "url": "https://www.uncw.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-200059",
+        "name": "Dickinson State University",
+        "url": "https://www.dickinsonstate.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-200253",
+        "name": "Minot State University",
+        "url": "https://www.minotstateu.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-204796",
+        "name": "Ohio State University-Main Campus",
+        "url": "https://oaa.osu.edu/cds",
+        "error": null
+      },
+      {
+        "id": "school-207971",
+        "name": "University of Tulsa",
+        "url": "https://utulsa.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-214777",
+        "name": "Pennsylvania State University-Main Campus",
+        "url": "https://budget.psu.edu/FactBook/",
+        "error": null
+      },
+      {
+        "id": "school-215062",
+        "name": "University of Pennsylvania",
+        "url": "https://www.upenn.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-231174",
+        "name": "University of Vermont",
+        "url": "https://www.uvm.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-233921",
+        "name": "Virginia Polytechnic Institute and State University",
+        "url": "https://irweb.ir.vt.edu/",
+        "error": null
+      },
+      {
+        "id": "school-234076",
+        "name": "University of Virginia-Main Campus",
+        "url": "https://ira.virginia.edu/university-stats-facts/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-236948",
+        "name": "University of Washington-Seattle Campus",
+        "url": "https://opb.washington.edu/content/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-240329",
+        "name": "University of Wisconsin-La Crosse",
+        "url": "https://www.uwlax.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-240374",
+        "name": "University of Wisconsin-Parkside",
+        "url": "https://www.uwp.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-240444",
+        "name": "University of Wisconsin-Madison",
+        "url": "https://apir.wisc.edu/data-digest/",
+        "error": null
+      },
+      {
+        "id": "school-101912",
+        "name": "Oakwood University",
+        "url": "https://www2.oakwood.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-106397",
+        "name": "University of Arkansas",
+        "url": "https://www.uark.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-110097",
+        "name": "Biola University",
+        "url": "https://www.biola.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-110404",
+        "name": "California Institute of Technology",
+        "url": "https://www.caltech.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-110422",
+        "name": "California Polytechnic State University-San Luis Obispo",
+        "url": "https://ir.calpoly.edu",
+        "error": null
+      },
+      {
+        "id": "school-110583",
+        "name": "California State University-Long Beach",
+        "url": "https://www.csulb.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-110635",
+        "name": "University of California-Berkeley",
+        "url": "https://opa.berkeley.edu/campus-data/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-110644",
+        "name": "University of California-Davis",
+        "url": "https://obia.ucdavis.edu/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-110653",
+        "name": "University of California-Irvine",
+        "url": "https://www.oir.uci.edu/common-data-set.html",
+        "error": null
+      },
+      {
+        "id": "school-110662",
+        "name": "University of California-Los Angeles",
+        "url": "https://www.aim.ucla.edu/data",
+        "error": null
+      },
+      {
+        "id": "school-110680",
+        "name": "University of California-San Diego",
+        "url": "https://ir.ucsd.edu/undergrad/sources/cds.html",
+        "error": null
+      },
+      {
+        "id": "school-110705",
+        "name": "University of California-Santa Barbara",
+        "url": "https://bap.ucsb.edu/institutional.research/cds.home",
+        "error": null
+      },
+      {
+        "id": "school-111948",
+        "name": "Chapman University",
+        "url": "https://www.chapman.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-117140",
+        "name": "University of La Verne",
+        "url": "https://www.laverne.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-120254",
+        "name": "Occidental College",
+        "url": "https://www.oxy.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-121257",
+        "name": "Pitzer College",
+        "url": "https://www.pitzer.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-122931",
+        "name": "Santa Clara University",
+        "url": "https://www.scu.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-123165",
+        "name": "Scripps College",
+        "url": "https://www.scrippscollege.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-123961",
+        "name": "University of Southern California",
+        "url": "https://about.usc.edu/facts/",
+        "error": null
+      },
+      {
+        "id": "school-126775",
+        "name": "Colorado School of Mines",
+        "url": "https://www.mines.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-128902",
+        "name": "Connecticut College",
+        "url": "https://www.conncoll.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-129020",
+        "name": "University of Connecticut",
+        "url": "https://uconn.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-131159",
+        "name": "American University",
+        "url": "https://www.american.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-131496",
+        "name": "Georgetown University",
+        "url": "https://opir.georgetown.edu/common-data-set/",
+        "error": null
+      },
+      {
+        "id": "school-132471",
+        "name": "Barry University",
+        "url": "https://www.barry.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-134130",
+        "name": "University of Florida",
+        "url": "https://ir.aa.ufl.edu/facts/common-data-set/",
+        "error": null
+      },
+      {
+        "id": "school-134945",
+        "name": "Jacksonville University",
+        "url": "https://www.ju.edu/index.php/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-138354",
+        "name": "University of West Florida",
+        "url": "https://uwf.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-139311",
+        "name": "Clayton  State University",
+        "url": "https://www.clayton.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-139658",
+        "name": "Emory University",
+        "url": "https://www.emory.edu/about/mission-facts/index.html",
+        "error": null
+      },
+      {
+        "id": "school-139755",
+        "name": "Georgia Institute of Technology-Main Campus",
+        "url": "https://ire.gatech.edu/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-139959",
+        "name": "University of Georgia",
+        "url": "https://oir.uga.edu/",
+        "error": null
+      },
+      {
+        "id": "school-141334",
+        "name": "University of West Georgia",
+        "url": "https://www.westga.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-145637",
+        "name": "University of Illinois Urbana-Champaign",
+        "url": "https://www.dmi.illinois.edu/stuenr/#CDS",
+        "error": null
+      },
+      {
+        "id": "school-146612",
+        "name": "Lewis University",
+        "url": "https://www.lewisu.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-147679",
+        "name": "North Park University",
+        "url": "https://www.northpark.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-147767",
+        "name": "Northwestern University",
+        "url": "https://www.adminplan.northwestern.edu/ir/data-book/common-data-set/",
+        "error": null
+      },
+      {
+        "id": "school-150066",
+        "name": "Anderson University",
+        "url": "https://anderson.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-151263",
+        "name": "University of Indianapolis",
+        "url": "https://uindy.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-152080",
+        "name": "University of Notre Dame",
+        "url": "https://www.nd.edu/about/facts/",
+        "error": null
+      },
+      {
+        "id": "school-152318",
+        "name": "Rose-Hulman Institute of Technology",
+        "url": "https://www.rose-hulman.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-160621",
+        "name": "Southern University and A & M College",
+        "url": "https://www.subr.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-160977",
+        "name": "Bates College",
+        "url": "https://www.bates.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-163268",
+        "name": "University of Maryland-Baltimore County",
+        "url": "https://umbc.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-163286",
+        "name": "University of Maryland-College Park",
+        "url": "https://irpa.umd.edu/CDS/",
+        "error": null
+      },
+      {
+        "id": "school-163462",
+        "name": "Mount St. Mary's University",
+        "url": "https://msmary.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-164924",
+        "name": "Boston College",
+        "url": "https://www.bc.edu/bc-web/about/facts.html",
+        "error": null
+      },
+      {
+        "id": "school-165015",
+        "name": "Brandeis University",
+        "url": "https://www.brandeis.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-165334",
+        "name": "Clark University",
+        "url": "https://www.clarku.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-166683",
+        "name": "Massachusetts Institute of Technology",
+        "url": "https://ir.mit.edu/cds",
+        "error": null
+      },
+      {
+        "id": "school-166939",
+        "name": "Mount Holyoke College",
+        "url": "https://www.mtholyoke.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-168421",
+        "name": "Worcester Polytechnic Institute",
+        "url": "https://www.wpi.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-168786",
+        "name": "Aquinas College",
+        "url": "https://www.aquinas.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-170286",
+        "name": "Hillsdale College",
+        "url": "https://www.hillsdale.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-170976",
+        "name": "University of Michigan-Ann Arbor",
+        "url": "https://obp.umich.edu/campus-statistics/common-data-set/",
+        "error": null
+      },
+      {
+        "id": "school-173124",
+        "name": "Bemidji State University",
+        "url": "https://www.bemidjistate.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-173902",
+        "name": "Macalester College",
+        "url": "https://www.macalester.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-174358",
+        "name": "Minnesota State University Moorhead",
+        "url": "https://www.mnstate.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-176628",
+        "name": "Avila University",
+        "url": "https://www.avila.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-178697",
+        "name": "College of the Ozarks",
+        "url": "https://www.cofo.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-182670",
+        "name": "Dartmouth College",
+        "url": "https://provost.dartmouth.edu/institutional-research/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-186131",
+        "name": "Princeton University",
+        "url": "https://registrar.princeton.edu/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-187648",
+        "name": "Eastern New Mexico University-Main Campus",
+        "url": "https://www.enmu.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-189097",
+        "name": "Barnard College",
+        "url": "https://www.barnard.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-190150",
+        "name": "Columbia University in the City of New York",
+        "url": "https://opir.columbia.edu/content/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-190594",
+        "name": "CUNY Hunter College",
+        "url": "https://www.hunter.cuny.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-190637",
+        "name": "CUNY Lehman College",
+        "url": "https://www.lehman.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-190691",
+        "name": "CUNY York College",
+        "url": "https://www.york.cuny.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-191515",
+        "name": "Hamilton College",
+        "url": "https://www.hamilton.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-191630",
+        "name": "Hobart William Smith Colleges",
+        "url": "https://www.hws.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-193900",
+        "name": "New York University",
+        "url": "https://www.nyu.edu/about/facts.html",
+        "error": null
+      },
+      {
+        "id": "school-195030",
+        "name": "University of Rochester",
+        "url": "https://www.rochester.edu/institutionalresearch/university-facts/",
+        "error": null
+      },
+      {
+        "id": "school-196185",
+        "name": "SUNY Oneonta",
+        "url": "https://suny.oneonta.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-196866",
+        "name": "Union College",
+        "url": "https://www.union.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-198419",
+        "name": "Duke University",
+        "url": "https://provost.duke.edu/institutional-research/common-data-set/",
+        "error": null
+      },
+      {
+        "id": "school-199102",
+        "name": "North Carolina A & T State University",
+        "url": "https://www.ncat.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-199218",
+        "name": "University of North Carolina Wilmington",
+        "url": "https://www.uncw.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-200059",
+        "name": "Dickinson State University",
+        "url": "https://www.dickinsonstate.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-200253",
+        "name": "Minot State University",
+        "url": "https://www.minotstateu.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-204501",
+        "name": "Oberlin College",
+        "url": "https://www.oberlin.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-204635",
+        "name": "Ohio Northern University",
+        "url": "https://www.onu.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-204796",
+        "name": "Ohio State University-Main Campus",
+        "url": "https://oaa.osu.edu/cds",
+        "error": null
+      },
+      {
+        "id": "school-207971",
+        "name": "University of Tulsa",
+        "url": "https://utulsa.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-211440",
+        "name": "Carnegie Mellon University",
+        "url": "https://www.cmu.edu/ira/CDS/",
+        "error": null
+      },
+      {
+        "id": "school-212577",
+        "name": "Franklin and Marshall College",
+        "url": "https://www.fandm.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-214777",
+        "name": "Pennsylvania State University-Main Campus",
+        "url": "https://budget.psu.edu/FactBook/",
+        "error": null
+      },
+      {
+        "id": "school-215062",
+        "name": "University of Pennsylvania",
+        "url": "https://www.upenn.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-216287",
+        "name": "Swarthmore College",
+        "url": "https://www.swarthmore.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-217402",
+        "name": "Providence College",
+        "url": "https://www.providence.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-217633",
+        "name": "Anderson University",
+        "url": "https://anderson.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-217819",
+        "name": "College of Charleston",
+        "url": "https://www.cofc.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-217873",
+        "name": "Claflin University",
+        "url": "https://www.claflin.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-220613",
+        "name": "Lee University",
+        "url": "https://www.leeuniversity.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-221971",
+        "name": "Union University",
+        "url": "https://www.uu.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-221999",
+        "name": "Vanderbilt University",
+        "url": "https://virg.vanderbilt.edu/",
+        "error": null
+      },
+      {
+        "id": "school-222983",
+        "name": "Austin College",
+        "url": "https://www.austincollege.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-223232",
+        "name": "Baylor University",
+        "url": "https://www.baylor.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-226152",
+        "name": "Texas A & M International University",
+        "url": "https://www.tamiu.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-227757",
+        "name": "Rice University",
+        "url": "https://oir.rice.edu/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-229115",
+        "name": "Texas Tech University",
+        "url": "https://www.ttu.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-229780",
+        "name": "Wayland Baptist University",
+        "url": "https://www.wbu.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-231174",
+        "name": "University of Vermont",
+        "url": "https://www.uvm.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-232265",
+        "name": "Hampton University",
+        "url": "https://www.hamptonu.edu/about/facts",
+        "error": null
+      },
+      {
+        "id": "school-233921",
+        "name": "Virginia Polytechnic Institute and State University",
+        "url": "https://irweb.ir.vt.edu/",
+        "error": null
+      },
+      {
+        "id": "school-234076",
+        "name": "University of Virginia-Main Campus",
+        "url": "https://ira.virginia.edu/university-stats-facts/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-236948",
+        "name": "University of Washington-Seattle Campus",
+        "url": "https://opb.washington.edu/content/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-240107",
+        "name": "Viterbo University",
+        "url": "https://www.viterbo.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-240329",
+        "name": "University of Wisconsin-La Crosse",
+        "url": "https://www.uwlax.edu/institutional-research",
+        "error": null
+      },
+      {
+        "id": "school-240374",
+        "name": "University of Wisconsin-Parkside",
+        "url": "https://www.uwp.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-240444",
+        "name": "University of Wisconsin-Madison",
+        "url": "https://apir.wisc.edu/data-digest/",
+        "error": null
+      },
+      {
+        "id": "school-243744",
+        "name": "Stanford University",
+        "url": "https://irds.stanford.edu/data-findings/common-data-set",
+        "error": null
+      },
+      {
+        "id": "school-243780",
+        "name": "Purdue University-Main Campus",
+        "url": "https://www.purdue.edu/datadigest/",
+        "error": null
+      },
+      {
+        "id": "school-442356",
+        "name": "Pennsylvania College of Health Sciences",
+        "url": "https://www.pacollege.edu/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-460349",
+        "name": "Johnson & Wales University-Online",
+        "url": "https://online.jwu.edu/?_ga=2.36357734.752362341.1629739669-391300583.1600981500/ir/cds",
+        "error": null
+      },
+      {
+        "id": "school-482936",
+        "name": "Florida Polytechnic University",
+        "url": "https://floridapoly.edu/about/facts",
+        "error": null
+      }
+    ],
+    "data_no_scores": [
+      {
+        "id": "school-166027",
+        "name": "Harvard University",
+        "url": "https://oira.harvard.edu/files/2025/06/HarvardUniversity_CDS_2024-2025.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-190415",
+        "name": "Cornell University",
+        "url": "http://irp.dpb.cornell.edu/wp-content/uploads/2025/07/CDS-2024-2025-v6-print.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-199120",
+        "name": "University of North Carolina at Chapel Hill",
+        "url": "https://oira.unc.edu/wp-content/uploads/sites/297/2025/08/CDS_UNCCH_2024-25_20250829.pdf",
+        "data_fields": [
+          "sat_75th",
+          "act_75th"
+        ]
+      },
+      {
+        "id": "school-199847",
+        "name": "Wake Forest University",
+        "url": "https://prod.wp.cdn.aws.wfu.edu/sites/202/2025/07/CDS-2024-2025-fillable-WFU.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-217156",
+        "name": "Brown University",
+        "url": "https://oir.brown.edu/sites/default/files/2020-04/CDS_2024_2025.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-112260",
+        "name": "Claremont McKenna College",
+        "url": "https://www.cmc.edu/sites/default/files/CDS_2024-2025.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-128328",
+        "name": "United States Air Force Academy",
+        "url": "https://www.usafa.edu/app/uploads/Common-Data-Elements_-CDS_2022-2023-Updated-Final.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-140696",
+        "name": "Oglethorpe University",
+        "url": "https://oglethorpe.edu/wp-content/uploads/2024/12/CDS-2021-2022-Oglethorpe-University.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-158802",
+        "name": "Dillard University",
+        "url": "https://www.dillard.edu/wp-content/uploads/dillard-university-common-data-set-2021-22.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-166027",
+        "name": "Harvard University",
+        "url": "https://oira.harvard.edu/files/2025/06/HarvardUniversity_CDS_2024-2025.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-167899",
+        "name": "Springfield College",
+        "url": "https://www.springfield.edu/sites/default/files/springfield-college-2024-25-common-data-set-usnews-form-20250902-v8.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-168281",
+        "name": "Wheaton College (Massachusetts)",
+        "url": "https://wheatoncollege.edu/wp-content/uploads/2021/05/CDS_2020-2021_A.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-177214",
+        "name": "Drury University",
+        "url": "https://www.drury.edu/wp-content/uploads/files/academic-affairs/pdf/institutional_research/CDS_2023-2024_DruryU.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-199120",
+        "name": "University of North Carolina at Chapel Hill",
+        "url": "https://oira.unc.edu/wp-content/uploads/sites/297/2025/08/CDS_UNCCH_2024-25_20250829.pdf",
+        "data_fields": [
+          "sat_75th",
+          "act_75th"
+        ]
+      },
+      {
+        "id": "school-112260",
+        "name": "Claremont McKenna College",
+        "url": "https://www.cmc.edu/sites/default/files/CDS_2024-2025.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-128328",
+        "name": "United States Air Force Academy",
+        "url": "https://www.usafa.edu/app/uploads/Common-Data-Elements_-CDS_2022-2023-Updated-Final.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-140696",
+        "name": "Oglethorpe University",
+        "url": "https://oglethorpe.edu/wp-content/uploads/2024/12/CDS-2021-2022-Oglethorpe-University.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-158802",
+        "name": "Dillard University",
+        "url": "https://www.dillard.edu/wp-content/uploads/dillard-university-common-data-set-2021-22.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-166027",
+        "name": "Harvard University",
+        "url": "https://oira.harvard.edu/files/2025/06/HarvardUniversity_CDS_2024-2025.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-167899",
+        "name": "Springfield College",
+        "url": "https://www.springfield.edu/sites/default/files/springfield-college-2024-25-common-data-set-usnews-form-20250902-v8.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-168281",
+        "name": "Wheaton College (Massachusetts)",
+        "url": "https://wheatoncollege.edu/wp-content/uploads/2021/05/CDS_2020-2021_A.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-177214",
+        "name": "Drury University",
+        "url": "https://www.drury.edu/wp-content/uploads/files/academic-affairs/pdf/institutional_research/CDS_2023-2024_DruryU.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-190415",
+        "name": "Cornell University",
+        "url": "http://irp.dpb.cornell.edu/wp-content/uploads/2025/07/CDS-2024-2025-v6-print.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-199120",
+        "name": "University of North Carolina at Chapel Hill",
+        "url": "https://oira.unc.edu/wp-content/uploads/sites/297/2025/08/CDS_UNCCH_2024-25_20250829.pdf",
+        "data_fields": [
+          "sat_75th",
+          "act_75th"
+        ]
+      },
+      {
+        "id": "school-199847",
+        "name": "Wake Forest University",
+        "url": "https://prod.wp.cdn.aws.wfu.edu/sites/202/2025/07/CDS-2024-2025-fillable-WFU.pdf",
+        "data_fields": []
+      },
+      {
+        "id": "school-217156",
+        "name": "Brown University",
+        "url": "https://oir.brown.edu/sites/default/files/2020-04/CDS_2024_2025.pdf",
+        "data_fields": []
+      }
+    ]
+  }
+}

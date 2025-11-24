@@ -1,0 +1,332 @@
+{
+  "timestamp": "2025-11-19T22:47:40.985Z",
+  "database": {
+    "total_columns": 102,
+    "categories": {
+      "Basic Info": {
+        "total": 11,
+        "existing": 11,
+        "missing": []
+      },
+      "Admissions": {
+        "total": 11,
+        "existing": 11,
+        "missing": []
+      },
+      "Financial": {
+        "total": 14,
+        "existing": 14,
+        "missing": []
+      },
+      "Outcomes": {
+        "total": 7,
+        "existing": 7,
+        "missing": []
+      },
+      "Academic": {
+        "total": 5,
+        "existing": 3,
+        "missing": [
+          "top_majors",
+          "academic_programs"
+        ]
+      },
+      "IDs": {
+        "total": 3,
+        "existing": 1,
+        "missing": [
+          "ipeds_id",
+          "nces_id"
+        ]
+      }
+    }
+  },
+  "data_quality": {
+    "fields": {
+      "acceptance_rate": {
+        "category": "Admissions",
+        "weight": "CRITICAL",
+        "coverage": 76.8,
+        "count": 768,
+        "missing": 232
+      },
+      "sat_25th": {
+        "category": "Admissions",
+        "weight": "CRITICAL",
+        "coverage": 47,
+        "count": 470,
+        "missing": 530
+      },
+      "sat_75th": {
+        "category": "Admissions",
+        "weight": "CRITICAL",
+        "coverage": 47,
+        "count": 470,
+        "missing": 530
+      },
+      "act_25th": {
+        "category": "Admissions",
+        "weight": "HIGH",
+        "coverage": 47.4,
+        "count": 474,
+        "missing": 526
+      },
+      "act_75th": {
+        "category": "Admissions",
+        "weight": "HIGH",
+        "coverage": 47.4,
+        "count": 474,
+        "missing": 526
+      },
+      "gpa_lower": {
+        "category": "Admissions",
+        "weight": "CRITICAL",
+        "coverage": 0,
+        "count": 0,
+        "missing": 1000
+      },
+      "gpa_upper": {
+        "category": "Admissions",
+        "weight": "CRITICAL",
+        "coverage": 0,
+        "count": 0,
+        "missing": 1000
+      },
+      "state": {
+        "category": "Basic Info",
+        "weight": "CRITICAL",
+        "coverage": 100,
+        "count": 1000,
+        "missing": 0
+      },
+      "state_code": {
+        "category": "Basic Info",
+        "weight": "CRITICAL",
+        "coverage": 100,
+        "count": 1000,
+        "missing": 0
+      },
+      "type": {
+        "category": "Basic Info",
+        "weight": "CRITICAL",
+        "coverage": 99.9,
+        "count": 999,
+        "missing": 1
+      },
+      "tuition_in_state": {
+        "category": "Financial",
+        "weight": "CRITICAL",
+        "coverage": 85.6,
+        "count": 856,
+        "missing": 144
+      },
+      "tuition_out_of_state": {
+        "category": "Financial",
+        "weight": "CRITICAL",
+        "coverage": 85.6,
+        "count": 856,
+        "missing": 144
+      },
+      "cost_of_attendance": {
+        "category": "Financial",
+        "weight": "HIGH",
+        "coverage": 83,
+        "count": 830,
+        "missing": 170
+      },
+      "net_price_public": {
+        "category": "Financial",
+        "weight": "HIGH",
+        "coverage": 27.9,
+        "count": 279,
+        "missing": 721
+      },
+      "net_price_private": {
+        "category": "Financial",
+        "weight": "HIGH",
+        "coverage": 55.1,
+        "count": 551,
+        "missing": 449
+      },
+      "graduation_rate": {
+        "category": "Financial",
+        "weight": "HIGH",
+        "coverage": 85,
+        "count": 850,
+        "missing": 150
+      },
+      "enrollment": {
+        "category": "Basic Info",
+        "weight": "MEDIUM",
+        "coverage": 89.4,
+        "count": 894,
+        "missing": 106
+      },
+      "location": {
+        "category": "Basic Info",
+        "weight": "MEDIUM",
+        "coverage": 21.1,
+        "count": 211,
+        "missing": 789
+      }
+    },
+    "by_category": {
+      "Admissions": {
+        "average_coverage": 37.9,
+        "grade": "F",
+        "fields": 7
+      },
+      "Basic Info": {
+        "average_coverage": 85.1,
+        "grade": "B",
+        "fields": 6
+      },
+      "Financial": {
+        "average_coverage": 70.4,
+        "grade": "C",
+        "fields": 6
+      },
+      "Outcomes": {
+        "average_coverage": 42.3,
+        "grade": "F",
+        "fields": 3
+      },
+      "Academic": {
+        "average_coverage": 7.1,
+        "grade": "F",
+        "fields": 3
+      }
+    }
+  },
+  "feature_readiness": {
+    "Match Probability (Reach/Match/Safety)": {
+      "status": "BLOCKED",
+      "average_required_coverage": 34.2,
+      "minimum_coverage": 0,
+      "blockers": [
+        {
+          "field": "sat_25th",
+          "coverage": 47
+        },
+        {
+          "field": "sat_75th",
+          "coverage": 47
+        },
+        {
+          "field": "gpa_lower",
+          "coverage": 0
+        },
+        {
+          "field": "gpa_upper",
+          "coverage": 0
+        }
+      ]
+    },
+    "In-State vs Out-of-State Filtering": {
+      "status": "PARTIAL",
+      "average_required_coverage": 94.2,
+      "minimum_coverage": 85.6,
+      "blockers": []
+    },
+    "Financial Fit Calculation": {
+      "status": "PARTIAL",
+      "average_required_coverage": 84.7,
+      "minimum_coverage": 83,
+      "blockers": []
+    },
+    "Geographic Search": {
+      "status": "BLOCKED",
+      "average_required_coverage": 73.7,
+      "minimum_coverage": 21.1,
+      "blockers": [
+        {
+          "field": "location",
+          "coverage": 21.1
+        }
+      ]
+    },
+    "Major-Based Matching": {
+      "status": "BLOCKED",
+      "average_required_coverage": 0,
+      "minimum_coverage": 0,
+      "blockers": [
+        {
+          "field": "top_majors",
+          "coverage": 0
+        },
+        {
+          "field": "academic_programs",
+          "coverage": 0
+        }
+      ]
+    },
+    "Outcomes Filtering": {
+      "status": "BLOCKED",
+      "average_required_coverage": 53,
+      "minimum_coverage": 21.1,
+      "blockers": [
+        {
+          "field": "retention_rate",
+          "coverage": 21.1
+        }
+      ]
+    }
+  },
+  "gaps_and_recommendations": [
+    {
+      "field": "GPA (gpa_lower, gpa_upper)",
+      "current": "0%",
+      "impact": "CRITICAL",
+      "reason": "Cannot calculate accurate match probability without GPA",
+      "recommendation": "Manual entry for top 100 schools + CDS extraction where available",
+      "effort": "2-3 days",
+      "roi": "HIGH"
+    },
+    {
+      "field": "SAT/ACT scores",
+      "current": "47%",
+      "impact": "CRITICAL",
+      "reason": "530 schools missing test scores - limits matching accuracy",
+      "recommendation": "Manual entry for missing top schools + accept 47% as baseline",
+      "effort": "1-2 days",
+      "roi": "MEDIUM"
+    },
+    {
+      "field": "Academic Programs/Majors",
+      "current": "0%",
+      "impact": "HIGH",
+      "reason": "Cannot provide major-based recommendations",
+      "recommendation": "Scrape from school websites or use IPEDS CIP code data",
+      "effort": "3-5 days",
+      "roi": "HIGH"
+    },
+    {
+      "field": "Location/City",
+      "current": "21%",
+      "impact": "MEDIUM",
+      "reason": "Geographic search limited",
+      "recommendation": "Extract from College Scorecard CSV (CITY field)",
+      "effort": "2 hours",
+      "roi": "HIGH"
+    },
+    {
+      "field": "Retention Rate",
+      "current": "21%",
+      "impact": "MEDIUM",
+      "reason": "Quality metric for school evaluation",
+      "recommendation": "Already in College Scorecard - re-import with retention field",
+      "effort": "1 hour",
+      "roi": "MEDIUM"
+    }
+  ],
+  "overall_health": {
+    "score": 54.4,
+    "grade": "F",
+    "metrics": {
+      "Database Completeness": 82.22222222222221,
+      "Critical Fields Coverage": 64.19000000000001,
+      "Feature Readiness": 33.33333333333333,
+      "Data Quality Grade": 37.9
+    }
+  }
+}

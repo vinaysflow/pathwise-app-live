@@ -1,0 +1,266 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e5]:
+    - generic [ref=e9]: ALPHA
+    - generic:
+      - generic: Alpha Testing - v0.1
+  - complementary [ref=e11]:
+    - generic [ref=e12]:
+      - generic [ref=e13]:
+        - heading "🎓 MyPathWiz" [level=1] [ref=e14]
+        - paragraph [ref=e15]: College Planning
+      - navigation [ref=e16]:
+        - link "📊 Dashboard" [ref=e17] [cursor=pointer]:
+          - /url: /dashboard
+          - generic [ref=e18]: 📊
+          - generic [ref=e19]: Dashboard
+        - link "🎯 My Matches" [ref=e20] [cursor=pointer]:
+          - /url: /results
+          - generic [ref=e21]: 🎯
+          - generic [ref=e22]: My Matches
+        - link "🏫 Schools" [ref=e23] [cursor=pointer]:
+          - /url: /schools
+          - generic [ref=e24]: 🏫
+          - generic [ref=e25]: Schools
+        - link "📝 Applications" [ref=e26] [cursor=pointer]:
+          - /url: /applications
+          - generic [ref=e27]: 📝
+          - generic [ref=e28]: Applications
+        - link "✍️ Essays" [ref=e29] [cursor=pointer]:
+          - /url: /essays
+          - generic [ref=e30]: ✍️
+          - generic [ref=e31]: Essays
+        - link "💰 Financial Aid" [ref=e32] [cursor=pointer]:
+          - /url: /financial-aid
+          - generic [ref=e33]: 💰
+          - generic [ref=e34]: Financial Aid
+        - link "🎓 Scholarships" [ref=e35] [cursor=pointer]:
+          - /url: /scholarships
+          - generic [ref=e36]: 🎓
+          - generic [ref=e37]: Scholarships
+        - link "💌 Recommendations" [ref=e38] [cursor=pointer]:
+          - /url: /recommendations
+          - generic [ref=e39]: 💌
+          - generic [ref=e40]: Recommendations
+        - link "⚙️ Settings" [ref=e41] [cursor=pointer]:
+          - /url: /settings
+          - generic [ref=e42]: ⚙️
+          - generic [ref=e43]: Settings
+  - generic [ref=e44]:
+    - banner [ref=e45]:
+      - generic [ref=e46]:
+        - heading "Welcome back, Guest undefinedUser!" [level=2] [ref=e48]
+        - generic [ref=e49]:
+          - button "🔔" [ref=e50] [cursor=pointer]: 🔔
+          - button "Logout 🚪" [ref=e52] [cursor=pointer]:
+            - generic [ref=e53]: Logout
+            - generic [ref=e54]: 🚪
+    - main [ref=e55]:
+      - generic [ref=e57]:
+        - generic [ref=e60]:
+          - generic [ref=e61]:
+            - generic [ref=e62]: 👤
+            - generic [ref=e63]:
+              - paragraph [ref=e64]: Guest Mode - Data saved locally
+              - paragraph [ref=e65]: Create an account to sync your data across devices
+          - button "Create Account" [ref=e66] [cursor=pointer]
+        - generic [ref=e68]:
+          - generic [ref=e69]:
+            - generic [ref=e70]:
+              - generic [ref=e71]: ✨
+              - heading "Quick Match Results" [level=3] [ref=e72]
+            - paragraph [ref=e73]: Want better matches? Add your GPA, test scores, and activities to see more personalized results
+          - button "Refine Profile" [ref=e74] [cursor=pointer]
+        - generic [ref=e75]:
+          - heading "Your College Matches" [level=1] [ref=e76]
+          - paragraph [ref=e77]: Based on your profile, here are your personalized recommendations
+          - generic [ref=e79]: 🎯 16 schools matched
+        - generic [ref=e81]:
+          - button "All States" [ref=e82] [cursor=pointer]
+          - button "🏠 CA (Home)" [ref=e83] [cursor=pointer]
+          - button "🌎 Out of State" [ref=e84] [cursor=pointer]
+        - generic [ref=e85]:
+          - generic [ref=e86]:
+            - generic [ref=e87]: 🔓
+            - generic [ref=e88]:
+              - heading "Unlock More Opportunities" [level=3] [ref=e89]
+              - paragraph [ref=e90]: You're seeing a preview of your matches. Add more details to unlock everything!
+          - generic [ref=e91]:
+            - generic [ref=e92]:
+              - generic [ref=e93]: "71"
+              - generic [ref=e94]: More Schools Hidden
+            - generic [ref=e95]:
+              - generic [ref=e96]: $525K+
+              - generic [ref=e97]: More Scholarship Value
+          - generic [ref=e98]:
+            - generic [ref=e99]:
+              - generic [ref=e100]: 🎯
+              - generic [ref=e101]:
+                - strong [ref=e102]: "Add Activities:"
+                - text: Unlock +25 scholarships (~$95K)
+            - generic [ref=e103]:
+              - generic [ref=e104]: 🏆
+              - generic [ref=e105]:
+                - strong [ref=e106]: "Add Awards:"
+                - text: Unlock +10 scholarships (~$45K)
+            - generic [ref=e107]:
+              - generic [ref=e108]: 📊
+              - generic [ref=e109]:
+                - strong [ref=e110]: "Add Demographics:"
+                - text: Unlock +15 schools
+          - button "Enhance Profile (5 minutes) →" [ref=e111] [cursor=pointer]
+          - generic [ref=e112]: Optional • Your choice • Skip anytime
+        - generic [ref=e113]:
+          - generic [ref=e114]:
+            - heading "🎯 Great Matches" [level=2] [ref=e115]
+            - paragraph [ref=e116]: Schools where you're a competitive applicant
+            - paragraph [ref=e117]: 1 schools
+          - generic [ref=e119]:
+            - generic [ref=e120]:
+              - generic [ref=e121]:
+                - heading "DeVry University-Illinois" [level=3] [ref=e122]
+                - generic [ref=e123]: private
+              - paragraph [ref=e124]:
+                - generic [ref=e125]: 📍
+                - text: ", Illinois"
+            - generic [ref=e127]:
+              - generic [ref=e128]: 🎯
+              - generic [ref=e129]: 78% Admission Chance
+            - generic [ref=e131]:
+              - generic [ref=e132]: ⚡
+              - generic [ref=e133]: Match
+            - generic [ref=e134]:
+              - generic [ref=e135]:
+                - generic [ref=e136]: "Acceptance:"
+                - generic [ref=e137]: 43.3%
+              - generic [ref=e138]:
+                - generic [ref=e139]:
+                  - text: Out-of-State Tuition
+                  - generic [ref=e140]: Out-of-State
+                - generic [ref=e141]: $17K/year
+              - generic [ref=e142]:
+                - generic [ref=e143]:
+                  - generic [ref=e144]: 🎓
+                  - generic [ref=e145]: "Est. Scholarship:"
+                - generic [ref=e146]: $4K
+            - generic [ref=e148]:
+              - generic [ref=e149]: Match Score
+              - generic [ref=e150]: 32%
+            - generic [ref=e153]:
+              - button "+ Add to Apps" [ref=e154] [cursor=pointer]
+              - button "Details" [ref=e155] [cursor=pointer]
+        - generic [ref=e156]:
+          - generic [ref=e157]:
+            - heading "✅ Safety Schools" [level=2] [ref=e158]
+            - paragraph [ref=e159]: Strong likelihood of admission
+            - paragraph [ref=e160]: 15 schools
+          - generic [ref=e161]:
+            - generic [ref=e162]:
+              - generic [ref=e163]:
+                - generic [ref=e164]:
+                  - heading "California State University-Long Beach" [level=3] [ref=e165]
+                  - generic [ref=e166]: public
+                - paragraph [ref=e167]:
+                  - generic [ref=e168]: 📍
+                  - text: ", California"
+              - generic [ref=e170]:
+                - generic [ref=e171]: 🎯
+                - generic [ref=e172]: 95% Admission Chance
+              - generic [ref=e174]:
+                - generic [ref=e175]: ✅
+                - generic [ref=e176]: Safety
+              - generic [ref=e177]:
+                - generic [ref=e178]:
+                  - generic [ref=e179]: "Acceptance:"
+                  - generic [ref=e180]: 4712.0%
+                - generic [ref=e181]:
+                  - generic [ref=e182]:
+                    - text: Out-of-State Tuition
+                    - generic [ref=e183]: Out-of-State
+                  - generic [ref=e184]: $19K/year
+                - generic [ref=e185]:
+                  - generic [ref=e186]:
+                    - generic [ref=e187]: 🎓
+                    - generic [ref=e188]: "Est. Scholarship:"
+                  - generic [ref=e189]: $3K
+              - generic [ref=e191]:
+                - generic [ref=e192]: Match Score
+                - generic [ref=e193]: 56%
+              - generic [ref=e196]:
+                - button "+ Add to Apps" [ref=e197] [cursor=pointer]
+                - button "Details" [ref=e198] [cursor=pointer]
+            - generic [ref=e199]:
+              - generic [ref=e200]:
+                - generic [ref=e201]:
+                  - heading "Clark University" [level=3] [ref=e202]
+                  - generic [ref=e203]: private
+                - paragraph [ref=e204]:
+                  - generic [ref=e205]: 📍
+                  - text: ", MA"
+              - generic [ref=e207]:
+                - generic [ref=e208]: 🎯
+                - generic [ref=e209]: 95% Admission Chance
+              - generic [ref=e211]:
+                - generic [ref=e212]: ✅
+                - generic [ref=e213]: Safety
+              - generic [ref=e214]:
+                - generic [ref=e215]:
+                  - generic [ref=e216]: "Acceptance:"
+                  - generic [ref=e217]: 4167.0%
+                - generic [ref=e218]:
+                  - generic [ref=e219]:
+                    - text: Out-of-State Tuition
+                    - generic [ref=e220]: Out-of-State
+                  - generic [ref=e221]: $55K/year
+                - generic [ref=e222]:
+                  - generic [ref=e223]:
+                    - generic [ref=e224]: 🎓
+                    - generic [ref=e225]: "Est. Scholarship:"
+                  - generic [ref=e226]: $22K
+              - generic [ref=e228]:
+                - generic [ref=e229]: Match Score
+                - generic [ref=e230]: 53%
+              - generic [ref=e233]:
+                - button "+ Add to Apps" [ref=e234] [cursor=pointer]
+                - button "Details" [ref=e235] [cursor=pointer]
+            - generic [ref=e236]:
+              - generic [ref=e237]:
+                - generic [ref=e238]:
+                  - heading "Grove City College" [level=3] [ref=e239]
+                  - generic [ref=e240]: private
+                - paragraph [ref=e241]:
+                  - generic [ref=e242]: 📍
+                  - text: ", PA"
+              - generic [ref=e244]:
+                - generic [ref=e245]: 🎯
+                - generic [ref=e246]: 95% Admission Chance
+              - generic [ref=e248]:
+                - generic [ref=e249]: ✅
+                - generic [ref=e250]: Safety
+              - generic [ref=e251]:
+                - generic [ref=e252]:
+                  - generic [ref=e253]: "Acceptance:"
+                  - generic [ref=e254]: 7340.0%
+                - generic [ref=e255]:
+                  - generic [ref=e256]:
+                    - text: Out-of-State Tuition
+                    - generic [ref=e257]: Out-of-State
+                  - generic [ref=e258]: $21K/year
+                - generic [ref=e259]:
+                  - generic [ref=e260]:
+                    - generic [ref=e261]: 🎓
+                    - generic [ref=e262]: "Est. Scholarship:"
+                  - generic [ref=e263]: $8K
+              - generic [ref=e265]:
+                - generic [ref=e266]: Match Score
+                - generic [ref=e267]: 53%
+              - generic [ref=e270]:
+                - button "+ Add to Apps" [ref=e271] [cursor=pointer]
+                - button "Details" [ref=e272] [cursor=pointer]
+          - button "👇 Show 12 More" [ref=e274] [cursor=pointer]
+        - generic [ref=e275]:
+          - button "Update Profile" [ref=e276] [cursor=pointer]
+          - button "View Applications" [ref=e277] [cursor=pointer]
+```

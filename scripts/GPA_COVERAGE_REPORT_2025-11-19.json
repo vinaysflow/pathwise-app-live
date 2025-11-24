@@ -1,0 +1,169 @@
+{
+  "generated_at": "2025-11-19T23:15:08.685Z",
+  "database_stats": {
+    "total_schools": 2196,
+    "with_gpa_data": 528,
+    "without_gpa_data": 1668,
+    "coverage_percent": 24
+  },
+  "scraping_stats": {
+    "total_processed": 1000,
+    "successful_extractions": 528,
+    "failed_extractions": 472,
+    "success_rate": 52.8,
+    "time_elapsed_minutes": 2,
+    "data_source": "prepscholar.com"
+  },
+  "sample_data": [
+    {
+      "name": "Abilene Christian University",
+      "gpa_25": 3.4,
+      "gpa_75": 3.6999999999999997,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": 63.88
+    },
+    {
+      "name": "Adams State University",
+      "gpa_25": 3.0500000000000003,
+      "gpa_75": 3.35,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": null
+    },
+    {
+      "name": "Adelphi University",
+      "gpa_25": 3.5500000000000003,
+      "gpa_75": 3.85,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": 77.51
+    },
+    {
+      "name": "Adrian College",
+      "gpa_25": 3.0500000000000003,
+      "gpa_75": 3.35,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": 68.37
+    },
+    {
+      "name": "AdventHealth University",
+      "gpa_25": 3.1,
+      "gpa_75": 3.4,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": null
+    },
+    {
+      "name": "Agnes Scott College",
+      "gpa_25": 3.56,
+      "gpa_75": 3.86,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": 67.31
+    },
+    {
+      "name": "Alabama State University",
+      "gpa_25": 2.8000000000000003,
+      "gpa_75": 3.1,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": 95.64
+    },
+    {
+      "name": "Alaska Pacific University",
+      "gpa_25": 3.0700000000000003,
+      "gpa_75": 3.37,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": 86.21
+    },
+    {
+      "name": "Albany College of Pharmacy and Health Sciences",
+      "gpa_25": 3.37,
+      "gpa_75": 3.67,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": 59.08
+    },
+    {
+      "name": "Albany State University",
+      "gpa_25": 2.62,
+      "gpa_75": 2.92,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": null
+    },
+    {
+      "name": "Albertus Magnus College",
+      "gpa_25": 2.8000000000000003,
+      "gpa_75": 3.1,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": 64.37
+    },
+    {
+      "name": "Albion College",
+      "gpa_25": 3.2800000000000002,
+      "gpa_75": 3.58,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": 83.16
+    },
+    {
+      "name": "Albright College",
+      "gpa_25": 2.9,
+      "gpa_75": 3.1999999999999997,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": 86.15
+    },
+    {
+      "name": "Alfred University",
+      "gpa_25": 3.35,
+      "gpa_75": 3.65,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": 48.33
+    },
+    {
+      "name": "Alice Lloyd College",
+      "gpa_25": 3.4,
+      "gpa_75": 3.6999999999999997,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": 85.57000000000001
+    },
+    {
+      "name": "Allegheny College",
+      "gpa_25": 3.3000000000000003,
+      "gpa_75": 3.6,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": 58.53
+    },
+    {
+      "name": "Alma College",
+      "gpa_25": 3.43,
+      "gpa_75": 3.73,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": 65.66
+    },
+    {
+      "name": "Alvernia University",
+      "gpa_25": 3.2600000000000002,
+      "gpa_75": 3.56,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": 62.32
+    },
+    {
+      "name": "Alverno College",
+      "gpa_25": 2.83,
+      "gpa_75": 3.13,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": 93.10000000000001
+    },
+    {
+      "name": "American International College",
+      "gpa_25": 2.7600000000000002,
+      "gpa_75": 3.06,
+      "data_source": "prepscholar.com",
+      "acceptance_rate": 96.89999999999999
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "HIGH",
+      "action": "Run additional scraping rounds to reach 40% minimum coverage target"
+    },
+    {
+      "priority": "MEDIUM",
+      "action": "1668 schools still missing GPA data - consider manual research for high-priority schools"
+    }
+  ]
+}

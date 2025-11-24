@@ -1,0 +1,32 @@
+[
+  {
+    "id": "school-110662",
+    "name": "University of California-Los Angeles",
+    "acceptance_rate": 8.73,
+    "sat_25th": null,
+    "sat_75th": null,
+    "act_25th": null,
+    "act_75th": null,
+    "enrollment": 33040,
+    "website": "www.ucla.edu/",
+    "cds_found": true,
+    "cds_url": "https://www.aim.ucla.edu/data",
+    "cds_data": null,
+    "cds_error": null
+  },
+  {
+    "id": "school-110635",
+    "name": "University of California-Berkeley",
+    "acceptance_rate": 11.66,
+    "sat_25th": null,
+    "sat_75th": null,
+    "act_25th": null,
+    "act_75th": null,
+    "enrollment": 33073,
+    "website": "www.berkeley.edu/",
+    "cds_found": true,
+    "cds_url": "https://opa.berkeley.edu/campus-data/common-data-set",
+    "cds_data": null,
+    "cds_error": null
+  }
+]

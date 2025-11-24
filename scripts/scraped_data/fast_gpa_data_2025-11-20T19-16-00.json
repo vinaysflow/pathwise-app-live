@@ -1,0 +1,5282 @@
+[
+  {
+    "school_id": "school-134945",
+    "name": "Jacksonville University",
+    "gpa_lower": 3.58,
+    "gpa_upper": 3.88,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Jacksonville-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:53.092Z"
+  },
+  {
+    "school_id": "school-232423",
+    "name": "James Madison University",
+    "gpa_lower": 3.5100000000000002,
+    "gpa_upper": 3.81,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/James-Madison-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:53.661Z"
+  },
+  {
+    "school_id": "school-222178",
+    "name": "Abilene Christian University",
+    "gpa_lower": 3.4,
+    "gpa_upper": 3.6999999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Abilene-Christian-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:53.746Z"
+  },
+  {
+    "school_id": "school-191205",
+    "name": "Five Towns College",
+    "gpa_lower": 2.6,
+    "gpa_upper": 2.9,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Five-Towns-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:54.024Z"
+  },
+  {
+    "school_id": "school-126669",
+    "name": "Colorado Christian University",
+    "gpa_lower": 3.5300000000000002,
+    "gpa_upper": 3.83,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Colorado-Christian-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:54.356Z"
+  },
+  {
+    "school_id": "school-164988",
+    "name": "Boston University",
+    "gpa_lower": 3.75,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Boston-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:54.502Z"
+  },
+  {
+    "school_id": "school-225885",
+    "name": "Jarvis Christian University",
+    "gpa_lower": 2.62,
+    "gpa_upper": 2.92,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Jarvis-Christian-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:54.681Z"
+  },
+  {
+    "school_id": "school-126678",
+    "name": "Colorado College",
+    "gpa_lower": 3.8000000000000003,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Colorado-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:54.932Z"
+  },
+  {
+    "school_id": "school-133650",
+    "name": "Florida Agricultural and Mechanical University",
+    "gpa_lower": 3.6,
+    "gpa_upper": 3.9,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Florida-Agricultural-And-Mechanical-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:55.170Z"
+  },
+  {
+    "school_id": "school-127556",
+    "name": "Colorado Mesa University",
+    "gpa_lower": 3.19,
+    "gpa_upper": 3.4899999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Colorado-Mesa-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:55.503Z"
+  },
+  {
+    "school_id": "school-107141",
+    "name": "John Brown University",
+    "gpa_lower": 3.62,
+    "gpa_upper": 3.92,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/John-Brown-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:55.781Z"
+  },
+  {
+    "school_id": "school-133669",
+    "name": "Florida Atlantic University",
+    "gpa_lower": 3.68,
+    "gpa_upper": 3.98,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Florida-Atlantic-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:55.812Z"
+  },
+  {
+    "school_id": "school-162007",
+    "name": "Bowie State University",
+    "gpa_lower": 3.0100000000000002,
+    "gpa_upper": 3.31,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bowie-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:55.914Z"
+  },
+  {
+    "school_id": "school-203368",
+    "name": "John Carroll University",
+    "gpa_lower": 3.56,
+    "gpa_upper": 3.86,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/John-Carroll-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:56.657Z"
+  },
+  {
+    "school_id": "school-126775",
+    "name": "Colorado School of Mines",
+    "gpa_lower": 3.68,
+    "gpa_upper": 3.98,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Colorado-School-Of-Mines-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:56.682Z"
+  },
+  {
+    "school_id": "school-143358",
+    "name": "Bradley University",
+    "gpa_lower": 3.62,
+    "gpa_upper": 3.92,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bradley-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:57.149Z"
+  },
+  {
+    "school_id": "school-133881",
+    "name": "Florida Institute of Technology",
+    "gpa_lower": 3.39,
+    "gpa_upper": 3.69,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Florida-Institute-Of-Technology-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:57.634Z"
+  },
+  {
+    "school_id": "school-165015",
+    "name": "Brandeis University",
+    "gpa_lower": 3.75,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Brandeis-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:57.721Z"
+  },
+  {
+    "school_id": "school-162928",
+    "name": "Johns Hopkins University",
+    "gpa_lower": 3.7800000000000002,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Johns-Hopkins-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:57.891Z"
+  },
+  {
+    "school_id": "school-139199",
+    "name": "Brenau University",
+    "gpa_lower": 3.23,
+    "gpa_upper": 3.53,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Brenau-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:58.295Z"
+  },
+  {
+    "school_id": "school-156356",
+    "name": "Brescia University",
+    "gpa_lower": 2.87,
+    "gpa_upper": 3.17,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Brescia-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:58.923Z"
+  },
+  {
+    "school_id": "school-133979",
+    "name": "Florida Memorial University",
+    "gpa_lower": 2.5500000000000003,
+    "gpa_upper": 2.85,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Florida-Memorial-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:59.294Z"
+  },
+  {
+    "school_id": "school-177065",
+    "name": "Columbia College",
+    "gpa_lower": 2.8200000000000003,
+    "gpa_upper": 3.12,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Columbia-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:59.420Z"
+  },
+  {
+    "school_id": "school-198066",
+    "name": "Brevard College",
+    "gpa_lower": 2.92,
+    "gpa_upper": 3.2199999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Brevard-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:59.502Z"
+  },
+  {
+    "school_id": "school-198756",
+    "name": "Johnson C Smith University",
+    "gpa_lower": 2.73,
+    "gpa_upper": 3.03,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Johnson-C-Smith-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:13:59.554Z"
+  },
+  {
+    "school_id": "school-126182",
+    "name": "Adams State University",
+    "gpa_lower": 3.0500000000000003,
+    "gpa_upper": 3.35,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Adams-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:00.080Z"
+  },
+  {
+    "school_id": "school-217934",
+    "name": "Columbia College",
+    "gpa_lower": 2.8200000000000003,
+    "gpa_upper": 3.12,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Columbia-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:00.262Z"
+  },
+  {
+    "school_id": "school-220473",
+    "name": "Johnson University",
+    "gpa_lower": 3.37,
+    "gpa_upper": 3.67,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Johnson-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:00.358Z"
+  },
+  {
+    "school_id": "school-188429",
+    "name": "Adelphi University",
+    "gpa_lower": 3.5500000000000003,
+    "gpa_upper": 3.85,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Adelphi-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:00.653Z"
+  },
+  {
+    "school_id": "school-132879",
+    "name": "Johnson University Florida",
+    "gpa_lower": 2.8200000000000003,
+    "gpa_upper": 3.12,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Johnson-University-Florida-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:00.946Z"
+  },
+  {
+    "school_id": "school-144281",
+    "name": "Columbia College Chicago",
+    "gpa_lower": 3.37,
+    "gpa_upper": 3.67,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Columbia-College-Chicago-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:01.061Z"
+  },
+  {
+    "school_id": "school-152992",
+    "name": "Briar Cliff University",
+    "gpa_lower": 3.06,
+    "gpa_upper": 3.36,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Briar-Cliff-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:01.168Z"
+  },
+  {
+    "school_id": "school-134079",
+    "name": "Florida Southern College",
+    "gpa_lower": 3.58,
+    "gpa_upper": 3.88,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Florida-Southern-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:01.350Z"
+  },
+  {
+    "school_id": "school-146339",
+    "name": "Judson University",
+    "gpa_lower": 2.95,
+    "gpa_upper": 3.25,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Judson-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:01.531Z"
+  },
+  {
+    "school_id": "school-217925",
+    "name": "Columbia International University",
+    "gpa_lower": 3.0500000000000003,
+    "gpa_upper": 3.35,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Columbia-International-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:01.635Z"
+  },
+  {
+    "school_id": "school-134097",
+    "name": "Florida State University",
+    "gpa_lower": 3.56,
+    "gpa_upper": 3.86,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Florida-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:01.931Z"
+  },
+  {
+    "school_id": "school-168528",
+    "name": "Adrian College",
+    "gpa_lower": 3.0500000000000003,
+    "gpa_upper": 3.35,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Adrian-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:02.410Z"
+  },
+  {
+    "school_id": "school-231581",
+    "name": "Bridgewater College",
+    "gpa_lower": 3.39,
+    "gpa_upper": 3.69,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bridgewater-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:02.450Z"
+  },
+  {
+    "school_id": "school-177418",
+    "name": "Fontbonne University",
+    "gpa_lower": 3.11,
+    "gpa_upper": 3.4099999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Fontbonne-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:02.526Z"
+  },
+  {
+    "school_id": "school-213251",
+    "name": "Juniata College",
+    "gpa_lower": 3.45,
+    "gpa_upper": 3.75,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Juniata-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:02.650Z"
+  },
+  {
+    "school_id": "school-133872",
+    "name": "AdventHealth University",
+    "gpa_lower": 3.1,
+    "gpa_upper": 3.4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Adventhealth-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:02.988Z"
+  },
+  {
+    "school_id": "school-165024",
+    "name": "Bridgewater State University",
+    "gpa_lower": 3.2,
+    "gpa_upper": 3.5,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bridgewater-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:03.021Z"
+  },
+  {
+    "school_id": "school-191241",
+    "name": "Fordham University",
+    "gpa_lower": 3.54,
+    "gpa_upper": 3.84,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Fordham-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:03.144Z"
+  },
+  {
+    "school_id": "school-138600",
+    "name": "Agnes Scott College",
+    "gpa_lower": 3.56,
+    "gpa_upper": 3.86,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Agnes-Scott-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:03.557Z"
+  },
+  {
+    "school_id": "school-230038",
+    "name": "Brigham Young University",
+    "gpa_lower": 3.75,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Brigham-Young-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:03.586Z"
+  },
+  {
+    "school_id": "school-155061",
+    "name": "Fort Hays State University",
+    "gpa_lower": 3.3000000000000003,
+    "gpa_upper": 3.6,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Fort-Hays-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:03.739Z"
+  },
+  {
+    "school_id": "school-170532",
+    "name": "Kalamazoo College",
+    "gpa_lower": 3.67,
+    "gpa_upper": 3.9699999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Kalamazoo-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:03.773Z"
+  },
+  {
+    "school_id": "school-127185",
+    "name": "Fort Lewis College",
+    "gpa_lower": 3.21,
+    "gpa_upper": 3.51,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Fort-Lewis-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:04.337Z"
+  },
+  {
+    "school_id": "school-139366",
+    "name": "Columbus State University",
+    "gpa_lower": 3.08,
+    "gpa_upper": 3.38,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Columbus-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:04.395Z"
+  },
+  {
+    "school_id": "school-177746",
+    "name": "Kansas City Art Institute",
+    "gpa_lower": 3.11,
+    "gpa_upper": 3.4099999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Kansas-City-Art-Institute-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:04.966Z"
+  },
+  {
+    "school_id": "school-139719",
+    "name": "Fort Valley State University",
+    "gpa_lower": 2.72,
+    "gpa_upper": 3.02,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Fort-Valley-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:05.104Z"
+  },
+  {
+    "school_id": "school-237330",
+    "name": "Concord University",
+    "gpa_lower": 3.22,
+    "gpa_upper": 3.52,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Concord-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:05.622Z"
+  },
+  {
+    "school_id": "school-165866",
+    "name": "Framingham State University",
+    "gpa_lower": 2.93,
+    "gpa_upper": 3.23,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Framingham-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:05.694Z"
+  },
+  {
+    "school_id": "school-100724",
+    "name": "Alabama State University",
+    "gpa_lower": 2.8000000000000003,
+    "gpa_upper": 3.1,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Alabama-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:05.756Z"
+  },
+  {
+    "school_id": "school-173300",
+    "name": "Concordia College at Moorhead",
+    "gpa_lower": 3.43,
+    "gpa_upper": 3.73,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Concordia-College-At-Moorhead-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:06.198Z"
+  },
+  {
+    "school_id": "school-218061",
+    "name": "Francis Marion University",
+    "gpa_lower": 3.68,
+    "gpa_upper": 3.98,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Francis-Marion-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:06.285Z"
+  },
+  {
+    "school_id": "school-155399",
+    "name": "Kansas State University",
+    "gpa_lower": 3.66,
+    "gpa_upper": 3.96,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Kansas-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:06.607Z"
+  },
+  {
+    "school_id": "school-102669",
+    "name": "Alaska Pacific University",
+    "gpa_lower": 3.0700000000000003,
+    "gpa_upper": 3.37,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Alaska-Pacific-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:06.890Z"
+  },
+  {
+    "school_id": "school-155414",
+    "name": "Kansas Wesleyan University",
+    "gpa_lower": 3.31,
+    "gpa_upper": 3.61,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Kansas-Wesleyan-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:07.186Z"
+  },
+  {
+    "school_id": "school-188526",
+    "name": "Albany College of Pharmacy and Health Sciences",
+    "gpa_lower": 3.37,
+    "gpa_upper": 3.67,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Albany-College-Of-Pharmacy-And-Health-Sciences-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:07.476Z"
+  },
+  {
+    "school_id": "school-169363",
+    "name": "Concordia University Ann Arbor",
+    "gpa_lower": 3.04,
+    "gpa_upper": 3.34,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Concordia-University-Ann-Arbor-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:08.000Z"
+  },
+  {
+    "school_id": "school-185262",
+    "name": "Kean University",
+    "gpa_lower": 3.0500000000000003,
+    "gpa_upper": 3.35,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Kean-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:08.119Z"
+  },
+  {
+    "school_id": "school-205957",
+    "name": "Franciscan University of Steubenville",
+    "gpa_lower": 3.63,
+    "gpa_upper": 3.9299999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Franciscan-University-Of-Steubenville-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:08.284Z"
+  },
+  {
+    "school_id": "school-224004",
+    "name": "Concordia University Texas",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Concordia-University-Texas-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:08.571Z"
+  },
+  {
+    "school_id": "school-212577",
+    "name": "Franklin and Marshall College",
+    "gpa_lower": 3.73,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Franklin-And-Marshall-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:08.859Z"
+  },
+  {
+    "school_id": "school-217165",
+    "name": "Bryant University",
+    "gpa_lower": 3.38,
+    "gpa_upper": 3.6799999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bryant-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:09.184Z"
+  },
+  {
+    "school_id": "school-144351",
+    "name": "Concordia University-Chicago",
+    "gpa_lower": 2.99,
+    "gpa_upper": 3.29,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Concordia-University-chicago-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:09.191Z"
+  },
+  {
+    "school_id": "school-183062",
+    "name": "Keene State College",
+    "gpa_lower": 3.02,
+    "gpa_upper": 3.32,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Keene-State-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:09.394Z"
+  },
+  {
+    "school_id": "school-138716",
+    "name": "Albany State University",
+    "gpa_lower": 2.62,
+    "gpa_upper": 2.92,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Albany-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:09.422Z"
+  },
+  {
+    "school_id": "school-150604",
+    "name": "Franklin College",
+    "gpa_lower": 3.44,
+    "gpa_upper": 3.7399999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Franklin-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:09.437Z"
+  },
+  {
+    "school_id": "school-112075",
+    "name": "Concordia University-Irvine",
+    "gpa_lower": 3.54,
+    "gpa_upper": 3.84,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Concordia-University-irvine-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:09.773Z"
+  },
+  {
+    "school_id": "school-182795",
+    "name": "Franklin Pierce University",
+    "gpa_lower": 2.8200000000000003,
+    "gpa_upper": 3.12,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Franklin-Pierce-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:10.011Z"
+  },
+  {
+    "school_id": "school-180984",
+    "name": "Concordia University-Nebraska",
+    "gpa_lower": 3.37,
+    "gpa_upper": 3.67,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Concordia-University-nebraska-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:10.348Z"
+  },
+  {
+    "school_id": "school-128498",
+    "name": "Albertus Magnus College",
+    "gpa_lower": 2.8000000000000003,
+    "gpa_upper": 3.1,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Albertus-Magnus-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:10.583Z"
+  },
+  {
+    "school_id": "school-211273",
+    "name": "Bryn Mawr College",
+    "gpa_lower": 3.7,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bryn-Mawr-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:10.611Z"
+  },
+  {
+    "school_id": "school-486840",
+    "name": "Kennesaw State University",
+    "gpa_lower": 3.33,
+    "gpa_upper": 3.63,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Kennesaw-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:10.639Z"
+  },
+  {
+    "school_id": "school-168546",
+    "name": "Albion College",
+    "gpa_lower": 3.2800000000000002,
+    "gpa_upper": 3.58,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Albion-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:11.194Z"
+  },
+  {
+    "school_id": "school-211291",
+    "name": "Bucknell University",
+    "gpa_lower": 3.47,
+    "gpa_upper": 3.77,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bucknell-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:11.203Z"
+  },
+  {
+    "school_id": "school-441982",
+    "name": "Franklin W Olin College of Engineering",
+    "gpa_lower": 3.75,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Franklin-W-Olin-College-Of-Engineering-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:11.455Z"
+  },
+  {
+    "school_id": "school-238616",
+    "name": "Concordia University-Wisconsin",
+    "gpa_lower": 3.39,
+    "gpa_upper": 3.69,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Concordia-University-wisconsin-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:11.470Z"
+  },
+  {
+    "school_id": "school-210571",
+    "name": "Albright College",
+    "gpa_lower": 2.9,
+    "gpa_upper": 3.1999999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Albright-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:11.864Z"
+  },
+  {
+    "school_id": "school-153001",
+    "name": "Buena Vista University",
+    "gpa_lower": 3.2600000000000002,
+    "gpa_upper": 3.56,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Buena-Vista-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:11.871Z"
+  },
+  {
+    "school_id": "school-220215",
+    "name": "Freed-Hardeman University",
+    "gpa_lower": 3.6,
+    "gpa_upper": 3.9,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Freed-hardeman-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:12.031Z"
+  },
+  {
+    "school_id": "school-157100",
+    "name": "Kentucky Christian University",
+    "gpa_lower": 3.0100000000000002,
+    "gpa_upper": 3.31,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Kentucky-Christian-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:12.308Z"
+  },
+  {
+    "school_id": "school-128902",
+    "name": "Connecticut College",
+    "gpa_lower": 3.66,
+    "gpa_upper": 3.96,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Connecticut-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:12.592Z"
+  },
+  {
+    "school_id": "school-114813",
+    "name": "Fresno Pacific University",
+    "gpa_lower": 3.39,
+    "gpa_upper": 3.69,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Fresno-Pacific-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:12.607Z"
+  },
+  {
+    "school_id": "school-209409",
+    "name": "Bushnell University",
+    "gpa_lower": 3.39,
+    "gpa_upper": 3.69,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bushnell-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:13.002Z"
+  },
+  {
+    "school_id": "school-157030",
+    "name": "Kentucky Mountain Bible College",
+    "gpa_lower": 3.04,
+    "gpa_upper": 3.34,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Kentucky-Mountain-Bible-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:13.082Z"
+  },
+  {
+    "school_id": "school-217961",
+    "name": "Converse University",
+    "gpa_lower": 3.74,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Converse-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:13.200Z"
+  },
+  {
+    "school_id": "school-155089",
+    "name": "Friends University",
+    "gpa_lower": 3.3200000000000003,
+    "gpa_upper": 3.62,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Friends-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:13.301Z"
+  },
+  {
+    "school_id": "school-150163",
+    "name": "Butler University",
+    "gpa_lower": 3.71,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Butler-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:13.574Z"
+  },
+  {
+    "school_id": "school-157058",
+    "name": "Kentucky State University",
+    "gpa_lower": 2.75,
+    "gpa_upper": 3.05,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Kentucky-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:13.674Z"
+  },
+  {
+    "school_id": "school-188641",
+    "name": "Alfred University",
+    "gpa_lower": 3.35,
+    "gpa_upper": 3.65,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Alfred-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:14.001Z"
+  },
+  {
+    "school_id": "school-157076",
+    "name": "Kentucky Wesleyan College",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Kentucky-Wesleyan-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:14.255Z"
+  },
+  {
+    "school_id": "school-162283",
+    "name": "Coppin State University",
+    "gpa_lower": 2.47,
+    "gpa_upper": 2.77,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Coppin-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:14.321Z"
+  },
+  {
+    "school_id": "school-162584",
+    "name": "Frostburg State University",
+    "gpa_lower": 3.35,
+    "gpa_upper": 3.65,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Frostburg-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:14.403Z"
+  },
+  {
+    "school_id": "school-203535",
+    "name": "Kenyon College",
+    "gpa_lower": 3.75,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Kenyon-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:14.850Z"
+  },
+  {
+    "school_id": "school-210331",
+    "name": "Corban University",
+    "gpa_lower": 3.38,
+    "gpa_upper": 3.6799999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Corban-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:14.989Z"
+  },
+  {
+    "school_id": "school-156189",
+    "name": "Alice Lloyd College",
+    "gpa_lower": 3.4,
+    "gpa_upper": 3.6999999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Alice-Lloyd-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:15.107Z"
+  },
+  {
+    "school_id": "school-210669",
+    "name": "Allegheny College",
+    "gpa_lower": 3.3000000000000003,
+    "gpa_upper": 3.6,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Allegheny-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:15.679Z"
+  },
+  {
+    "school_id": "school-153162",
+    "name": "Cornell College",
+    "gpa_lower": 3.45,
+    "gpa_upper": 3.75,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Cornell-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:15.841Z"
+  },
+  {
+    "school_id": "school-218070",
+    "name": "Furman University",
+    "gpa_lower": 3.52,
+    "gpa_upper": 3.82,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Furman-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:16.097Z"
+  },
+  {
+    "school_id": "school-183910",
+    "name": "Caldwell University",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Caldwell-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:16.343Z"
+  },
+  {
+    "school_id": "school-169983",
+    "name": "Kettering University",
+    "gpa_lower": 3.52,
+    "gpa_upper": 3.82,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Kettering-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:16.494Z"
+  },
+  {
+    "school_id": "school-170037",
+    "name": "Cornerstone University",
+    "gpa_lower": 3.5100000000000002,
+    "gpa_upper": 3.81,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Cornerstone-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:17.039Z"
+  },
+  {
+    "school_id": "school-192192",
+    "name": "Keuka College",
+    "gpa_lower": 3.25,
+    "gpa_upper": 3.55,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Keuka-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:17.062Z"
+  },
+  {
+    "school_id": "school-110361",
+    "name": "California Baptist University",
+    "gpa_lower": 3.29,
+    "gpa_upper": 3.59,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-Baptist-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:17.446Z"
+  },
+  {
+    "school_id": "school-168591",
+    "name": "Alma College",
+    "gpa_lower": 3.43,
+    "gpa_upper": 3.73,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Alma-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:17.870Z"
+  },
+  {
+    "school_id": "school-131450",
+    "name": "Gallaudet University",
+    "gpa_lower": 3.0500000000000003,
+    "gpa_upper": 3.35,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Gallaudet-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:17.952Z"
+  },
+  {
+    "school_id": "school-112570",
+    "name": "California College of ASU",
+    "gpa_lower": 3.0500000000000003,
+    "gpa_upper": 3.35,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-College-Of-Asu-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:17.988Z"
+  },
+  {
+    "school_id": "school-210775",
+    "name": "Alvernia University",
+    "gpa_lower": 3.2600000000000002,
+    "gpa_upper": 3.56,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Alvernia-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:18.447Z"
+  },
+  {
+    "school_id": "school-212601",
+    "name": "Gannon University",
+    "gpa_lower": 3.45,
+    "gpa_upper": 3.75,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Gannon-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:18.541Z"
+  },
+  {
+    "school_id": "school-110370",
+    "name": "California College of the Arts",
+    "gpa_lower": 3.19,
+    "gpa_upper": 3.4899999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-College-Of-The-Arts-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:18.607Z"
+  },
+  {
+    "school_id": "school-213321",
+    "name": "King's College",
+    "gpa_lower": 3.12,
+    "gpa_upper": 3.42,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Kings-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:18.887Z"
+  },
+  {
+    "school_id": "school-139393",
+    "name": "Covenant College",
+    "gpa_lower": 3.61,
+    "gpa_upper": 3.9099999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Covenant-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:18.987Z"
+  },
+  {
+    "school_id": "school-238193",
+    "name": "Alverno College",
+    "gpa_lower": 2.83,
+    "gpa_upper": 3.13,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Alverno-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:19.083Z"
+  },
+  {
+    "school_id": "school-198561",
+    "name": "Gardner-Webb University",
+    "gpa_lower": 3.5900000000000003,
+    "gpa_upper": 3.89,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Gardner-webb-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:19.116Z"
+  },
+  {
+    "school_id": "school-146427",
+    "name": "Knox College",
+    "gpa_lower": 3.35,
+    "gpa_upper": 3.65,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Knox-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:19.472Z"
+  },
+  {
+    "school_id": "school-213349",
+    "name": "Kutztown University of Pennsylvania",
+    "gpa_lower": 3.24,
+    "gpa_upper": 3.54,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Kutztown-University-Of-Pennsylvania-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:20.347Z"
+  },
+  {
+    "school_id": "school-212656",
+    "name": "Geneva College",
+    "gpa_lower": 3.48,
+    "gpa_upper": 3.78,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Geneva-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:21.059Z"
+  },
+  {
+    "school_id": "school-171881",
+    "name": "Kuyper College",
+    "gpa_lower": 2.83,
+    "gpa_upper": 3.13,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Kuyper-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:21.483Z"
+  },
+  {
+    "school_id": "school-208822",
+    "name": "George Fox University",
+    "gpa_lower": 3.5500000000000003,
+    "gpa_upper": 3.85,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/George-Fox-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:21.635Z"
+  },
+  {
+    "school_id": "school-181002",
+    "name": "Creighton University",
+    "gpa_lower": 3.73,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Creighton-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:21.665Z"
+  },
+  {
+    "school_id": "school-232186",
+    "name": "George Mason University",
+    "gpa_lower": 3.54,
+    "gpa_upper": 3.84,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/George-Mason-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:22.203Z"
+  },
+  {
+    "school_id": "school-475608",
+    "name": "Criswell College",
+    "gpa_lower": 3.0100000000000002,
+    "gpa_upper": 3.31,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Criswell-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:22.561Z"
+  },
+  {
+    "school_id": "school-131469",
+    "name": "George Washington University",
+    "gpa_lower": 3.81,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/George-Washington-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:22.924Z"
+  },
+  {
+    "school_id": "school-213367",
+    "name": "La Salle University",
+    "gpa_lower": 3.06,
+    "gpa_upper": 3.36,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/La-Salle-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:22.936Z"
+  },
+  {
+    "school_id": "school-156745",
+    "name": "Georgetown College",
+    "gpa_lower": 3.37,
+    "gpa_upper": 3.67,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Georgetown-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:23.606Z"
+  },
+  {
+    "school_id": "school-117627",
+    "name": "La Sierra University",
+    "gpa_lower": 3.39,
+    "gpa_upper": 3.69,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/La-Sierra-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:23.663Z"
+  },
+  {
+    "school_id": "school-174862",
+    "name": "Crown College",
+    "gpa_lower": 3.0700000000000003,
+    "gpa_upper": 3.37,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Crown-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:24.016Z"
+  },
+  {
+    "school_id": "school-213385",
+    "name": "Lafayette College",
+    "gpa_lower": 3.4,
+    "gpa_upper": 3.6999999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lafayette-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:24.793Z"
+  },
+  {
+    "school_id": "school-177144",
+    "name": "Culver-Stockton College",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Culver-stockton-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:24.890Z"
+  },
+  {
+    "school_id": "school-140234",
+    "name": "LaGrange College",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lagrange-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:25.658Z"
+  },
+  {
+    "school_id": "school-219949",
+    "name": "Cumberland University",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Cumberland-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:25.790Z"
+  },
+  {
+    "school_id": "school-447689",
+    "name": "Georgia Gwinnett College",
+    "gpa_lower": 2.73,
+    "gpa_upper": 3.03,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Georgia-Gwinnett-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:25.860Z"
+  },
+  {
+    "school_id": "school-164447",
+    "name": "American International College",
+    "gpa_lower": 2.7600000000000002,
+    "gpa_upper": 3.06,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/American-International-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:26.799Z"
+  },
+  {
+    "school_id": "school-203580",
+    "name": "Lake Erie College",
+    "gpa_lower": 2.94,
+    "gpa_upper": 3.2399999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lake-Erie-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:26.974Z"
+  },
+  {
+    "school_id": "school-139931",
+    "name": "Georgia Southern University",
+    "gpa_lower": 3.29,
+    "gpa_upper": 3.59,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Georgia-Southern-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:26.981Z"
+  },
+  {
+    "school_id": "school-139764",
+    "name": "Georgia Southwestern State University",
+    "gpa_lower": 3.06,
+    "gpa_upper": 3.36,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Georgia-Southwestern-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:27.637Z"
+  },
+  {
+    "school_id": "school-146481",
+    "name": "Lake Forest College",
+    "gpa_lower": 3.63,
+    "gpa_upper": 3.9299999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lake-Forest-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:27.646Z"
+  },
+  {
+    "school_id": "school-139940",
+    "name": "Georgia State University",
+    "gpa_lower": 3.48,
+    "gpa_upper": 3.78,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Georgia-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:28.223Z"
+  },
+  {
+    "school_id": "school-131159",
+    "name": "American University",
+    "gpa_lower": 3.5,
+    "gpa_upper": 3.8,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/American-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:28.801Z"
+  },
+  {
+    "school_id": "school-170639",
+    "name": "Lake Superior State University",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lake-Superior-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:28.821Z"
+  },
+  {
+    "school_id": "school-184773",
+    "name": "Georgian Court University",
+    "gpa_lower": 3.41,
+    "gpa_upper": 3.71,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Georgian-Court-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:29.045Z"
+  },
+  {
+    "school_id": "school-190600",
+    "name": "CUNY John Jay College of Criminal Justice",
+    "gpa_lower": 3.02,
+    "gpa_upper": 3.32,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Cuny-John-Jay-College-Of-Criminal-Justice-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:29.057Z"
+  },
+  {
+    "school_id": "school-110413",
+    "name": "California Lutheran University",
+    "gpa_lower": 3.5900000000000003,
+    "gpa_upper": 3.89,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-Lutheran-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:29.126Z"
+  },
+  {
+    "school_id": "school-212674",
+    "name": "Gettysburg College",
+    "gpa_lower": 3.68,
+    "gpa_upper": 3.98,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Gettysburg-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:29.617Z"
+  },
+  {
+    "school_id": "school-190646",
+    "name": "CUNY Medgar Evers College",
+    "gpa_lower": 2.67,
+    "gpa_upper": 2.9699999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Cuny-Medgar-Evers-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:30.505Z"
+  },
+  {
+    "school_id": "school-226091",
+    "name": "Lamar University",
+    "gpa_lower": 3.2600000000000002,
+    "gpa_upper": 3.56,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lamar-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:30.512Z"
+  },
+  {
+    "school_id": "school-213400",
+    "name": "Lancaster Bible College",
+    "gpa_lower": 2.95,
+    "gpa_upper": 3.25,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lancaster-Bible-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:31.095Z"
+  },
+  {
+    "school_id": "school-217633",
+    "name": "Anderson University",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Anderson-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:31.693Z"
+  },
+  {
+    "school_id": "school-218229",
+    "name": "Lander University",
+    "gpa_lower": 3.5100000000000002,
+    "gpa_upper": 3.81,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lander-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:32.254Z"
+  },
+  {
+    "school_id": "school-150066",
+    "name": "Anderson University",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Anderson-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:32.290Z"
+  },
+  {
+    "school_id": "school-168740",
+    "name": "Andrews University",
+    "gpa_lower": 3.49,
+    "gpa_upper": 3.79,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Andrews-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:32.865Z"
+  },
+  {
+    "school_id": "school-130989",
+    "name": "Goldey-Beacom College",
+    "gpa_lower": 3.0500000000000003,
+    "gpa_upper": 3.35,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Goldey-beacom-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:32.931Z"
+  },
+  {
+    "school_id": "school-190691",
+    "name": "CUNY York College",
+    "gpa_lower": 2.87,
+    "gpa_upper": 3.17,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Cuny-York-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:33.014Z"
+  },
+  {
+    "school_id": "school-220598",
+    "name": "Lane College",
+    "gpa_lower": 2.42,
+    "gpa_upper": 2.7199999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lane-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:33.024Z"
+  },
+  {
+    "school_id": "school-110486",
+    "name": "California State University-Bakersfield",
+    "gpa_lower": 3.35,
+    "gpa_upper": 3.65,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-State-University-bakersfield-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:33.118Z"
+  },
+  {
+    "school_id": "school-222831",
+    "name": "Angelo State University",
+    "gpa_lower": 3.5500000000000003,
+    "gpa_upper": 3.85,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Angelo-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:33.443Z"
+  },
+  {
+    "school_id": "school-207209",
+    "name": "Langston University",
+    "gpa_lower": 2.64,
+    "gpa_upper": 2.94,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Langston-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:33.719Z"
+  },
+  {
+    "school_id": "school-441937",
+    "name": "California State University-Channel Islands",
+    "gpa_lower": 3.0700000000000003,
+    "gpa_upper": 3.37,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-State-University-channel-Islands-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:33.783Z"
+  },
+  {
+    "school_id": "school-235316",
+    "name": "Gonzaga University",
+    "gpa_lower": 3.5100000000000002,
+    "gpa_upper": 3.81,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Gonzaga-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:33.854Z"
+  },
+  {
+    "school_id": "school-165529",
+    "name": "Curry College",
+    "gpa_lower": 2.86,
+    "gpa_upper": 3.1599999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Curry-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:33.870Z"
+  },
+  {
+    "school_id": "school-164492",
+    "name": "Anna Maria College",
+    "gpa_lower": 2.79,
+    "gpa_upper": 3.09,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Anna-Maria-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:34.022Z"
+  },
+  {
+    "school_id": "school-110538",
+    "name": "California State University-Chico",
+    "gpa_lower": 3.24,
+    "gpa_upper": 3.54,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-State-University-chico-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:34.430Z"
+  },
+  {
+    "school_id": "school-165936",
+    "name": "Gordon College",
+    "gpa_lower": 3.61,
+    "gpa_upper": 3.9099999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Gordon-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:34.436Z"
+  },
+  {
+    "school_id": "school-170675",
+    "name": "Lawrence Technological University",
+    "gpa_lower": 3.3000000000000003,
+    "gpa_upper": 3.6,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lawrence-Technological-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:34.990Z"
+  },
+  {
+    "school_id": "school-110547",
+    "name": "California State University-Dominguez Hills",
+    "gpa_lower": 3,
+    "gpa_upper": 3.3,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-State-University-dominguez-Hills-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:35.314Z"
+  },
+  {
+    "school_id": "school-190716",
+    "name": "D'Youville  University",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Dyouville-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:35.390Z"
+  },
+  {
+    "school_id": "school-239017",
+    "name": "Lawrence University",
+    "gpa_lower": 3.3200000000000003,
+    "gpa_upper": 3.62,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lawrence-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:35.639Z"
+  },
+  {
+    "school_id": "school-150668",
+    "name": "Goshen College",
+    "gpa_lower": 3.17,
+    "gpa_upper": 3.4699999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Goshen-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:35.802Z"
+  },
+  {
+    "school_id": "school-110574",
+    "name": "California State University-East Bay",
+    "gpa_lower": 3.0500000000000003,
+    "gpa_upper": 3.35,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-State-University-east-Bay-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:35.897Z"
+  },
+  {
+    "school_id": "school-190725",
+    "name": "Daemen University",
+    "gpa_lower": 3.35,
+    "gpa_upper": 3.65,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Daemen-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:35.966Z"
+  },
+  {
+    "school_id": "school-192323",
+    "name": "Le Moyne College",
+    "gpa_lower": 3.25,
+    "gpa_upper": 3.55,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Le-Moyne-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:36.213Z"
+  },
+  {
+    "school_id": "school-110556",
+    "name": "California State University-Fresno",
+    "gpa_lower": 3.0300000000000002,
+    "gpa_upper": 3.33,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-State-University-fresno-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:36.599Z"
+  },
+  {
+    "school_id": "school-219082",
+    "name": "Dakota State University",
+    "gpa_lower": 3.3400000000000003,
+    "gpa_upper": 3.64,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Dakota-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:36.653Z"
+  },
+  {
+    "school_id": "school-162654",
+    "name": "Goucher College",
+    "gpa_lower": 3.12,
+    "gpa_upper": 3.42,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Goucher-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:36.797Z"
+  },
+  {
+    "school_id": "school-110565",
+    "name": "California State University-Fullerton",
+    "gpa_lower": 3.2800000000000002,
+    "gpa_upper": 3.58,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-State-University-fullerton-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:37.185Z"
+  },
+  {
+    "school_id": "school-213507",
+    "name": "Lebanon Valley College",
+    "gpa_lower": 3.6,
+    "gpa_upper": 3.9,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lebanon-Valley-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:37.394Z"
+  },
+  {
+    "school_id": "school-219091",
+    "name": "Dakota Wesleyan University",
+    "gpa_lower": 3.21,
+    "gpa_upper": 3.51,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Dakota-Wesleyan-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:37.508Z"
+  },
+  {
+    "school_id": "school-145336",
+    "name": "Governors State University",
+    "gpa_lower": 3.3400000000000003,
+    "gpa_upper": 3.64,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Governors-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:37.513Z"
+  },
+  {
+    "school_id": "school-110583",
+    "name": "California State University-Long Beach",
+    "gpa_lower": 3.52,
+    "gpa_upper": 3.82,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-State-University-long-Beach-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:37.852Z"
+  },
+  {
+    "school_id": "school-237136",
+    "name": "Appalachian Bible College",
+    "gpa_lower": 3.24,
+    "gpa_upper": 3.54,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Appalachian-Bible-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:37.950Z"
+  },
+  {
+    "school_id": "school-220613",
+    "name": "Lee University",
+    "gpa_lower": 3.48,
+    "gpa_upper": 3.78,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lee-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:37.965Z"
+  },
+  {
+    "school_id": "school-224226",
+    "name": "Dallas Baptist University",
+    "gpa_lower": 3.37,
+    "gpa_upper": 3.67,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Dallas-Baptist-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:38.115Z"
+  },
+  {
+    "school_id": "school-170000",
+    "name": "Grace Christian University",
+    "gpa_lower": 2.88,
+    "gpa_upper": 3.1799999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Grace-Christian-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:38.162Z"
+  },
+  {
+    "school_id": "school-110592",
+    "name": "California State University-Los Angeles",
+    "gpa_lower": 3.1,
+    "gpa_upper": 3.4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-State-University-los-Angeles-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:38.436Z"
+  },
+  {
+    "school_id": "school-198808",
+    "name": "Lees-McRae College",
+    "gpa_lower": 3.43,
+    "gpa_upper": 3.73,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lees-mcrae-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:38.539Z"
+  },
+  {
+    "school_id": "school-224244",
+    "name": "Dallas Christian College",
+    "gpa_lower": 2.91,
+    "gpa_upper": 3.21,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Dallas-Christian-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:38.700Z"
+  },
+  {
+    "school_id": "school-213543",
+    "name": "Lehigh University",
+    "gpa_lower": 3.83,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lehigh-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:39.120Z"
+  },
+  {
+    "school_id": "school-409698",
+    "name": "California State University-Monterey Bay",
+    "gpa_lower": 3.18,
+    "gpa_upper": 3.48,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-State-University-monterey-Bay-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:39.192Z"
+  },
+  {
+    "school_id": "school-197869",
+    "name": "Appalachian State University",
+    "gpa_lower": 3.69,
+    "gpa_upper": 3.9899999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Appalachian-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:39.577Z"
+  },
+  {
+    "school_id": "school-198835",
+    "name": "Lenoir-Rhyne University",
+    "gpa_lower": 3.24,
+    "gpa_upper": 3.54,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lenoir-rhyne-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:39.694Z"
+  },
+  {
+    "school_id": "school-110608",
+    "name": "California State University-Northridge",
+    "gpa_lower": 3.18,
+    "gpa_upper": 3.48,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-State-University-northridge-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:39.812Z"
+  },
+  {
+    "school_id": "school-139463",
+    "name": "Dalton State College",
+    "gpa_lower": 2.95,
+    "gpa_upper": 3.25,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Dalton-State-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:39.882Z"
+  },
+  {
+    "school_id": "school-168786",
+    "name": "Aquinas College",
+    "gpa_lower": 3.4,
+    "gpa_upper": 3.6999999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Aquinas-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:40.148Z"
+  },
+  {
+    "school_id": "school-166452",
+    "name": "Lesley University",
+    "gpa_lower": 3.16,
+    "gpa_upper": 3.46,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lesley-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:40.295Z"
+  },
+  {
+    "school_id": "school-110617",
+    "name": "California State University-Sacramento",
+    "gpa_lower": 3.2600000000000002,
+    "gpa_upper": 3.56,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-State-University-sacramento-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:40.554Z"
+  },
+  {
+    "school_id": "school-226231",
+    "name": "LeTourneau University",
+    "gpa_lower": 3.66,
+    "gpa_upper": 3.96,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Letourneau-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:40.975Z"
+  },
+  {
+    "school_id": "school-110510",
+    "name": "California State University-San Bernardino",
+    "gpa_lower": 3.21,
+    "gpa_upper": 3.51,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-State-University-san-Bernardino-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:41.368Z"
+  },
+  {
+    "school_id": "school-211088",
+    "name": "Arcadia University",
+    "gpa_lower": 3.18,
+    "gpa_upper": 3.48,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Arcadia-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:41.462Z"
+  },
+  {
+    "school_id": "school-169479",
+    "name": "Davenport University",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Davenport-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:41.555Z"
+  },
+  {
+    "school_id": "school-159009",
+    "name": "Grambling State University",
+    "gpa_lower": 2.86,
+    "gpa_upper": 3.1599999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Grambling-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:41.806Z"
+  },
+  {
+    "school_id": "school-366711",
+    "name": "California State University-San Marcos",
+    "gpa_lower": 3.19,
+    "gpa_upper": 3.4899999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-State-University-san-Marcos-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:41.957Z"
+  },
+  {
+    "school_id": "school-105899",
+    "name": "Arizona Christian University",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Arizona-Christian-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:42.042Z"
+  },
+  {
+    "school_id": "school-146612",
+    "name": "Lewis University",
+    "gpa_lower": 3.42,
+    "gpa_upper": 3.7199999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lewis-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:42.117Z"
+  },
+  {
+    "school_id": "school-198385",
+    "name": "Davidson College",
+    "gpa_lower": 3.71,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Davidson-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:42.163Z"
+  },
+  {
+    "school_id": "school-110495",
+    "name": "California State University-Stanislaus",
+    "gpa_lower": 3.31,
+    "gpa_upper": 3.61,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/California-State-University-stanislaus-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:42.775Z"
+  },
+  {
+    "school_id": "school-142328",
+    "name": "Lewis-Clark State College",
+    "gpa_lower": 3.0700000000000003,
+    "gpa_upper": 3.37,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lewis-clark-State-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:43.044Z"
+  },
+  {
+    "school_id": "school-170082",
+    "name": "Grand Valley State University",
+    "gpa_lower": 3.2800000000000002,
+    "gpa_upper": 3.58,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Grand-Valley-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:43.147Z"
+  },
+  {
+    "school_id": "school-194569",
+    "name": "Davis College",
+    "gpa_lower": 3.0300000000000002,
+    "gpa_upper": 3.33,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Davis-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:43.250Z"
+  },
+  {
+    "school_id": "school-153375",
+    "name": "Grand View University",
+    "gpa_lower": 3.24,
+    "gpa_upper": 3.54,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Grand-View-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:43.852Z"
+  },
+  {
+    "school_id": "school-232557",
+    "name": "Liberty University",
+    "gpa_lower": 3.44,
+    "gpa_upper": 3.7399999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Liberty-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:44.563Z"
+  },
+  {
+    "school_id": "school-106306",
+    "name": "Arkansas Baptist College",
+    "gpa_lower": 2.65,
+    "gpa_upper": 2.9499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Arkansas-Baptist-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:44.953Z"
+  },
+  {
+    "school_id": "school-202514",
+    "name": "Defiance College",
+    "gpa_lower": 2.97,
+    "gpa_upper": 3.27,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Defiance-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:44.991Z"
+  },
+  {
+    "school_id": "school-198598",
+    "name": "Greensboro College",
+    "gpa_lower": 2.9,
+    "gpa_upper": 3.1999999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Greensboro-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:45.539Z"
+  },
+  {
+    "school_id": "school-130934",
+    "name": "Delaware State University",
+    "gpa_lower": 3.04,
+    "gpa_upper": 3.34,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Delaware-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:45.575Z"
+  },
+  {
+    "school_id": "school-117104",
+    "name": "Life Pacific University",
+    "gpa_lower": 2.7600000000000002,
+    "gpa_upper": 3.06,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Life-Pacific-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:45.666Z"
+  },
+  {
+    "school_id": "school-176789",
+    "name": "Calvary University",
+    "gpa_lower": 3.22,
+    "gpa_upper": 3.52,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Calvary-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:45.747Z"
+  },
+  {
+    "school_id": "school-106458",
+    "name": "Arkansas State University",
+    "gpa_lower": 3.3400000000000003,
+    "gpa_upper": 3.64,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Arkansas-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:46.095Z"
+  },
+  {
+    "school_id": "school-140252",
+    "name": "Life University",
+    "gpa_lower": 2.97,
+    "gpa_upper": 3.27,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Life-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:46.247Z"
+  },
+  {
+    "school_id": "school-175616",
+    "name": "Delta State University",
+    "gpa_lower": 3.2600000000000002,
+    "gpa_upper": 3.56,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Delta-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:46.688Z"
+  },
+  {
+    "school_id": "school-169080",
+    "name": "Calvin University",
+    "gpa_lower": 3.65,
+    "gpa_upper": 3.9499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Calvin-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:46.904Z"
+  },
+  {
+    "school_id": "school-192271",
+    "name": "LIM College",
+    "gpa_lower": 2.92,
+    "gpa_upper": 3.2199999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lim-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:47.094Z"
+  },
+  {
+    "school_id": "school-201061",
+    "name": "Art Academy of Cincinnati",
+    "gpa_lower": 2.95,
+    "gpa_upper": 3.25,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Art-Academy-Of-Cincinnati-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:47.269Z"
+  },
+  {
+    "school_id": "school-212805",
+    "name": "Grove City College",
+    "gpa_lower": 3.63,
+    "gpa_upper": 3.9299999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Grove-City-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:47.383Z"
+  },
+  {
+    "school_id": "school-202523",
+    "name": "Denison University",
+    "gpa_lower": 3.62,
+    "gpa_upper": 3.92,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Denison-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:47.397Z"
+  },
+  {
+    "school_id": "school-218238",
+    "name": "Limestone University",
+    "gpa_lower": 3.3000000000000003,
+    "gpa_upper": 3.6,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Limestone-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:47.671Z"
+  },
+  {
+    "school_id": "school-109651",
+    "name": "Art Center College of Design",
+    "gpa_lower": 3.69,
+    "gpa_upper": 3.9899999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Art-Center-College-Of-Design-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:47.893Z"
+  },
+  {
+    "school_id": "school-198613",
+    "name": "Guilford College",
+    "gpa_lower": 2.99,
+    "gpa_upper": 3.29,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Guilford-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:47.982Z"
+  },
+  {
+    "school_id": "school-206914",
+    "name": "Cameron University",
+    "gpa_lower": 3.12,
+    "gpa_upper": 3.42,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Cameron-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:48.026Z"
+  },
+  {
+    "school_id": "school-146667",
+    "name": "Lincoln Christian University",
+    "gpa_lower": 3.25,
+    "gpa_upper": 3.55,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lincoln-Christian-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:48.258Z"
+  },
+  {
+    "school_id": "school-198136",
+    "name": "Campbell University",
+    "gpa_lower": 3.37,
+    "gpa_upper": 3.67,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Campbell-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:48.598Z"
+  },
+  {
+    "school_id": "school-173647",
+    "name": "Gustavus Adolphus College",
+    "gpa_lower": 3.5,
+    "gpa_upper": 3.8,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Gustavus-Adolphus-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:48.759Z"
+  },
+  {
+    "school_id": "school-220631",
+    "name": "Lincoln Memorial University",
+    "gpa_lower": 3.35,
+    "gpa_upper": 3.65,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lincoln-Memorial-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:48.844Z"
+  },
+  {
+    "school_id": "school-156213",
+    "name": "Asbury University",
+    "gpa_lower": 3.7,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Asbury-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:48.993Z"
+  },
+  {
+    "school_id": "school-156365",
+    "name": "Campbellsville University",
+    "gpa_lower": 3.21,
+    "gpa_upper": 3.51,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Campbellsville-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:49.173Z"
+  },
+  {
+    "school_id": "school-117557",
+    "name": "Lincoln University",
+    "gpa_lower": 2.92,
+    "gpa_upper": 3.2199999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lincoln-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:49.424Z"
+  },
+  {
+    "school_id": "school-144740",
+    "name": "DePaul University",
+    "gpa_lower": 3.63,
+    "gpa_upper": 3.9299999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Depaul-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:49.579Z"
+  },
+  {
+    "school_id": "school-189705",
+    "name": "Canisius University",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Canisius-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:49.753Z"
+  },
+  {
+    "school_id": "school-177940",
+    "name": "Lincoln University",
+    "gpa_lower": 2.92,
+    "gpa_upper": 3.2199999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lincoln-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:50.002Z"
+  },
+  {
+    "school_id": "school-150400",
+    "name": "DePauw University",
+    "gpa_lower": 3.77,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Depauw-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:50.166Z"
+  },
+  {
+    "school_id": "school-154022",
+    "name": "Ashford University",
+    "gpa_lower": 2.96,
+    "gpa_upper": 3.26,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Ashford-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:50.416Z"
+  },
+  {
+    "school_id": "school-213598",
+    "name": "Lincoln University",
+    "gpa_lower": 2.92,
+    "gpa_upper": 3.2199999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lincoln-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:50.763Z"
+  },
+  {
+    "school_id": "school-201548",
+    "name": "Capital University",
+    "gpa_lower": 3.3400000000000003,
+    "gpa_upper": 3.64,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Capital-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:50.904Z"
+  },
+  {
+    "school_id": "school-201104",
+    "name": "Ashland University",
+    "gpa_lower": 3.45,
+    "gpa_upper": 3.75,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Ashland-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:51.228Z"
+  },
+  {
+    "school_id": "school-210739",
+    "name": "DeSales University",
+    "gpa_lower": 3.2600000000000002,
+    "gpa_upper": 3.56,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Desales-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:51.278Z"
+  },
+  {
+    "school_id": "school-177968",
+    "name": "Lindenwood University",
+    "gpa_lower": 3.21,
+    "gpa_upper": 3.51,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lindenwood-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:51.355Z"
+  },
+  {
+    "school_id": "school-162061",
+    "name": "Capitol Technology University",
+    "gpa_lower": 3.0300000000000002,
+    "gpa_upper": 3.33,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Capitol-Technology-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:51.510Z"
+  },
+  {
+    "school_id": "school-173665",
+    "name": "Hamline University",
+    "gpa_lower": 3.35,
+    "gpa_upper": 3.65,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hamline-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:51.546Z"
+  },
+  {
+    "school_id": "school-157216",
+    "name": "Lindsey Wilson College",
+    "gpa_lower": 3.11,
+    "gpa_upper": 3.4099999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lindsey-Wilson-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:51.927Z"
+  },
+  {
+    "school_id": "school-232256",
+    "name": "Hampden-Sydney College",
+    "gpa_lower": 3.27,
+    "gpa_upper": 3.57,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hampden-sydney-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:52.126Z"
+  },
+  {
+    "school_id": "school-164562",
+    "name": "Assumption University",
+    "gpa_lower": 3.41,
+    "gpa_upper": 3.71,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Assumption-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:52.327Z"
+  },
+  {
+    "school_id": "school-209065",
+    "name": "Linfield University",
+    "gpa_lower": 3.49,
+    "gpa_upper": 3.79,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Linfield-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:52.503Z"
+  },
+  {
+    "school_id": "school-166018",
+    "name": "Hampshire College",
+    "gpa_lower": 3.27,
+    "gpa_upper": 3.57,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hampshire-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:52.691Z"
+  },
+  {
+    "school_id": "school-219976",
+    "name": "Lipscomb University",
+    "gpa_lower": 3.71,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lipscomb-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:53.089Z"
+  },
+  {
+    "school_id": "school-232265",
+    "name": "Hampton University",
+    "gpa_lower": 2.95,
+    "gpa_upper": 3.25,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hampton-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:53.273Z"
+  },
+  {
+    "school_id": "school-198862",
+    "name": "Livingstone College",
+    "gpa_lower": 2.17,
+    "gpa_upper": 2.4699999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Livingstone-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:53.708Z"
+  },
+  {
+    "school_id": "school-177542",
+    "name": "Hannibal-LaGrange University",
+    "gpa_lower": 3.37,
+    "gpa_upper": 3.67,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hannibal-lagrange-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:53.851Z"
+  },
+  {
+    "school_id": "school-150756",
+    "name": "Hanover College",
+    "gpa_lower": 3.64,
+    "gpa_upper": 3.94,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hanover-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:54.860Z"
+  },
+  {
+    "school_id": "school-211431",
+    "name": "Carlow University",
+    "gpa_lower": 3.41,
+    "gpa_upper": 3.71,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Carlow-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:55.153Z"
+  },
+  {
+    "school_id": "school-225247",
+    "name": "Hardin-Simmons University",
+    "gpa_lower": 3.42,
+    "gpa_upper": 3.7199999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hardin-simmons-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:55.465Z"
+  },
+  {
+    "school_id": "school-211440",
+    "name": "Carnegie Mellon University",
+    "gpa_lower": 3.74,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Carnegie-Mellon-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:55.867Z"
+  },
+  {
+    "school_id": "school-232566",
+    "name": "Longwood University",
+    "gpa_lower": 3.5300000000000002,
+    "gpa_upper": 3.83,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Longwood-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:55.970Z"
+  },
+  {
+    "school_id": "school-177551",
+    "name": "Harris-Stowe State University",
+    "gpa_lower": 2.89,
+    "gpa_upper": 3.19,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Harris-stowe-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:56.061Z"
+  },
+  {
+    "school_id": "school-100830",
+    "name": "Auburn University at Montgomery",
+    "gpa_lower": 3.29,
+    "gpa_upper": 3.59,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Auburn-University-At-Montgomery-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:56.440Z"
+  },
+  {
+    "school_id": "school-153825",
+    "name": "Loras College",
+    "gpa_lower": 3.39,
+    "gpa_upper": 3.69,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Loras-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:56.545Z"
+  },
+  {
+    "school_id": "school-446640",
+    "name": "Harrisburg University of Science and Technology",
+    "gpa_lower": 3.17,
+    "gpa_upper": 3.4699999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Harrisburg-University-Of-Science-And-Technology-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:56.616Z"
+  },
+  {
+    "school_id": "school-212009",
+    "name": "Dickinson College",
+    "gpa_lower": 3.47,
+    "gpa_upper": 3.77,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Dickinson-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:57.215Z"
+  },
+  {
+    "school_id": "school-482149",
+    "name": "Augusta University",
+    "gpa_lower": 3.2,
+    "gpa_upper": 3.5,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Augusta-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:57.544Z"
+  },
+  {
+    "school_id": "school-191533",
+    "name": "Hartwick College",
+    "gpa_lower": 3.36,
+    "gpa_upper": 3.6599999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hartwick-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:57.732Z"
+  },
+  {
+    "school_id": "school-200059",
+    "name": "Dickinson State University",
+    "gpa_lower": 3.12,
+    "gpa_upper": 3.42,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Dickinson-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:57.799Z"
+  },
+  {
+    "school_id": "school-180106",
+    "name": "Carroll College",
+    "gpa_lower": 3.49,
+    "gpa_upper": 3.79,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Carroll-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:58.080Z"
+  },
+  {
+    "school_id": "school-143084",
+    "name": "Augustana College",
+    "gpa_lower": 3.29,
+    "gpa_upper": 3.59,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Augustana-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:58.268Z"
+  },
+  {
+    "school_id": "school-238458",
+    "name": "Carroll University",
+    "gpa_lower": 3.3400000000000003,
+    "gpa_upper": 3.64,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Carroll-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:58.656Z"
+  },
+  {
+    "school_id": "school-159568",
+    "name": "Louisiana Christian University",
+    "gpa_lower": 3.2,
+    "gpa_upper": 3.5,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Louisiana-Christian-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:58.724Z"
+  },
+  {
+    "school_id": "school-219000",
+    "name": "Augustana University",
+    "gpa_lower": 3.5100000000000002,
+    "gpa_upper": 3.81,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Augustana-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:58.842Z"
+  },
+  {
+    "school_id": "school-158802",
+    "name": "Dillard University",
+    "gpa_lower": 3.21,
+    "gpa_upper": 3.51,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Dillard-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:58.898Z"
+  },
+  {
+    "school_id": "school-219806",
+    "name": "Carson-Newman University",
+    "gpa_lower": 3.44,
+    "gpa_upper": 3.7399999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Carson-newman-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:59.242Z"
+  },
+  {
+    "school_id": "school-181127",
+    "name": "Hastings College",
+    "gpa_lower": 3.38,
+    "gpa_upper": 3.6799999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hastings-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:59.531Z"
+  },
+  {
+    "school_id": "school-238476",
+    "name": "Carthage College",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Carthage-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:59.829Z"
+  },
+  {
+    "school_id": "school-143118",
+    "name": "Aurora University",
+    "gpa_lower": 3.41,
+    "gpa_upper": 3.71,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Aurora-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:14:59.965Z"
+  },
+  {
+    "school_id": "school-222983",
+    "name": "Austin College",
+    "gpa_lower": 3.44,
+    "gpa_upper": 3.7399999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Austin-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:00.803Z"
+  },
+  {
+    "school_id": "school-181020",
+    "name": "Doane University",
+    "gpa_lower": 3.43,
+    "gpa_upper": 3.73,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Doane-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:01.014Z"
+  },
+  {
+    "school_id": "school-201645",
+    "name": "Case Western Reserve University",
+    "gpa_lower": 3.63,
+    "gpa_upper": 3.9299999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Case-Western-Reserve-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:01.115Z"
+  },
+  {
+    "school_id": "school-219602",
+    "name": "Austin Peay State University",
+    "gpa_lower": 3.11,
+    "gpa_upper": 3.4099999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Austin-Peay-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:01.499Z"
+  },
+  {
+    "school_id": "school-159416",
+    "name": "Louisiana State University-Shreveport",
+    "gpa_lower": 3.2,
+    "gpa_upper": 3.5,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Louisiana-State-University-shreveport-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:01.595Z"
+  },
+  {
+    "school_id": "school-141644",
+    "name": "Hawaii Pacific University",
+    "gpa_lower": 3.43,
+    "gpa_upper": 3.73,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hawaii-Pacific-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:01.967Z"
+  },
+  {
+    "school_id": "school-198215",
+    "name": "Catawba College",
+    "gpa_lower": 3.64,
+    "gpa_upper": 3.94,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Catawba-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:01.983Z"
+  },
+  {
+    "school_id": "school-148496",
+    "name": "Dominican University",
+    "gpa_lower": 3.58,
+    "gpa_upper": 3.88,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Dominican-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:02.183Z"
+  },
+  {
+    "school_id": "school-159647",
+    "name": "Louisiana Tech University",
+    "gpa_lower": 3.41,
+    "gpa_upper": 3.71,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Louisiana-Tech-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:02.188Z"
+  },
+  {
+    "school_id": "school-190761",
+    "name": "Dominican University New York",
+    "gpa_lower": 2.83,
+    "gpa_upper": 3.13,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Dominican-University-New-York-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:02.779Z"
+  },
+  {
+    "school_id": "school-145497",
+    "name": "Hebrew Theological College",
+    "gpa_lower": 3.5100000000000002,
+    "gpa_upper": 3.81,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hebrew-Theological-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:03.126Z"
+  },
+  {
+    "school_id": "school-113698",
+    "name": "Dominican University of California",
+    "gpa_lower": 3.5,
+    "gpa_upper": 3.8,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Dominican-University-Of-California-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:03.502Z"
+  },
+  {
+    "school_id": "school-203757",
+    "name": "Lourdes University",
+    "gpa_lower": 3.11,
+    "gpa_upper": 3.4099999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lourdes-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:03.621Z"
+  },
+  {
+    "school_id": "school-211468",
+    "name": "Cedar Crest College",
+    "gpa_lower": 3.27,
+    "gpa_upper": 3.57,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Cedar-Crest-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:03.747Z"
+  },
+  {
+    "school_id": "school-231420",
+    "name": "Averett University",
+    "gpa_lower": 2.93,
+    "gpa_upper": 3.23,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Averett-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:03.763Z"
+  },
+  {
+    "school_id": "school-117946",
+    "name": "Loyola Marymount University",
+    "gpa_lower": 3.8200000000000003,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Loyola-Marymount-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:04.212Z"
+  },
+  {
+    "school_id": "school-203085",
+    "name": "Heidelberg University",
+    "gpa_lower": 3.18,
+    "gpa_upper": 3.48,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Heidelberg-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:04.239Z"
+  },
+  {
+    "school_id": "school-201654",
+    "name": "Cedarville University",
+    "gpa_lower": 3.75,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Cedarville-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:04.323Z"
+  },
+  {
+    "school_id": "school-176628",
+    "name": "Avila University",
+    "gpa_lower": 3.0300000000000002,
+    "gpa_upper": 3.33,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Avila-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:04.568Z"
+  },
+  {
+    "school_id": "school-146719",
+    "name": "Loyola University Chicago",
+    "gpa_lower": 3.7600000000000002,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Loyola-University-Chicago-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:04.812Z"
+  },
+  {
+    "school_id": "school-158477",
+    "name": "Centenary College of Louisiana",
+    "gpa_lower": 3.36,
+    "gpa_upper": 3.6599999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Centenary-College-Of-Louisiana-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:04.899Z"
+  },
+  {
+    "school_id": "school-109785",
+    "name": "Azusa Pacific University",
+    "gpa_lower": 3.7,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Azusa-Pacific-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:05.141Z"
+  },
+  {
+    "school_id": "school-107071",
+    "name": "Henderson State University",
+    "gpa_lower": 3.08,
+    "gpa_upper": 3.38,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Henderson-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:05.368Z"
+  },
+  {
+    "school_id": "school-163046",
+    "name": "Loyola University Maryland",
+    "gpa_lower": 3.5,
+    "gpa_upper": 3.8,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Loyola-University-Maryland-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:05.623Z"
+  },
+  {
+    "school_id": "school-153269",
+    "name": "Drake University",
+    "gpa_lower": 3.54,
+    "gpa_upper": 3.84,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Drake-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:05.689Z"
+  },
+  {
+    "school_id": "school-107080",
+    "name": "Hendrix College",
+    "gpa_lower": 3.62,
+    "gpa_upper": 3.92,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hendrix-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:05.949Z"
+  },
+  {
+    "school_id": "school-159656",
+    "name": "Loyola University New Orleans",
+    "gpa_lower": 3.42,
+    "gpa_upper": 3.7199999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Loyola-University-New-Orleans-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:06.198Z"
+  },
+  {
+    "school_id": "school-184348",
+    "name": "Drew University",
+    "gpa_lower": 3.38,
+    "gpa_upper": 3.6799999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Drew-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:06.266Z"
+  },
+  {
+    "school_id": "school-206817",
+    "name": "Bacone College",
+    "gpa_lower": 2.88,
+    "gpa_upper": 3.1799999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bacone-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:06.333Z"
+  },
+  {
+    "school_id": "school-106713",
+    "name": "Central Baptist College",
+    "gpa_lower": 2.94,
+    "gpa_upper": 3.2399999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Central-Baptist-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:06.579Z"
+  },
+  {
+    "school_id": "school-226383",
+    "name": "Lubbock Christian University",
+    "gpa_lower": 3.5500000000000003,
+    "gpa_upper": 3.85,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lubbock-Christian-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:06.785Z"
+  },
+  {
+    "school_id": "school-212054",
+    "name": "Drexel University",
+    "gpa_lower": 3.6,
+    "gpa_upper": 3.9,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Drexel-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:06.841Z"
+  },
+  {
+    "school_id": "school-235422",
+    "name": "Heritage University",
+    "gpa_lower": 2.87,
+    "gpa_upper": 3.17,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Heritage-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:07.028Z"
+  },
+  {
+    "school_id": "school-154855",
+    "name": "Central Christian College of Kansas",
+    "gpa_lower": 3.0900000000000003,
+    "gpa_upper": 3.39,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Central-Christian-College-Of-Kansas-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:07.157Z"
+  },
+  {
+    "school_id": "school-153834",
+    "name": "Luther College",
+    "gpa_lower": 3.39,
+    "gpa_upper": 3.69,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Luther-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:07.366Z"
+  },
+  {
+    "school_id": "school-177214",
+    "name": "Drury University",
+    "gpa_lower": 3.62,
+    "gpa_upper": 3.92,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Drury-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:07.711Z"
+  },
+  {
+    "school_id": "school-176910",
+    "name": "Central Christian College of the Bible",
+    "gpa_lower": 2.99,
+    "gpa_upper": 3.29,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Central-Christian-College-Of-The-Bible-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:07.740Z"
+  },
+  {
+    "school_id": "school-153108",
+    "name": "Central College",
+    "gpa_lower": 3.41,
+    "gpa_upper": 3.71,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Central-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:08.317Z"
+  },
+  {
+    "school_id": "school-154688",
+    "name": "Baker University",
+    "gpa_lower": 3.2800000000000002,
+    "gpa_upper": 3.58,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Baker-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:08.502Z"
+  },
+  {
+    "school_id": "school-198695",
+    "name": "High Point University",
+    "gpa_lower": 3.25,
+    "gpa_upper": 3.55,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/High-Point-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:08.671Z"
+  },
+  {
+    "school_id": "school-128771",
+    "name": "Central Connecticut State University",
+    "gpa_lower": 3,
+    "gpa_upper": 3.3,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Central-Connecticut-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:08.916Z"
+  },
+  {
+    "school_id": "school-212106",
+    "name": "Duquesne University",
+    "gpa_lower": 3.64,
+    "gpa_upper": 3.94,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Duquesne-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:09.452Z"
+  },
+  {
+    "school_id": "school-213668",
+    "name": "Lycoming College",
+    "gpa_lower": 3.29,
+    "gpa_upper": 3.59,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lycoming-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:09.550Z"
+  },
+  {
+    "school_id": "school-201195",
+    "name": "Baldwin Wallace University",
+    "gpa_lower": 3.64,
+    "gpa_upper": 3.94,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Baldwin-Wallace-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:09.627Z"
+  },
+  {
+    "school_id": "school-191621",
+    "name": "Hilbert College",
+    "gpa_lower": 3.0500000000000003,
+    "gpa_upper": 3.35,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hilbert-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:09.777Z"
+  },
+  {
+    "school_id": "school-132657",
+    "name": "Lynn University",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lynn-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:10.128Z"
+  },
+  {
+    "school_id": "school-150136",
+    "name": "Ball State University",
+    "gpa_lower": 3.41,
+    "gpa_upper": 3.71,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Ball-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:10.200Z"
+  },
+  {
+    "school_id": "school-170286",
+    "name": "Hillsdale College",
+    "gpa_lower": 3.7800000000000002,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hillsdale-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:10.349Z"
+  },
+  {
+    "school_id": "school-169248",
+    "name": "Central Michigan University",
+    "gpa_lower": 3.36,
+    "gpa_upper": 3.6599999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Central-Michigan-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:10.585Z"
+  },
+  {
+    "school_id": "school-106342",
+    "name": "Lyon College",
+    "gpa_lower": 3.42,
+    "gpa_upper": 3.7199999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Lyon-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:10.712Z"
+  },
+  {
+    "school_id": "school-203128",
+    "name": "Hiram College",
+    "gpa_lower": 3.14,
+    "gpa_upper": 3.44,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hiram-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:11.013Z"
+  },
+  {
+    "school_id": "school-173902",
+    "name": "Macalester College",
+    "gpa_lower": 3.81,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Macalester-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:11.333Z"
+  },
+  {
+    "school_id": "school-150455",
+    "name": "Earlham College",
+    "gpa_lower": 3.2800000000000002,
+    "gpa_upper": 3.58,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Earlham-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:11.647Z"
+  },
+  {
+    "school_id": "school-201690",
+    "name": "Central State University",
+    "gpa_lower": 2.74,
+    "gpa_upper": 3.04,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Central-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:11.808Z"
+  },
+  {
+    "school_id": "school-198464",
+    "name": "East Carolina University",
+    "gpa_lower": 3.13,
+    "gpa_upper": 3.4299999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/East-Carolina-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:12.227Z"
+  },
+  {
+    "school_id": "school-234827",
+    "name": "Central Washington University",
+    "gpa_lower": 3.0500000000000003,
+    "gpa_upper": 3.35,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Central-Washington-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:12.418Z"
+  },
+  {
+    "school_id": "school-170806",
+    "name": "Madonna University",
+    "gpa_lower": 3.3000000000000003,
+    "gpa_upper": 3.6,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Madonna-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:12.472Z"
+  },
+  {
+    "school_id": "school-132408",
+    "name": "Baptist University of Florida",
+    "gpa_lower": 3.0900000000000003,
+    "gpa_upper": 3.39,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Baptist-University-Of-Florida-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:12.480Z"
+  },
+  {
+    "school_id": "school-207041",
+    "name": "East Central University",
+    "gpa_lower": 3.21,
+    "gpa_upper": 3.51,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/East-Central-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:12.813Z"
+  },
+  {
+    "school_id": "school-444398",
+    "name": "Baptist University of the Americas",
+    "gpa_lower": 2.8200000000000003,
+    "gpa_upper": 3.12,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Baptist-University-Of-The-Americas-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:13.035Z"
+  },
+  {
+    "school_id": "school-212115",
+    "name": "East Stroudsburg University of Pennsylvania",
+    "gpa_lower": 3.06,
+    "gpa_upper": 3.36,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/East-Stroudsburg-University-Of-Pennsylvania-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:13.475Z"
+  },
+  {
+    "school_id": "school-155070",
+    "name": "Barclay College",
+    "gpa_lower": 2.88,
+    "gpa_upper": 3.1799999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Barclay-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:13.676Z"
+  },
+  {
+    "school_id": "school-191649",
+    "name": "Hofstra University",
+    "gpa_lower": 3.63,
+    "gpa_upper": 3.9299999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hofstra-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:13.944Z"
+  },
+  {
+    "school_id": "school-156408",
+    "name": "Centre College",
+    "gpa_lower": 3.75,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Centre-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:14.062Z"
+  },
+  {
+    "school_id": "school-220075",
+    "name": "East Tennessee State University",
+    "gpa_lower": 3.39,
+    "gpa_upper": 3.69,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/East-Tennessee-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:14.233Z"
+  },
+  {
+    "school_id": "school-189088",
+    "name": "Bard College",
+    "gpa_lower": 3.71,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bard-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:14.430Z"
+  },
+  {
+    "school_id": "school-232308",
+    "name": "Hollins University",
+    "gpa_lower": 3.5100000000000002,
+    "gpa_upper": 3.81,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hollins-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:14.709Z"
+  },
+  {
+    "school_id": "school-161299",
+    "name": "Maine Maritime Academy",
+    "gpa_lower": 3.31,
+    "gpa_upper": 3.61,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Maine-Maritime-Academy-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:14.768Z"
+  },
+  {
+    "school_id": "school-203775",
+    "name": "Malone University",
+    "gpa_lower": 3.3400000000000003,
+    "gpa_upper": 3.64,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Malone-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:15.424Z"
+  },
+  {
+    "school_id": "school-129534",
+    "name": "Holy Apostles College and Seminary",
+    "gpa_lower": 3.8000000000000003,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Holy-Apostles-College-And-Seminary-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:15.461Z"
+  },
+  {
+    "school_id": "school-224527",
+    "name": "East Texas Baptist University",
+    "gpa_lower": 3.38,
+    "gpa_upper": 3.6799999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/East-Texas-Baptist-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:15.661Z"
+  },
+  {
+    "school_id": "school-151777",
+    "name": "Manchester University",
+    "gpa_lower": 3.2600000000000002,
+    "gpa_upper": 3.56,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Manchester-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:16.009Z"
+  },
+  {
+    "school_id": "school-150774",
+    "name": "Holy Cross College",
+    "gpa_lower": 3.0500000000000003,
+    "gpa_upper": 3.35,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Holy-Cross-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:16.027Z"
+  },
+  {
+    "school_id": "school-132471",
+    "name": "Barry University",
+    "gpa_lower": 2.97,
+    "gpa_upper": 3.27,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Barry-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:16.153Z"
+  },
+  {
+    "school_id": "school-212984",
+    "name": "Holy Family University",
+    "gpa_lower": 3.2600000000000002,
+    "gpa_upper": 3.56,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Holy-Family-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:16.602Z"
+  },
+  {
+    "school_id": "school-192712",
+    "name": "Manhattan School of Music",
+    "gpa_lower": 3.4,
+    "gpa_upper": 3.6999999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Manhattan-School-Of-Music-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:16.608Z"
+  },
+  {
+    "school_id": "school-144883",
+    "name": "East-West University",
+    "gpa_lower": 2.52,
+    "gpa_upper": 2.82,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/East-west-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:16.744Z"
+  },
+  {
+    "school_id": "school-197911",
+    "name": "Barton College",
+    "gpa_lower": 3.04,
+    "gpa_upper": 3.34,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Barton-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:16.817Z"
+  },
+  {
+    "school_id": "school-162760",
+    "name": "Hood College",
+    "gpa_lower": 3.2,
+    "gpa_upper": 3.5,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hood-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:17.255Z"
+  },
+  {
+    "school_id": "school-192703",
+    "name": "Manhattan University",
+    "gpa_lower": 3.35,
+    "gpa_upper": 3.65,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Manhattan-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:17.262Z"
+  },
+  {
+    "school_id": "school-129215",
+    "name": "Eastern Connecticut State University",
+    "gpa_lower": 3.25,
+    "gpa_upper": 3.55,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Eastern-Connecticut-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:17.311Z"
+  },
+  {
+    "school_id": "school-192749",
+    "name": "Manhattanville University",
+    "gpa_lower": 3.35,
+    "gpa_upper": 3.65,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Manhattanville-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:17.842Z"
+  },
+  {
+    "school_id": "school-144892",
+    "name": "Eastern Illinois University",
+    "gpa_lower": 3.21,
+    "gpa_upper": 3.51,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Eastern-Illinois-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:17.904Z"
+  },
+  {
+    "school_id": "school-170301",
+    "name": "Hope College",
+    "gpa_lower": 3.66,
+    "gpa_upper": 3.96,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hope-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:18.471Z"
+  },
+  {
+    "school_id": "school-239071",
+    "name": "Maranatha Baptist University",
+    "gpa_lower": 3.37,
+    "gpa_upper": 3.67,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Maranatha-Baptist-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:18.503Z"
+  },
+  {
+    "school_id": "school-156620",
+    "name": "Eastern Kentucky University",
+    "gpa_lower": 3.2,
+    "gpa_upper": 3.5,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Eastern-Kentucky-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:18.539Z"
+  },
+  {
+    "school_id": "school-120537",
+    "name": "Hope International University",
+    "gpa_lower": 3.22,
+    "gpa_upper": 3.52,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Hope-International-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:19.063Z"
+  },
+  {
+    "school_id": "school-239080",
+    "name": "Marian University",
+    "gpa_lower": 3.35,
+    "gpa_upper": 3.65,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Marian-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:19.101Z"
+  },
+  {
+    "school_id": "school-232043",
+    "name": "Eastern Mennonite University",
+    "gpa_lower": 3.33,
+    "gpa_upper": 3.63,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Eastern-Mennonite-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:19.121Z"
+  },
+  {
+    "school_id": "school-151786",
+    "name": "Marian University",
+    "gpa_lower": 3.35,
+    "gpa_upper": 3.65,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Marian-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:19.691Z"
+  },
+  {
+    "school_id": "school-169798",
+    "name": "Eastern Michigan University",
+    "gpa_lower": 3.18,
+    "gpa_upper": 3.48,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Eastern-Michigan-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:19.698Z"
+  },
+  {
+    "school_id": "school-225399",
+    "name": "Houston Christian University",
+    "gpa_lower": 3.33,
+    "gpa_upper": 3.63,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Houston-Christian-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:20.173Z"
+  },
+  {
+    "school_id": "school-223232",
+    "name": "Baylor University",
+    "gpa_lower": 3.49,
+    "gpa_upper": 3.79,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Baylor-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:20.267Z"
+  },
+  {
+    "school_id": "school-203845",
+    "name": "Marietta College",
+    "gpa_lower": 3.46,
+    "gpa_upper": 3.76,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Marietta-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:20.316Z"
+  },
+  {
+    "school_id": "school-165644",
+    "name": "Eastern Nazarene College",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Eastern-Nazarene-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:20.325Z"
+  },
+  {
+    "school_id": "school-225548",
+    "name": "Howard Payne University",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Howard-Payne-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:20.755Z"
+  },
+  {
+    "school_id": "school-131520",
+    "name": "Howard University",
+    "gpa_lower": 3.6,
+    "gpa_upper": 3.9,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Howard-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:21.326Z"
+  },
+  {
+    "school_id": "school-384254",
+    "name": "Beacon College",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Beacon-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:21.335Z"
+  },
+  {
+    "school_id": "school-239105",
+    "name": "Marquette University",
+    "gpa_lower": 3.46,
+    "gpa_upper": 3.76,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Marquette-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:21.424Z"
+  },
+  {
+    "school_id": "school-208646",
+    "name": "Eastern Oregon University",
+    "gpa_lower": 3.3200000000000003,
+    "gpa_upper": 3.62,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Eastern-Oregon-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:21.435Z"
+  },
+  {
+    "school_id": "school-141486",
+    "name": "Chaminade University of Honolulu",
+    "gpa_lower": 3.35,
+    "gpa_upper": 3.65,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Chaminade-University-Of-Honolulu-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:21.712Z"
+  },
+  {
+    "school_id": "school-198899",
+    "name": "Mars Hill University",
+    "gpa_lower": 3.45,
+    "gpa_upper": 3.75,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Mars-Hill-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:22.002Z"
+  },
+  {
+    "school_id": "school-212133",
+    "name": "Eastern University",
+    "gpa_lower": 3.0500000000000003,
+    "gpa_upper": 3.35,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Eastern-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:22.019Z"
+  },
+  {
+    "school_id": "school-175421",
+    "name": "Belhaven University",
+    "gpa_lower": 3.35,
+    "gpa_upper": 3.65,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Belhaven-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:22.471Z"
+  },
+  {
+    "school_id": "school-230852",
+    "name": "Champlain College",
+    "gpa_lower": 3.36,
+    "gpa_upper": 3.6599999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Champlain-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:22.817Z"
+  },
+  {
+    "school_id": "school-101435",
+    "name": "Huntingdon College",
+    "gpa_lower": 3.38,
+    "gpa_upper": 3.6799999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Huntingdon-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:22.995Z"
+  },
+  {
+    "school_id": "school-237525",
+    "name": "Marshall University",
+    "gpa_lower": 3.16,
+    "gpa_upper": 3.46,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Marshall-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:23.186Z"
+  },
+  {
+    "school_id": "school-235097",
+    "name": "Eastern Washington University",
+    "gpa_lower": 3.12,
+    "gpa_upper": 3.42,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Eastern-Washington-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:23.216Z"
+  },
+  {
+    "school_id": "school-156286",
+    "name": "Bellarmine University",
+    "gpa_lower": 3.3400000000000003,
+    "gpa_upper": 3.64,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bellarmine-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:23.390Z"
+  },
+  {
+    "school_id": "school-111948",
+    "name": "Chapman University",
+    "gpa_lower": 3.6,
+    "gpa_upper": 3.9,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Chapman-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:23.405Z"
+  },
+  {
+    "school_id": "school-150941",
+    "name": "Huntington University",
+    "gpa_lower": 3.45,
+    "gpa_upper": 3.75,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Huntington-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:23.583Z"
+  },
+  {
+    "school_id": "school-173452",
+    "name": "Martin Luther College",
+    "gpa_lower": 3.5100000000000002,
+    "gpa_upper": 3.81,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Martin-Luther-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:23.786Z"
+  },
+  {
+    "school_id": "school-111966",
+    "name": "Charles R Drew University of Medicine and Science",
+    "gpa_lower": 3.11,
+    "gpa_upper": 3.4099999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Charles-R-Drew-University-Of-Medicine-And-Science-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:23.968Z"
+  },
+  {
+    "school_id": "school-446233",
+    "name": "Ecclesia College",
+    "gpa_lower": 3.22,
+    "gpa_upper": 3.52,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Ecclesia-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:24.021Z"
+  },
+  {
+    "school_id": "school-197984",
+    "name": "Belmont Abbey College",
+    "gpa_lower": 3.14,
+    "gpa_upper": 3.44,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Belmont-Abbey-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:24.533Z"
+  },
+  {
+    "school_id": "school-133492",
+    "name": "Eckerd College",
+    "gpa_lower": 3.49,
+    "gpa_upper": 3.79,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Eckerd-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:24.616Z"
+  },
+  {
+    "school_id": "school-487524",
+    "name": "Husson University",
+    "gpa_lower": 3.2800000000000002,
+    "gpa_upper": 3.58,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Husson-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:24.701Z"
+  },
+  {
+    "school_id": "school-232672",
+    "name": "Mary Baldwin University",
+    "gpa_lower": 3.42,
+    "gpa_upper": 3.7199999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Mary-Baldwin-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:25.088Z"
+  },
+  {
+    "school_id": "school-217688",
+    "name": "Charleston Southern University",
+    "gpa_lower": 3.13,
+    "gpa_upper": 3.4299999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Charleston-Southern-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:25.113Z"
+  },
+  {
+    "school_id": "school-219709",
+    "name": "Belmont University",
+    "gpa_lower": 3.68,
+    "gpa_upper": 3.98,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Belmont-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:25.172Z"
+  },
+  {
+    "school_id": "school-225575",
+    "name": "Huston-Tillotson University",
+    "gpa_lower": 2.77,
+    "gpa_upper": 3.07,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Huston-tillotson-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:25.305Z"
+  },
+  {
+    "school_id": "school-163295",
+    "name": "Maryland Institute College of Art",
+    "gpa_lower": 3.3200000000000003,
+    "gpa_upper": 3.62,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Maryland-Institute-College-Of-Art-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:25.671Z"
+  },
+  {
+    "school_id": "school-238661",
+    "name": "Edgewood College",
+    "gpa_lower": 3.35,
+    "gpa_upper": 3.65,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Edgewood-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:25.783Z"
+  },
+  {
+    "school_id": "school-238333",
+    "name": "Beloit College",
+    "gpa_lower": 3.3200000000000003,
+    "gpa_upper": 3.62,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Beloit-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:25.794Z"
+  },
+  {
+    "school_id": "school-173124",
+    "name": "Bemidji State University",
+    "gpa_lower": 3.11,
+    "gpa_upper": 3.4099999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bemidji-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:26.385Z"
+  },
+  {
+    "school_id": "school-192864",
+    "name": "Marymount Manhattan College",
+    "gpa_lower": 3.3400000000000003,
+    "gpa_upper": 3.64,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Marymount-Manhattan-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:26.809Z"
+  },
+  {
+    "school_id": "school-211556",
+    "name": "Chatham University",
+    "gpa_lower": 3.44,
+    "gpa_upper": 3.7399999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Chatham-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:26.845Z"
+  },
+  {
+    "school_id": "school-133526",
+    "name": "Edward Waters University",
+    "gpa_lower": 2.49,
+    "gpa_upper": 2.79,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Edward-Waters-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:26.902Z"
+  },
+  {
+    "school_id": "school-142276",
+    "name": "Idaho State University",
+    "gpa_lower": 3.23,
+    "gpa_upper": 3.53,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Idaho-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:26.969Z"
+  },
+  {
+    "school_id": "school-217721",
+    "name": "Benedict College",
+    "gpa_lower": 3.14,
+    "gpa_upper": 3.44,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Benedict-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:26.980Z"
+  },
+  {
+    "school_id": "school-232706",
+    "name": "Marymount University",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Marymount-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:27.394Z"
+  },
+  {
+    "school_id": "school-211583",
+    "name": "Chestnut Hill College",
+    "gpa_lower": 3.0500000000000003,
+    "gpa_upper": 3.35,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Chestnut-Hill-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:27.420Z"
+  },
+  {
+    "school_id": "school-198507",
+    "name": "Elizabeth City State University",
+    "gpa_lower": 3.23,
+    "gpa_upper": 3.53,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Elizabeth-City-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:27.503Z"
+  },
+  {
+    "school_id": "school-154712",
+    "name": "Benedictine College",
+    "gpa_lower": 3.44,
+    "gpa_upper": 3.7399999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Benedictine-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:27.594Z"
+  },
+  {
+    "school_id": "school-220710",
+    "name": "Maryville College",
+    "gpa_lower": 3.3400000000000003,
+    "gpa_upper": 3.64,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Maryville-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:27.981Z"
+  },
+  {
+    "school_id": "school-211608",
+    "name": "Cheyney University of Pennsylvania",
+    "gpa_lower": 2.22,
+    "gpa_upper": 2.52,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Cheyney-University-Of-Pennsylvania-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:28.051Z"
+  },
+  {
+    "school_id": "school-212197",
+    "name": "Elizabethtown College",
+    "gpa_lower": 3.54,
+    "gpa_upper": 3.84,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Elizabethtown-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:28.263Z"
+  },
+  {
+    "school_id": "school-145619",
+    "name": "Benedictine University",
+    "gpa_lower": 3.06,
+    "gpa_upper": 3.36,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Benedictine-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:28.288Z"
+  },
+  {
+    "school_id": "school-178059",
+    "name": "Maryville University of Saint Louis",
+    "gpa_lower": 3.3400000000000003,
+    "gpa_upper": 3.64,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Maryville-University-Of-Saint-Louis-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:28.567Z"
+  },
+  {
+    "school_id": "school-145691",
+    "name": "Illinois College",
+    "gpa_lower": 3.45,
+    "gpa_upper": 3.75,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Illinois-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:28.661Z"
+  },
+  {
+    "school_id": "school-197993",
+    "name": "Bennett College",
+    "gpa_lower": 2.8200000000000003,
+    "gpa_upper": 3.12,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bennett-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:28.880Z"
+  },
+  {
+    "school_id": "school-213826",
+    "name": "Marywood University",
+    "gpa_lower": 3.41,
+    "gpa_upper": 3.71,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Marywood-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:29.140Z"
+  },
+  {
+    "school_id": "school-230816",
+    "name": "Bennington College",
+    "gpa_lower": 3.38,
+    "gpa_upper": 3.6799999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bennington-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:29.455Z"
+  },
+  {
+    "school_id": "school-144962",
+    "name": "Elmhurst University",
+    "gpa_lower": 3.44,
+    "gpa_upper": 3.7399999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Elmhurst-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:29.495Z"
+  },
+  {
+    "school_id": "school-144005",
+    "name": "Chicago State University",
+    "gpa_lower": 3.0300000000000002,
+    "gpa_upper": 3.33,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Chicago-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:29.504Z"
+  },
+  {
+    "school_id": "school-166674",
+    "name": "Massachusetts College of Art and Design",
+    "gpa_lower": 3.41,
+    "gpa_upper": 3.71,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Massachusetts-College-Of-Art-And-Design-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:29.712Z"
+  },
+  {
+    "school_id": "school-164739",
+    "name": "Bentley University",
+    "gpa_lower": 3.65,
+    "gpa_upper": 3.9499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bentley-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:30.044Z"
+  },
+  {
+    "school_id": "school-190983",
+    "name": "Elmira College",
+    "gpa_lower": 3.25,
+    "gpa_upper": 3.55,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Elmira-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:30.080Z"
+  },
+  {
+    "school_id": "school-167288",
+    "name": "Massachusetts College of Liberal Arts",
+    "gpa_lower": 3.16,
+    "gpa_upper": 3.46,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Massachusetts-College-Of-Liberal-Arts-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:30.293Z"
+  },
+  {
+    "school_id": "school-145813",
+    "name": "Illinois State University",
+    "gpa_lower": 3.47,
+    "gpa_upper": 3.77,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Illinois-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:30.374Z"
+  },
+  {
+    "school_id": "school-156295",
+    "name": "Berea College",
+    "gpa_lower": 3.44,
+    "gpa_upper": 3.7399999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Berea-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:30.630Z"
+  },
+  {
+    "school_id": "school-198303",
+    "name": "Chowan University",
+    "gpa_lower": 2.74,
+    "gpa_upper": 3.04,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Chowan-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:30.803Z"
+  },
+  {
+    "school_id": "school-198516",
+    "name": "Elon University",
+    "gpa_lower": 3.7,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Elon-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:30.864Z"
+  },
+  {
+    "school_id": "school-145646",
+    "name": "Illinois Wesleyan University",
+    "gpa_lower": 3.67,
+    "gpa_upper": 3.9699999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Illinois-Wesleyan-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:30.947Z"
+  },
+  {
+    "school_id": "school-213011",
+    "name": "Immaculata University",
+    "gpa_lower": 3.2800000000000002,
+    "gpa_upper": 3.58,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Immaculata-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:31.526Z"
+  },
+  {
+    "school_id": "school-166692",
+    "name": "Massachusetts Maritime Academy",
+    "gpa_lower": 3.47,
+    "gpa_upper": 3.77,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Massachusetts-Maritime-Academy-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:31.578Z"
+  },
+  {
+    "school_id": "school-219833",
+    "name": "Christian Brothers University",
+    "gpa_lower": 3.48,
+    "gpa_upper": 3.78,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Christian-Brothers-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:31.921Z"
+  },
+  {
+    "school_id": "school-151290",
+    "name": "Indiana Institute of Technology",
+    "gpa_lower": 2.88,
+    "gpa_upper": 3.1799999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Indiana-Institute-Of-Technology-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:32.103Z"
+  },
+  {
+    "school_id": "school-139144",
+    "name": "Berry College",
+    "gpa_lower": 3.72,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Berry-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:32.858Z"
+  },
+  {
+    "school_id": "school-200226",
+    "name": "Mayville State University",
+    "gpa_lower": 2.99,
+    "gpa_upper": 3.29,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Mayville-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:33.173Z"
+  },
+  {
+    "school_id": "school-231712",
+    "name": "Christopher Newport University",
+    "gpa_lower": 3.65,
+    "gpa_upper": 3.9499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Christopher-Newport-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:33.217Z"
+  },
+  {
+    "school_id": "school-151324",
+    "name": "Indiana State University",
+    "gpa_lower": 3.12,
+    "gpa_upper": 3.42,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Indiana-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:33.322Z"
+  },
+  {
+    "school_id": "school-165662",
+    "name": "Emerson College",
+    "gpa_lower": 3.58,
+    "gpa_upper": 3.88,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Emerson-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:33.329Z"
+  },
+  {
+    "school_id": "school-165671",
+    "name": "Emmanuel College",
+    "gpa_lower": 3.61,
+    "gpa_upper": 3.9099999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Emmanuel-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:33.998Z"
+  },
+  {
+    "school_id": "school-164270",
+    "name": "McDaniel College",
+    "gpa_lower": 3.56,
+    "gpa_upper": 3.86,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Mcdaniel-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:34.280Z"
+  },
+  {
+    "school_id": "school-151351",
+    "name": "Indiana University-Bloomington",
+    "gpa_lower": 3.61,
+    "gpa_upper": 3.9099999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Indiana-University-bloomington-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:34.578Z"
+  },
+  {
+    "school_id": "school-139630",
+    "name": "Emmanuel University",
+    "gpa_lower": 3.25,
+    "gpa_upper": 3.55,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Emmanuel-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:34.616Z"
+  },
+  {
+    "school_id": "school-147013",
+    "name": "McKendree University",
+    "gpa_lower": 3.23,
+    "gpa_upper": 3.53,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Mckendree-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:34.883Z"
+  },
+  {
+    "school_id": "school-237181",
+    "name": "Bethany College",
+    "gpa_lower": 3.0100000000000002,
+    "gpa_upper": 3.31,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bethany-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:35.059Z"
+  },
+  {
+    "school_id": "school-151388",
+    "name": "Indiana University-East",
+    "gpa_lower": 3.11,
+    "gpa_upper": 3.4099999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Indiana-University-east-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:35.392Z"
+  },
+  {
+    "school_id": "school-226587",
+    "name": "McMurry University",
+    "gpa_lower": 3.44,
+    "gpa_upper": 3.7399999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Mcmurry-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:35.460Z"
+  },
+  {
+    "school_id": "school-154721",
+    "name": "Bethany College",
+    "gpa_lower": 3.0100000000000002,
+    "gpa_upper": 3.31,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bethany-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:35.652Z"
+  },
+  {
+    "school_id": "school-139658",
+    "name": "Emory University",
+    "gpa_lower": 3.69,
+    "gpa_upper": 3.9899999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Emory-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:35.765Z"
+  },
+  {
+    "school_id": "school-159717",
+    "name": "McNeese State University",
+    "gpa_lower": 3.3200000000000003,
+    "gpa_upper": 3.62,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Mcneese-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:36.253Z"
+  },
+  {
+    "school_id": "school-217873",
+    "name": "Claflin University",
+    "gpa_lower": 3.13,
+    "gpa_upper": 3.4299999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Claflin-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:36.526Z"
+  },
+  {
+    "school_id": "school-151333",
+    "name": "Indiana University-Kokomo",
+    "gpa_lower": 3.0700000000000003,
+    "gpa_upper": 3.37,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Indiana-University-kokomo-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:36.534Z"
+  },
+  {
+    "school_id": "school-173142",
+    "name": "Bethany Lutheran College",
+    "gpa_lower": 3.3000000000000003,
+    "gpa_upper": 3.6,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bethany-Lutheran-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:36.756Z"
+  },
+  {
+    "school_id": "school-155511",
+    "name": "McPherson College",
+    "gpa_lower": 3.21,
+    "gpa_upper": 3.51,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Mcpherson-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:36.828Z"
+  },
+  {
+    "school_id": "school-151360",
+    "name": "Indiana University-Northwest",
+    "gpa_lower": 2.9,
+    "gpa_upper": 3.1999999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Indiana-University-northwest-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:37.109Z"
+  },
+  {
+    "school_id": "school-151342",
+    "name": "Indiana University-South Bend",
+    "gpa_lower": 2.94,
+    "gpa_upper": 3.2399999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Indiana-University-south-Bend-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:37.684Z"
+  },
+  {
+    "school_id": "school-155025",
+    "name": "Emporia State University",
+    "gpa_lower": 3.5500000000000003,
+    "gpa_upper": 3.85,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Emporia-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:37.978Z"
+  },
+  {
+    "school_id": "school-151379",
+    "name": "Indiana University-Southeast",
+    "gpa_lower": 3.16,
+    "gpa_upper": 3.46,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Indiana-University-southeast-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:38.264Z"
+  },
+  {
+    "school_id": "school-150145",
+    "name": "Bethel University",
+    "gpa_lower": 3.27,
+    "gpa_upper": 3.57,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bethel-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:38.398Z"
+  },
+  {
+    "school_id": "school-165699",
+    "name": "Endicott College",
+    "gpa_lower": 3.49,
+    "gpa_upper": 3.79,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Endicott-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:38.555Z"
+  },
+  {
+    "school_id": "school-173160",
+    "name": "Bethel University",
+    "gpa_lower": 3.27,
+    "gpa_upper": 3.57,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bethel-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:38.980Z"
+  },
+  {
+    "school_id": "school-219718",
+    "name": "Bethel University",
+    "gpa_lower": 3.27,
+    "gpa_upper": 3.57,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bethel-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:39.553Z"
+  },
+  {
+    "school_id": "school-165334",
+    "name": "Clark University",
+    "gpa_lower": 3.61,
+    "gpa_upper": 3.9099999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Clark-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:39.897Z"
+  },
+  {
+    "school_id": "school-153126",
+    "name": "Clarke University",
+    "gpa_lower": 3.21,
+    "gpa_upper": 3.51,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Clarke-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:40.489Z"
+  },
+  {
+    "school_id": "school-217998",
+    "name": "Erskine College",
+    "gpa_lower": 3.08,
+    "gpa_upper": 3.38,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Erskine-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:40.924Z"
+  },
+  {
+    "school_id": "school-118693",
+    "name": "Menlo College",
+    "gpa_lower": 3.0500000000000003,
+    "gpa_upper": 3.35,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Menlo-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:41.125Z"
+  },
+  {
+    "school_id": "school-211024",
+    "name": "Clarks Summit University",
+    "gpa_lower": 3.16,
+    "gpa_upper": 3.46,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Clarks-Summit-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:41.233Z"
+  },
+  {
+    "school_id": "school-132602",
+    "name": "Bethune-Cookman University",
+    "gpa_lower": 3.1,
+    "gpa_upper": 3.4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bethune-cookman-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:41.240Z"
+  },
+  {
+    "school_id": "school-144971",
+    "name": "Eureka College",
+    "gpa_lower": 2.98,
+    "gpa_upper": 3.28,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Eureka-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:41.500Z"
+  },
+  {
+    "school_id": "school-140447",
+    "name": "Mercer University",
+    "gpa_lower": 3.65,
+    "gpa_upper": 3.9499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Mercer-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:41.708Z"
+  },
+  {
+    "school_id": "school-180832",
+    "name": "Clarkson College",
+    "gpa_lower": 3.22,
+    "gpa_upper": 3.52,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Clarkson-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:41.811Z"
+  },
+  {
+    "school_id": "school-177339",
+    "name": "Evangel University",
+    "gpa_lower": 3.3200000000000003,
+    "gpa_upper": 3.62,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Evangel-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:42.140Z"
+  },
+  {
+    "school_id": "school-153977",
+    "name": "Mercy College of Health Sciences",
+    "gpa_lower": 3.22,
+    "gpa_upper": 3.52,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Mercy-College-Of-Health-Sciences-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:42.306Z"
+  },
+  {
+    "school_id": "school-190044",
+    "name": "Clarkson University",
+    "gpa_lower": 3.67,
+    "gpa_upper": 3.9699999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Clarkson-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:42.518Z"
+  },
+  {
+    "school_id": "school-196079",
+    "name": "Binghamton University",
+    "gpa_lower": 3.73,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Binghamton-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:43.469Z"
+  },
+  {
+    "school_id": "school-193016",
+    "name": "Mercy University",
+    "gpa_lower": 3.14,
+    "gpa_upper": 3.44,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Mercy-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:43.530Z"
+  },
+  {
+    "school_id": "school-110097",
+    "name": "Biola University",
+    "gpa_lower": 3.48,
+    "gpa_upper": 3.78,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Biola-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:44.051Z"
+  },
+  {
+    "school_id": "school-213987",
+    "name": "Mercyhurst University",
+    "gpa_lower": 3.4,
+    "gpa_upper": 3.6999999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Mercyhurst-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:44.104Z"
+  },
+  {
+    "school_id": "school-100937",
+    "name": "Birmingham-Southern College",
+    "gpa_lower": 3.56,
+    "gpa_upper": 3.86,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Birmingham-southern-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:44.622Z"
+  },
+  {
+    "school_id": "school-198950",
+    "name": "Meredith College",
+    "gpa_lower": 3.35,
+    "gpa_upper": 3.65,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Meredith-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:44.679Z"
+  },
+  {
+    "school_id": "school-129242",
+    "name": "Fairfield University",
+    "gpa_lower": 3.61,
+    "gpa_upper": 3.9099999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Fairfield-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:44.918Z"
+  },
+  {
+    "school_id": "school-219046",
+    "name": "Black Hills State University",
+    "gpa_lower": 2.99,
+    "gpa_upper": 3.29,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Black-Hills-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:45.491Z"
+  },
+  {
+    "school_id": "school-202046",
+    "name": "Cleveland Institute of Art",
+    "gpa_lower": 3.2800000000000002,
+    "gpa_upper": 3.58,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Cleveland-Institute-Of-Art-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:45.775Z"
+  },
+  {
+    "school_id": "school-166850",
+    "name": "Merrimack College",
+    "gpa_lower": 3.25,
+    "gpa_upper": 3.55,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Merrimack-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:45.792Z"
+  },
+  {
+    "school_id": "school-143288",
+    "name": "Blackburn College",
+    "gpa_lower": 3.08,
+    "gpa_upper": 3.38,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Blackburn-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:46.063Z"
+  },
+  {
+    "school_id": "school-237367",
+    "name": "Fairmont State University",
+    "gpa_lower": 3.21,
+    "gpa_upper": 3.51,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Fairmont-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:46.585Z"
+  },
+  {
+    "school_id": "school-143297",
+    "name": "Blessing Rieman College of Nursing and Health Sciences",
+    "gpa_lower": 3.14,
+    "gpa_upper": 3.44,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Blessing-Rieman-College-Of-Nursing-And-Health-Sciences-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:46.638Z"
+  },
+  {
+    "school_id": "school-202134",
+    "name": "Cleveland State University",
+    "gpa_lower": 3.22,
+    "gpa_upper": 3.52,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Cleveland-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:46.912Z"
+  },
+  {
+    "school_id": "school-153320",
+    "name": "Faith Baptist Bible College and Theological Seminary",
+    "gpa_lower": 3.27,
+    "gpa_upper": 3.57,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Faith-Baptist-Bible-College-And-Theological-Seminary-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:47.164Z"
+  },
+  {
+    "school_id": "school-237215",
+    "name": "Bluefield State University",
+    "gpa_lower": 3.27,
+    "gpa_upper": 3.57,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bluefield-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:47.971Z"
+  },
+  {
+    "school_id": "school-196042",
+    "name": "Farmingdale State College",
+    "gpa_lower": 3.12,
+    "gpa_upper": 3.42,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Farmingdale-State-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:48.281Z"
+  },
+  {
+    "school_id": "school-231554",
+    "name": "Bluefield University",
+    "gpa_lower": 3.16,
+    "gpa_upper": 3.46,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bluefield-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:48.562Z"
+  },
+  {
+    "school_id": "school-218724",
+    "name": "Coastal Carolina University",
+    "gpa_lower": 3.65,
+    "gpa_upper": 3.9499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Coastal-Carolina-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:48.576Z"
+  },
+  {
+    "school_id": "school-191126",
+    "name": "Fashion Institute of Technology",
+    "gpa_lower": 3.45,
+    "gpa_upper": 3.75,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Fashion-Institute-Of-Technology-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:48.824Z"
+  },
+  {
+    "school_id": "school-201371",
+    "name": "Bluffton University",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bluffton-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:49.216Z"
+  },
+  {
+    "school_id": "school-153144",
+    "name": "Coe College",
+    "gpa_lower": 3.5,
+    "gpa_upper": 3.8,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Coe-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:49.227Z"
+  },
+  {
+    "school_id": "school-101189",
+    "name": "Faulkner University",
+    "gpa_lower": 3.21,
+    "gpa_upper": 3.51,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Faulkner-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:49.413Z"
+  },
+  {
+    "school_id": "school-198969",
+    "name": "Methodist University",
+    "gpa_lower": 3.43,
+    "gpa_upper": 3.73,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Methodist-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:49.574Z"
+  },
+  {
+    "school_id": "school-217749",
+    "name": "Bob Jones University",
+    "gpa_lower": 3.35,
+    "gpa_upper": 3.65,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Bob-Jones-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:49.793Z"
+  },
+  {
+    "school_id": "school-217907",
+    "name": "Coker University",
+    "gpa_lower": 3.06,
+    "gpa_upper": 3.36,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Coker-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:49.825Z"
+  },
+  {
+    "school_id": "school-198543",
+    "name": "Fayetteville State University",
+    "gpa_lower": 3.12,
+    "gpa_upper": 3.42,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Fayetteville-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:50.001Z"
+  },
+  {
+    "school_id": "school-190114",
+    "name": "Metropolitan College of New York",
+    "gpa_lower": 1.9500000000000002,
+    "gpa_upper": 2.25,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Metropolitan-College-Of-New-York-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:50.126Z"
+  },
+  {
+    "school_id": "school-142090",
+    "name": "Boise Bible College",
+    "gpa_lower": 2.92,
+    "gpa_upper": 3.2199999999999998,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Boise-Bible-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:50.384Z"
+  },
+  {
+    "school_id": "school-191931",
+    "name": "Iona University",
+    "gpa_lower": 3.25,
+    "gpa_upper": 3.55,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Iona-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:50.755Z"
+  },
+  {
+    "school_id": "school-169910",
+    "name": "Ferris State University",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Ferris-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:51.108Z"
+  },
+  {
+    "school_id": "school-127565",
+    "name": "Metropolitan State University of Denver",
+    "gpa_lower": 2.41,
+    "gpa_upper": 2.71,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Metropolitan-State-University-Of-Denver-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:51.292Z"
+  },
+  {
+    "school_id": "school-142115",
+    "name": "Boise State University",
+    "gpa_lower": 3.29,
+    "gpa_upper": 3.59,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Boise-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:51.325Z"
+  },
+  {
+    "school_id": "school-182634",
+    "name": "Colby-Sawyer College",
+    "gpa_lower": 3.15,
+    "gpa_upper": 3.4499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Colby-sawyer-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:51.424Z"
+  },
+  {
+    "school_id": "school-153603",
+    "name": "Iowa State University",
+    "gpa_lower": 3.6,
+    "gpa_upper": 3.9,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Iowa-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:51.521Z"
+  },
+  {
+    "school_id": "school-191968",
+    "name": "Ithaca College",
+    "gpa_lower": 3.58,
+    "gpa_upper": 3.88,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Ithaca-College-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:52.096Z"
+  },
+  {
+    "school_id": "school-175856",
+    "name": "Jackson State University",
+    "gpa_lower": 3.36,
+    "gpa_upper": 3.6599999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Jackson-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:52.684Z"
+  },
+  {
+    "school_id": "school-190099",
+    "name": "Colgate University",
+    "gpa_lower": 3.7,
+    "gpa_upper": 4,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Colgate-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:53.097Z"
+  },
+  {
+    "school_id": "school-220181",
+    "name": "Fisk University",
+    "gpa_lower": 2.95,
+    "gpa_upper": 3.25,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Fisk-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:53.295Z"
+  },
+  {
+    "school_id": "school-169442",
+    "name": "College for Creative Studies",
+    "gpa_lower": 3.23,
+    "gpa_upper": 3.53,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/College-For-Creative-Studies-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:53.675Z"
+  },
+  {
+    "school_id": "school-101480",
+    "name": "Jacksonville State University",
+    "gpa_lower": 3.29,
+    "gpa_upper": 3.59,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Jacksonville-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:53.792Z"
+  },
+  {
+    "school_id": "school-165820",
+    "name": "Fitchburg State University",
+    "gpa_lower": 3.0900000000000003,
+    "gpa_upper": 3.39,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Fitchburg-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:54.133Z"
+  },
+  {
+    "school_id": "school-171100",
+    "name": "Michigan State University",
+    "gpa_lower": 3.5900000000000003,
+    "gpa_upper": 3.89,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/Michigan-State-University-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:54.565Z"
+  },
+  {
+    "school_id": "school-174747",
+    "name": "College of Saint Benedict",
+    "gpa_lower": 3.54,
+    "gpa_upper": 3.84,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/College-Of-Saint-Benedict-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:57.122Z"
+  },
+  {
+    "school_id": "school-181604",
+    "name": "College of Saint Mary",
+    "gpa_lower": 3.25,
+    "gpa_upper": 3.55,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/College-Of-Saint-Mary-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:57.882Z"
+  },
+  {
+    "school_id": "school-160959",
+    "name": "College of the Atlantic",
+    "gpa_lower": 3.65,
+    "gpa_upper": 3.9499999999999997,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/College-Of-The-Atlantic-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:58.991Z"
+  },
+  {
+    "school_id": "school-166124",
+    "name": "College of the Holy Cross",
+    "gpa_lower": 3.66,
+    "gpa_upper": 3.96,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/College-Of-The-Holy-Cross-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:15:59.561Z"
+  },
+  {
+    "school_id": "school-178697",
+    "name": "College of the Ozarks",
+    "gpa_lower": 3.6,
+    "gpa_upper": 3.9,
+    "source": "prepscholar.com",
+    "source_url": "https://www.prepscholar.com/sat/s/colleges/College-Of-The-Ozarks-admission-requirements",
+    "year": 2024,
+    "scraped_at": "2025-11-20T19:16:00.187Z"
+  }
+]

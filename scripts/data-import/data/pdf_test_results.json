@@ -1,0 +1,204 @@
+{
+  "successful": [
+    {
+      "name": "Yale University",
+      "url": "https://oir.yale.edu/sites/default/files/yale_cds_2024-25_rmd_20250612.pdf",
+      "data": {
+        "acceptance_rate": 3.9,
+        "sat_25th": 1480,
+        "sat_75th": 1560,
+        "sat_average": 1520,
+        "act_25th": 33,
+        "act_75th": 35,
+        "total_enrollment": 3233
+      }
+    },
+    {
+      "name": "Harvard University",
+      "url": "https://oira.harvard.edu/files/2025/06/HarvardUniversity_CDS_2024-2025.pdf",
+      "data": {
+        "acceptance_rate": null,
+        "sat_25th": 1510,
+        "sat_75th": 1580,
+        "sat_average": 1545,
+        "act_25th": 34,
+        "act_75th": 36,
+        "total_enrollment": null
+      }
+    },
+    {
+      "name": "University of North Carolina at Chapel Hill",
+      "url": "https://oira.unc.edu/wp-content/uploads/sites/297/2025/08/CDS_UNCCH_2024-25_20250829.pdf",
+      "data": {
+        "acceptance_rate": 36.6,
+        "sat_25th": 1400,
+        "sat_75th": 1530,
+        "sat_average": 1465,
+        "act_25th": null,
+        "act_75th": null,
+        "total_enrollment": null
+      }
+    },
+    {
+      "name": "University of Pittsburgh-Pittsburgh Campus",
+      "url": "https://ir.pitt.edu/sites/default/files/assets/2024-2025%20CDS%20Pittsburgh_9.pdf",
+      "data": {
+        "acceptance_rate": 58.1,
+        "sat_25th": 640,
+        "sat_75th": 720,
+        "sat_average": 680,
+        "act_25th": 29,
+        "act_75th": 33,
+        "total_enrollment": 20418
+      }
+    },
+    {
+      "name": "Brown University",
+      "url": "https://oir.brown.edu/sites/default/files/2020-04/CDS_2024_2025.pdf",
+      "data": {
+        "acceptance_rate": null,
+        "sat_25th": 1510,
+        "sat_75th": 1560,
+        "sat_average": 1535,
+        "act_25th": 34,
+        "act_75th": 35,
+        "total_enrollment": null
+      }
+    },
+    {
+      "name": "Claremont McKenna College",
+      "url": "https://www.cmc.edu/sites/default/files/CDS_2024-2025.pdf",
+      "data": {
+        "acceptance_rate": null,
+        "sat_25th": 1490,
+        "sat_75th": 1550,
+        "sat_average": 1520,
+        "act_25th": 33,
+        "act_75th": 35,
+        "total_enrollment": null
+      }
+    },
+    {
+      "name": "Yale University",
+      "url": "https://oir.yale.edu/sites/default/files/yale_cds_2024-25_rmd_20250612.pdf",
+      "data": {
+        "acceptance_rate": 3.9,
+        "sat_25th": 1480,
+        "sat_75th": 1560,
+        "sat_average": 1520,
+        "act_25th": 33,
+        "act_75th": 35,
+        "total_enrollment": 3233
+      }
+    },
+    {
+      "name": "Harvard University",
+      "url": "https://oira.harvard.edu/files/2025/06/HarvardUniversity_CDS_2024-2025.pdf",
+      "data": {
+        "acceptance_rate": null,
+        "sat_25th": 1510,
+        "sat_75th": 1580,
+        "sat_average": 1545,
+        "act_25th": 34,
+        "act_75th": 36,
+        "total_enrollment": null
+      }
+    },
+    {
+      "name": "Drury University",
+      "url": "https://www.drury.edu/wp-content/uploads/files/academic-affairs/pdf/institutional_research/CDS_2023-2024_DruryU.pdf",
+      "data": {
+        "acceptance_rate": null,
+        "sat_25th": 1040,
+        "sat_75th": 1330,
+        "sat_average": 1185,
+        "act_25th": 23,
+        "act_75th": 28,
+        "total_enrollment": null
+      }
+    },
+    {
+      "name": "University of North Carolina at Chapel Hill",
+      "url": "https://oira.unc.edu/wp-content/uploads/sites/297/2025/08/CDS_UNCCH_2024-25_20250829.pdf",
+      "data": {
+        "acceptance_rate": 36.6,
+        "sat_25th": 1400,
+        "sat_75th": 1530,
+        "sat_average": 1465,
+        "act_25th": null,
+        "act_75th": null,
+        "total_enrollment": null
+      }
+    },
+    {
+      "name": "University of Pittsburgh-Pittsburgh Campus",
+      "url": "https://ir.pitt.edu/sites/default/files/assets/2024-2025%20CDS%20Pittsburgh_9.pdf",
+      "data": {
+        "acceptance_rate": 58.1,
+        "sat_25th": 640,
+        "sat_75th": 720,
+        "sat_average": 680,
+        "act_25th": 29,
+        "act_75th": 33,
+        "total_enrollment": 20418
+      }
+    },
+    {
+      "name": "Claremont McKenna College",
+      "url": "https://www.cmc.edu/sites/default/files/CDS_2024-2025.pdf",
+      "data": {
+        "acceptance_rate": null,
+        "sat_25th": 1490,
+        "sat_75th": 1550,
+        "sat_average": 1520,
+        "act_25th": 33,
+        "act_75th": 35,
+        "total_enrollment": null
+      }
+    }
+  ],
+  "failed": [
+    {
+      "name": "Cornell University",
+      "url": "http://irp.dpb.cornell.edu/wp-content/uploads/2025/07/CDS-2024-2025-v6-print.pdf",
+      "reason": "No scores in extraction"
+    },
+    {
+      "name": "Wake Forest University",
+      "url": "https://prod.wp.cdn.aws.wfu.edu/sites/202/2025/07/CDS-2024-2025-fillable-WFU.pdf",
+      "reason": "No scores in extraction"
+    },
+    {
+      "name": "United States Air Force Academy",
+      "url": "https://www.usafa.edu/app/uploads/Common-Data-Elements_-CDS_2022-2023-Updated-Final.pdf",
+      "reason": "No scores in extraction"
+    },
+    {
+      "name": "Oglethorpe University",
+      "url": "https://oglethorpe.edu/wp-content/uploads/2024/12/CDS-2021-2022-Oglethorpe-University.pdf",
+      "reason": "No scores in extraction"
+    },
+    {
+      "name": "Dillard University",
+      "url": "https://www.dillard.edu/wp-content/uploads/dillard-university-common-data-set-2021-22.pdf",
+      "reason": "No scores in extraction"
+    },
+    {
+      "name": "Springfield College",
+      "url": "https://www.springfield.edu/sites/default/files/springfield-college-2024-25-common-data-set-usnews-form-20250902-v8.pdf",
+      "reason": "No scores in extraction"
+    },
+    {
+      "name": "Wheaton College (Massachusetts)",
+      "url": "https://wheatoncollege.edu/wp-content/uploads/2021/05/CDS_2020-2021_A.pdf",
+      "reason": "No scores in extraction"
+    },
+    {
+      "name": "United States Air Force Academy",
+      "url": "https://www.usafa.edu/app/uploads/Common-Data-Elements_-CDS_2022-2023-Updated-Final.pdf",
+      "reason": "No scores in extraction"
+    }
+  ],
+  "sat_extracted": 12,
+  "act_extracted": 10
+}

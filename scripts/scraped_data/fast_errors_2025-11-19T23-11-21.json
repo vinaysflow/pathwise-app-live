@@ -1,0 +1,2834 @@
+[
+  {
+    "school_id": "school-114585",
+    "name": "Five Branches University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:14.953Z"
+  },
+  {
+    "school_id": "school-177834",
+    "name": "A T Still University of Health Sciences",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:14.965Z"
+  },
+  {
+    "school_id": "school-493822",
+    "name": "College Unbound",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:14.969Z"
+  },
+  {
+    "school_id": "school-164924",
+    "name": "Boston College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:15.069Z"
+  },
+  {
+    "school_id": "school-381352",
+    "name": "Colorado Chinese Medicine University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:15.503Z"
+  },
+  {
+    "school_id": "school-164915",
+    "name": "Boston Graduate School of Psychoanalysis Inc",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:15.600Z"
+  },
+  {
+    "school_id": "school-138558",
+    "name": "Abraham Baldwin Agricultural College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:16.104Z"
+  },
+  {
+    "school_id": "school-133711",
+    "name": "Flagler College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:16.501Z"
+  },
+  {
+    "school_id": "school-488031",
+    "name": "Abraham Lincoln University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:16.626Z"
+  },
+  {
+    "school_id": "school-161004",
+    "name": "Bowdoin College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:16.828Z"
+  },
+  {
+    "school_id": "school-192040",
+    "name": "Jewish Theological Seminary of America",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:16.992Z"
+  },
+  {
+    "school_id": "school-172866",
+    "name": "Academy College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:17.152Z"
+  },
+  {
+    "school_id": "school-451079",
+    "name": "Academy for Five Element Acupuncture",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:17.698Z"
+  },
+  {
+    "school_id": "school-497718",
+    "name": "Academy for Jewish Religion",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:18.237Z"
+  },
+  {
+    "school_id": "school-201441",
+    "name": "Bowling Green State University-Main Campus",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:18.260Z"
+  },
+  {
+    "school_id": "school-434441",
+    "name": "Florida College of Integrative Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:18.293Z"
+  },
+  {
+    "school_id": "school-476975",
+    "name": "Colorado State University Global",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:18.379Z"
+  },
+  {
+    "school_id": "school-457271",
+    "name": "Academy for Jewish Religion California",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:18.761Z"
+  },
+  {
+    "school_id": "school-128106",
+    "name": "Colorado State University Pueblo",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:18.900Z"
+  },
+  {
+    "school_id": "school-433660",
+    "name": "Florida Gulf Coast University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:18.946Z"
+  },
+  {
+    "school_id": "school-462354",
+    "name": "John Paul the Great Catholic University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:19.128Z"
+  },
+  {
+    "school_id": "school-108232",
+    "name": "Academy of Art University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:19.309Z"
+  },
+  {
+    "school_id": "school-126818",
+    "name": "Colorado State University-Fort Collins",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:19.434Z"
+  },
+  {
+    "school_id": "school-108269",
+    "name": "Academy of Chinese Culture and Health Sciences",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:19.836Z"
+  },
+  {
+    "school_id": "school-480569",
+    "name": "Florida Institute of Technology-Online",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:20.050Z"
+  },
+  {
+    "school_id": "school-126827",
+    "name": "Colorado Technical University-Colorado Springs",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:20.269Z"
+  },
+  {
+    "school_id": "school-460349",
+    "name": "Johnson & Wales University-Online",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:20.280Z"
+  },
+  {
+    "school_id": "school-210508",
+    "name": "Academy of Vocal Arts",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:20.364Z"
+  },
+  {
+    "school_id": "school-133951",
+    "name": "Florida International University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:20.630Z"
+  },
+  {
+    "school_id": "school-217235",
+    "name": "Johnson & Wales University-Providence",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:20.798Z"
+  },
+  {
+    "school_id": "school-384306",
+    "name": "Acupuncture and Integrative Medicine College-Berkeley",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:20.882Z"
+  },
+  {
+    "school_id": "school-408844",
+    "name": "Florida National University-Main Campus",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:21.709Z"
+  },
+  {
+    "school_id": "school-482936",
+    "name": "Florida Polytechnic University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:22.233Z"
+  },
+  {
+    "school_id": "school-139205",
+    "name": "Brewton-Parker College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:22.305Z"
+  },
+  {
+    "school_id": "school-374024",
+    "name": "Adler Graduate School",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:22.613Z"
+  },
+  {
+    "school_id": "school-142832",
+    "name": "Adler University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:23.286Z"
+  },
+  {
+    "school_id": "school-450933",
+    "name": "Columbia Southern University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:23.543Z"
+  },
+  {
+    "school_id": "school-497408",
+    "name": "Bridges Christian College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:23.661Z"
+  },
+  {
+    "school_id": "school-139348",
+    "name": "Columbia Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:24.207Z"
+  },
+  {
+    "school_id": "school-461139",
+    "name": "Jung Tao School of Classical Chinese Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:24.327Z"
+  },
+  {
+    "school_id": "school-190150",
+    "name": "Columbia University in the City of New York",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:24.742Z"
+  },
+  {
+    "school_id": "school-202170",
+    "name": "Columbus College of Art & Design",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:25.275Z"
+  },
+  {
+    "school_id": "school-219240",
+    "name": "Kairos University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:25.450Z"
+  },
+  {
+    "school_id": "school-498562",
+    "name": "Commonwealth University of Pennsylvania",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:26.383Z"
+  },
+  {
+    "school_id": "school-230047",
+    "name": "Brigham Young University-Hawaii",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:26.479Z"
+  },
+  {
+    "school_id": "school-155308",
+    "name": "Kansas Christian College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:26.719Z"
+  },
+  {
+    "school_id": "school-142522",
+    "name": "Brigham Young University-Idaho",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:27.025Z"
+  },
+  {
+    "school_id": "school-450304",
+    "name": "Brite Divinity School",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:27.553Z"
+  },
+  {
+    "school_id": "school-444088",
+    "name": "Brookline College-Albuquerque",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:28.077Z"
+  },
+  {
+    "school_id": "school-179812",
+    "name": "Kansas City University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:28.381Z"
+  },
+  {
+    "school_id": "school-104090",
+    "name": "Brookline College-Phoenix",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:28.642Z"
+  },
+  {
+    "school_id": "school-497693",
+    "name": "Kansas Health Science University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:28.925Z"
+  },
+  {
+    "school_id": "school-189501",
+    "name": "Brooklyn Law School",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:29.184Z"
+  },
+  {
+    "school_id": "school-177092",
+    "name": "Concordia Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:29.332Z"
+  },
+  {
+    "school_id": "school-150288",
+    "name": "Concordia Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:29.881Z"
+  },
+  {
+    "school_id": "school-217156",
+    "name": "Brown University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:29.934Z"
+  },
+  {
+    "school_id": "school-160074",
+    "name": "Franciscan Missionaries of Our Lady University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:30.329Z"
+  },
+  {
+    "school_id": "school-180878",
+    "name": "Bryan College of Health Sciences",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:30.460Z"
+  },
+  {
+    "school_id": "school-114734",
+    "name": "Franciscan School of Theology",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:30.861Z"
+  },
+  {
+    "school_id": "school-219790",
+    "name": "Bryan College-Dayton",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:30.984Z"
+  },
+  {
+    "school_id": "school-440031",
+    "name": "Keck Graduate Institute",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:31.637Z"
+  },
+  {
+    "school_id": "school-210492",
+    "name": "Bryn Athyn College of the New Church",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:32.078Z"
+  },
+  {
+    "school_id": "school-200697",
+    "name": "Air Force Institute of Technology-Graduate School of Engineering & Management",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:32.439Z"
+  },
+  {
+    "school_id": "school-192165",
+    "name": "Kehilath Yakov Rabbinical Seminary",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:32.765Z"
+  },
+  {
+    "school_id": "school-100654",
+    "name": "Alabama A & M University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:32.996Z"
+  },
+  {
+    "school_id": "school-173328",
+    "name": "Concordia University-Saint Paul",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:33.498Z"
+  },
+  {
+    "school_id": "school-483975",
+    "name": "Alabama College of Osteopathic Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:33.531Z"
+  },
+  {
+    "school_id": "school-177816",
+    "name": "Kenrick Glennon Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:34.155Z"
+  },
+  {
+    "school_id": "school-202806",
+    "name": "Franklin University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:34.341Z"
+  },
+  {
+    "school_id": "school-488554",
+    "name": "Burrell College of Osteopathic Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:34.361Z"
+  },
+  {
+    "school_id": "school-102580",
+    "name": "Alaska Bible College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:34.675Z"
+  },
+  {
+    "school_id": "school-203517",
+    "name": "Kent State University at Kent",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:34.743Z"
+  },
+  {
+    "school_id": "school-493600",
+    "name": "Congregation Talmidei Mesivta Tiferes Shmiel Aleksander",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:34.788Z"
+  },
+  {
+    "school_id": "school-444103",
+    "name": "Byzantine Catholic Seminary of Saints Cyril and Methodius",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:36.096Z"
+  },
+  {
+    "school_id": "school-188535",
+    "name": "Albany Law School",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:36.496Z"
+  },
+  {
+    "school_id": "school-211352",
+    "name": "Cabrini University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:36.618Z"
+  },
+  {
+    "school_id": "school-165495",
+    "name": "Conway School of Landscape Design",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:36.659Z"
+  },
+  {
+    "school_id": "school-188580",
+    "name": "Albany Medical College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:37.053Z"
+  },
+  {
+    "school_id": "school-215114",
+    "name": "Cairn University-Langhorne",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:37.182Z"
+  },
+  {
+    "school_id": "school-493956",
+    "name": "Cal Northern School of Law",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:37.853Z"
+  },
+  {
+    "school_id": "school-156727",
+    "name": "Frontier Nursing University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:37.976Z"
+  },
+  {
+    "school_id": "school-461847",
+    "name": "Keser Torah-Mayan Hatalmud",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:38.292Z"
+  },
+  {
+    "school_id": "school-203544",
+    "name": "Kettering College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:38.821Z"
+  },
+  {
+    "school_id": "school-433420",
+    "name": "California Aeronautical University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:39.037Z"
+  },
+  {
+    "school_id": "school-385415",
+    "name": "Albert Einstein College of Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:39.127Z"
+  },
+  {
+    "school_id": "school-134237",
+    "name": "Full Sail University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:39.340Z"
+  },
+  {
+    "school_id": "school-190415",
+    "name": "Cornell University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:39.597Z"
+  },
+  {
+    "school_id": "school-114840",
+    "name": "Fuller Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:39.862Z"
+  },
+  {
+    "school_id": "school-213303",
+    "name": "Keystone College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:40.644Z"
+  },
+  {
+    "school_id": "school-235024",
+    "name": "Cornish College of the Arts",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:40.725Z"
+  },
+  {
+    "school_id": "school-481030",
+    "name": "Future Generations University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:40.979Z"
+  },
+  {
+    "school_id": "school-220516",
+    "name": "King University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:41.166Z"
+  },
+  {
+    "school_id": "school-177117",
+    "name": "Cottey College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:41.251Z"
+  },
+  {
+    "school_id": "school-488572",
+    "name": "California Health Sciences University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:41.262Z"
+  },
+  {
+    "school_id": "school-175342",
+    "name": "Alcorn State University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:41.483Z"
+  },
+  {
+    "school_id": "school-156471",
+    "name": "Galen College of Nursing-Louisville",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:41.506Z"
+  },
+  {
+    "school_id": "school-487649",
+    "name": "California Institute of Advanced Management",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:41.788Z"
+  },
+  {
+    "school_id": "school-495192",
+    "name": "Alder Graduate School of Education",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:42.015Z"
+  },
+  {
+    "school_id": "school-110316",
+    "name": "California Institute of Integral Studies",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:42.311Z"
+  },
+  {
+    "school_id": "school-177126",
+    "name": "Covenant Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:42.350Z"
+  },
+  {
+    "school_id": "school-176770",
+    "name": "Cox College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:42.914Z"
+  },
+  {
+    "school_id": "school-110404",
+    "name": "California Institute of Technology",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:42.921Z"
+  },
+  {
+    "school_id": "school-487995",
+    "name": "Alhambra Medical University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:43.102Z"
+  },
+  {
+    "school_id": "school-169424",
+    "name": "Cranbrook Academy of Art",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:43.444Z"
+  },
+  {
+    "school_id": "school-111081",
+    "name": "California Institute of the Arts",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:43.513Z"
+  },
+  {
+    "school_id": "school-145275",
+    "name": "Garrett-Evangelical Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:43.820Z"
+  },
+  {
+    "school_id": "school-213358",
+    "name": "La Roche University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:44.028Z"
+  },
+  {
+    "school_id": "school-485546",
+    "name": "California Intercontinental University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:44.037Z"
+  },
+  {
+    "school_id": "school-456542",
+    "name": "Geisinger Commonwealth School of Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:44.350Z"
+  },
+  {
+    "school_id": "school-200873",
+    "name": "Allegheny Wesleyan College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:44.781Z"
+  },
+  {
+    "school_id": "school-106810",
+    "name": "Crowley's Ridge College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:45.430Z"
+  },
+  {
+    "school_id": "school-480781",
+    "name": "California Miramar University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:45.461Z"
+  },
+  {
+    "school_id": "school-152798",
+    "name": "Allen College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:45.524Z"
+  },
+  {
+    "school_id": "school-496627",
+    "name": "California Northstate University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:46.093Z"
+  },
+  {
+    "school_id": "school-217624",
+    "name": "Allen University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:46.401Z"
+  },
+  {
+    "school_id": "school-110422",
+    "name": "California Polytechnic State University-San Luis Obispo",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:46.689Z"
+  },
+  {
+    "school_id": "school-117168",
+    "name": "Laguna College of Art and Design",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:46.861Z"
+  },
+  {
+    "school_id": "school-115755",
+    "name": "California State Polytechnic University-Humboldt",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:47.212Z"
+  },
+  {
+    "school_id": "school-110529",
+    "name": "California State Polytechnic University-Pomona",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:47.740Z"
+  },
+  {
+    "school_id": "school-190512",
+    "name": "CUNY Bernard M Baruch College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:48.129Z"
+  },
+  {
+    "school_id": "school-111188",
+    "name": "California State University Maritime Academy",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:48.267Z"
+  },
+  {
+    "school_id": "school-146490",
+    "name": "Lake Forest Graduate School of Management",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:48.527Z"
+  },
+  {
+    "school_id": "school-190549",
+    "name": "CUNY Brooklyn College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:48.656Z"
+  },
+  {
+    "school_id": "school-222628",
+    "name": "Amberton University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:48.735Z"
+  },
+  {
+    "school_id": "school-131496",
+    "name": "Georgetown University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:48.818Z"
+  },
+  {
+    "school_id": "school-490081",
+    "name": "America Evangelical University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:49.261Z"
+  },
+  {
+    "school_id": "school-139861",
+    "name": "Georgia College & State University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:49.367Z"
+  },
+  {
+    "school_id": "school-190567",
+    "name": "CUNY City College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:49.387Z"
+  },
+  {
+    "school_id": "school-238980",
+    "name": "Lakeland University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:49.637Z"
+  },
+  {
+    "school_id": "school-142887",
+    "name": "American Academy of Art College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:49.804Z"
+  },
+  {
+    "school_id": "school-190576",
+    "name": "CUNY Graduate School and University Center",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:49.905Z"
+  },
+  {
+    "school_id": "school-146533",
+    "name": "Lakeview College of Nursing",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:50.184Z"
+  },
+  {
+    "school_id": "school-446002",
+    "name": "American Academy of Health and Wellness",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:50.335Z"
+  },
+  {
+    "school_id": "school-190594",
+    "name": "CUNY Hunter College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:50.433Z"
+  },
+  {
+    "school_id": "school-139755",
+    "name": "Georgia Institute of Technology-Main Campus",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:50.480Z"
+  },
+  {
+    "school_id": "school-219505",
+    "name": "American Baptist College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:50.891Z"
+  },
+  {
+    "school_id": "school-429085",
+    "name": "American College of Acupuncture and Oriental Med",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:51.415Z"
+  },
+  {
+    "school_id": "school-190637",
+    "name": "CUNY Lehman College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:51.535Z"
+  },
+  {
+    "school_id": "school-213446",
+    "name": "Lancaster Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:51.853Z"
+  },
+  {
+    "school_id": "school-449889",
+    "name": "American College of Education",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:51.940Z"
+  },
+  {
+    "school_id": "school-485698",
+    "name": "American College of the Building Arts",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:52.462Z"
+  },
+  {
+    "school_id": "school-190655",
+    "name": "CUNY New York City College of Technology",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:52.693Z"
+  },
+  {
+    "school_id": "school-108870",
+    "name": "American Film Institute Conservatory",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:52.990Z"
+  },
+  {
+    "school_id": "school-190664",
+    "name": "CUNY Queens College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:53.220Z"
+  },
+  {
+    "school_id": "school-445027",
+    "name": "American InterContinental University System",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:53.514Z"
+  },
+  {
+    "school_id": "school-190682",
+    "name": "CUNY School of Law",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:53.945Z"
+  },
+  {
+    "school_id": "school-237385",
+    "name": "Glenville State University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:53.949Z"
+  },
+  {
+    "school_id": "school-445133",
+    "name": "American InterContinental University-Houston",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:54.033Z"
+  },
+  {
+    "school_id": "school-166391",
+    "name": "Lasell University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:54.377Z"
+  },
+  {
+    "school_id": "school-449384",
+    "name": "Gnomon",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:54.478Z"
+  },
+  {
+    "school_id": "school-230889",
+    "name": "Goddard College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:55.038Z"
+  },
+  {
+    "school_id": "school-188854",
+    "name": "American Musical and Dramatic Academy",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:55.259Z"
+  },
+  {
+    "school_id": "school-202903",
+    "name": "Gods Bible School and College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:55.579Z"
+  },
+  {
+    "school_id": "school-449339",
+    "name": "American Public University System",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:55.802Z"
+  },
+  {
+    "school_id": "school-211893",
+    "name": "Curtis Institute of Music",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:55.814Z"
+  },
+  {
+    "school_id": "school-115083",
+    "name": "Golden Gate University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:56.126Z"
+  },
+  {
+    "school_id": "school-220604",
+    "name": "Le Moyne-Owen College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:56.974Z"
+  },
+  {
+    "school_id": "school-164465",
+    "name": "Amherst College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:57.057Z"
+  },
+  {
+    "school_id": "school-100690",
+    "name": "Amridge University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:09:57.838Z"
+  },
+  {
+    "school_id": "school-496043",
+    "name": "California University of Science and Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:57.840Z"
+  },
+  {
+    "school_id": "school-483595",
+    "name": "Ana G. Mendez University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:58.373Z"
+  },
+  {
+    "school_id": "school-111391",
+    "name": "California Western School of Law",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:58.373Z"
+  },
+  {
+    "school_id": "school-165945",
+    "name": "Gordon-Conwell Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:58.427Z"
+  },
+  {
+    "school_id": "school-150172",
+    "name": "Calumet College of Saint Joseph",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:58.900Z"
+  },
+  {
+    "school_id": "school-151865",
+    "name": "Anabaptist Mennonite Biblical Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:58.953Z"
+  },
+  {
+    "school_id": "school-224305",
+    "name": "Dallas Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:09:59.883Z"
+  },
+  {
+    "school_id": "school-169099",
+    "name": "Calvin Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:00.150Z"
+  },
+  {
+    "school_id": "school-455178",
+    "name": "Daoist Traditions College of Chinese Medical Arts",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:00.997Z"
+  },
+  {
+    "school_id": "school-165167",
+    "name": "Cambridge College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:01.397Z"
+  },
+  {
+    "school_id": "school-150677",
+    "name": "Grace College and Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:01.533Z"
+  },
+  {
+    "school_id": "school-182670",
+    "name": "Dartmouth College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:01.587Z"
+  },
+  {
+    "school_id": "school-481058",
+    "name": "Grace Mission University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:02.229Z"
+  },
+  {
+    "school_id": "school-209056",
+    "name": "Lewis & Clark College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:02.294Z"
+  },
+  {
+    "school_id": "school-483018",
+    "name": "Antioch College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:02.752Z"
+  },
+  {
+    "school_id": "school-481401",
+    "name": "Grace School of Theology",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:02.767Z"
+  },
+  {
+    "school_id": "school-245892",
+    "name": "Antioch University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:03.273Z"
+  },
+  {
+    "school_id": "school-153366",
+    "name": "Graceland University-Lamoni",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:03.612Z"
+  },
+  {
+    "school_id": "school-245838",
+    "name": "Antioch University-Los Angeles",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:03.797Z"
+  },
+  {
+    "school_id": "school-115214",
+    "name": "Graduate Theological Union",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:04.288Z"
+  },
+  {
+    "school_id": "school-245865",
+    "name": "Antioch University-New England",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:04.334Z"
+  },
+  {
+    "school_id": "school-237358",
+    "name": "Davis & Elkins College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:04.472Z"
+  },
+  {
+    "school_id": "school-245847",
+    "name": "Antioch University-Santa Barbara",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:04.883Z"
+  },
+  {
+    "school_id": "school-413413",
+    "name": "Capella University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:04.987Z"
+  },
+  {
+    "school_id": "school-157207",
+    "name": "Lexington Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:05.381Z"
+  },
+  {
+    "school_id": "school-429094",
+    "name": "AOMA Graduate School of Integrative Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:05.412Z"
+  },
+  {
+    "school_id": "school-496469",
+    "name": "Daybreak University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:05.753Z"
+  },
+  {
+    "school_id": "school-165574",
+    "name": "Dean College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:06.584Z"
+  },
+  {
+    "school_id": "school-449922",
+    "name": "Appalachian College of Pharmacy",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:06.965Z"
+  },
+  {
+    "school_id": "school-117520",
+    "name": "Life Chiropractic College West",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:07.024Z"
+  },
+  {
+    "school_id": "school-448239",
+    "name": "Careers Unlimited",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:07.236Z"
+  },
+  {
+    "school_id": "school-104717",
+    "name": "Grand Canyon University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:07.295Z"
+  },
+  {
+    "school_id": "school-432348",
+    "name": "Appalachian School of Law",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:07.489Z"
+  },
+  {
+    "school_id": "school-241386",
+    "name": "Caribbean University-Carolina",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:07.775Z"
+  },
+  {
+    "school_id": "school-211981",
+    "name": "Delaware Valley University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:08.425Z"
+  },
+  {
+    "school_id": "school-363907",
+    "name": "Caribbean University-Ponce",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:08.479Z"
+  },
+  {
+    "school_id": "school-363916",
+    "name": "Caribbean University-Vega Baja",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:09.008Z"
+  },
+  {
+    "school_id": "school-212771",
+    "name": "Gratz College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:09.108Z"
+  },
+  {
+    "school_id": "school-176600",
+    "name": "Aquinas Institute of Theology",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:09.173Z"
+  },
+  {
+    "school_id": "school-170091",
+    "name": "Great Lakes Christian College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:09.651Z"
+  },
+  {
+    "school_id": "school-173258",
+    "name": "Carleton College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:09.968Z"
+  },
+  {
+    "school_id": "school-454856",
+    "name": "Denver College of Nursing",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:10.137Z"
+  },
+  {
+    "school_id": "school-499422",
+    "name": "Denver College of Nursing-Houston",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:10.659Z"
+  },
+  {
+    "school_id": "school-145372",
+    "name": "Greenville University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:11.038Z"
+  },
+  {
+    "school_id": "school-126979",
+    "name": "Denver Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:11.218Z"
+  },
+  {
+    "school_id": "school-199971",
+    "name": "Carolina Christian College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:11.731Z"
+  },
+  {
+    "school_id": "school-153384",
+    "name": "Grinnell College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:11.761Z"
+  },
+  {
+    "school_id": "school-495439",
+    "name": "Arizona College of Nursing-Fort Lauderdale",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:11.772Z"
+  },
+  {
+    "school_id": "school-446039",
+    "name": "Arizona School of Acupuncture and Oriental Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:12.309Z"
+  },
+  {
+    "school_id": "school-461032",
+    "name": "Carolina College of Biblical Studies",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:12.394Z"
+  },
+  {
+    "school_id": "school-104151",
+    "name": "Arizona State University Campus Immersion",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:12.887Z"
+  },
+  {
+    "school_id": "school-489937",
+    "name": "Carolina University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:12.975Z"
+  },
+  {
+    "school_id": "school-483124",
+    "name": "Arizona State University Digital Immersion",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:13.418Z"
+  },
+  {
+    "school_id": "school-154156",
+    "name": "Des Moines University-Osteopathic Medical Center",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:13.762Z"
+  },
+  {
+    "school_id": "school-212832",
+    "name": "Gwynedd Mercy University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:14.184Z"
+  },
+  {
+    "school_id": "school-488527",
+    "name": "Arkansas Colleges of Health Education",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:14.503Z"
+  },
+  {
+    "school_id": "school-495314",
+    "name": "Hackensack Meridian School of Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:14.714Z"
+  },
+  {
+    "school_id": "school-113582",
+    "name": "Design Institute of San Diego",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:14.906Z"
+  },
+  {
+    "school_id": "school-225201",
+    "name": "Hallmark University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:15.237Z"
+  },
+  {
+    "school_id": "school-482422",
+    "name": "DeVry University-Arizona",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:15.484Z"
+  },
+  {
+    "school_id": "school-222877",
+    "name": "Arlington Baptist University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:15.600Z"
+  },
+  {
+    "school_id": "school-191515",
+    "name": "Hamilton College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:15.817Z"
+  },
+  {
+    "school_id": "school-482431",
+    "name": "DeVry University-California",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:16.007Z"
+  },
+  {
+    "school_id": "school-482468",
+    "name": "DeVry University-Georgia",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:16.540Z"
+  },
+  {
+    "school_id": "school-177986",
+    "name": "Logan University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:16.715Z"
+  },
+  {
+    "school_id": "school-482477",
+    "name": "DeVry University-Illinois",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:17.066Z"
+  },
+  {
+    "school_id": "school-475398",
+    "name": "Catholic International University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:17.075Z"
+  },
+  {
+    "school_id": "school-117636",
+    "name": "Loma Linda University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:17.260Z"
+  },
+  {
+    "school_id": "school-156222",
+    "name": "Asbury Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:17.262Z"
+  },
+  {
+    "school_id": "school-482547",
+    "name": "DeVry University-Nevada",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:17.605Z"
+  },
+  {
+    "school_id": "school-143659",
+    "name": "Catholic Theological Union at Chicago",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:17.610Z"
+  },
+  {
+    "school_id": "school-192448",
+    "name": "Long Island University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:17.798Z"
+  },
+  {
+    "school_id": "school-482574",
+    "name": "DeVry University-Ohio",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:18.152Z"
+  },
+  {
+    "school_id": "school-458113",
+    "name": "Ascent College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:18.385Z"
+  },
+  {
+    "school_id": "school-482635",
+    "name": "DeVry University-Texas",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:18.704Z"
+  },
+  {
+    "school_id": "school-443562",
+    "name": "Dewey University-Hato Rey",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:19.234Z"
+  },
+  {
+    "school_id": "school-446385",
+    "name": "Los Angeles College of Music",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:19.507Z"
+  },
+  {
+    "school_id": "school-469416",
+    "name": "Dewey University-Manati",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:19.774Z"
+  },
+  {
+    "school_id": "school-183974",
+    "name": "Centenary University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:19.870Z"
+  },
+  {
+    "school_id": "school-436429",
+    "name": "Los Angeles Film School",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:20.037Z"
+  },
+  {
+    "school_id": "school-454829",
+    "name": "Aspen University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:20.264Z"
+  },
+  {
+    "school_id": "school-241793",
+    "name": "Center for Advanced Studies On Puerto Rico and the Caribbean",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:20.409Z"
+  },
+  {
+    "school_id": "school-474863",
+    "name": "Los Angeles Pacific University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:20.562Z"
+  },
+  {
+    "school_id": "school-100812",
+    "name": "Athens State University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:21.384Z"
+  },
+  {
+    "school_id": "school-443410",
+    "name": "DigiPen Institute of Technology",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:21.691Z"
+  },
+  {
+    "school_id": "school-159391",
+    "name": "Louisiana State University and Agricultural & Mechanical College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:21.791Z"
+  },
+  {
+    "school_id": "school-138929",
+    "name": "Atlanta's John Marshall Law School",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:21.907Z"
+  },
+  {
+    "school_id": "school-129491",
+    "name": "Hartford International University for Religion and Peace",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:22.011Z"
+  },
+  {
+    "school_id": "school-159373",
+    "name": "Louisiana State University Health Sciences Center-New Orleans",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:22.338Z"
+  },
+  {
+    "school_id": "school-439446",
+    "name": "Atlantic Institute of Oriental Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:22.444Z"
+  },
+  {
+    "school_id": "school-445869",
+    "name": "Divine Mercy University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:22.810Z"
+  },
+  {
+    "school_id": "school-435000",
+    "name": "Louisiana State University Health Sciences Center-Shreveport",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:22.875Z"
+  },
+  {
+    "school_id": "school-241216",
+    "name": "Atlantic University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:23.004Z"
+  },
+  {
+    "school_id": "school-166027",
+    "name": "Harvard University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:23.217Z"
+  },
+  {
+    "school_id": "school-153241",
+    "name": "Divine Word College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:23.371Z"
+  },
+  {
+    "school_id": "school-159382",
+    "name": "Louisiana State University-Alexandria",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:23.447Z"
+  },
+  {
+    "school_id": "school-485768",
+    "name": "Atlantis University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:23.530Z"
+  },
+  {
+    "school_id": "school-115409",
+    "name": "Harvey Mudd College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:23.840Z"
+  },
+  {
+    "school_id": "school-445267",
+    "name": "Central Methodist University-College of Graduate and Extended Studies",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:24.170Z"
+  },
+  {
+    "school_id": "school-100858",
+    "name": "Auburn University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:24.326Z"
+  },
+  {
+    "school_id": "school-113704",
+    "name": "Dominican School of Philosophy & Theology",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:24.492Z"
+  },
+  {
+    "school_id": "school-176947",
+    "name": "Central Methodist University-College of Liberal Arts and Sciences",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:24.709Z"
+  },
+  {
+    "school_id": "school-111045",
+    "name": "Haven University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:24.950Z"
+  },
+  {
+    "school_id": "school-157298",
+    "name": "Louisville Presbyterian Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:25.378Z"
+  },
+  {
+    "school_id": "school-173045",
+    "name": "Augsburg University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:25.438Z"
+  },
+  {
+    "school_id": "school-212911",
+    "name": "Haverford College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:25.542Z"
+  },
+  {
+    "school_id": "school-211477",
+    "name": "Central Penn College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:25.811Z"
+  },
+  {
+    "school_id": "school-173683",
+    "name": "Hazelden Betty Ford Graduate School",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:26.744Z"
+  },
+  {
+    "school_id": "school-122117",
+    "name": "Dongguk University Los Angeles",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:26.954Z"
+  },
+  {
+    "school_id": "school-153250",
+    "name": "Dordt University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:27.488Z"
+  },
+  {
+    "school_id": "school-488004",
+    "name": "Central Yeshiva Beth Joseph",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:27.648Z"
+  },
+  {
+    "school_id": "school-201177",
+    "name": "Aultman College of Nursing and Health Sciences",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:27.706Z"
+  },
+  {
+    "school_id": "school-203067",
+    "name": "Hebrew Union College-Jewish Institute of Religion",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:27.871Z"
+  },
+  {
+    "school_id": "school-449481",
+    "name": "Dragon Rises College of Oriental Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:28.027Z"
+  },
+  {
+    "school_id": "school-189857",
+    "name": "Central Yeshiva Tomchei Tmimim Lubavitz",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:28.178Z"
+  },
+  {
+    "school_id": "school-166054",
+    "name": "Hellenic College-Holy Cross Greek Orthodox School of Theology",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:28.969Z"
+  },
+  {
+    "school_id": "school-180948",
+    "name": "Chadron State College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:29.305Z"
+  },
+  {
+    "school_id": "school-454245",
+    "name": "Chamberlain University-Arizona",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:29.841Z"
+  },
+  {
+    "school_id": "school-223001",
+    "name": "Austin Presbyterian Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:29.998Z"
+  },
+  {
+    "school_id": "school-135364",
+    "name": "Luther Rice College & Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:30.224Z"
+  },
+  {
+    "school_id": "school-489353",
+    "name": "Chamberlain University-California",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:30.377Z"
+  },
+  {
+    "school_id": "school-442295",
+    "name": "Ave Maria School of Law",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:30.533Z"
+  },
+  {
+    "school_id": "school-173896",
+    "name": "Luther Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:30.796Z"
+  },
+  {
+    "school_id": "school-198677",
+    "name": "Heritage Bible College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:30.900Z"
+  },
+  {
+    "school_id": "school-475732",
+    "name": "Chamberlain University-Georgia",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:30.926Z"
+  },
+  {
+    "school_id": "school-492801",
+    "name": "Drury University-College of Continuing Professional Studies",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:31.013Z"
+  },
+  {
+    "school_id": "school-446048",
+    "name": "Ave Maria University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:31.096Z"
+  },
+  {
+    "school_id": "school-146728",
+    "name": "Lutheran School of Theology at Chicago",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:31.328Z"
+  },
+  {
+    "school_id": "school-454227",
+    "name": "Chamberlain University-Illinois",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:31.456Z"
+  },
+  {
+    "school_id": "school-198419",
+    "name": "Duke University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:31.634Z"
+  },
+  {
+    "school_id": "school-492759",
+    "name": "Chamberlain University-Louisiana",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:31.985Z"
+  },
+  {
+    "school_id": "school-459842",
+    "name": "Herzing University-Kenosha",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:32.001Z"
+  },
+  {
+    "school_id": "school-486947",
+    "name": "Chamberlain University-Michigan",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:32.529Z"
+  },
+  {
+    "school_id": "school-174154",
+    "name": "Herzing University-Minneapolis",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:32.529Z"
+  },
+  {
+    "school_id": "school-496326",
+    "name": "Eagle Gate College-Boise Campus",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:32.769Z"
+  },
+  {
+    "school_id": "school-466921",
+    "name": "Chamberlain University-Missouri",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:33.069Z"
+  },
+  {
+    "school_id": "school-447421",
+    "name": "Eagle Gate College-Layton",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:33.303Z"
+  },
+  {
+    "school_id": "school-164580",
+    "name": "Babson College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:33.469Z"
+  },
+  {
+    "school_id": "school-486938",
+    "name": "Chamberlain University-Nevada",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:33.606Z"
+  },
+  {
+    "school_id": "school-485403",
+    "name": "High Tech High Graduate School of Education",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:33.636Z"
+  },
+  {
+    "school_id": "school-230366",
+    "name": "Eagle Gate College-Murray",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:33.945Z"
+  },
+  {
+    "school_id": "school-486956",
+    "name": "Chamberlain University-New Jersey",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:34.189Z"
+  },
+  {
+    "school_id": "school-192624",
+    "name": "Machzikei Hadath Rabbinical College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:34.431Z"
+  },
+  {
+    "school_id": "school-245777",
+    "name": "Bais Medrash Elyon",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:34.609Z"
+  },
+  {
+    "school_id": "school-489344",
+    "name": "Chamberlain University-North Carolina",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:34.725Z"
+  },
+  {
+    "school_id": "school-449658",
+    "name": "Bais Medrash Toras Chesed",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:35.143Z"
+  },
+  {
+    "school_id": "school-454236",
+    "name": "Chamberlain University-Ohio",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:35.248Z"
+  },
+  {
+    "school_id": "school-182917",
+    "name": "Magdalen College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:35.559Z"
+  },
+  {
+    "school_id": "school-168847",
+    "name": "Baker College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:35.679Z"
+  },
+  {
+    "school_id": "school-466930",
+    "name": "Chamberlain University-Texas",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:35.769Z"
+  },
+  {
+    "school_id": "school-153861",
+    "name": "Maharishi International University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:36.086Z"
+  },
+  {
+    "school_id": "school-246789",
+    "name": "HJ International Graduate School for Peace and Public Leadership",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:36.120Z"
+  },
+  {
+    "school_id": "school-161509",
+    "name": "Maine College of Art & Design",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:36.610Z"
+  },
+  {
+    "school_id": "school-191630",
+    "name": "Hobart William Smith Colleges",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:36.658Z"
+  },
+  {
+    "school_id": "school-420705",
+    "name": "Bakke Graduate University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:36.796Z"
+  },
+  {
+    "school_id": "school-492069",
+    "name": "Champion Christian College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:36.894Z"
+  },
+  {
+    "school_id": "school-134510",
+    "name": "Hobe Sound Bible College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:37.283Z"
+  },
+  {
+    "school_id": "school-367884",
+    "name": "Hodges University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:37.834Z"
+  },
+  {
+    "school_id": "school-224554",
+    "name": "East Texas A&M University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:37.911Z"
+  },
+  {
+    "school_id": "school-189015",
+    "name": "Bank Street College of Education",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:38.637Z"
+  },
+  {
+    "school_id": "school-439394",
+    "name": "East West College of Natural Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:39.023Z"
+  },
+  {
+    "school_id": "school-219639",
+    "name": "Baptist Health Sciences University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:39.160Z"
+  },
+  {
+    "school_id": "school-451510",
+    "name": "Charleston School of Law",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:39.432Z"
+  },
+  {
+    "school_id": "school-223117",
+    "name": "Baptist Missionary Association Theological Seminary",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:39.717Z"
+  },
+  {
+    "school_id": "school-444778",
+    "name": "Charlotte Christian College and Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:40.775Z"
+  },
+  {
+    "school_id": "school-128780",
+    "name": "Charter Oak State College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:41.342Z"
+  },
+  {
+    "school_id": "school-443076",
+    "name": "Hood Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:42.416Z"
+  },
+  {
+    "school_id": "school-189097",
+    "name": "Barnard College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:43.310Z"
+  },
+  {
+    "school_id": "school-181145",
+    "name": "CHI Health School of Radiologic Technology",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:43.709Z"
+  },
+  {
+    "school_id": "school-177719",
+    "name": "Barnes-Jewish College Goldfarb School of Nursing",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:43.834Z"
+  },
+  {
+    "school_id": "school-187648",
+    "name": "Eastern New Mexico University-Main Campus",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:44.170Z"
+  },
+  {
+    "school_id": "school-191676",
+    "name": "Houghton University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:44.413Z"
+  },
+  {
+    "school_id": "school-192819",
+    "name": "Marist University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:44.445Z"
+  },
+  {
+    "school_id": "school-144014",
+    "name": "Chicago Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:44.927Z"
+  },
+  {
+    "school_id": "school-235547",
+    "name": "Bastyr University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:45.633Z"
+  },
+  {
+    "school_id": "school-231970",
+    "name": "Eastern Virginia Medical School",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:45.854Z"
+  },
+  {
+    "school_id": "school-494630",
+    "name": "Christ Mission College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:46.043Z"
+  },
+  {
+    "school_id": "school-123943",
+    "name": "Marshall B Ketchum University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:46.147Z"
+  },
+  {
+    "school_id": "school-160977",
+    "name": "Bates College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:46.224Z"
+  },
+  {
+    "school_id": "school-164632",
+    "name": "Bay Path University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:46.752Z"
+  },
+  {
+    "school_id": "school-164368",
+    "name": "Hult International Business School",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:46.766Z"
+  },
+  {
+    "school_id": "school-150215",
+    "name": "Christian Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:47.138Z"
+  },
+  {
+    "school_id": "school-115773",
+    "name": "Humphreys University-Stockton and Modesto Campuses",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:47.294Z"
+  },
+  {
+    "school_id": "school-223223",
+    "name": "Baylor College of Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:47.407Z"
+  },
+  {
+    "school_id": "school-151810",
+    "name": "Martin University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:48.102Z"
+  },
+  {
+    "school_id": "school-177278",
+    "name": "Eden Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:48.179Z"
+  },
+  {
+    "school_id": "school-112127",
+    "name": "Church Divinity School of the Pacific",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:48.336Z"
+  },
+  {
+    "school_id": "school-476717",
+    "name": "Be'er Yaakov Talmudic Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:48.496Z"
+  },
+  {
+    "school_id": "school-201867",
+    "name": "Cincinnati College of Mortuary Science",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:48.857Z"
+  },
+  {
+    "school_id": "school-449348",
+    "name": "Huntsville Bible College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:48.974Z"
+  },
+  {
+    "school_id": "school-442806",
+    "name": "Edward Via College of Osteopathic Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:49.280Z"
+  },
+  {
+    "school_id": "school-217864",
+    "name": "Citadel Military College of South Carolina",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:49.386Z"
+  },
+  {
+    "school_id": "school-444413",
+    "name": "Beis Medrash Heichal Dovid",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:49.595Z"
+  },
+  {
+    "school_id": "school-164085",
+    "name": "Maryland University of Integrative Health",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:49.805Z"
+  },
+  {
+    "school_id": "school-234915",
+    "name": "City University of Seattle",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:49.941Z"
+  },
+  {
+    "school_id": "school-457697",
+    "name": "City Vision University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:50.471Z"
+  },
+  {
+    "school_id": "school-193405",
+    "name": "Icahn School of Medicine at Mount Sinai",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:50.684Z"
+  },
+  {
+    "school_id": "school-493947",
+    "name": "Idaho College of Osteopathic Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:51.249Z"
+  },
+  {
+    "school_id": "school-180814",
+    "name": "Bellevue University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:51.308Z"
+  },
+  {
+    "school_id": "school-486080",
+    "name": "Elmezzi Graduate School of Molecular Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:51.628Z"
+  },
+  {
+    "school_id": "school-112251",
+    "name": "Claremont Graduate University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:51.897Z"
+  },
+  {
+    "school_id": "school-488387",
+    "name": "Claremont Lincoln University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:52.497Z"
+  },
+  {
+    "school_id": "school-494551",
+    "name": "IE New York College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:52.505Z"
+  },
+  {
+    "school_id": "school-127273",
+    "name": "Iliff School of Theology",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:53.034Z"
+  },
+  {
+    "school_id": "school-112260",
+    "name": "Claremont McKenna College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:53.108Z"
+  },
+  {
+    "school_id": "school-124283",
+    "name": "Claremont School of Theology",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:53.632Z"
+  },
+  {
+    "school_id": "school-133553",
+    "name": "Embry-Riddle Aeronautical University-Daytona Beach",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:54.100Z"
+  },
+  {
+    "school_id": "school-145628",
+    "name": "Illinois College of Optometry",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:54.129Z"
+  },
+  {
+    "school_id": "school-138947",
+    "name": "Clark Atlanta University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:54.219Z"
+  },
+  {
+    "school_id": "school-104586",
+    "name": "Embry-Riddle Aeronautical University-Prescott",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:54.625Z"
+  },
+  {
+    "school_id": "school-145725",
+    "name": "Illinois Institute of Technology",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:54.813Z"
+  },
+  {
+    "school_id": "school-166683",
+    "name": "Massachusetts Institute of Technology",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:54.833Z"
+  },
+  {
+    "school_id": "school-426314",
+    "name": "Embry-Riddle Aeronautical University-Worldwide",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:55.158Z"
+  },
+  {
+    "school_id": "school-369002",
+    "name": "Massachusetts School of Law",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:55.947Z"
+  },
+  {
+    "school_id": "school-146977",
+    "name": "McCormick Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:57.050Z"
+  },
+  {
+    "school_id": "school-232025",
+    "name": "Emory & Henry University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:57.428Z"
+  },
+  {
+    "school_id": "school-492962",
+    "name": "Indiana Institute of Technology-College of Professional Studies",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:57.658Z"
+  },
+  {
+    "school_id": "school-139311",
+    "name": "Clayton  State University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:58.112Z"
+  },
+  {
+    "school_id": "school-213020",
+    "name": "Indiana University of Pennsylvania-Main Campus",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:58.856Z"
+  },
+  {
+    "school_id": "school-156417",
+    "name": "Clear Creek Baptist Bible College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:58.863Z"
+  },
+  {
+    "school_id": "school-189228",
+    "name": "Berkeley College-New York",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:59.019Z"
+  },
+  {
+    "school_id": "school-114114",
+    "name": "Emperor's College of Traditional Oriental Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:59.145Z"
+  },
+  {
+    "school_id": "school-169327",
+    "name": "Cleary University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:10:59.412Z"
+  },
+  {
+    "school_id": "school-183789",
+    "name": "Berkeley College-Woodland Park",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:59.554Z"
+  },
+  {
+    "school_id": "school-114123",
+    "name": "Empire College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:10:59.667Z"
+  },
+  {
+    "school_id": "school-217882",
+    "name": "Clemson University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:11:00.000Z"
+  },
+  {
+    "school_id": "school-164748",
+    "name": "Berklee College of Music",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:11:00.187Z"
+  },
+  {
+    "school_id": "school-196264",
+    "name": "Empire State University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:11:00.229Z"
+  },
+  {
+    "school_id": "school-166656",
+    "name": "MCPHS University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:00.537Z"
+  },
+  {
+    "school_id": "school-151111",
+    "name": "Indiana University-Indianapolis",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:00.604Z"
+  },
+  {
+    "school_id": "school-147031",
+    "name": "Meadville Theological School of Lombard College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:01.055Z"
+  },
+  {
+    "school_id": "school-202073",
+    "name": "Cleveland Institute of Music",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:11:01.215Z"
+  },
+  {
+    "school_id": "school-485999",
+    "name": "Bet Medrash Gadol Ateret Torah",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:01.288Z"
+  },
+  {
+    "school_id": "school-490328",
+    "name": "Mechon L'hoyroa",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:01.577Z"
+  },
+  {
+    "school_id": "school-183804",
+    "name": "Beth Medrash Govoha",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:11:01.903Z"
+  },
+  {
+    "school_id": "school-124487",
+    "name": "Epic Bible College & Graduate School",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:02.177Z"
+  },
+  {
+    "school_id": "school-239169",
+    "name": "Medical College of Wisconsin",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:02.186Z"
+  },
+  {
+    "school_id": "school-488314",
+    "name": "Beth Medrash of Asbury Park",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:02.427Z"
+  },
+  {
+    "school_id": "school-177038",
+    "name": "Cleveland University-Kansas City",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:02.648Z"
+  },
+  {
+    "school_id": "school-224712",
+    "name": "Episcopal Theological Seminary of the Southwest",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:02.703Z"
+  },
+  {
+    "school_id": "school-218335",
+    "name": "Medical University of South Carolina",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:11:02.729Z"
+  },
+  {
+    "school_id": "school-217891",
+    "name": "Clinton College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:03.170Z"
+  },
+  {
+    "school_id": "school-409254",
+    "name": "Erikson Institute",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:03.235Z"
+  },
+  {
+    "school_id": "school-220792",
+    "name": "Meharry Medical College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:03.254Z"
+  },
+  {
+    "school_id": "school-151801",
+    "name": "Indiana Wesleyan University-Marion",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:03.504Z"
+  },
+  {
+    "school_id": "school-220871",
+    "name": "Memphis Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:03.778Z"
+  },
+  {
+    "school_id": "school-488679",
+    "name": "Indiana Wesleyan University-National & Global",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:04.027Z"
+  },
+  {
+    "school_id": "school-486284",
+    "name": "Bethany Global University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:04.125Z"
+  },
+  {
+    "school_id": "school-145886",
+    "name": "Institute for Clinical Social Work",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:04.554Z"
+  },
+  {
+    "school_id": "school-462044",
+    "name": "Institute for Doctoral Studies in the Visual Arts",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:05.084Z"
+  },
+  {
+    "school_id": "school-143233",
+    "name": "Bethany Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:05.215Z"
+  },
+  {
+    "school_id": "school-161086",
+    "name": "Colby College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:11:05.527Z"
+  },
+  {
+    "school_id": "school-497824",
+    "name": "Evangel University-College of Online Learning",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:05.531Z"
+  },
+  {
+    "school_id": "school-489335",
+    "name": "Institute of Buddhist Studies",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:05.662Z"
+  },
+  {
+    "school_id": "school-154749",
+    "name": "Bethel College-North Newton",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:05.735Z"
+  },
+  {
+    "school_id": "school-385619",
+    "name": "Everglades University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:06.055Z"
+  },
+  {
+    "school_id": "school-203960",
+    "name": "Mercy College of Ohio",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:06.084Z"
+  },
+  {
+    "school_id": "school-444699",
+    "name": "Institute of Clinical Acupuncture & Oriental Medicine",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:06.185Z"
+  },
+  {
+    "school_id": "school-241720",
+    "name": "Colegio Universitario de San Juan",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:06.621Z"
+  },
+  {
+    "school_id": "school-196680",
+    "name": "Excelsior University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:06.702Z"
+  },
+  {
+    "school_id": "school-454838",
+    "name": "Institute of Taoist Education and Acupuncture",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:06.804Z"
+  },
+  {
+    "school_id": "school-190080",
+    "name": "Colgate Rochester Crozer Divinity School",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:07.138Z"
+  },
+  {
+    "school_id": "school-460376",
+    "name": "Fairfax University of America",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:07.222Z"
+  },
+  {
+    "school_id": "school-455804",
+    "name": "Institute of World Politics",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:07.374Z"
+  },
+  {
+    "school_id": "school-242626",
+    "name": "Inter American University of Puerto Rico-Aguadilla",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:07.895Z"
+  },
+  {
+    "school_id": "school-184694",
+    "name": "Fairleigh Dickinson University-Florham Campus",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:08.313Z"
+  },
+  {
+    "school_id": "school-491808",
+    "name": "Meridian University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:08.366Z"
+  },
+  {
+    "school_id": "school-242635",
+    "name": "Inter American University of Puerto Rico-Arecibo",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:08.419Z"
+  },
+  {
+    "school_id": "school-110060",
+    "name": "Bethesda University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:08.698Z"
+  },
+  {
+    "school_id": "school-493974",
+    "name": "College of Athens",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:08.812Z"
+  },
+  {
+    "school_id": "school-184603",
+    "name": "Fairleigh Dickinson University-Metropolitan Campus",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:08.844Z"
+  },
+  {
+    "school_id": "school-242644",
+    "name": "Inter American University of Puerto Rico-Barranquitas",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:08.945Z"
+  },
+  {
+    "school_id": "school-486053",
+    "name": "Bethlehem College & Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:09.218Z"
+  },
+  {
+    "school_id": "school-388520",
+    "name": "College of Biblical Studies-Houston",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:09.342Z"
+  },
+  {
+    "school_id": "school-193052",
+    "name": "Mesivta Torah Vodaath Rabbinical Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:09.445Z"
+  },
+  {
+    "school_id": "school-242705",
+    "name": "Inter American University of Puerto Rico-Bayamon",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:09.469Z"
+  },
+  {
+    "school_id": "school-217819",
+    "name": "College of Charleston",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:11:09.920Z"
+  },
+  {
+    "school_id": "school-193070",
+    "name": "Mesivtha Tifereth Jerusalem of America",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:09.987Z"
+  },
+  {
+    "school_id": "school-242680",
+    "name": "Inter American University of Puerto Rico-Fajardo",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:10.100Z"
+  },
+  {
+    "school_id": "school-139153",
+    "name": "Beulah Heights University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:11:10.364Z"
+  },
+  {
+    "school_id": "school-139250",
+    "name": "College of Coastal Georgia",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:10.449Z"
+  },
+  {
+    "school_id": "school-417752",
+    "name": "Messenger College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:10.516Z"
+  },
+  {
+    "school_id": "school-443049",
+    "name": "Faith International University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:10.622Z"
+  },
+  {
+    "school_id": "school-242699",
+    "name": "Inter American University of Puerto Rico-Guayama",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:10.623Z"
+  },
+  {
+    "school_id": "school-475635",
+    "name": "Beverly Hills Design Institute",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:10.892Z"
+  },
+  {
+    "school_id": "school-167394",
+    "name": "College of Our Lady of the Elms",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:10.974Z"
+  },
+  {
+    "school_id": "school-213996",
+    "name": "Messiah University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:11.040Z"
+  },
+  {
+    "school_id": "school-242653",
+    "name": "Inter American University of Puerto Rico-Metro",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:11.180Z"
+  },
+  {
+    "school_id": "school-147129",
+    "name": "Methodist College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:11.655Z"
+  },
+  {
+    "school_id": "school-242662",
+    "name": "Inter American University of Puerto Rico-Ponce",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:11.787Z"
+  },
+  {
+    "school_id": "school-443702",
+    "name": "Bexley Hall Seabury Western Theological Seminary Federation Inc.",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:11.875Z"
+  },
+  {
+    "school_id": "school-203997",
+    "name": "Methodist Theological School in Ohio",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:12.183Z"
+  },
+  {
+    "school_id": "school-242617",
+    "name": "Inter American University of Puerto Rico-San German",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:12.318Z"
+  },
+  {
+    "school_id": "school-242723",
+    "name": "Inter American University of Puerto Rico-School of Law",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:12.841Z"
+  },
+  {
+    "school_id": "school-190558",
+    "name": "College of Staten Island CUNY",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:13.290Z"
+  },
+  {
+    "school_id": "school-404222",
+    "name": "Inter American University of Puerto Rico-School of Optometry",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:13.368Z"
+  },
+  {
+    "school_id": "school-184612",
+    "name": "Felician University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:13.489Z"
+  },
+  {
+    "school_id": "school-174020",
+    "name": "Metropolitan State University",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:11:13.854Z"
+  },
+  {
+    "school_id": "school-140146",
+    "name": "Interdenominational Theological Center",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:13.894Z"
+  },
+  {
+    "school_id": "school-436614",
+    "name": "International Baptist College and Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:14.446Z"
+  },
+  {
+    "school_id": "school-114354",
+    "name": "FIDM-Fashion Institute of Design & Merchandising",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:14.603Z"
+  },
+  {
+    "school_id": "school-166869",
+    "name": "MGH Institute of Health Professions",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:14.967Z"
+  },
+  {
+    "school_id": "school-448691",
+    "name": "International Institute for Restorative Practices",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:14.977Z"
+  },
+  {
+    "school_id": "school-114549",
+    "name": "Fielding Graduate University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:15.132Z"
+  },
+  {
+    "school_id": "school-204006",
+    "name": "Miami University-Hamilton",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:15.509Z"
+  },
+  {
+    "school_id": "school-165802",
+    "name": "Fisher College",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:15.656Z"
+  },
+  {
+    "school_id": "school-204015",
+    "name": "Miami University-Middletown",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:16.033Z"
+  },
+  {
+    "school_id": "school-183822",
+    "name": "Bloomfield College of Montclair State University",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:16.132Z"
+  },
+  {
+    "school_id": "school-204024",
+    "name": "Miami University-Oxford",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:16.561Z"
+  },
+  {
+    "school_id": "school-169220",
+    "name": "Michigan School of Psychology",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:17.087Z"
+  },
+  {
+    "school_id": "school-497453",
+    "name": "Jackson Theological Seminary",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:18.108Z"
+  },
+  {
+    "school_id": "school-233356",
+    "name": "Bon Secours Memorial College of Nursing",
+    "error": "Not found",
+    "timestamp": "2025-11-19T23:11:20.245Z"
+  },
+  {
+    "school_id": "school-189413",
+    "name": "Boricua College",
+    "error": "No valid GPA data",
+    "timestamp": "2025-11-19T23:11:20.790Z"
+  }
+]

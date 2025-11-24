@@ -1,0 +1,7002 @@
+[
+  {
+    "id": "school-177834",
+    "name": "A T Still University of Health Sciences",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-222178",
+    "name": "Abilene Christian University",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-138558",
+    "name": "Abraham Baldwin Agricultural College",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-488031",
+    "name": "Abraham Lincoln University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-172866",
+    "name": "Academy College",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-451079",
+    "name": "Academy for Five Element Acupuncture",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-497718",
+    "name": "Academy for Jewish Religion",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-457271",
+    "name": "Academy for Jewish Religion California",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-108232",
+    "name": "Academy of Art University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-108269",
+    "name": "Academy of Chinese Culture and Health Sciences",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-210508",
+    "name": "Academy of Vocal Arts",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-384306",
+    "name": "Acupuncture and Integrative Medicine College-Berkeley",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-126182",
+    "name": "Adams State University",
+    "location": null,
+    "state_code": "CO",
+    "website": null
+  },
+  {
+    "id": "school-188429",
+    "name": "Adelphi University",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-374024",
+    "name": "Adler Graduate School",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-142832",
+    "name": "Adler University",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-168528",
+    "name": "Adrian College",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-133872",
+    "name": "AdventHealth University",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-138600",
+    "name": "Agnes Scott College",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-200697",
+    "name": "Air Force Institute of Technology-Graduate School of Engineering & Management",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-100654",
+    "name": "Alabama A & M University",
+    "location": null,
+    "state_code": "AL",
+    "website": null
+  },
+  {
+    "id": "school-483975",
+    "name": "Alabama College of Osteopathic Medicine",
+    "location": null,
+    "state_code": "AL",
+    "website": null
+  },
+  {
+    "id": "school-100724",
+    "name": "Alabama State University",
+    "location": null,
+    "state_code": "AL",
+    "website": null
+  },
+  {
+    "id": "school-102580",
+    "name": "Alaska Bible College",
+    "location": null,
+    "state_code": "AK",
+    "website": null
+  },
+  {
+    "id": "school-102669",
+    "name": "Alaska Pacific University",
+    "location": null,
+    "state_code": "AK",
+    "website": null
+  },
+  {
+    "id": "school-188526",
+    "name": "Albany College of Pharmacy and Health Sciences",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-188535",
+    "name": "Albany Law School",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-188580",
+    "name": "Albany Medical College",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-138716",
+    "name": "Albany State University",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-385415",
+    "name": "Albert Einstein College of Medicine",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-128498",
+    "name": "Albertus Magnus College",
+    "location": null,
+    "state_code": "CT",
+    "website": null
+  },
+  {
+    "id": "school-168546",
+    "name": "Albion College",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-210571",
+    "name": "Albright College",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-175342",
+    "name": "Alcorn State University",
+    "location": "Alcorn State, MS",
+    "state_code": "MS",
+    "website": "www.alcorn.edu/"
+  },
+  {
+    "id": "school-495192",
+    "name": "Alder Graduate School of Education",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-188641",
+    "name": "Alfred University",
+    "location": "Alfred, NY",
+    "state_code": "NY",
+    "website": "www.alfred.edu/"
+  },
+  {
+    "id": "school-487995",
+    "name": "Alhambra Medical University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-156189",
+    "name": "Alice Lloyd College",
+    "location": null,
+    "state_code": "KY",
+    "website": null
+  },
+  {
+    "id": "school-210669",
+    "name": "Allegheny College",
+    "location": "Meadville, PA",
+    "state_code": "PA",
+    "website": "https://allegheny.edu/"
+  },
+  {
+    "id": "school-200873",
+    "name": "Allegheny Wesleyan College",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-152798",
+    "name": "Allen College",
+    "location": null,
+    "state_code": "IA",
+    "website": null
+  },
+  {
+    "id": "school-217624",
+    "name": "Allen University",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-168591",
+    "name": "Alma College",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-210775",
+    "name": "Alvernia University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-238193",
+    "name": "Alverno College",
+    "location": null,
+    "state_code": "WI",
+    "website": null
+  },
+  {
+    "id": "school-222628",
+    "name": "Amberton University",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-490081",
+    "name": "America Evangelical University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-142887",
+    "name": "American Academy of Art College",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-446002",
+    "name": "American Academy of Health and Wellness",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-219505",
+    "name": "American Baptist College",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-429085",
+    "name": "American College of Acupuncture and Oriental Med",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-449889",
+    "name": "American College of Education",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-485698",
+    "name": "American College of the Building Arts",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-108870",
+    "name": "American Film Institute Conservatory",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-445027",
+    "name": "American InterContinental University System",
+    "location": null,
+    "state_code": "AZ",
+    "website": null
+  },
+  {
+    "id": "school-445133",
+    "name": "American InterContinental University-Houston",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-164447",
+    "name": "American International College",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-188854",
+    "name": "American Musical and Dramatic Academy",
+    "location": "New York, NY",
+    "state_code": "NY",
+    "website": "www.amda.edu/"
+  },
+  {
+    "id": "school-449339",
+    "name": "American Public University System",
+    "location": null,
+    "state_code": "WV",
+    "website": null
+  },
+  {
+    "id": "school-131159",
+    "name": "American University",
+    "location": "Washington, DC",
+    "state_code": "DC",
+    "website": "www.american.edu/"
+  },
+  {
+    "id": "school-164465",
+    "name": "Amherst College",
+    "location": "Amherst, MA",
+    "state_code": "MA",
+    "website": "www.amherst.edu/"
+  },
+  {
+    "id": "school-100690",
+    "name": "Amridge University",
+    "location": null,
+    "state_code": "AL",
+    "website": null
+  },
+  {
+    "id": "school-483595",
+    "name": "Ana G. Mendez University",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-151865",
+    "name": "Anabaptist Mennonite Biblical Seminary",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-217633",
+    "name": "Anderson University",
+    "location": "Anderson, SC",
+    "state_code": "SC",
+    "website": "www.andersonuniversity.edu/"
+  },
+  {
+    "id": "school-150066",
+    "name": "Anderson University",
+    "location": null,
+    "state_code": "IN",
+    "website": "https://anderson.edu/"
+  },
+  {
+    "id": "school-168740",
+    "name": "Andrews University",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-222831",
+    "name": "Angelo State University",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-164492",
+    "name": "Anna Maria College",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-483018",
+    "name": "Antioch College",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-245892",
+    "name": "Antioch University",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-245838",
+    "name": "Antioch University-Los Angeles",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-245865",
+    "name": "Antioch University-New England",
+    "location": null,
+    "state_code": "NH",
+    "website": null
+  },
+  {
+    "id": "school-245847",
+    "name": "Antioch University-Santa Barbara",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-429094",
+    "name": "AOMA Graduate School of Integrative Medicine",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-237136",
+    "name": "Appalachian Bible College",
+    "location": null,
+    "state_code": "WV",
+    "website": null
+  },
+  {
+    "id": "school-449922",
+    "name": "Appalachian College of Pharmacy",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-432348",
+    "name": "Appalachian School of Law",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-197869",
+    "name": "Appalachian State University",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-168786",
+    "name": "Aquinas College",
+    "location": "Grand Rapids, MI",
+    "state_code": "MI",
+    "website": "https://www.aquinas.edu/"
+  },
+  {
+    "id": "school-176600",
+    "name": "Aquinas Institute of Theology",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-211088",
+    "name": "Arcadia University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-105899",
+    "name": "Arizona Christian University",
+    "location": "Glendale, AZ",
+    "state_code": "AZ",
+    "website": "arizonachristian.edu/"
+  },
+  {
+    "id": "school-495439",
+    "name": "Arizona College of Nursing-Fort Lauderdale",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-446039",
+    "name": "Arizona School of Acupuncture and Oriental Medicine",
+    "location": null,
+    "state_code": "AZ",
+    "website": null
+  },
+  {
+    "id": "school-104151",
+    "name": "Arizona State University Campus Immersion",
+    "location": null,
+    "state_code": "AZ",
+    "website": null
+  },
+  {
+    "id": "school-483124",
+    "name": "Arizona State University Digital Immersion",
+    "location": null,
+    "state_code": "AZ",
+    "website": null
+  },
+  {
+    "id": "school-106306",
+    "name": "Arkansas Baptist College",
+    "location": null,
+    "state_code": "AR",
+    "website": null
+  },
+  {
+    "id": "school-488527",
+    "name": "Arkansas Colleges of Health Education",
+    "location": null,
+    "state_code": "AR",
+    "website": null
+  },
+  {
+    "id": "school-106458",
+    "name": "Arkansas State University",
+    "location": null,
+    "state_code": "AR",
+    "website": null
+  },
+  {
+    "id": "school-222877",
+    "name": "Arlington Baptist University",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-201061",
+    "name": "Art Academy of Cincinnati",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-109651",
+    "name": "Art Center College of Design",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-156222",
+    "name": "Asbury Theological Seminary",
+    "location": null,
+    "state_code": "KY",
+    "website": null
+  },
+  {
+    "id": "school-156213",
+    "name": "Asbury University",
+    "location": null,
+    "state_code": "KY",
+    "website": null
+  },
+  {
+    "id": "school-458113",
+    "name": "Ascent College",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-154022",
+    "name": "Ashford University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-201104",
+    "name": "Ashland University",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-454829",
+    "name": "Aspen University",
+    "location": null,
+    "state_code": "AZ",
+    "website": null
+  },
+  {
+    "id": "school-164562",
+    "name": "Assumption University",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-100812",
+    "name": "Athens State University",
+    "location": null,
+    "state_code": "AL",
+    "website": null
+  },
+  {
+    "id": "school-138929",
+    "name": "Atlanta's John Marshall Law School",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-439446",
+    "name": "Atlantic Institute of Oriental Medicine",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-241216",
+    "name": "Atlantic University",
+    "location": null,
+    "state_code": "PR",
+    "website": null
+  },
+  {
+    "id": "school-485768",
+    "name": "Atlantis University",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-100858",
+    "name": "Auburn University",
+    "location": "Auburn, AL",
+    "state_code": "AL",
+    "website": "www.auburn.edu/"
+  },
+  {
+    "id": "school-100830",
+    "name": "Auburn University at Montgomery",
+    "location": null,
+    "state_code": "AL",
+    "website": null
+  },
+  {
+    "id": "school-173045",
+    "name": "Augsburg University",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-482149",
+    "name": "Augusta University",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-143084",
+    "name": "Augustana College",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-219000",
+    "name": "Augustana University",
+    "location": "Sioux Falls, SD",
+    "state_code": "SD",
+    "website": "www.augie.edu/"
+  },
+  {
+    "id": "school-201177",
+    "name": "Aultman College of Nursing and Health Sciences",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-143118",
+    "name": "Aurora University",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-222983",
+    "name": "Austin College",
+    "location": "Sherman, TX",
+    "state_code": "TX",
+    "website": "www.austincollege.edu/"
+  },
+  {
+    "id": "school-219602",
+    "name": "Austin Peay State University",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-223001",
+    "name": "Austin Presbyterian Theological Seminary",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-442295",
+    "name": "Ave Maria School of Law",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-446048",
+    "name": "Ave Maria University",
+    "location": "Ave Maria, FL",
+    "state_code": "FL",
+    "website": "www.avemaria.edu/"
+  },
+  {
+    "id": "school-231420",
+    "name": "Averett University",
+    "location": "Danville, VA",
+    "state_code": "VA",
+    "website": "https://www.averett.edu/"
+  },
+  {
+    "id": "school-176628",
+    "name": "Avila University",
+    "location": "Kansas City, MO",
+    "state_code": "MO",
+    "website": "https://www.avila.edu/"
+  },
+  {
+    "id": "school-109785",
+    "name": "Azusa Pacific University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-164580",
+    "name": "Babson College",
+    "location": "Wellesley, MA",
+    "state_code": "MA",
+    "website": "www.babson.edu/"
+  },
+  {
+    "id": "school-206817",
+    "name": "Bacone College",
+    "location": null,
+    "state_code": "OK",
+    "website": null
+  },
+  {
+    "id": "school-245777",
+    "name": "Bais Medrash Elyon",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-449658",
+    "name": "Bais Medrash Toras Chesed",
+    "location": null,
+    "state_code": "NJ",
+    "website": null
+  },
+  {
+    "id": "school-168847",
+    "name": "Baker College",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-154688",
+    "name": "Baker University",
+    "location": null,
+    "state_code": "KS",
+    "website": null
+  },
+  {
+    "id": "school-420705",
+    "name": "Bakke Graduate University",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-201195",
+    "name": "Baldwin Wallace University",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-150136",
+    "name": "Ball State University",
+    "location": "Muncie, IN",
+    "state_code": "IN",
+    "website": "https://www.bsu.edu/"
+  },
+  {
+    "id": "school-189015",
+    "name": "Bank Street College of Education",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-219639",
+    "name": "Baptist Health Sciences University",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-223117",
+    "name": "Baptist Missionary Association Theological Seminary",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-132408",
+    "name": "Baptist University of Florida",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-444398",
+    "name": "Baptist University of the Americas",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-155070",
+    "name": "Barclay College",
+    "location": null,
+    "state_code": "KS",
+    "website": null
+  },
+  {
+    "id": "school-189088",
+    "name": "Bard College",
+    "location": "Annandale-On-Hudson, NY",
+    "state_code": "NY",
+    "website": "www.bard.edu/"
+  },
+  {
+    "id": "school-189097",
+    "name": "Barnard College",
+    "location": "New York, NY",
+    "state_code": "NY",
+    "website": "www.barnard.edu/"
+  },
+  {
+    "id": "school-177719",
+    "name": "Barnes-Jewish College Goldfarb School of Nursing",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-132471",
+    "name": "Barry University",
+    "location": "Miami, FL",
+    "state_code": "FL",
+    "website": "www.barry.edu/"
+  },
+  {
+    "id": "school-197911",
+    "name": "Barton College",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-235547",
+    "name": "Bastyr University",
+    "location": null,
+    "state_code": "WA",
+    "website": null
+  },
+  {
+    "id": "school-160977",
+    "name": "Bates College",
+    "location": "Lewiston, ME",
+    "state_code": "ME",
+    "website": "www.bates.edu/"
+  },
+  {
+    "id": "school-164632",
+    "name": "Bay Path University",
+    "location": "Longmeadow, MA",
+    "state_code": "MA",
+    "website": "www.baypath.edu/"
+  },
+  {
+    "id": "school-223223",
+    "name": "Baylor College of Medicine",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-223232",
+    "name": "Baylor University",
+    "location": "Waco, TX",
+    "state_code": "TX",
+    "website": "www.baylor.edu/"
+  },
+  {
+    "id": "school-476717",
+    "name": "Be'er Yaakov Talmudic Seminary",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-384254",
+    "name": "Beacon College",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-444413",
+    "name": "Beis Medrash Heichal Dovid",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-175421",
+    "name": "Belhaven University",
+    "location": "Jackson, MS",
+    "state_code": "MS",
+    "website": "https://www.belhaven.edu/"
+  },
+  {
+    "id": "school-156286",
+    "name": "Bellarmine University",
+    "location": null,
+    "state_code": "KY",
+    "website": null
+  },
+  {
+    "id": "school-180814",
+    "name": "Bellevue University",
+    "location": null,
+    "state_code": "NE",
+    "website": null
+  },
+  {
+    "id": "school-197984",
+    "name": "Belmont Abbey College",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-219709",
+    "name": "Belmont University",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-238333",
+    "name": "Beloit College",
+    "location": null,
+    "state_code": "WI",
+    "website": null
+  },
+  {
+    "id": "school-173124",
+    "name": "Bemidji State University",
+    "location": "Bemidji, MN",
+    "state_code": "MN",
+    "website": "https://www.bemidjistate.edu/"
+  },
+  {
+    "id": "school-217721",
+    "name": "Benedict College",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-154712",
+    "name": "Benedictine College",
+    "location": null,
+    "state_code": "KS",
+    "website": null
+  },
+  {
+    "id": "school-145619",
+    "name": "Benedictine University",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-197993",
+    "name": "Bennett College",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-230816",
+    "name": "Bennington College",
+    "location": null,
+    "state_code": "VT",
+    "website": null
+  },
+  {
+    "id": "school-164739",
+    "name": "Bentley University",
+    "location": "Waltham, MA",
+    "state_code": "MA",
+    "website": "www.bentley.edu/"
+  },
+  {
+    "id": "school-156295",
+    "name": "Berea College",
+    "location": "Berea, KY",
+    "state_code": "KY",
+    "website": "https://www.berea.edu/"
+  },
+  {
+    "id": "school-189228",
+    "name": "Berkeley College-New York",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-183789",
+    "name": "Berkeley College-Woodland Park",
+    "location": null,
+    "state_code": "NJ",
+    "website": null
+  },
+  {
+    "id": "school-164748",
+    "name": "Berklee College of Music",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-139144",
+    "name": "Berry College",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-485999",
+    "name": "Bet Medrash Gadol Ateret Torah",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-183804",
+    "name": "Beth Medrash Govoha",
+    "location": null,
+    "state_code": "NJ",
+    "website": null
+  },
+  {
+    "id": "school-488314",
+    "name": "Beth Medrash of Asbury Park",
+    "location": null,
+    "state_code": "NJ",
+    "website": null
+  },
+  {
+    "id": "school-237181",
+    "name": "Bethany College",
+    "location": null,
+    "state_code": "WV",
+    "website": null
+  },
+  {
+    "id": "school-154721",
+    "name": "Bethany College",
+    "location": null,
+    "state_code": "KS",
+    "website": null
+  },
+  {
+    "id": "school-486284",
+    "name": "Bethany Global University",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-173142",
+    "name": "Bethany Lutheran College",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-143233",
+    "name": "Bethany Theological Seminary",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-154749",
+    "name": "Bethel College-North Newton",
+    "location": null,
+    "state_code": "KS",
+    "website": null
+  },
+  {
+    "id": "school-150145",
+    "name": "Bethel University",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-173160",
+    "name": "Bethel University",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-219718",
+    "name": "Bethel University",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-110060",
+    "name": "Bethesda University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-486053",
+    "name": "Bethlehem College & Seminary",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-132602",
+    "name": "Bethune-Cookman University",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-139153",
+    "name": "Beulah Heights University",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-475635",
+    "name": "Beverly Hills Design Institute",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-443702",
+    "name": "Bexley Hall Seabury Western Theological Seminary Federation Inc.",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-196079",
+    "name": "Binghamton University",
+    "location": "Vestal, NY",
+    "state_code": "NY",
+    "website": "www.binghamton.edu/"
+  },
+  {
+    "id": "school-110097",
+    "name": "Biola University",
+    "location": "La Mirada, CA",
+    "state_code": "CA",
+    "website": "https://www.biola.edu/"
+  },
+  {
+    "id": "school-100937",
+    "name": "Birmingham-Southern College",
+    "location": null,
+    "state_code": "AL",
+    "website": null
+  },
+  {
+    "id": "school-219046",
+    "name": "Black Hills State University",
+    "location": null,
+    "state_code": "SD",
+    "website": null
+  },
+  {
+    "id": "school-143288",
+    "name": "Blackburn College",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-143297",
+    "name": "Blessing Rieman College of Nursing and Health Sciences",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-183822",
+    "name": "Bloomfield College of Montclair State University",
+    "location": null,
+    "state_code": "NJ",
+    "website": null
+  },
+  {
+    "id": "school-237215",
+    "name": "Bluefield State University",
+    "location": null,
+    "state_code": "WV",
+    "website": null
+  },
+  {
+    "id": "school-231554",
+    "name": "Bluefield University",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-201371",
+    "name": "Bluffton University",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-217749",
+    "name": "Bob Jones University",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-142090",
+    "name": "Boise Bible College",
+    "location": null,
+    "state_code": "ID",
+    "website": null
+  },
+  {
+    "id": "school-142115",
+    "name": "Boise State University",
+    "location": null,
+    "state_code": "ID",
+    "website": null
+  },
+  {
+    "id": "school-233356",
+    "name": "Bon Secours Memorial College of Nursing",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-189413",
+    "name": "Boricua College",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-164924",
+    "name": "Boston College",
+    "location": "Chestnut Hill, MA",
+    "state_code": "MA",
+    "website": "www.bc.edu/"
+  },
+  {
+    "id": "school-164915",
+    "name": "Boston Graduate School of Psychoanalysis Inc",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-164988",
+    "name": "Boston University",
+    "location": "Boston, MA",
+    "state_code": "MA",
+    "website": "www.bu.edu/"
+  },
+  {
+    "id": "school-161004",
+    "name": "Bowdoin College",
+    "location": "Brunswick, ME",
+    "state_code": "ME",
+    "website": "https://www.bowdoin.edu/"
+  },
+  {
+    "id": "school-162007",
+    "name": "Bowie State University",
+    "location": null,
+    "state_code": "MD",
+    "website": null
+  },
+  {
+    "id": "school-201441",
+    "name": "Bowling Green State University-Main Campus",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-143358",
+    "name": "Bradley University",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-165015",
+    "name": "Brandeis University",
+    "location": "Waltham, MA",
+    "state_code": "MA",
+    "website": "https://www.brandeis.edu/"
+  },
+  {
+    "id": "school-139199",
+    "name": "Brenau University",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-156356",
+    "name": "Brescia University",
+    "location": null,
+    "state_code": "KY",
+    "website": null
+  },
+  {
+    "id": "school-198066",
+    "name": "Brevard College",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-139205",
+    "name": "Brewton-Parker College",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-152992",
+    "name": "Briar Cliff University",
+    "location": null,
+    "state_code": "IA",
+    "website": null
+  },
+  {
+    "id": "school-497408",
+    "name": "Bridges Christian College",
+    "location": null,
+    "state_code": "LA",
+    "website": null
+  },
+  {
+    "id": "school-231581",
+    "name": "Bridgewater College",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-165024",
+    "name": "Bridgewater State University",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-230038",
+    "name": "Brigham Young University",
+    "location": null,
+    "state_code": "UT",
+    "website": null
+  },
+  {
+    "id": "school-230047",
+    "name": "Brigham Young University-Hawaii",
+    "location": "Laie, HI",
+    "state_code": "HI",
+    "website": "www.byuh.edu/"
+  },
+  {
+    "id": "school-142522",
+    "name": "Brigham Young University-Idaho",
+    "location": null,
+    "state_code": "ID",
+    "website": null
+  },
+  {
+    "id": "school-450304",
+    "name": "Brite Divinity School",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-444088",
+    "name": "Brookline College-Albuquerque",
+    "location": null,
+    "state_code": "NM",
+    "website": null
+  },
+  {
+    "id": "school-104090",
+    "name": "Brookline College-Phoenix",
+    "location": null,
+    "state_code": "AZ",
+    "website": null
+  },
+  {
+    "id": "school-189501",
+    "name": "Brooklyn Law School",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-217156",
+    "name": "Brown University",
+    "location": "Providence, RI",
+    "state_code": "RI",
+    "website": "www.brown.edu/"
+  },
+  {
+    "id": "school-180878",
+    "name": "Bryan College of Health Sciences",
+    "location": null,
+    "state_code": "NE",
+    "website": null
+  },
+  {
+    "id": "school-219790",
+    "name": "Bryan College-Dayton",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-217165",
+    "name": "Bryant University",
+    "location": null,
+    "state_code": "RI",
+    "website": null
+  },
+  {
+    "id": "school-210492",
+    "name": "Bryn Athyn College of the New Church",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-211273",
+    "name": "Bryn Mawr College",
+    "location": "Bryn Mawr, PA",
+    "state_code": "PA",
+    "website": "www.brynmawr.edu/"
+  },
+  {
+    "id": "school-211291",
+    "name": "Bucknell University",
+    "location": "Lewisburg, PA",
+    "state_code": "PA",
+    "website": "www.bucknell.edu/"
+  },
+  {
+    "id": "school-153001",
+    "name": "Buena Vista University",
+    "location": "Storm Lake, IA",
+    "state_code": "IA",
+    "website": "https://www.bvu.edu/"
+  },
+  {
+    "id": "school-488554",
+    "name": "Burrell College of Osteopathic Medicine",
+    "location": null,
+    "state_code": "NM",
+    "website": null
+  },
+  {
+    "id": "school-209409",
+    "name": "Bushnell University",
+    "location": null,
+    "state_code": "OR",
+    "website": null
+  },
+  {
+    "id": "school-150163",
+    "name": "Butler University",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-444103",
+    "name": "Byzantine Catholic Seminary of Saints Cyril and Methodius",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-211352",
+    "name": "Cabrini University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-215114",
+    "name": "Cairn University-Langhorne",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-493956",
+    "name": "Cal Northern School of Law",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-183910",
+    "name": "Caldwell University",
+    "location": null,
+    "state_code": "NJ",
+    "website": null
+  },
+  {
+    "id": "school-433420",
+    "name": "California Aeronautical University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-110361",
+    "name": "California Baptist University",
+    "location": "Riverside, CA",
+    "state_code": "CA",
+    "website": "www.calbaptist.edu/"
+  },
+  {
+    "id": "school-112570",
+    "name": "California College of ASU",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-110370",
+    "name": "California College of the Arts",
+    "location": "San Francisco, CA",
+    "state_code": "CA",
+    "website": "www.cca.edu/"
+  },
+  {
+    "id": "school-488572",
+    "name": "California Health Sciences University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-487649",
+    "name": "California Institute of Advanced Management",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-110316",
+    "name": "California Institute of Integral Studies",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-110404",
+    "name": "California Institute of Technology",
+    "location": "Pasadena, CA",
+    "state_code": "CA",
+    "website": "www.caltech.edu/"
+  },
+  {
+    "id": "school-111081",
+    "name": "California Institute of the Arts",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-485546",
+    "name": "California Intercontinental University",
+    "location": null,
+    "state_code": "SD",
+    "website": null
+  },
+  {
+    "id": "school-110413",
+    "name": "California Lutheran University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-480781",
+    "name": "California Miramar University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-496627",
+    "name": "California Northstate University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-110422",
+    "name": "California Polytechnic State University-San Luis Obispo",
+    "location": "San Luis Obispo, CA",
+    "state_code": "CA",
+    "website": "calpoly.edu/"
+  },
+  {
+    "id": "school-115755",
+    "name": "California State Polytechnic University-Humboldt",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-110529",
+    "name": "California State Polytechnic University-Pomona",
+    "location": "Pomona, CA",
+    "state_code": "CA",
+    "website": "www.cpp.edu/"
+  },
+  {
+    "id": "school-111188",
+    "name": "California State University Maritime Academy",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-110486",
+    "name": "California State University-Bakersfield",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-441937",
+    "name": "California State University-Channel Islands",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-110538",
+    "name": "California State University-Chico",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-110547",
+    "name": "California State University-Dominguez Hills",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-110574",
+    "name": "California State University-East Bay",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-110556",
+    "name": "California State University-Fresno",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-110565",
+    "name": "California State University-Fullerton",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-110583",
+    "name": "California State University-Long Beach",
+    "location": "Long Beach, CA",
+    "state_code": "CA",
+    "website": "www.csulb.edu/"
+  },
+  {
+    "id": "school-110592",
+    "name": "California State University-Los Angeles",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-409698",
+    "name": "California State University-Monterey Bay",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-110608",
+    "name": "California State University-Northridge",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-110617",
+    "name": "California State University-Sacramento",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-110510",
+    "name": "California State University-San Bernardino",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-366711",
+    "name": "California State University-San Marcos",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-110495",
+    "name": "California State University-Stanislaus",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-496043",
+    "name": "California University of Science and Medicine",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-111391",
+    "name": "California Western School of Law",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-150172",
+    "name": "Calumet College of Saint Joseph",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-176789",
+    "name": "Calvary University",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-169099",
+    "name": "Calvin Theological Seminary",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-169080",
+    "name": "Calvin University",
+    "location": "Grand Rapids, MI",
+    "state_code": "MI",
+    "website": "www.calvin.edu/"
+  },
+  {
+    "id": "school-165167",
+    "name": "Cambridge College",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-206914",
+    "name": "Cameron University",
+    "location": null,
+    "state_code": "OK",
+    "website": null
+  },
+  {
+    "id": "school-198136",
+    "name": "Campbell University",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-156365",
+    "name": "Campbellsville University",
+    "location": null,
+    "state_code": "KY",
+    "website": null
+  },
+  {
+    "id": "school-189705",
+    "name": "Canisius University",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-413413",
+    "name": "Capella University",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-201548",
+    "name": "Capital University",
+    "location": "Columbus, OH",
+    "state_code": "OH",
+    "website": "https://www.capital.edu/"
+  },
+  {
+    "id": "school-162061",
+    "name": "Capitol Technology University",
+    "location": null,
+    "state_code": "MD",
+    "website": null
+  },
+  {
+    "id": "school-448239",
+    "name": "Careers Unlimited",
+    "location": null,
+    "state_code": "UT",
+    "website": null
+  },
+  {
+    "id": "school-241386",
+    "name": "Caribbean University-Carolina",
+    "location": null,
+    "state_code": "PR",
+    "website": null
+  },
+  {
+    "id": "school-363907",
+    "name": "Caribbean University-Ponce",
+    "location": null,
+    "state_code": "PR",
+    "website": null
+  },
+  {
+    "id": "school-363916",
+    "name": "Caribbean University-Vega Baja",
+    "location": null,
+    "state_code": "PR",
+    "website": null
+  },
+  {
+    "id": "school-173258",
+    "name": "Carleton College",
+    "location": "Northfield, MN",
+    "state_code": "MN",
+    "website": "https://www.carleton.edu/"
+  },
+  {
+    "id": "school-211431",
+    "name": "Carlow University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-211440",
+    "name": "Carnegie Mellon University",
+    "location": "Pittsburgh, PA",
+    "state_code": "PA",
+    "website": "www.cmu.edu/"
+  },
+  {
+    "id": "school-199971",
+    "name": "Carolina Christian College",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-461032",
+    "name": "Carolina College of Biblical Studies",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-489937",
+    "name": "Carolina University",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-180106",
+    "name": "Carroll College",
+    "location": "Helena, MT",
+    "state_code": "MT",
+    "website": "www.carroll.edu/"
+  },
+  {
+    "id": "school-238458",
+    "name": "Carroll University",
+    "location": "Waukesha, WI",
+    "state_code": "WI",
+    "website": "www.carrollu.edu/"
+  },
+  {
+    "id": "school-219806",
+    "name": "Carson-Newman University",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-238476",
+    "name": "Carthage College",
+    "location": null,
+    "state_code": "WI",
+    "website": null
+  },
+  {
+    "id": "school-201645",
+    "name": "Case Western Reserve University",
+    "location": "Cleveland, OH",
+    "state_code": "OH",
+    "website": "www.case.edu/"
+  },
+  {
+    "id": "school-198215",
+    "name": "Catawba College",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-475398",
+    "name": "Catholic International University",
+    "location": null,
+    "state_code": "WV",
+    "website": null
+  },
+  {
+    "id": "school-143659",
+    "name": "Catholic Theological Union at Chicago",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-211468",
+    "name": "Cedar Crest College",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-201654",
+    "name": "Cedarville University",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-158477",
+    "name": "Centenary College of Louisiana",
+    "location": null,
+    "state_code": "LA",
+    "website": null
+  },
+  {
+    "id": "school-183974",
+    "name": "Centenary University",
+    "location": null,
+    "state_code": "NJ",
+    "website": null
+  },
+  {
+    "id": "school-241793",
+    "name": "Center for Advanced Studies On Puerto Rico and the Caribbean",
+    "location": null,
+    "state_code": "PR",
+    "website": null
+  },
+  {
+    "id": "school-106713",
+    "name": "Central Baptist College",
+    "location": null,
+    "state_code": "AR",
+    "website": null
+  },
+  {
+    "id": "school-154855",
+    "name": "Central Christian College of Kansas",
+    "location": null,
+    "state_code": "KS",
+    "website": null
+  },
+  {
+    "id": "school-176910",
+    "name": "Central Christian College of the Bible",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-153108",
+    "name": "Central College",
+    "location": null,
+    "state_code": "IA",
+    "website": null
+  },
+  {
+    "id": "school-128771",
+    "name": "Central Connecticut State University",
+    "location": null,
+    "state_code": "CT",
+    "website": null
+  },
+  {
+    "id": "school-445267",
+    "name": "Central Methodist University-College of Graduate and Extended Studies",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-176947",
+    "name": "Central Methodist University-College of Liberal Arts and Sciences",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-169248",
+    "name": "Central Michigan University",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-211477",
+    "name": "Central Penn College",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-201690",
+    "name": "Central State University",
+    "location": "Wilberforce, OH",
+    "state_code": "OH",
+    "website": "https://www.centralstate.edu/"
+  },
+  {
+    "id": "school-234827",
+    "name": "Central Washington University",
+    "location": null,
+    "state_code": "WA",
+    "website": null
+  },
+  {
+    "id": "school-488004",
+    "name": "Central Yeshiva Beth Joseph",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-189857",
+    "name": "Central Yeshiva Tomchei Tmimim Lubavitz",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-156408",
+    "name": "Centre College",
+    "location": "Danville, KY",
+    "state_code": "KY",
+    "website": "https://www.centre.edu/"
+  },
+  {
+    "id": "school-180948",
+    "name": "Chadron State College",
+    "location": null,
+    "state_code": "NE",
+    "website": null
+  },
+  {
+    "id": "school-454245",
+    "name": "Chamberlain University-Arizona",
+    "location": null,
+    "state_code": "AZ",
+    "website": null
+  },
+  {
+    "id": "school-489353",
+    "name": "Chamberlain University-California",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-475732",
+    "name": "Chamberlain University-Georgia",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-454227",
+    "name": "Chamberlain University-Illinois",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-492759",
+    "name": "Chamberlain University-Louisiana",
+    "location": null,
+    "state_code": "LA",
+    "website": null
+  },
+  {
+    "id": "school-486947",
+    "name": "Chamberlain University-Michigan",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-466921",
+    "name": "Chamberlain University-Missouri",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-486938",
+    "name": "Chamberlain University-Nevada",
+    "location": null,
+    "state_code": "NV",
+    "website": null
+  },
+  {
+    "id": "school-486956",
+    "name": "Chamberlain University-New Jersey",
+    "location": null,
+    "state_code": "NJ",
+    "website": null
+  },
+  {
+    "id": "school-489344",
+    "name": "Chamberlain University-North Carolina",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-454236",
+    "name": "Chamberlain University-Ohio",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-466930",
+    "name": "Chamberlain University-Texas",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-141486",
+    "name": "Chaminade University of Honolulu",
+    "location": null,
+    "state_code": "HI",
+    "website": null
+  },
+  {
+    "id": "school-492069",
+    "name": "Champion Christian College",
+    "location": null,
+    "state_code": "AR",
+    "website": null
+  },
+  {
+    "id": "school-230852",
+    "name": "Champlain College",
+    "location": null,
+    "state_code": "VT",
+    "website": null
+  },
+  {
+    "id": "school-111948",
+    "name": "Chapman University",
+    "location": "Orange, CA",
+    "state_code": "CA",
+    "website": "https://www.chapman.edu/"
+  },
+  {
+    "id": "school-111966",
+    "name": "Charles R Drew University of Medicine and Science",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-451510",
+    "name": "Charleston School of Law",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-217688",
+    "name": "Charleston Southern University",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-444778",
+    "name": "Charlotte Christian College and Theological Seminary",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-128780",
+    "name": "Charter Oak State College",
+    "location": null,
+    "state_code": "CT",
+    "website": null
+  },
+  {
+    "id": "school-211556",
+    "name": "Chatham University",
+    "location": "Pittsburgh, PA",
+    "state_code": "PA",
+    "website": "www.chatham.edu/"
+  },
+  {
+    "id": "school-211583",
+    "name": "Chestnut Hill College",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-211608",
+    "name": "Cheyney University of Pennsylvania",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-181145",
+    "name": "CHI Health School of Radiologic Technology",
+    "location": null,
+    "state_code": "NE",
+    "website": null
+  },
+  {
+    "id": "school-144005",
+    "name": "Chicago State University",
+    "location": "Chicago, IL",
+    "state_code": "IL",
+    "website": "www.csu.edu/"
+  },
+  {
+    "id": "school-144014",
+    "name": "Chicago Theological Seminary",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-198303",
+    "name": "Chowan University",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-494630",
+    "name": "Christ Mission College",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-219833",
+    "name": "Christian Brothers University",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-150215",
+    "name": "Christian Theological Seminary",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-231712",
+    "name": "Christopher Newport University",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-112127",
+    "name": "Church Divinity School of the Pacific",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-201867",
+    "name": "Cincinnati College of Mortuary Science",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-217864",
+    "name": "Citadel Military College of South Carolina",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-234915",
+    "name": "City University of Seattle",
+    "location": null,
+    "state_code": "WA",
+    "website": null
+  },
+  {
+    "id": "school-457697",
+    "name": "City Vision University",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-217873",
+    "name": "Claflin University",
+    "location": "Orangeburg, SC",
+    "state_code": "SC",
+    "website": "www.claflin.edu/"
+  },
+  {
+    "id": "school-112251",
+    "name": "Claremont Graduate University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-488387",
+    "name": "Claremont Lincoln University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-112260",
+    "name": "Claremont McKenna College",
+    "location": "Claremont, CA",
+    "state_code": "CA",
+    "website": "www.cmc.edu/"
+  },
+  {
+    "id": "school-124283",
+    "name": "Claremont School of Theology",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-138947",
+    "name": "Clark Atlanta University",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-165334",
+    "name": "Clark University",
+    "location": "Worcester, MA",
+    "state_code": "MA",
+    "website": "www.clarku.edu/"
+  },
+  {
+    "id": "school-153126",
+    "name": "Clarke University",
+    "location": null,
+    "state_code": "IA",
+    "website": null
+  },
+  {
+    "id": "school-211024",
+    "name": "Clarks Summit University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-180832",
+    "name": "Clarkson College",
+    "location": null,
+    "state_code": "NE",
+    "website": null
+  },
+  {
+    "id": "school-190044",
+    "name": "Clarkson University",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-139311",
+    "name": "Clayton  State University",
+    "location": "Morrow, GA",
+    "state_code": "GA",
+    "website": "www.clayton.edu/"
+  },
+  {
+    "id": "school-156417",
+    "name": "Clear Creek Baptist Bible College",
+    "location": null,
+    "state_code": "KY",
+    "website": null
+  },
+  {
+    "id": "school-169327",
+    "name": "Cleary University",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-217882",
+    "name": "Clemson University",
+    "location": "Clemson, SC",
+    "state_code": "SC",
+    "website": "www.clemson.edu/"
+  },
+  {
+    "id": "school-202046",
+    "name": "Cleveland Institute of Art",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-202073",
+    "name": "Cleveland Institute of Music",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-202134",
+    "name": "Cleveland State University",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-177038",
+    "name": "Cleveland University-Kansas City",
+    "location": null,
+    "state_code": "KS",
+    "website": null
+  },
+  {
+    "id": "school-217891",
+    "name": "Clinton College",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-218724",
+    "name": "Coastal Carolina University",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-153144",
+    "name": "Coe College",
+    "location": "Cedar Rapids, IA",
+    "state_code": "IA",
+    "website": "www.coe.edu/"
+  },
+  {
+    "id": "school-217907",
+    "name": "Coker University",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-161086",
+    "name": "Colby College",
+    "location": "Waterville, ME",
+    "state_code": "ME",
+    "website": "www.colby.edu/"
+  },
+  {
+    "id": "school-182634",
+    "name": "Colby-Sawyer College",
+    "location": null,
+    "state_code": "NH",
+    "website": null
+  },
+  {
+    "id": "school-241720",
+    "name": "Colegio Universitario de San Juan",
+    "location": null,
+    "state_code": "PR",
+    "website": null
+  },
+  {
+    "id": "school-190080",
+    "name": "Colgate Rochester Crozer Divinity School",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-190099",
+    "name": "Colgate University",
+    "location": "Hamilton, NY",
+    "state_code": "NY",
+    "website": "https://www.colgate.edu/"
+  },
+  {
+    "id": "school-169442",
+    "name": "College for Creative Studies",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-493974",
+    "name": "College of Athens",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-388520",
+    "name": "College of Biblical Studies-Houston",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-217819",
+    "name": "College of Charleston",
+    "location": "Charleston, SC",
+    "state_code": "SC",
+    "website": "https://www.cofc.edu/"
+  },
+  {
+    "id": "school-139250",
+    "name": "College of Coastal Georgia",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-167394",
+    "name": "College of Our Lady of the Elms",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-174747",
+    "name": "College of Saint Benedict",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-181604",
+    "name": "College of Saint Mary",
+    "location": null,
+    "state_code": "NE",
+    "website": null
+  },
+  {
+    "id": "school-190558",
+    "name": "College of Staten Island CUNY",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-160959",
+    "name": "College of the Atlantic",
+    "location": null,
+    "state_code": "ME",
+    "website": null
+  },
+  {
+    "id": "school-166124",
+    "name": "College of the Holy Cross",
+    "location": "Worcester, MA",
+    "state_code": "MA",
+    "website": "www.holycross.edu/"
+  },
+  {
+    "id": "school-178697",
+    "name": "College of the Ozarks",
+    "location": "Point Lookout, MO",
+    "state_code": "MO",
+    "website": "www.cofo.edu/"
+  },
+  {
+    "id": "school-493822",
+    "name": "College Unbound",
+    "location": null,
+    "state_code": "RI",
+    "website": null
+  },
+  {
+    "id": "school-381352",
+    "name": "Colorado Chinese Medicine University",
+    "location": null,
+    "state_code": "CO",
+    "website": null
+  },
+  {
+    "id": "school-126669",
+    "name": "Colorado Christian University",
+    "location": null,
+    "state_code": "CO",
+    "website": null
+  },
+  {
+    "id": "school-126678",
+    "name": "Colorado College",
+    "location": "Colorado Springs, CO",
+    "state_code": "CO",
+    "website": "www.coloradocollege.edu/"
+  },
+  {
+    "id": "school-127556",
+    "name": "Colorado Mesa University",
+    "location": null,
+    "state_code": "CO",
+    "website": null
+  },
+  {
+    "id": "school-126775",
+    "name": "Colorado School of Mines",
+    "location": "Golden, CO",
+    "state_code": "CO",
+    "website": "www.mines.edu/"
+  },
+  {
+    "id": "school-476975",
+    "name": "Colorado State University Global",
+    "location": null,
+    "state_code": "CO",
+    "website": null
+  },
+  {
+    "id": "school-128106",
+    "name": "Colorado State University Pueblo",
+    "location": null,
+    "state_code": "CO",
+    "website": null
+  },
+  {
+    "id": "school-126818",
+    "name": "Colorado State University-Fort Collins",
+    "location": null,
+    "state_code": "CO",
+    "website": null
+  },
+  {
+    "id": "school-126827",
+    "name": "Colorado Technical University-Colorado Springs",
+    "location": null,
+    "state_code": "CO",
+    "website": null
+  },
+  {
+    "id": "school-177065",
+    "name": "Columbia College",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-217934",
+    "name": "Columbia College",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-144281",
+    "name": "Columbia College Chicago",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-217925",
+    "name": "Columbia International University",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-450933",
+    "name": "Columbia Southern University",
+    "location": null,
+    "state_code": "AL",
+    "website": null
+  },
+  {
+    "id": "school-139348",
+    "name": "Columbia Theological Seminary",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-190150",
+    "name": "Columbia University in the City of New York",
+    "location": "New York, NY",
+    "state_code": "NY",
+    "website": "www.columbia.edu/"
+  },
+  {
+    "id": "school-202170",
+    "name": "Columbus College of Art & Design",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-139366",
+    "name": "Columbus State University",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-498562",
+    "name": "Commonwealth University of Pennsylvania",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-237330",
+    "name": "Concord University",
+    "location": null,
+    "state_code": "WV",
+    "website": null
+  },
+  {
+    "id": "school-173300",
+    "name": "Concordia College at Moorhead",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-177092",
+    "name": "Concordia Seminary",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-150288",
+    "name": "Concordia Theological Seminary",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-169363",
+    "name": "Concordia University Ann Arbor",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-224004",
+    "name": "Concordia University Texas",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-144351",
+    "name": "Concordia University-Chicago",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-112075",
+    "name": "Concordia University-Irvine",
+    "location": "Irvine, CA",
+    "state_code": "CA",
+    "website": "www.cui.edu/"
+  },
+  {
+    "id": "school-180984",
+    "name": "Concordia University-Nebraska",
+    "location": null,
+    "state_code": "NE",
+    "website": null
+  },
+  {
+    "id": "school-173328",
+    "name": "Concordia University-Saint Paul",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-238616",
+    "name": "Concordia University-Wisconsin",
+    "location": null,
+    "state_code": "WI",
+    "website": null
+  },
+  {
+    "id": "school-493600",
+    "name": "Congregation Talmidei Mesivta Tiferes Shmiel Aleksander",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-128902",
+    "name": "Connecticut College",
+    "location": "New London, CT",
+    "state_code": "CT",
+    "website": "www.conncoll.edu/"
+  },
+  {
+    "id": "school-217961",
+    "name": "Converse University",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-165495",
+    "name": "Conway School of Landscape Design",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-162283",
+    "name": "Coppin State University",
+    "location": "Baltimore, MD",
+    "state_code": "MD",
+    "website": "www.coppin.edu/"
+  },
+  {
+    "id": "school-210331",
+    "name": "Corban University",
+    "location": null,
+    "state_code": "OR",
+    "website": null
+  },
+  {
+    "id": "school-153162",
+    "name": "Cornell College",
+    "location": null,
+    "state_code": "IA",
+    "website": null
+  },
+  {
+    "id": "school-190415",
+    "name": "Cornell University",
+    "location": "Ithaca, NY",
+    "state_code": "NY",
+    "website": "www.cornell.edu/"
+  },
+  {
+    "id": "school-170037",
+    "name": "Cornerstone University",
+    "location": "Grand Rapids, MI",
+    "state_code": "MI",
+    "website": "www.cornerstone.edu/"
+  },
+  {
+    "id": "school-235024",
+    "name": "Cornish College of the Arts",
+    "location": null,
+    "state_code": "WA",
+    "website": null
+  },
+  {
+    "id": "school-177117",
+    "name": "Cottey College",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-139393",
+    "name": "Covenant College",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-177126",
+    "name": "Covenant Theological Seminary",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-176770",
+    "name": "Cox College",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-169424",
+    "name": "Cranbrook Academy of Art",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-181002",
+    "name": "Creighton University",
+    "location": "Omaha, NE",
+    "state_code": "NE",
+    "website": "https://www.creighton.edu/"
+  },
+  {
+    "id": "school-475608",
+    "name": "Criswell College",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-106810",
+    "name": "Crowley's Ridge College",
+    "location": null,
+    "state_code": "AR",
+    "website": null
+  },
+  {
+    "id": "school-174862",
+    "name": "Crown College",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-177144",
+    "name": "Culver-Stockton College",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-219949",
+    "name": "Cumberland University",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-190512",
+    "name": "CUNY Bernard M Baruch College",
+    "location": "New York, NY",
+    "state_code": "NY",
+    "website": "www.baruch.cuny.edu/"
+  },
+  {
+    "id": "school-190549",
+    "name": "CUNY Brooklyn College",
+    "location": "Brooklyn, NY",
+    "state_code": "NY",
+    "website": "www.brooklyn.cuny.edu/"
+  },
+  {
+    "id": "school-190567",
+    "name": "CUNY City College",
+    "location": "New York, NY",
+    "state_code": "NY",
+    "website": "www.ccny.cuny.edu/"
+  },
+  {
+    "id": "school-190576",
+    "name": "CUNY Graduate School and University Center",
+    "location": "New York, NY",
+    "state_code": "NY",
+    "website": "www.gc.cuny.edu/"
+  },
+  {
+    "id": "school-190594",
+    "name": "CUNY Hunter College",
+    "location": "New York, NY",
+    "state_code": "NY",
+    "website": "www.hunter.cuny.edu/"
+  },
+  {
+    "id": "school-190600",
+    "name": "CUNY John Jay College of Criminal Justice",
+    "location": "New York, NY",
+    "state_code": "NY",
+    "website": "www.jjay.cuny.edu/"
+  },
+  {
+    "id": "school-190637",
+    "name": "CUNY Lehman College",
+    "location": "Bronx, NY",
+    "state_code": "NY",
+    "website": "www.lehman.edu/"
+  },
+  {
+    "id": "school-190646",
+    "name": "CUNY Medgar Evers College",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-190655",
+    "name": "CUNY New York City College of Technology",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-190664",
+    "name": "CUNY Queens College",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-190682",
+    "name": "CUNY School of Law",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-190691",
+    "name": "CUNY York College",
+    "location": "Jamaica, NY",
+    "state_code": "NY",
+    "website": "www.york.cuny.edu/"
+  },
+  {
+    "id": "school-165529",
+    "name": "Curry College",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-211893",
+    "name": "Curtis Institute of Music",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-190716",
+    "name": "D'Youville  University",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-190725",
+    "name": "Daemen University",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-219082",
+    "name": "Dakota State University",
+    "location": null,
+    "state_code": "SD",
+    "website": null
+  },
+  {
+    "id": "school-219091",
+    "name": "Dakota Wesleyan University",
+    "location": null,
+    "state_code": "SD",
+    "website": null
+  },
+  {
+    "id": "school-224226",
+    "name": "Dallas Baptist University",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-224244",
+    "name": "Dallas Christian College",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-224305",
+    "name": "Dallas Theological Seminary",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-139463",
+    "name": "Dalton State College",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-455178",
+    "name": "Daoist Traditions College of Chinese Medical Arts",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-182670",
+    "name": "Dartmouth College",
+    "location": "Hanover, NH",
+    "state_code": "NH",
+    "website": "www.dartmouth.edu/"
+  },
+  {
+    "id": "school-169479",
+    "name": "Davenport University",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-198385",
+    "name": "Davidson College",
+    "location": "Davidson, NC",
+    "state_code": "NC",
+    "website": "https://davidson.edu/"
+  },
+  {
+    "id": "school-237358",
+    "name": "Davis & Elkins College",
+    "location": null,
+    "state_code": "WV",
+    "website": null
+  },
+  {
+    "id": "school-194569",
+    "name": "Davis College",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-496469",
+    "name": "Daybreak University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-165574",
+    "name": "Dean College",
+    "location": "Franklin, MA",
+    "state_code": "MA",
+    "website": "www.dean.edu/"
+  },
+  {
+    "id": "school-202514",
+    "name": "Defiance College",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-130934",
+    "name": "Delaware State University",
+    "location": null,
+    "state_code": "DE",
+    "website": null
+  },
+  {
+    "id": "school-211981",
+    "name": "Delaware Valley University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-175616",
+    "name": "Delta State University",
+    "location": null,
+    "state_code": "MS",
+    "website": null
+  },
+  {
+    "id": "school-202523",
+    "name": "Denison University",
+    "location": "Granville, OH",
+    "state_code": "OH",
+    "website": "https://www.denison.edu/"
+  },
+  {
+    "id": "school-454856",
+    "name": "Denver College of Nursing",
+    "location": null,
+    "state_code": "CO",
+    "website": null
+  },
+  {
+    "id": "school-499422",
+    "name": "Denver College of Nursing-Houston",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-126979",
+    "name": "Denver Seminary",
+    "location": null,
+    "state_code": "CO",
+    "website": null
+  },
+  {
+    "id": "school-144740",
+    "name": "DePaul University",
+    "location": "Chicago, IL",
+    "state_code": "IL",
+    "website": "https://www.depaul.edu/"
+  },
+  {
+    "id": "school-150400",
+    "name": "DePauw University",
+    "location": "Greencastle, IN",
+    "state_code": "IN",
+    "website": "www.depauw.edu/"
+  },
+  {
+    "id": "school-154156",
+    "name": "Des Moines University-Osteopathic Medical Center",
+    "location": null,
+    "state_code": "IA",
+    "website": null
+  },
+  {
+    "id": "school-210739",
+    "name": "DeSales University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-113582",
+    "name": "Design Institute of San Diego",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-482422",
+    "name": "DeVry University-Arizona",
+    "location": null,
+    "state_code": "AZ",
+    "website": null
+  },
+  {
+    "id": "school-482431",
+    "name": "DeVry University-California",
+    "location": "Ontario, CA",
+    "state_code": "CA",
+    "website": "https://www.devry.edu/"
+  },
+  {
+    "id": "school-482468",
+    "name": "DeVry University-Georgia",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-482477",
+    "name": "DeVry University-Illinois",
+    "location": "Lisle, IL",
+    "state_code": "IL",
+    "website": "https://www.devry.edu/"
+  },
+  {
+    "id": "school-482547",
+    "name": "DeVry University-Nevada",
+    "location": null,
+    "state_code": "NV",
+    "website": null
+  },
+  {
+    "id": "school-482574",
+    "name": "DeVry University-Ohio",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-482635",
+    "name": "DeVry University-Texas",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-443562",
+    "name": "Dewey University-Hato Rey",
+    "location": null,
+    "state_code": "PR",
+    "website": null
+  },
+  {
+    "id": "school-469416",
+    "name": "Dewey University-Manati",
+    "location": null,
+    "state_code": "PR",
+    "website": null
+  },
+  {
+    "id": "school-212009",
+    "name": "Dickinson College",
+    "location": "Carlisle, PA",
+    "state_code": "PA",
+    "website": "https://www.dickinson.edu/"
+  },
+  {
+    "id": "school-200059",
+    "name": "Dickinson State University",
+    "location": "Dickinson, ND",
+    "state_code": "ND",
+    "website": "www.dickinsonstate.edu/"
+  },
+  {
+    "id": "school-443410",
+    "name": "DigiPen Institute of Technology",
+    "location": null,
+    "state_code": "WA",
+    "website": null
+  },
+  {
+    "id": "school-158802",
+    "name": "Dillard University",
+    "location": "New Orleans, LA",
+    "state_code": "LA",
+    "website": "www.dillard.edu/"
+  },
+  {
+    "id": "school-445869",
+    "name": "Divine Mercy University",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-153241",
+    "name": "Divine Word College",
+    "location": null,
+    "state_code": "IA",
+    "website": null
+  },
+  {
+    "id": "school-181020",
+    "name": "Doane University",
+    "location": null,
+    "state_code": "NE",
+    "website": null
+  },
+  {
+    "id": "school-113704",
+    "name": "Dominican School of Philosophy & Theology",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-148496",
+    "name": "Dominican University",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-190761",
+    "name": "Dominican University New York",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-113698",
+    "name": "Dominican University of California",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-122117",
+    "name": "Dongguk University Los Angeles",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-153250",
+    "name": "Dordt University",
+    "location": "Sioux Center, IA",
+    "state_code": "IA",
+    "website": "https://www.dordt.edu/"
+  },
+  {
+    "id": "school-449481",
+    "name": "Dragon Rises College of Oriental Medicine",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-153269",
+    "name": "Drake University",
+    "location": null,
+    "state_code": "IA",
+    "website": null
+  },
+  {
+    "id": "school-184348",
+    "name": "Drew University",
+    "location": null,
+    "state_code": "NJ",
+    "website": null
+  },
+  {
+    "id": "school-212054",
+    "name": "Drexel University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-177214",
+    "name": "Drury University",
+    "location": "Springfield, MO",
+    "state_code": "MO",
+    "website": "www.drury.edu/"
+  },
+  {
+    "id": "school-492801",
+    "name": "Drury University-College of Continuing Professional Studies",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-198419",
+    "name": "Duke University",
+    "location": "Durham, NC",
+    "state_code": "NC",
+    "website": "www.duke.edu/"
+  },
+  {
+    "id": "school-212106",
+    "name": "Duquesne University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-496326",
+    "name": "Eagle Gate College-Boise Campus",
+    "location": null,
+    "state_code": "ID",
+    "website": null
+  },
+  {
+    "id": "school-447421",
+    "name": "Eagle Gate College-Layton",
+    "location": null,
+    "state_code": "UT",
+    "website": null
+  },
+  {
+    "id": "school-230366",
+    "name": "Eagle Gate College-Murray",
+    "location": null,
+    "state_code": "UT",
+    "website": null
+  },
+  {
+    "id": "school-150455",
+    "name": "Earlham College",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-198464",
+    "name": "East Carolina University",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-207041",
+    "name": "East Central University",
+    "location": null,
+    "state_code": "OK",
+    "website": null
+  },
+  {
+    "id": "school-212115",
+    "name": "East Stroudsburg University of Pennsylvania",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-220075",
+    "name": "East Tennessee State University",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-224554",
+    "name": "East Texas A&M University",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-224527",
+    "name": "East Texas Baptist University",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-439394",
+    "name": "East West College of Natural Medicine",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-144883",
+    "name": "East-West University",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-129215",
+    "name": "Eastern Connecticut State University",
+    "location": null,
+    "state_code": "CT",
+    "website": null
+  },
+  {
+    "id": "school-144892",
+    "name": "Eastern Illinois University",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-156620",
+    "name": "Eastern Kentucky University",
+    "location": null,
+    "state_code": "KY",
+    "website": null
+  },
+  {
+    "id": "school-232043",
+    "name": "Eastern Mennonite University",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-169798",
+    "name": "Eastern Michigan University",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-165644",
+    "name": "Eastern Nazarene College",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-187648",
+    "name": "Eastern New Mexico University-Main Campus",
+    "location": "Portales, NM",
+    "state_code": "NM",
+    "website": "www.enmu.edu/"
+  },
+  {
+    "id": "school-208646",
+    "name": "Eastern Oregon University",
+    "location": null,
+    "state_code": "OR",
+    "website": null
+  },
+  {
+    "id": "school-212133",
+    "name": "Eastern University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-231970",
+    "name": "Eastern Virginia Medical School",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-235097",
+    "name": "Eastern Washington University",
+    "location": null,
+    "state_code": "WA",
+    "website": null
+  },
+  {
+    "id": "school-446233",
+    "name": "Ecclesia College",
+    "location": null,
+    "state_code": "AR",
+    "website": null
+  },
+  {
+    "id": "school-133492",
+    "name": "Eckerd College",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-177278",
+    "name": "Eden Theological Seminary",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-238661",
+    "name": "Edgewood College",
+    "location": null,
+    "state_code": "WI",
+    "website": null
+  },
+  {
+    "id": "school-442806",
+    "name": "Edward Via College of Osteopathic Medicine",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-133526",
+    "name": "Edward Waters University",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-198507",
+    "name": "Elizabeth City State University",
+    "location": "Elizabeth City, NC",
+    "state_code": "NC",
+    "website": "https://www.ecsu.edu/"
+  },
+  {
+    "id": "school-212197",
+    "name": "Elizabethtown College",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-486080",
+    "name": "Elmezzi Graduate School of Molecular Medicine",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-144962",
+    "name": "Elmhurst University",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-190983",
+    "name": "Elmira College",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-198516",
+    "name": "Elon University",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-133553",
+    "name": "Embry-Riddle Aeronautical University-Daytona Beach",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-104586",
+    "name": "Embry-Riddle Aeronautical University-Prescott",
+    "location": null,
+    "state_code": "AZ",
+    "website": null
+  },
+  {
+    "id": "school-426314",
+    "name": "Embry-Riddle Aeronautical University-Worldwide",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-165662",
+    "name": "Emerson College",
+    "location": "Boston, MA",
+    "state_code": "MA",
+    "website": "www.emerson.edu/"
+  },
+  {
+    "id": "school-165671",
+    "name": "Emmanuel College",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-139630",
+    "name": "Emmanuel University",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-232025",
+    "name": "Emory & Henry University",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-139658",
+    "name": "Emory University",
+    "location": "Atlanta, GA",
+    "state_code": "GA",
+    "website": "www.emory.edu/"
+  },
+  {
+    "id": "school-114114",
+    "name": "Emperor's College of Traditional Oriental Medicine",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-114123",
+    "name": "Empire College",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-196264",
+    "name": "Empire State University",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-155025",
+    "name": "Emporia State University",
+    "location": null,
+    "state_code": "KS",
+    "website": null
+  },
+  {
+    "id": "school-165699",
+    "name": "Endicott College",
+    "location": "Beverly, MA",
+    "state_code": "MA",
+    "website": "www.endicott.edu/"
+  },
+  {
+    "id": "school-124487",
+    "name": "Epic Bible College & Graduate School",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-224712",
+    "name": "Episcopal Theological Seminary of the Southwest",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-409254",
+    "name": "Erikson Institute",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-217998",
+    "name": "Erskine College",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-144971",
+    "name": "Eureka College",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-177339",
+    "name": "Evangel University",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-497824",
+    "name": "Evangel University-College of Online Learning",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-385619",
+    "name": "Everglades University",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-196680",
+    "name": "Excelsior University",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-460376",
+    "name": "Fairfax University of America",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-129242",
+    "name": "Fairfield University",
+    "location": "Fairfield, CT",
+    "state_code": "CT",
+    "website": "fairfield.edu/"
+  },
+  {
+    "id": "school-184694",
+    "name": "Fairleigh Dickinson University-Florham Campus",
+    "location": null,
+    "state_code": "NJ",
+    "website": null
+  },
+  {
+    "id": "school-184603",
+    "name": "Fairleigh Dickinson University-Metropolitan Campus",
+    "location": null,
+    "state_code": "NJ",
+    "website": null
+  },
+  {
+    "id": "school-237367",
+    "name": "Fairmont State University",
+    "location": null,
+    "state_code": "WV",
+    "website": null
+  },
+  {
+    "id": "school-153320",
+    "name": "Faith Baptist Bible College and Theological Seminary",
+    "location": null,
+    "state_code": "IA",
+    "website": null
+  },
+  {
+    "id": "school-443049",
+    "name": "Faith International University",
+    "location": null,
+    "state_code": "WA",
+    "website": null
+  },
+  {
+    "id": "school-196042",
+    "name": "Farmingdale State College",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-191126",
+    "name": "Fashion Institute of Technology",
+    "location": "New York, NY",
+    "state_code": "NY",
+    "website": "www.fitnyc.edu/"
+  },
+  {
+    "id": "school-101189",
+    "name": "Faulkner University",
+    "location": null,
+    "state_code": "AL",
+    "website": null
+  },
+  {
+    "id": "school-198543",
+    "name": "Fayetteville State University",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-184612",
+    "name": "Felician University",
+    "location": null,
+    "state_code": "NJ",
+    "website": null
+  },
+  {
+    "id": "school-169910",
+    "name": "Ferris State University",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-114354",
+    "name": "FIDM-Fashion Institute of Design & Merchandising",
+    "location": "Los Angeles, CA",
+    "state_code": "CA",
+    "website": "www.fidm.edu/"
+  },
+  {
+    "id": "school-114549",
+    "name": "Fielding Graduate University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-165802",
+    "name": "Fisher College",
+    "location": "Boston, MA",
+    "state_code": "MA",
+    "website": "www.fisher.edu/"
+  },
+  {
+    "id": "school-220181",
+    "name": "Fisk University",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-165820",
+    "name": "Fitchburg State University",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-114585",
+    "name": "Five Branches University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-191205",
+    "name": "Five Towns College",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-133711",
+    "name": "Flagler College",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-133650",
+    "name": "Florida Agricultural and Mechanical University",
+    "location": "Tallahassee, FL",
+    "state_code": "FL",
+    "website": "www.famu.edu/"
+  },
+  {
+    "id": "school-133669",
+    "name": "Florida Atlantic University",
+    "location": "Boca Raton, FL",
+    "state_code": "FL",
+    "website": "www.fau.edu/"
+  },
+  {
+    "id": "school-434441",
+    "name": "Florida College of Integrative Medicine",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-433660",
+    "name": "Florida Gulf Coast University",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-133881",
+    "name": "Florida Institute of Technology",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-480569",
+    "name": "Florida Institute of Technology-Online",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-133951",
+    "name": "Florida International University",
+    "location": "Miami, FL",
+    "state_code": "FL",
+    "website": "www.fiu.edu/"
+  },
+  {
+    "id": "school-133979",
+    "name": "Florida Memorial University",
+    "location": "Miami Gardens, FL",
+    "state_code": "FL",
+    "website": "www.fmuniv.edu/"
+  },
+  {
+    "id": "school-408844",
+    "name": "Florida National University-Main Campus",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-482936",
+    "name": "Florida Polytechnic University",
+    "location": "Lakeland, FL",
+    "state_code": "FL",
+    "website": "floridapoly.edu/"
+  },
+  {
+    "id": "school-134079",
+    "name": "Florida Southern College",
+    "location": "Lakeland, FL",
+    "state_code": "FL",
+    "website": "www.flsouthern.edu/"
+  },
+  {
+    "id": "school-134097",
+    "name": "Florida State University",
+    "location": "Tallahassee, FL",
+    "state_code": "FL",
+    "website": "https://www.fsu.edu/"
+  },
+  {
+    "id": "school-177418",
+    "name": "Fontbonne University",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-191241",
+    "name": "Fordham University",
+    "location": "Bronx, NY",
+    "state_code": "NY",
+    "website": "https://www.fordham.edu/"
+  },
+  {
+    "id": "school-155061",
+    "name": "Fort Hays State University",
+    "location": null,
+    "state_code": "KS",
+    "website": null
+  },
+  {
+    "id": "school-127185",
+    "name": "Fort Lewis College",
+    "location": null,
+    "state_code": "CO",
+    "website": null
+  },
+  {
+    "id": "school-139719",
+    "name": "Fort Valley State University",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-165866",
+    "name": "Framingham State University",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-218061",
+    "name": "Francis Marion University",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-160074",
+    "name": "Franciscan Missionaries of Our Lady University",
+    "location": null,
+    "state_code": "LA",
+    "website": null
+  },
+  {
+    "id": "school-114734",
+    "name": "Franciscan School of Theology",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-205957",
+    "name": "Franciscan University of Steubenville",
+    "location": "Steubenville, OH",
+    "state_code": "OH",
+    "website": "www.franciscan.edu/"
+  },
+  {
+    "id": "school-212577",
+    "name": "Franklin and Marshall College",
+    "location": "Lancaster, PA",
+    "state_code": "PA",
+    "website": "www.fandm.edu/"
+  },
+  {
+    "id": "school-150604",
+    "name": "Franklin College",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-182795",
+    "name": "Franklin Pierce University",
+    "location": null,
+    "state_code": "NH",
+    "website": null
+  },
+  {
+    "id": "school-202806",
+    "name": "Franklin University",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-441982",
+    "name": "Franklin W Olin College of Engineering",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-220215",
+    "name": "Freed-Hardeman University",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-114813",
+    "name": "Fresno Pacific University",
+    "location": "Fresno, CA",
+    "state_code": "CA",
+    "website": "www.fresno.edu/"
+  },
+  {
+    "id": "school-155089",
+    "name": "Friends University",
+    "location": "Wichita, KS",
+    "state_code": "KS",
+    "website": "www.friends.edu/"
+  },
+  {
+    "id": "school-156727",
+    "name": "Frontier Nursing University",
+    "location": null,
+    "state_code": "KY",
+    "website": null
+  },
+  {
+    "id": "school-162584",
+    "name": "Frostburg State University",
+    "location": null,
+    "state_code": "MD",
+    "website": null
+  },
+  {
+    "id": "school-134237",
+    "name": "Full Sail University",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-114840",
+    "name": "Fuller Theological Seminary",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-218070",
+    "name": "Furman University",
+    "location": "Greenville, SC",
+    "state_code": "SC",
+    "website": "www.furman.edu/"
+  },
+  {
+    "id": "school-481030",
+    "name": "Future Generations University",
+    "location": null,
+    "state_code": "WV",
+    "website": null
+  },
+  {
+    "id": "school-156471",
+    "name": "Galen College of Nursing-Louisville",
+    "location": null,
+    "state_code": "KY",
+    "website": null
+  },
+  {
+    "id": "school-131450",
+    "name": "Gallaudet University",
+    "location": null,
+    "state_code": "DC",
+    "website": null
+  },
+  {
+    "id": "school-212601",
+    "name": "Gannon University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-198561",
+    "name": "Gardner-Webb University",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-145275",
+    "name": "Garrett-Evangelical Theological Seminary",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-456542",
+    "name": "Geisinger Commonwealth School of Medicine",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-212656",
+    "name": "Geneva College",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-208822",
+    "name": "George Fox University",
+    "location": null,
+    "state_code": "OR",
+    "website": null
+  },
+  {
+    "id": "school-232186",
+    "name": "George Mason University",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-131469",
+    "name": "George Washington University",
+    "location": "Washington, DC",
+    "state_code": "DC",
+    "website": "https://www.gwu.edu/"
+  },
+  {
+    "id": "school-156745",
+    "name": "Georgetown College",
+    "location": "Georgetown, KY",
+    "state_code": "KY",
+    "website": "www.georgetowncollege.edu/"
+  },
+  {
+    "id": "school-131496",
+    "name": "Georgetown University",
+    "location": "Washington, DC",
+    "state_code": "DC",
+    "website": "www.georgetown.edu/"
+  },
+  {
+    "id": "school-139861",
+    "name": "Georgia College & State University",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-447689",
+    "name": "Georgia Gwinnett College",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-139755",
+    "name": "Georgia Institute of Technology-Main Campus",
+    "location": "Atlanta, GA",
+    "state_code": "GA",
+    "website": "www.gatech.edu/"
+  },
+  {
+    "id": "school-139931",
+    "name": "Georgia Southern University",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-139764",
+    "name": "Georgia Southwestern State University",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-139940",
+    "name": "Georgia State University",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-184773",
+    "name": "Georgian Court University",
+    "location": "Lakewood, NJ",
+    "state_code": "NJ",
+    "website": "https://georgian.edu/"
+  },
+  {
+    "id": "school-212674",
+    "name": "Gettysburg College",
+    "location": "Gettysburg, PA",
+    "state_code": "PA",
+    "website": "https://www.gettysburg.edu/"
+  },
+  {
+    "id": "school-237385",
+    "name": "Glenville State University",
+    "location": null,
+    "state_code": "WV",
+    "website": null
+  },
+  {
+    "id": "school-449384",
+    "name": "Gnomon",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-230889",
+    "name": "Goddard College",
+    "location": null,
+    "state_code": "VT",
+    "website": null
+  },
+  {
+    "id": "school-202903",
+    "name": "Gods Bible School and College",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-115083",
+    "name": "Golden Gate University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-130989",
+    "name": "Goldey-Beacom College",
+    "location": null,
+    "state_code": "DE",
+    "website": null
+  },
+  {
+    "id": "school-235316",
+    "name": "Gonzaga University",
+    "location": null,
+    "state_code": "WA",
+    "website": null
+  },
+  {
+    "id": "school-165936",
+    "name": "Gordon College",
+    "location": "Wenham, MA",
+    "state_code": "MA",
+    "website": "www.gordon.edu/"
+  },
+  {
+    "id": "school-165945",
+    "name": "Gordon-Conwell Theological Seminary",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-150668",
+    "name": "Goshen College",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-162654",
+    "name": "Goucher College",
+    "location": null,
+    "state_code": "MD",
+    "website": null
+  },
+  {
+    "id": "school-145336",
+    "name": "Governors State University",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-170000",
+    "name": "Grace Christian University",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-150677",
+    "name": "Grace College and Theological Seminary",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-481058",
+    "name": "Grace Mission University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-481401",
+    "name": "Grace School of Theology",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-153366",
+    "name": "Graceland University-Lamoni",
+    "location": null,
+    "state_code": "IA",
+    "website": null
+  },
+  {
+    "id": "school-115214",
+    "name": "Graduate Theological Union",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-159009",
+    "name": "Grambling State University",
+    "location": "Grambling, LA",
+    "state_code": "LA",
+    "website": "www.gram.edu/"
+  },
+  {
+    "id": "school-104717",
+    "name": "Grand Canyon University",
+    "location": null,
+    "state_code": "AZ",
+    "website": null
+  },
+  {
+    "id": "school-170082",
+    "name": "Grand Valley State University",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-153375",
+    "name": "Grand View University",
+    "location": null,
+    "state_code": "IA",
+    "website": null
+  },
+  {
+    "id": "school-212771",
+    "name": "Gratz College",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-170091",
+    "name": "Great Lakes Christian College",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-198598",
+    "name": "Greensboro College",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-145372",
+    "name": "Greenville University",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-153384",
+    "name": "Grinnell College",
+    "location": "Grinnell, IA",
+    "state_code": "IA",
+    "website": "www.grinnell.edu/"
+  },
+  {
+    "id": "school-212805",
+    "name": "Grove City College",
+    "location": "Grove City, PA",
+    "state_code": "PA",
+    "website": "www.gcc.edu/"
+  },
+  {
+    "id": "school-198613",
+    "name": "Guilford College",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-173647",
+    "name": "Gustavus Adolphus College",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-212832",
+    "name": "Gwynedd Mercy University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-495314",
+    "name": "Hackensack Meridian School of Medicine",
+    "location": null,
+    "state_code": "NJ",
+    "website": null
+  },
+  {
+    "id": "school-225201",
+    "name": "Hallmark University",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-191515",
+    "name": "Hamilton College",
+    "location": "Clinton, NY",
+    "state_code": "NY",
+    "website": "https://www.hamilton.edu/"
+  },
+  {
+    "id": "school-173665",
+    "name": "Hamline University",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-232256",
+    "name": "Hampden-Sydney College",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-166018",
+    "name": "Hampshire College",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-232265",
+    "name": "Hampton University",
+    "location": "Hampton, VA",
+    "state_code": "VA",
+    "website": "www.hamptonu.edu/"
+  },
+  {
+    "id": "school-177542",
+    "name": "Hannibal-LaGrange University",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-150756",
+    "name": "Hanover College",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-225247",
+    "name": "Hardin-Simmons University",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-177551",
+    "name": "Harris-Stowe State University",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-446640",
+    "name": "Harrisburg University of Science and Technology",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-129491",
+    "name": "Hartford International University for Religion and Peace",
+    "location": null,
+    "state_code": "CT",
+    "website": null
+  },
+  {
+    "id": "school-191533",
+    "name": "Hartwick College",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-166027",
+    "name": "Harvard University",
+    "location": "Cambridge, MA",
+    "state_code": "MA",
+    "website": "www.harvard.edu/"
+  },
+  {
+    "id": "school-115409",
+    "name": "Harvey Mudd College",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-181127",
+    "name": "Hastings College",
+    "location": null,
+    "state_code": "NE",
+    "website": null
+  },
+  {
+    "id": "school-111045",
+    "name": "Haven University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-212911",
+    "name": "Haverford College",
+    "location": "Haverford, PA",
+    "state_code": "PA",
+    "website": "https://www.haverford.edu/"
+  },
+  {
+    "id": "school-141644",
+    "name": "Hawaii Pacific University",
+    "location": null,
+    "state_code": "HI",
+    "website": null
+  },
+  {
+    "id": "school-173683",
+    "name": "Hazelden Betty Ford Graduate School",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-145497",
+    "name": "Hebrew Theological College",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-203067",
+    "name": "Hebrew Union College-Jewish Institute of Religion",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-203085",
+    "name": "Heidelberg University",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-166054",
+    "name": "Hellenic College-Holy Cross Greek Orthodox School of Theology",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-107071",
+    "name": "Henderson State University",
+    "location": null,
+    "state_code": "AR",
+    "website": null
+  },
+  {
+    "id": "school-107080",
+    "name": "Hendrix College",
+    "location": "Conway, AR",
+    "state_code": "AR",
+    "website": "https://www.hendrix.edu/"
+  },
+  {
+    "id": "school-198677",
+    "name": "Heritage Bible College",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-235422",
+    "name": "Heritage University",
+    "location": null,
+    "state_code": "WA",
+    "website": null
+  },
+  {
+    "id": "school-459842",
+    "name": "Herzing University-Kenosha",
+    "location": null,
+    "state_code": "WI",
+    "website": null
+  },
+  {
+    "id": "school-174154",
+    "name": "Herzing University-Minneapolis",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-198695",
+    "name": "High Point University",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-485403",
+    "name": "High Tech High Graduate School of Education",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-191621",
+    "name": "Hilbert College",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-170286",
+    "name": "Hillsdale College",
+    "location": "Hillsdale, MI",
+    "state_code": "MI",
+    "website": "https://www.hillsdale.edu/"
+  },
+  {
+    "id": "school-203128",
+    "name": "Hiram College",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-246789",
+    "name": "HJ International Graduate School for Peace and Public Leadership",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-191630",
+    "name": "Hobart William Smith Colleges",
+    "location": "Geneva, NY",
+    "state_code": "NY",
+    "website": "www.hws.edu/"
+  },
+  {
+    "id": "school-134510",
+    "name": "Hobe Sound Bible College",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-367884",
+    "name": "Hodges University",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-191649",
+    "name": "Hofstra University",
+    "location": "Hempstead, NY",
+    "state_code": "NY",
+    "website": "www.hofstra.edu/"
+  },
+  {
+    "id": "school-232308",
+    "name": "Hollins University",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-129534",
+    "name": "Holy Apostles College and Seminary",
+    "location": null,
+    "state_code": "CT",
+    "website": null
+  },
+  {
+    "id": "school-150774",
+    "name": "Holy Cross College",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-212984",
+    "name": "Holy Family University",
+    "location": "Philadelphia, PA",
+    "state_code": "PA",
+    "website": "https://www.holyfamily.edu/"
+  },
+  {
+    "id": "school-162760",
+    "name": "Hood College",
+    "location": null,
+    "state_code": "MD",
+    "website": null
+  },
+  {
+    "id": "school-443076",
+    "name": "Hood Theological Seminary",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-170301",
+    "name": "Hope College",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-120537",
+    "name": "Hope International University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-191676",
+    "name": "Houghton University",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-225399",
+    "name": "Houston Christian University",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-225548",
+    "name": "Howard Payne University",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-131520",
+    "name": "Howard University",
+    "location": "Washington, DC",
+    "state_code": "DC",
+    "website": "www.howard.edu/"
+  },
+  {
+    "id": "school-164368",
+    "name": "Hult International Business School",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-115773",
+    "name": "Humphreys University-Stockton and Modesto Campuses",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-101435",
+    "name": "Huntingdon College",
+    "location": null,
+    "state_code": "AL",
+    "website": null
+  },
+  {
+    "id": "school-150941",
+    "name": "Huntington University",
+    "location": "Huntington, IN",
+    "state_code": "IN",
+    "website": "www.huntington.edu/"
+  },
+  {
+    "id": "school-449348",
+    "name": "Huntsville Bible College",
+    "location": null,
+    "state_code": "AL",
+    "website": null
+  },
+  {
+    "id": "school-487524",
+    "name": "Husson University",
+    "location": null,
+    "state_code": "ME",
+    "website": null
+  },
+  {
+    "id": "school-225575",
+    "name": "Huston-Tillotson University",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-193405",
+    "name": "Icahn School of Medicine at Mount Sinai",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-493947",
+    "name": "Idaho College of Osteopathic Medicine",
+    "location": null,
+    "state_code": "ID",
+    "website": null
+  },
+  {
+    "id": "school-142276",
+    "name": "Idaho State University",
+    "location": null,
+    "state_code": "ID",
+    "website": null
+  },
+  {
+    "id": "school-494551",
+    "name": "IE New York College",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-127273",
+    "name": "Iliff School of Theology",
+    "location": null,
+    "state_code": "CO",
+    "website": null
+  },
+  {
+    "id": "school-145691",
+    "name": "Illinois College",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-145628",
+    "name": "Illinois College of Optometry",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-145725",
+    "name": "Illinois Institute of Technology",
+    "location": "Chicago, IL",
+    "state_code": "IL",
+    "website": "https://www.iit.edu/"
+  },
+  {
+    "id": "school-145813",
+    "name": "Illinois State University",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-145646",
+    "name": "Illinois Wesleyan University",
+    "location": "Bloomington, IL",
+    "state_code": "IL",
+    "website": "www.iwu.edu/"
+  },
+  {
+    "id": "school-213011",
+    "name": "Immaculata University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-151290",
+    "name": "Indiana Institute of Technology",
+    "location": "Fort Wayne, IN",
+    "state_code": "IN",
+    "website": "www.indianatech.edu/"
+  },
+  {
+    "id": "school-492962",
+    "name": "Indiana Institute of Technology-College of Professional Studies",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-151324",
+    "name": "Indiana State University",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-213020",
+    "name": "Indiana University of Pennsylvania-Main Campus",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-151351",
+    "name": "Indiana University-Bloomington",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-151388",
+    "name": "Indiana University-East",
+    "location": "Richmond, IN",
+    "state_code": "IN",
+    "website": "www.iue.edu/"
+  },
+  {
+    "id": "school-151111",
+    "name": "Indiana University-Indianapolis",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-151333",
+    "name": "Indiana University-Kokomo",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-151360",
+    "name": "Indiana University-Northwest",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-151342",
+    "name": "Indiana University-South Bend",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-151379",
+    "name": "Indiana University-Southeast",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-151801",
+    "name": "Indiana Wesleyan University-Marion",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-488679",
+    "name": "Indiana Wesleyan University-National & Global",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-145886",
+    "name": "Institute for Clinical Social Work",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-462044",
+    "name": "Institute for Doctoral Studies in the Visual Arts",
+    "location": null,
+    "state_code": "ME",
+    "website": null
+  },
+  {
+    "id": "school-489335",
+    "name": "Institute of Buddhist Studies",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-444699",
+    "name": "Institute of Clinical Acupuncture & Oriental Medicine",
+    "location": null,
+    "state_code": "HI",
+    "website": null
+  },
+  {
+    "id": "school-454838",
+    "name": "Institute of Taoist Education and Acupuncture",
+    "location": null,
+    "state_code": "CO",
+    "website": null
+  },
+  {
+    "id": "school-455804",
+    "name": "Institute of World Politics",
+    "location": null,
+    "state_code": "DC",
+    "website": null
+  },
+  {
+    "id": "school-242626",
+    "name": "Inter American University of Puerto Rico-Aguadilla",
+    "location": "Aguadilla, PR",
+    "state_code": "PR",
+    "website": "aguadilla.inter.edu/"
+  },
+  {
+    "id": "school-242635",
+    "name": "Inter American University of Puerto Rico-Arecibo",
+    "location": "Arecibo, PR",
+    "state_code": "PR",
+    "website": "www.arecibo.inter.edu/"
+  },
+  {
+    "id": "school-242644",
+    "name": "Inter American University of Puerto Rico-Barranquitas",
+    "location": null,
+    "state_code": "PR",
+    "website": null
+  },
+  {
+    "id": "school-242705",
+    "name": "Inter American University of Puerto Rico-Bayamon",
+    "location": "Bayamon, PR",
+    "state_code": "PR",
+    "website": "bayamon.inter.edu/"
+  },
+  {
+    "id": "school-242680",
+    "name": "Inter American University of Puerto Rico-Fajardo",
+    "location": "Fajardo, PR",
+    "state_code": "PR",
+    "website": "www.fajardo.inter.edu/"
+  },
+  {
+    "id": "school-242699",
+    "name": "Inter American University of Puerto Rico-Guayama",
+    "location": "Guayama, PR",
+    "state_code": "PR",
+    "website": "www.guayama.inter.edu/"
+  },
+  {
+    "id": "school-242653",
+    "name": "Inter American University of Puerto Rico-Metro",
+    "location": null,
+    "state_code": "PR",
+    "website": null
+  },
+  {
+    "id": "school-242662",
+    "name": "Inter American University of Puerto Rico-Ponce",
+    "location": "Mercedita, PR",
+    "state_code": "PR",
+    "website": "www.ponce.inter.edu/"
+  },
+  {
+    "id": "school-242617",
+    "name": "Inter American University of Puerto Rico-San German",
+    "location": "San German, PR",
+    "state_code": "PR",
+    "website": "www.sg.inter.edu/"
+  },
+  {
+    "id": "school-242723",
+    "name": "Inter American University of Puerto Rico-School of Law",
+    "location": null,
+    "state_code": "PR",
+    "website": null
+  },
+  {
+    "id": "school-404222",
+    "name": "Inter American University of Puerto Rico-School of Optometry",
+    "location": null,
+    "state_code": "PR",
+    "website": null
+  },
+  {
+    "id": "school-140146",
+    "name": "Interdenominational Theological Center",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-436614",
+    "name": "International Baptist College and Seminary",
+    "location": null,
+    "state_code": "AZ",
+    "website": null
+  },
+  {
+    "id": "school-448691",
+    "name": "International Institute for Restorative Practices",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-191931",
+    "name": "Iona University",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-153603",
+    "name": "Iowa State University",
+    "location": null,
+    "state_code": "IA",
+    "website": null
+  },
+  {
+    "id": "school-191968",
+    "name": "Ithaca College",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-175856",
+    "name": "Jackson State University",
+    "location": null,
+    "state_code": "MS",
+    "website": null
+  },
+  {
+    "id": "school-497453",
+    "name": "Jackson Theological Seminary",
+    "location": null,
+    "state_code": "AR",
+    "website": null
+  },
+  {
+    "id": "school-101480",
+    "name": "Jacksonville State University",
+    "location": null,
+    "state_code": "AL",
+    "website": null
+  },
+  {
+    "id": "school-134945",
+    "name": "Jacksonville University",
+    "location": "Jacksonville, FL",
+    "state_code": "FL",
+    "website": "https://www.ju.edu/index.php"
+  },
+  {
+    "id": "school-232423",
+    "name": "James Madison University",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-225885",
+    "name": "Jarvis Christian University",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-192040",
+    "name": "Jewish Theological Seminary of America",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-107141",
+    "name": "John Brown University",
+    "location": null,
+    "state_code": "AR",
+    "website": null
+  },
+  {
+    "id": "school-203368",
+    "name": "John Carroll University",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-462354",
+    "name": "John Paul the Great Catholic University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-162928",
+    "name": "Johns Hopkins University",
+    "location": "Baltimore, MD",
+    "state_code": "MD",
+    "website": "www.jhu.edu/"
+  },
+  {
+    "id": "school-460349",
+    "name": "Johnson & Wales University-Online",
+    "location": "Providence, RI",
+    "state_code": "RI",
+    "website": "https://online.jwu.edu/?_ga=2.36357734.752362341.1629739669-391300583.1600981500"
+  },
+  {
+    "id": "school-217235",
+    "name": "Johnson & Wales University-Providence",
+    "location": null,
+    "state_code": "RI",
+    "website": null
+  },
+  {
+    "id": "school-198756",
+    "name": "Johnson C Smith University",
+    "location": "Charlotte, NC",
+    "state_code": "NC",
+    "website": "https://www.jcsu.edu/"
+  },
+  {
+    "id": "school-220473",
+    "name": "Johnson University",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-132879",
+    "name": "Johnson University Florida",
+    "location": null,
+    "state_code": "FL",
+    "website": null
+  },
+  {
+    "id": "school-146339",
+    "name": "Judson University",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-461139",
+    "name": "Jung Tao School of Classical Chinese Medicine",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-213251",
+    "name": "Juniata College",
+    "location": "Huntingdon, PA",
+    "state_code": "PA",
+    "website": "www.juniata.edu/"
+  },
+  {
+    "id": "school-219240",
+    "name": "Kairos University",
+    "location": null,
+    "state_code": "SD",
+    "website": null
+  },
+  {
+    "id": "school-170532",
+    "name": "Kalamazoo College",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-155308",
+    "name": "Kansas Christian College",
+    "location": null,
+    "state_code": "KS",
+    "website": null
+  },
+  {
+    "id": "school-177746",
+    "name": "Kansas City Art Institute",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-179812",
+    "name": "Kansas City University",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-497693",
+    "name": "Kansas Health Science University",
+    "location": null,
+    "state_code": "KS",
+    "website": null
+  },
+  {
+    "id": "school-155399",
+    "name": "Kansas State University",
+    "location": null,
+    "state_code": "KS",
+    "website": null
+  },
+  {
+    "id": "school-155414",
+    "name": "Kansas Wesleyan University",
+    "location": null,
+    "state_code": "KS",
+    "website": null
+  },
+  {
+    "id": "school-185262",
+    "name": "Kean University",
+    "location": null,
+    "state_code": "NJ",
+    "website": null
+  },
+  {
+    "id": "school-440031",
+    "name": "Keck Graduate Institute",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-183062",
+    "name": "Keene State College",
+    "location": null,
+    "state_code": "NH",
+    "website": null
+  },
+  {
+    "id": "school-192165",
+    "name": "Kehilath Yakov Rabbinical Seminary",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-486840",
+    "name": "Kennesaw State University",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-177816",
+    "name": "Kenrick Glennon Seminary",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-203517",
+    "name": "Kent State University at Kent",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-157100",
+    "name": "Kentucky Christian University",
+    "location": null,
+    "state_code": "KY",
+    "website": null
+  },
+  {
+    "id": "school-157030",
+    "name": "Kentucky Mountain Bible College",
+    "location": null,
+    "state_code": "KY",
+    "website": null
+  },
+  {
+    "id": "school-157058",
+    "name": "Kentucky State University",
+    "location": null,
+    "state_code": "KY",
+    "website": null
+  },
+  {
+    "id": "school-157076",
+    "name": "Kentucky Wesleyan College",
+    "location": null,
+    "state_code": "KY",
+    "website": null
+  },
+  {
+    "id": "school-203535",
+    "name": "Kenyon College",
+    "location": "Gambier, OH",
+    "state_code": "OH",
+    "website": "https://www.kenyon.edu/"
+  },
+  {
+    "id": "school-461847",
+    "name": "Keser Torah-Mayan Hatalmud",
+    "location": null,
+    "state_code": "NJ",
+    "website": null
+  },
+  {
+    "id": "school-203544",
+    "name": "Kettering College",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-169983",
+    "name": "Kettering University",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-192192",
+    "name": "Keuka College",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-213303",
+    "name": "Keystone College",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-220516",
+    "name": "King University",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-213321",
+    "name": "King's College",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-146427",
+    "name": "Knox College",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-213349",
+    "name": "Kutztown University of Pennsylvania",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-171881",
+    "name": "Kuyper College",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-213358",
+    "name": "La Roche University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-213367",
+    "name": "La Salle University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-117627",
+    "name": "La Sierra University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-213385",
+    "name": "Lafayette College",
+    "location": "Easton, PA",
+    "state_code": "PA",
+    "website": "https://www.lafayette.edu/"
+  },
+  {
+    "id": "school-140234",
+    "name": "LaGrange College",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-117168",
+    "name": "Laguna College of Art and Design",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-203580",
+    "name": "Lake Erie College",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-146481",
+    "name": "Lake Forest College",
+    "location": "Lake Forest, IL",
+    "state_code": "IL",
+    "website": "www.lakeforest.edu/"
+  },
+  {
+    "id": "school-146490",
+    "name": "Lake Forest Graduate School of Management",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-170639",
+    "name": "Lake Superior State University",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-238980",
+    "name": "Lakeland University",
+    "location": null,
+    "state_code": "WI",
+    "website": null
+  },
+  {
+    "id": "school-146533",
+    "name": "Lakeview College of Nursing",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-226091",
+    "name": "Lamar University",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-213400",
+    "name": "Lancaster Bible College",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-213446",
+    "name": "Lancaster Theological Seminary",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-218229",
+    "name": "Lander University",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-220598",
+    "name": "Lane College",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-207209",
+    "name": "Langston University",
+    "location": null,
+    "state_code": "OK",
+    "website": null
+  },
+  {
+    "id": "school-166391",
+    "name": "Lasell University",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-170675",
+    "name": "Lawrence Technological University",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-239017",
+    "name": "Lawrence University",
+    "location": null,
+    "state_code": "WI",
+    "website": null
+  },
+  {
+    "id": "school-192323",
+    "name": "Le Moyne College",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-220604",
+    "name": "Le Moyne-Owen College",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-213507",
+    "name": "Lebanon Valley College",
+    "location": "Annville, PA",
+    "state_code": "PA",
+    "website": "www.lvc.edu/"
+  },
+  {
+    "id": "school-220613",
+    "name": "Lee University",
+    "location": "Cleveland, TN",
+    "state_code": "TN",
+    "website": "www.leeuniversity.edu/"
+  },
+  {
+    "id": "school-198808",
+    "name": "Lees-McRae College",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-213543",
+    "name": "Lehigh University",
+    "location": "Bethlehem, PA",
+    "state_code": "PA",
+    "website": "www.lehigh.edu/"
+  },
+  {
+    "id": "school-198835",
+    "name": "Lenoir-Rhyne University",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-166452",
+    "name": "Lesley University",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-226231",
+    "name": "LeTourneau University",
+    "location": "Longview, TX",
+    "state_code": "TX",
+    "website": "www.letu.edu/"
+  },
+  {
+    "id": "school-209056",
+    "name": "Lewis & Clark College",
+    "location": "Portland, OR",
+    "state_code": "OR",
+    "website": "www.lclark.edu/"
+  },
+  {
+    "id": "school-146612",
+    "name": "Lewis University",
+    "location": "Romeoville, IL",
+    "state_code": "IL",
+    "website": "www.lewisu.edu/"
+  },
+  {
+    "id": "school-142328",
+    "name": "Lewis-Clark State College",
+    "location": null,
+    "state_code": "ID",
+    "website": null
+  },
+  {
+    "id": "school-157207",
+    "name": "Lexington Theological Seminary",
+    "location": null,
+    "state_code": "KY",
+    "website": null
+  },
+  {
+    "id": "school-232557",
+    "name": "Liberty University",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-117520",
+    "name": "Life Chiropractic College West",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-117104",
+    "name": "Life Pacific University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-140252",
+    "name": "Life University",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-192271",
+    "name": "LIM College",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-218238",
+    "name": "Limestone University",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-146667",
+    "name": "Lincoln Christian University",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-220631",
+    "name": "Lincoln Memorial University",
+    "location": "Harrogate, TN",
+    "state_code": "TN",
+    "website": "www.lmunet.edu/"
+  },
+  {
+    "id": "school-117557",
+    "name": "Lincoln University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-177940",
+    "name": "Lincoln University",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-213598",
+    "name": "Lincoln University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-177968",
+    "name": "Lindenwood University",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-157216",
+    "name": "Lindsey Wilson College",
+    "location": null,
+    "state_code": "KY",
+    "website": null
+  },
+  {
+    "id": "school-209065",
+    "name": "Linfield University",
+    "location": null,
+    "state_code": "OR",
+    "website": null
+  },
+  {
+    "id": "school-219976",
+    "name": "Lipscomb University",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-198862",
+    "name": "Livingstone College",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-177986",
+    "name": "Logan University",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-117636",
+    "name": "Loma Linda University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-192448",
+    "name": "Long Island University",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-232566",
+    "name": "Longwood University",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-153825",
+    "name": "Loras College",
+    "location": null,
+    "state_code": "IA",
+    "website": null
+  },
+  {
+    "id": "school-446385",
+    "name": "Los Angeles College of Music",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-436429",
+    "name": "Los Angeles Film School",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-474863",
+    "name": "Los Angeles Pacific University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-159568",
+    "name": "Louisiana Christian University",
+    "location": null,
+    "state_code": "LA",
+    "website": null
+  },
+  {
+    "id": "school-159391",
+    "name": "Louisiana State University and Agricultural & Mechanical College",
+    "location": "Baton Rouge, LA",
+    "state_code": "LA",
+    "website": "www.lsu.edu/"
+  },
+  {
+    "id": "school-159373",
+    "name": "Louisiana State University Health Sciences Center-New Orleans",
+    "location": null,
+    "state_code": "LA",
+    "website": null
+  },
+  {
+    "id": "school-435000",
+    "name": "Louisiana State University Health Sciences Center-Shreveport",
+    "location": null,
+    "state_code": "LA",
+    "website": null
+  },
+  {
+    "id": "school-159382",
+    "name": "Louisiana State University-Alexandria",
+    "location": null,
+    "state_code": "LA",
+    "website": null
+  },
+  {
+    "id": "school-159416",
+    "name": "Louisiana State University-Shreveport",
+    "location": null,
+    "state_code": "LA",
+    "website": null
+  },
+  {
+    "id": "school-159647",
+    "name": "Louisiana Tech University",
+    "location": "Ruston, LA",
+    "state_code": "LA",
+    "website": "https://www.latech.edu/"
+  },
+  {
+    "id": "school-157298",
+    "name": "Louisville Presbyterian Theological Seminary",
+    "location": null,
+    "state_code": "KY",
+    "website": null
+  },
+  {
+    "id": "school-203757",
+    "name": "Lourdes University",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-117946",
+    "name": "Loyola Marymount University",
+    "location": "Los Angeles, CA",
+    "state_code": "CA",
+    "website": "https://www.lmu.edu/"
+  },
+  {
+    "id": "school-146719",
+    "name": "Loyola University Chicago",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-163046",
+    "name": "Loyola University Maryland",
+    "location": null,
+    "state_code": "MD",
+    "website": null
+  },
+  {
+    "id": "school-159656",
+    "name": "Loyola University New Orleans",
+    "location": null,
+    "state_code": "LA",
+    "website": null
+  },
+  {
+    "id": "school-226383",
+    "name": "Lubbock Christian University",
+    "location": "Lubbock, TX",
+    "state_code": "TX",
+    "website": "https://www.lcu.edu/"
+  },
+  {
+    "id": "school-153834",
+    "name": "Luther College",
+    "location": "Decorah, IA",
+    "state_code": "IA",
+    "website": "https://www.luther.edu/"
+  },
+  {
+    "id": "school-135364",
+    "name": "Luther Rice College & Seminary",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-173896",
+    "name": "Luther Seminary",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-146728",
+    "name": "Lutheran School of Theology at Chicago",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-213668",
+    "name": "Lycoming College",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-132657",
+    "name": "Lynn University",
+    "location": "Boca Raton, FL",
+    "state_code": "FL",
+    "website": "https://www.lynn.edu/"
+  },
+  {
+    "id": "school-106342",
+    "name": "Lyon College",
+    "location": null,
+    "state_code": "AR",
+    "website": null
+  },
+  {
+    "id": "school-173902",
+    "name": "Macalester College",
+    "location": "Saint Paul, MN",
+    "state_code": "MN",
+    "website": "www.macalester.edu/"
+  },
+  {
+    "id": "school-192624",
+    "name": "Machzikei Hadath Rabbinical College",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-170806",
+    "name": "Madonna University",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-182917",
+    "name": "Magdalen College",
+    "location": null,
+    "state_code": "NH",
+    "website": null
+  },
+  {
+    "id": "school-153861",
+    "name": "Maharishi International University",
+    "location": null,
+    "state_code": "IA",
+    "website": null
+  },
+  {
+    "id": "school-161509",
+    "name": "Maine College of Art & Design",
+    "location": null,
+    "state_code": "ME",
+    "website": null
+  },
+  {
+    "id": "school-161299",
+    "name": "Maine Maritime Academy",
+    "location": null,
+    "state_code": "ME",
+    "website": null
+  },
+  {
+    "id": "school-203775",
+    "name": "Malone University",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-151777",
+    "name": "Manchester University",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-192712",
+    "name": "Manhattan School of Music",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-192703",
+    "name": "Manhattan University",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-192749",
+    "name": "Manhattanville University",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-239071",
+    "name": "Maranatha Baptist University",
+    "location": null,
+    "state_code": "WI",
+    "website": null
+  },
+  {
+    "id": "school-239080",
+    "name": "Marian University",
+    "location": null,
+    "state_code": "WI",
+    "website": null
+  },
+  {
+    "id": "school-151786",
+    "name": "Marian University",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-203845",
+    "name": "Marietta College",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-192819",
+    "name": "Marist University",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-239105",
+    "name": "Marquette University",
+    "location": null,
+    "state_code": "WI",
+    "website": null
+  },
+  {
+    "id": "school-198899",
+    "name": "Mars Hill University",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-123943",
+    "name": "Marshall B Ketchum University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-237525",
+    "name": "Marshall University",
+    "location": null,
+    "state_code": "WV",
+    "website": null
+  },
+  {
+    "id": "school-173452",
+    "name": "Martin Luther College",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-151810",
+    "name": "Martin University",
+    "location": null,
+    "state_code": "IN",
+    "website": null
+  },
+  {
+    "id": "school-232672",
+    "name": "Mary Baldwin University",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-163295",
+    "name": "Maryland Institute College of Art",
+    "location": null,
+    "state_code": "MD",
+    "website": null
+  },
+  {
+    "id": "school-164085",
+    "name": "Maryland University of Integrative Health",
+    "location": null,
+    "state_code": "MD",
+    "website": null
+  },
+  {
+    "id": "school-192864",
+    "name": "Marymount Manhattan College",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-232706",
+    "name": "Marymount University",
+    "location": null,
+    "state_code": "VA",
+    "website": null
+  },
+  {
+    "id": "school-220710",
+    "name": "Maryville College",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-178059",
+    "name": "Maryville University of Saint Louis",
+    "location": null,
+    "state_code": "MO",
+    "website": null
+  },
+  {
+    "id": "school-213826",
+    "name": "Marywood University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-166674",
+    "name": "Massachusetts College of Art and Design",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-167288",
+    "name": "Massachusetts College of Liberal Arts",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-166683",
+    "name": "Massachusetts Institute of Technology",
+    "location": "Cambridge, MA",
+    "state_code": "MA",
+    "website": "web.mit.edu/"
+  },
+  {
+    "id": "school-166692",
+    "name": "Massachusetts Maritime Academy",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-369002",
+    "name": "Massachusetts School of Law",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-200226",
+    "name": "Mayville State University",
+    "location": null,
+    "state_code": "ND",
+    "website": null
+  },
+  {
+    "id": "school-146977",
+    "name": "McCormick Theological Seminary",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-164270",
+    "name": "McDaniel College",
+    "location": null,
+    "state_code": "MD",
+    "website": null
+  },
+  {
+    "id": "school-147013",
+    "name": "McKendree University",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-226587",
+    "name": "McMurry University",
+    "location": "Abilene, TX",
+    "state_code": "TX",
+    "website": "https://mcm.edu/"
+  },
+  {
+    "id": "school-159717",
+    "name": "McNeese State University",
+    "location": null,
+    "state_code": "LA",
+    "website": null
+  },
+  {
+    "id": "school-155511",
+    "name": "McPherson College",
+    "location": null,
+    "state_code": "KS",
+    "website": null
+  },
+  {
+    "id": "school-166656",
+    "name": "MCPHS University",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-147031",
+    "name": "Meadville Theological School of Lombard College",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-490328",
+    "name": "Mechon L'hoyroa",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-239169",
+    "name": "Medical College of Wisconsin",
+    "location": null,
+    "state_code": "WI",
+    "website": null
+  },
+  {
+    "id": "school-218335",
+    "name": "Medical University of South Carolina",
+    "location": null,
+    "state_code": "SC",
+    "website": null
+  },
+  {
+    "id": "school-220792",
+    "name": "Meharry Medical College",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-220871",
+    "name": "Memphis Theological Seminary",
+    "location": null,
+    "state_code": "TN",
+    "website": null
+  },
+  {
+    "id": "school-118693",
+    "name": "Menlo College",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-140447",
+    "name": "Mercer University",
+    "location": null,
+    "state_code": "GA",
+    "website": null
+  },
+  {
+    "id": "school-153977",
+    "name": "Mercy College of Health Sciences",
+    "location": null,
+    "state_code": "IA",
+    "website": null
+  },
+  {
+    "id": "school-203960",
+    "name": "Mercy College of Ohio",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-193016",
+    "name": "Mercy University",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-213987",
+    "name": "Mercyhurst University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-198950",
+    "name": "Meredith College",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-491808",
+    "name": "Meridian University",
+    "location": null,
+    "state_code": "CA",
+    "website": null
+  },
+  {
+    "id": "school-166850",
+    "name": "Merrimack College",
+    "location": "North Andover, MA",
+    "state_code": "MA",
+    "website": "https://www.merrimack.edu/"
+  },
+  {
+    "id": "school-193052",
+    "name": "Mesivta Torah Vodaath Rabbinical Seminary",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-193070",
+    "name": "Mesivtha Tifereth Jerusalem of America",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-417752",
+    "name": "Messenger College",
+    "location": null,
+    "state_code": "TX",
+    "website": null
+  },
+  {
+    "id": "school-213996",
+    "name": "Messiah University",
+    "location": null,
+    "state_code": "PA",
+    "website": null
+  },
+  {
+    "id": "school-147129",
+    "name": "Methodist College",
+    "location": null,
+    "state_code": "IL",
+    "website": null
+  },
+  {
+    "id": "school-203997",
+    "name": "Methodist Theological School in Ohio",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-198969",
+    "name": "Methodist University",
+    "location": null,
+    "state_code": "NC",
+    "website": null
+  },
+  {
+    "id": "school-190114",
+    "name": "Metropolitan College of New York",
+    "location": null,
+    "state_code": "NY",
+    "website": null
+  },
+  {
+    "id": "school-174020",
+    "name": "Metropolitan State University",
+    "location": null,
+    "state_code": "MN",
+    "website": null
+  },
+  {
+    "id": "school-127565",
+    "name": "Metropolitan State University of Denver",
+    "location": null,
+    "state_code": "CO",
+    "website": null
+  },
+  {
+    "id": "school-166869",
+    "name": "MGH Institute of Health Professions",
+    "location": null,
+    "state_code": "MA",
+    "website": null
+  },
+  {
+    "id": "school-204006",
+    "name": "Miami University-Hamilton",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-204015",
+    "name": "Miami University-Middletown",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-204024",
+    "name": "Miami University-Oxford",
+    "location": null,
+    "state_code": "OH",
+    "website": null
+  },
+  {
+    "id": "school-169220",
+    "name": "Michigan School of Psychology",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  },
+  {
+    "id": "school-171100",
+    "name": "Michigan State University",
+    "location": null,
+    "state_code": "MI",
+    "website": null
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "school-130794",
+    "name": "Yale University",
+    "sat_25th": 1480,
+    "sat_75th": 1560,
+    "act_25th": 33,
+    "act_75th": 35,
+    "acceptance_rate": 3.9,
+    "source": "CDS PDF",
+    "cds_url": "https://oir.yale.edu/sites/default/files/yale_cds_2024-25_rmd_20250612.pdf",
+    "validation_errors": null
+  },
+  {
+    "id": "school-166027",
+    "name": "Harvard University",
+    "sat_25th": 1510,
+    "sat_75th": 1580,
+    "act_25th": 34,
+    "act_75th": 36,
+    "acceptance_rate": null,
+    "source": "CDS PDF",
+    "cds_url": "https://oira.harvard.edu/files/2025/06/HarvardUniversity_CDS_2024-2025.pdf",
+    "validation_errors": null
+  },
+  {
+    "id": "school-199120",
+    "name": "University of North Carolina at Chapel Hill",
+    "sat_25th": 1400,
+    "sat_75th": 1530,
+    "act_25th": null,
+    "act_75th": null,
+    "acceptance_rate": 36.6,
+    "source": "CDS PDF",
+    "cds_url": "https://oira.unc.edu/wp-content/uploads/sites/297/2025/08/CDS_UNCCH_2024-25_20250829.pdf",
+    "validation_errors": null
+  },
+  {
+    "id": "school-215293",
+    "name": "University of Pittsburgh-Pittsburgh Campus",
+    "sat_25th": 640,
+    "sat_75th": 720,
+    "act_25th": 29,
+    "act_75th": 33,
+    "acceptance_rate": 58.1,
+    "source": "CDS PDF",
+    "cds_url": "https://ir.pitt.edu/sites/default/files/assets/2024-2025%20CDS%20Pittsburgh_9.pdf",
+    "validation_errors": null
+  },
+  {
+    "id": "school-217156",
+    "name": "Brown University",
+    "sat_25th": 1510,
+    "sat_75th": 1560,
+    "act_25th": 34,
+    "act_75th": 35,
+    "acceptance_rate": null,
+    "source": "CDS PDF",
+    "cds_url": "https://oir.brown.edu/sites/default/files/2020-04/CDS_2024_2025.pdf",
+    "validation_errors": null
+  },
+  {
+    "id": "school-112260",
+    "name": "Claremont McKenna College",
+    "sat_25th": 1490,
+    "sat_75th": 1550,
+    "act_25th": 33,
+    "act_75th": 35,
+    "acceptance_rate": null,
+    "source": "CDS PDF",
+    "cds_url": "https://www.cmc.edu/sites/default/files/CDS_2024-2025.pdf",
+    "validation_errors": null
+  },
+  {
+    "id": "school-177214",
+    "name": "Drury University",
+    "sat_25th": 1040,
+    "sat_75th": 1330,
+    "act_25th": 23,
+    "act_75th": 28,
+    "acceptance_rate": null,
+    "source": "CDS PDF",
+    "cds_url": "https://www.drury.edu/wp-content/uploads/files/academic-affairs/pdf/institutional_research/CDS_2023-2024_DruryU.pdf",
+    "validation_errors": null
+  }
+]

@@ -1,0 +1,213 @@
+{
+  "metadata": {
+    "checkpoint_at": 50,
+    "total_schools": 1000,
+    "timestamp": "2025-11-19T23:02:23.499Z",
+    "stats": {
+      "total": 1000,
+      "processed": 50,
+      "successful": 19,
+      "failed": 31,
+      "errors": {
+        "not_found": 24,
+        "timeout": 0,
+        "parse_error": 0,
+        "network_error": 0,
+        "other": 0
+      },
+      "startTime": 1763593236676
+    }
+  },
+  "results": [
+    {
+      "school_id": "school-222178",
+      "name": "Abilene Christian University",
+      "gpa_lower": 3.4,
+      "gpa_upper": 3.6999999999999997,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Abilene-Christian-University-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:00:39.508Z"
+    },
+    {
+      "school_id": "school-126182",
+      "name": "Adams State University",
+      "gpa_lower": 3.0500000000000003,
+      "gpa_upper": 3.35,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Adams-State-University-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:01:03.121Z"
+    },
+    {
+      "school_id": "school-188429",
+      "name": "Adelphi University",
+      "gpa_lower": 3.5500000000000003,
+      "gpa_upper": 3.85,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Adelphi-University-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:01:05.305Z"
+    },
+    {
+      "school_id": "school-168528",
+      "name": "Adrian College",
+      "gpa_lower": 3.0500000000000003,
+      "gpa_upper": 3.35,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Adrian-College-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:01:11.760Z"
+    },
+    {
+      "school_id": "school-133872",
+      "name": "AdventHealth University",
+      "gpa_lower": 3.1,
+      "gpa_upper": 3.4,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Adventhealth-University-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:01:13.951Z"
+    },
+    {
+      "school_id": "school-138600",
+      "name": "Agnes Scott College",
+      "gpa_lower": 3.56,
+      "gpa_upper": 3.86,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Agnes-Scott-College-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:01:16.143Z"
+    },
+    {
+      "school_id": "school-100724",
+      "name": "Alabama State University",
+      "gpa_lower": 2.8000000000000003,
+      "gpa_upper": 3.1,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Alabama-State-University-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:01:24.730Z"
+    },
+    {
+      "school_id": "school-102669",
+      "name": "Alaska Pacific University",
+      "gpa_lower": 3.0700000000000003,
+      "gpa_upper": 3.37,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Alaska-Pacific-University-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:01:29.269Z"
+    },
+    {
+      "school_id": "school-188526",
+      "name": "Albany College of Pharmacy and Health Sciences",
+      "gpa_lower": 3.37,
+      "gpa_upper": 3.67,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Albany-College-Of-Pharmacy-And-Health-Sciences-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:01:31.475Z"
+    },
+    {
+      "school_id": "school-138716",
+      "name": "Albany State University",
+      "gpa_lower": 2.62,
+      "gpa_upper": 2.92,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Albany-State-University-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:01:37.960Z"
+    },
+    {
+      "school_id": "school-128498",
+      "name": "Albertus Magnus College",
+      "gpa_lower": 2.8000000000000003,
+      "gpa_upper": 3.1,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Albertus-Magnus-College-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:01:42.386Z"
+    },
+    {
+      "school_id": "school-168546",
+      "name": "Albion College",
+      "gpa_lower": 3.2800000000000002,
+      "gpa_upper": 3.58,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Albion-College-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:01:44.578Z"
+    },
+    {
+      "school_id": "school-210571",
+      "name": "Albright College",
+      "gpa_lower": 2.9,
+      "gpa_upper": 3.1999999999999997,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Albright-College-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:01:46.775Z"
+    },
+    {
+      "school_id": "school-188641",
+      "name": "Alfred University",
+      "gpa_lower": 3.35,
+      "gpa_upper": 3.65,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Alfred-University-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:01:53.316Z"
+    },
+    {
+      "school_id": "school-156189",
+      "name": "Alice Lloyd College",
+      "gpa_lower": 3.4,
+      "gpa_upper": 3.6999999999999997,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Alice-Lloyd-College-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:01:57.648Z"
+    },
+    {
+      "school_id": "school-210669",
+      "name": "Allegheny College",
+      "gpa_lower": 3.3000000000000003,
+      "gpa_upper": 3.6,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Allegheny-College-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:01:59.830Z"
+    },
+    {
+      "school_id": "school-168591",
+      "name": "Alma College",
+      "gpa_lower": 3.43,
+      "gpa_upper": 3.73,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Alma-College-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:02:08.439Z"
+    },
+    {
+      "school_id": "school-210775",
+      "name": "Alvernia University",
+      "gpa_lower": 3.2600000000000002,
+      "gpa_upper": 3.56,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Alvernia-University-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:02:10.631Z"
+    },
+    {
+      "school_id": "school-238193",
+      "name": "Alverno College",
+      "gpa_lower": 2.83,
+      "gpa_upper": 3.13,
+      "source": "prepscholar.com",
+      "source_url": "https://www.prepscholar.com/sat/s/colleges/Alverno-College-admission-requirements",
+      "year": 2024,
+      "scraped_at": "2025-11-19T23:02:12.806Z"
+    }
+  ]
+}

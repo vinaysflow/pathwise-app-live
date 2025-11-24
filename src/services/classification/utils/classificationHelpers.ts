@@ -156,9 +156,12 @@ function calculatePercentile(value: number, p25: number, p75: number): number {
 /**
  * Computes a student's percentile ranks across academic metrics
  *
+ * Returns null if school lacks admission data (GPA/SAT ranges), indicating
+ * that percentile-based classification should not be used.
+ *
  * @param student - Student profile with GPA, SAT, or ACT
  * @param school - School with 25th/75th percentile data
- * @returns Object with GPA, SAT, and overall percentiles
+ * @returns Object with GPA, SAT, and overall percentiles, or null if missing data
  *
  * @example
  * computePercentiles(
@@ -166,8 +169,15 @@ function calculatePercentile(value: number, p25: number, p75: number): number {
  *   { gpa25: 3.5, gpa75: 3.9, sat25: 1200, sat75: 1400 }
  * )
  * // Returns: { gpaPercentile: 70, satPercentile: 70, overallPercentile: 70 }
+ *
+ * @example
+ * computePercentiles(
+ *   { gpa: 3.7, satScore: 1300 },
+ *   { acceptanceRate: 50 } // No GPA/SAT data
+ * )
+ * // Returns: null (cannot calculate percentiles without real admission data)
  */
-export function computePercentiles(student: StudentProfile, school: School): Percentiles {
+export function computePercentiles(student: StudentProfile, school: School): Percentiles | null {
   // Extract student scores
   const gpa = parseFloat(String(student?.gpa)) || 0;
   let sat = 0;
@@ -179,54 +189,59 @@ export function computePercentiles(student: StudentProfile, school: School): Per
     sat = convertActToSat(parseInt(String(student.actScore)));
   }
 
-  // ✅ NEW FIX: Estimate ranges from acceptance rate when data is missing
-  // This prevents all schools from using identical default ranges
-  const acceptanceRate = school?.acceptanceRate || school?.ar || DEFAULT_ACCEPTANCE_RATE;
+  // Extract school ranges
+  const schoolGpa25 = school?.gpa25;
+  const schoolGpa75 = school?.gpa75;
+  const schoolSat25 = school?.sat25;
+  const schoolSat75 = school?.sat75;
 
-  // Extract school ranges - estimate from acceptance rate if missing
-  let schoolGpa25 = school?.gpa25;
-  let schoolGpa75 = school?.gpa75;
-  let schoolSat25 = school?.sat25;
-  let schoolSat75 = school?.sat75;
+  // ✅ CRITICAL FIX: Don't estimate - return null if missing data
+  // This prevents nonsensical classifications like "Holy Apostles is a Reach"
+  // Schools without admission data will use raw acceptance rate only
+  const hasGpaData = schoolGpa25 && schoolGpa75;
+  const hasSatData = schoolSat25 && schoolSat75;
 
-  // Estimate SAT ranges from acceptance rate if missing
-  if (!schoolSat25 || !schoolSat75) {
-    // More selective = higher SAT ranges
-    // Acceptance rate 5% → SAT 1450-1580
-    // Acceptance rate 20% → SAT 1300-1480
-    // Acceptance rate 50% → SAT 1100-1300
-    // Acceptance rate 80% → SAT 900-1100
-    const selectivityFactor = 1 - (acceptanceRate / 100);
-    schoolSat25 = Math.round(800 + (selectivityFactor * 650));
-    schoolSat75 = Math.round(1000 + (selectivityFactor * 580));
+  if (!hasGpaData && !hasSatData) {
+    // Missing both GPA and SAT data - cannot calculate percentiles
+    if (import.meta.env.DEV && Math.random() < 0.05) {
+      console.log('📊 Missing admission data - using raw acceptance rate:', {
+        school: school.name || 'Unknown',
+        hasGpaData: false,
+        hasSatData: false
+      });
+    }
+    return null;
   }
 
-  // ✅ FIX: Estimate GPA ranges from SAT ranges
-  if (!schoolGpa25 || !schoolGpa75) {
-    // Better correlation based on actual college data:
-    // SAT 1000 ≈ GPA 2.8, SAT 1200 ≈ GPA 3.3, SAT 1400 ≈ GPA 3.7, SAT 1600 ≈ GPA 4.0
-    // Formula: GPA ≈ 2.3 + (SAT - 1000) * 0.00283
-    schoolGpa25 = Math.max(2.0, Math.min(4.0, 2.3 + (schoolSat25 - 1000) * 0.00283));
-    schoolGpa75 = Math.max(2.0, Math.min(4.0, 2.3 + (schoolSat75 - 1000) * 0.00283));
+  // Calculate percentiles only for available data
+  const gpaPercentile = hasGpaData ? calculatePercentile(gpa, schoolGpa25, schoolGpa75) : 0;
+  const satPercentile = hasSatData && sat > 0 ? calculatePercentile(sat, schoolSat25, schoolSat75) : 0;
+
+  // Overall percentile calculation
+  let overallPercentile = 0;
+  if (hasGpaData && hasSatData && sat > 0) {
+    // Have both - average them
+    overallPercentile = (gpaPercentile + satPercentile) / 2;
+  } else if (hasGpaData) {
+    // Only GPA data
+    overallPercentile = gpaPercentile;
+  } else if (hasSatData && sat > 0) {
+    // Only SAT data
+    overallPercentile = satPercentile;
   }
-
-  // Calculate percentiles
-  const gpaPercentile = calculatePercentile(gpa, schoolGpa25, schoolGpa75);
-  const satPercentile =
-    sat > 0 ? calculatePercentile(sat, schoolSat25, schoolSat75) : gpaPercentile;
-
-  // Overall is average, or just GPA if no SAT
-  const overallPercentile = sat > 0 ? (gpaPercentile + satPercentile) / 2 : gpaPercentile;
 
   // Debug logging (development only)
   if (import.meta.env.DEV && Math.random() < 0.05) {
     console.log('📊 Percentile Debug:', {
       student: { gpa, sat },
       school: {
+        name: school.name || 'Unknown',
         gpa25: schoolGpa25?.toFixed(2),
         gpa75: schoolGpa75?.toFixed(2),
         sat25: schoolSat25,
-        sat75: schoolSat75
+        sat75: schoolSat75,
+        hasGpaData,
+        hasSatData
       },
       percentiles: {
         gpa: Math.round(gpaPercentile),
@@ -248,14 +263,18 @@ export function computePercentiles(student: StudentProfile, school: School): Per
  *
  * Algorithm:
  * 1. Start with school's base acceptance rate
- * 2. Calculate student's overall percentile vs school ranges
- * 3. Apply multiplier based on percentile band:
- *    - 90th+: 1.8× (capped at 85%)
- *    - 75-90th: 1.4× (capped at 75%)
- *    - 60-75th: 1.2× (capped at 65%)
- *    - 40-60th: 1.0× (neutral)
- *    - 25-40th: 0.8×
- *    - <25th: 0.6×
+ * 2. If school has admission data (GPA/SAT ranges):
+ *    - Calculate student's overall percentile vs school ranges
+ *    - Apply multiplier based on percentile band:
+ *      - 90th+: 1.8× (capped at 85%)
+ *      - 75-90th: 1.4× (capped at 75%)
+ *      - 60-75th: 1.2× (capped at 65%)
+ *      - 40-60th: 1.0× (neutral)
+ *      - 25-40th: 0.8×
+ *      - <25th: 0.6×
+ * 3. If school lacks admission data:
+ *    - Use raw acceptance rate only (no percentile adjustment)
+ *    - This prevents nonsensical classifications for schools without data
  * 4. Apply guardrails: minimum 1%, maximum 90%
  *
  * @param student - Student academic profile
@@ -263,6 +282,7 @@ export function computePercentiles(student: StudentProfile, school: School): Per
  * @returns Admission probability as percentage (1-90)
  *
  * @example
+ * // School WITH admission data
  * getAdmissionProbability(
  *   { gpa: 3.9, satScore: 1450 },
  *   { acceptanceRate: 20, gpa25: 3.6, gpa75: 4.0, sat25: 1350, sat75: 1550 }
@@ -270,11 +290,12 @@ export function computePercentiles(student: StudentProfile, school: School): Per
  * // Returns: ~28 (20% × 1.4 multiplier for 75th+ percentile)
  *
  * @example
+ * // School WITHOUT admission data
  * getAdmissionProbability(
- *   { gpa: 3.5, satScore: 1200 },
- *   { acceptanceRate: 20, gpa25: 3.7, gpa75: 4.0, sat25: 1400, sat75: 1550 }
+ *   { gpa: 3.7, satScore: 1390 },
+ *   { acceptanceRate: 50 } // No GPA/SAT data
  * )
- * // Returns: ~12 (20% × 0.6 multiplier for below 25th percentile)
+ * // Returns: 50 (raw acceptance rate, no percentile adjustment)
  */
 export function getAdmissionProbability(student: StudentProfile, school: School): number {
   try {
@@ -284,10 +305,25 @@ export function getAdmissionProbability(student: StudentProfile, school: School)
     // Get base acceptance rate as decimal (0-1)
     const baseRate = (normalized.acceptanceRate || DEFAULT_ACCEPTANCE_RATE) / 100;
 
-    // Calculate student's percentile ranking
-    const { overallPercentile } = computePercentiles(student, normalized);
+    // Calculate student's percentile ranking (returns null if no admission data)
+    const percentiles = computePercentiles(student, normalized);
 
-    // Apply multiplier based on percentile band
+    // ✅ CRITICAL FIX: If no admission data, use raw acceptance rate
+    // Don't try to estimate - just use what we know
+    if (!percentiles) {
+      const rawChance = Math.round(baseRate * 100);
+      if (import.meta.env.DEV && Math.random() < 0.05) {
+        console.log('🎯 Using raw acceptance rate (no admission data):', {
+          school: normalized.name || 'Unknown',
+          rawChance: rawChance + '%',
+          reason: 'Missing GPA/SAT ranges'
+        });
+      }
+      return Math.max(CHANCE_GUARDRAILS.minimum, Math.min(CHANCE_GUARDRAILS.maximum, rawChance));
+    }
+
+    // Have percentile data - apply multipliers
+    const { overallPercentile } = percentiles;
     let adjusted = baseRate;
 
     if (overallPercentile >= PERCENTILE_MULTIPLIERS.excellent.min) {
