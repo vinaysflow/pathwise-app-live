@@ -100,8 +100,9 @@ describe('ProgramFit V2 - Integration Tests', () => {
 
       const result = calculateProgramFitV2(student, schoolWithNoData as School);
 
-      // Should have ZERO score (no data)
-      expect(result.score).toBe(0);
+      // V2 FIX: Should have NEUTRAL score (5 points) for missing data
+      // This prevents filtering out schools with incomplete data
+      expect(result.score).toBe(5);
 
       // Should have LOW confidence
       expect(result.confidence).toBe('low');
@@ -570,8 +571,9 @@ describe('ProgramFit V2 - Integration Tests', () => {
 
       const result = calculateProgramFitV2(student, unknownSchool as School);
 
-      // Should have ZERO score (no data)
-      expect(result.score).toBe(0);
+      // V2 FIX: Should have NEUTRAL score (5 points) for missing data
+      // This prevents filtering out schools with incomplete data
+      expect(result.score).toBe(5);
 
       // BUT should be INCLUDED (missing data ≠ irrelevant)
       expect(result.shouldShow).toBe(true);

@@ -13,6 +13,12 @@ import {
   CHANCE_GUARDRAILS,
   PERCENTILE_BANDS,
 } from '../constants/classificationConstants';
+import {
+  NATIONAL_BENCHMARKS,
+  getSchoolCategory,
+  isLikelyTestOptional,
+  shouldHideFromRecommendations,
+} from '../constants/nationalBenchmarks';
 
 /**
  * Normalizes school data to use consistent property names
@@ -195,19 +201,60 @@ export function computePercentiles(student: StudentProfile, school: School): Per
   const schoolSat25 = school?.sat25 || school?.sat_25th_inferred;
   const schoolSat75 = school?.sat75 || school?.sat_75th_inferred;
 
-  // ✅ CRITICAL FIX: Don't estimate - return null if missing data
-  // This prevents nonsensical classifications like "Holy Apostles is a Reach"
-  // Schools without admission data will use raw acceptance rate only
+  // ✅ ENHANCED FIX: Use national benchmarks for schools without real/inferred data
+  // This provides better classifications than raw acceptance rate for specialized schools
   const hasGpaData = schoolGpa25 && schoolGpa75;
   const hasSatData = schoolSat25 && schoolSat75;
 
   if (!hasGpaData && !hasSatData) {
-    // Missing both GPA and SAT data - cannot calculate percentiles
+    // Try national benchmarks as fallback
+    const category = getSchoolCategory(school);
+    const benchmark = NATIONAL_BENCHMARKS[category];
+
+    if (benchmark) {
+      // Use national benchmarks to calculate percentiles
+      const benchmarkGpaPercentile = calculatePercentile(gpa, benchmark.gpa25, benchmark.gpa75);
+      const benchmarkSatPercentile = sat > 0 ? calculatePercentile(sat, benchmark.sat25, benchmark.sat75) : 0;
+      const benchmarkOverall = sat > 0
+        ? (benchmarkGpaPercentile + benchmarkSatPercentile) / 2
+        : benchmarkGpaPercentile;
+
+      if (import.meta.env.DEV && Math.random() < 0.05) {
+        console.log('📊 Using national benchmark:', {
+          school: school.name || 'Unknown',
+          category,
+          benchmark: benchmark.note,
+          percentile: Math.round(benchmarkOverall)
+        });
+      }
+
+      return {
+        gpaPercentile: benchmarkGpaPercentile,
+        satPercentile: benchmarkSatPercentile,
+        overallPercentile: benchmarkOverall,
+        isBenchmark: true,
+        benchmarkConfidence: benchmark.confidence,
+        benchmarkNote: benchmark.note
+      } as Percentiles;
+    }
+
+    // No benchmark available - check if test-optional
+    if (isLikelyTestOptional(school)) {
+      if (import.meta.env.DEV && Math.random() < 0.05) {
+        console.log('📊 Test-optional school - using acceptance rate:', {
+          school: school.name || 'Unknown',
+          acceptanceRate: school.acceptanceRate ?? school.ar
+        });
+      }
+    }
+
+    // Last resort: return null (will use raw acceptance rate)
     if (import.meta.env.DEV && Math.random() < 0.05) {
       console.log('📊 Missing admission data - using raw acceptance rate:', {
         school: school.name || 'Unknown',
         hasGpaData: false,
-        hasSatData: false
+        hasSatData: false,
+        noBenchmark: true
       });
     }
     return null;

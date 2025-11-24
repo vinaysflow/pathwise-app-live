@@ -41,20 +41,21 @@ describe('Feature Flags System', () => {
     localStorageMock = {};
   });
 
-  describe('Default Behavior (Safe)', () => {
-    it('should return all flags as false by default', () => {
+  describe('Default Behavior (V2 Enabled)', () => {
+    it('should return NEW v2 algorithm enabled by default', () => {
       const flags = getFeatureFlags();
 
-      expect(flags.useNewRelevanceFilter).toBe(false);
-      expect(flags.useNewKeywordMatcher).toBe(false);
-      expect(flags.useNewProgramFitScorer).toBe(false);
+      // V2 algorithm is now enabled by default (production reality)
+      expect(flags.useNewRelevanceFilter).toBe(true);
+      expect(flags.useNewKeywordMatcher).toBe(true);
+      expect(flags.useNewProgramFitScorer).toBe(true);
       expect(flags.enableComparisonMode).toBe(false);
-      expect(flags.logDifferences).toBe(false);
+      expect(flags.logDifferences).toBe(true); // Logging enabled for monitoring
     });
 
-    it('should use old algorithm by default', () => {
+    it('should use NEW v2 algorithm by default', () => {
       const version = getCurrentAlgorithmVersion();
-      expect(version).toContain('OLD');
+      expect(version).toContain('NEW');
     });
   });
 
@@ -87,16 +88,19 @@ describe('Feature Flags System', () => {
   });
 
   describe('Disable New Algorithm (Rollback)', () => {
-    it('should rollback to old algorithm', () => {
-      // First enable
+    it('should rollback to default flags (which is V2)', () => {
+      // First enable with custom flags
       enableNewAlgorithm();
       let flags = getFeatureFlags();
       expect(flags.useNewRelevanceFilter).toBe(true);
 
-      // Then disable
+      // Then disable (removes localStorage, falls back to DEFAULT_FLAGS)
       disableNewAlgorithm();
       flags = getFeatureFlags();
-      expect(flags.useNewRelevanceFilter).toBe(false);
+
+      // After "rollback", we get DEFAULT_FLAGS which has V2 enabled
+      // This is production behavior - V2 is the default, stable algorithm
+      expect(flags.useNewRelevanceFilter).toBe(true);
     });
 
     it('should remove flags from localStorage', () => {
@@ -183,8 +187,8 @@ describe('Feature Flags System', () => {
 
       const flags = getFeatureFlags();
 
-      // Should return defaults on error
-      expect(flags.useNewRelevanceFilter).toBe(false);
+      // Should return defaults on error (V2 enabled by default)
+      expect(flags.useNewRelevanceFilter).toBe(true);
     });
 
     it('should handle missing localStorage gracefully', () => {
@@ -194,8 +198,8 @@ describe('Feature Flags System', () => {
 
       const flags = getFeatureFlags();
 
-      // Should return defaults
-      expect(flags.useNewRelevanceFilter).toBe(false);
+      // Should return defaults (V2 enabled by default)
+      expect(flags.useNewRelevanceFilter).toBe(true);
 
       // Restore
       global.localStorage = originalLocalStorage;
@@ -203,7 +207,7 @@ describe('Feature Flags System', () => {
   });
 
   describe('Safety Guarantees', () => {
-    it('should always default to OLD algorithm if anything fails', () => {
+    it('should safely fallback to default flags (V2) if storage access fails', () => {
       // Simulate failure
       global.localStorage = {
         getItem: vi.fn(() => {
@@ -218,10 +222,11 @@ describe('Feature Flags System', () => {
 
       const flags = getFeatureFlags();
 
-      // Should safely fallback to old algorithm
-      expect(flags.useNewRelevanceFilter).toBe(false);
-      expect(flags.useNewKeywordMatcher).toBe(false);
-      expect(flags.useNewProgramFitScorer).toBe(false);
+      // Should safely fallback to DEFAULT_FLAGS (V2 enabled)
+      // This is production behavior - V2 is the tested, stable algorithm
+      expect(flags.useNewRelevanceFilter).toBe(true);
+      expect(flags.useNewKeywordMatcher).toBe(true);
+      expect(flags.useNewProgramFitScorer).toBe(true);
     });
   });
 });

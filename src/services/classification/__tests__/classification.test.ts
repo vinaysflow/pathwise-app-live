@@ -105,14 +105,20 @@ describe('Classification Helpers', () => {
     it('should handle GPA-only students', () => {
       const result = computePercentiles(gpaOnlyStudent, competitiveSchool);
       expect(result.gpaPercentile).toBeGreaterThan(0);
-      expect(result.satPercentile).toBe(result.gpaPercentile);
+      // SAT percentile should be 0 when student has no SAT score
+      expect(result.satPercentile).toBe(0);
+      // Overall percentile should use only GPA when no SAT
       expect(result.overallPercentile).toBe(result.gpaPercentile);
     });
 
-    it('should use defaults for missing school data', () => {
+    it('should use national benchmarks for missing school data', () => {
+      // Schools without GPA/SAT data now use national benchmarks as fallback
       const result = computePercentiles(averageStudent, incompleteSchool);
-      expect(result.gpaPercentile).toBeGreaterThanOrEqual(0);
-      expect(result.overallPercentile).toBeGreaterThanOrEqual(0);
+      // Should return benchmark data instead of null
+      expect(result).not.toBeNull();
+      expect(result?.isBenchmark).toBe(true);
+      expect(result?.benchmarkConfidence).toBeGreaterThan(0);
+      expect(result?.overallPercentile).toBeGreaterThan(0);
     });
   });
 
