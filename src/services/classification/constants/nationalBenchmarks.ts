@@ -261,3 +261,82 @@ export function shouldHideFromRecommendations(school: {
 
   return false;
 }
+
+/**
+ * Check if a specialized school category is relevant for a student's major
+ *
+ * CRITICAL BUG FIX: Seminary/religious schools should NOT show up for STEM majors
+ *
+ * Rules:
+ * - Seminary → Only for theology/religious studies majors
+ * - Art/Design → Only for art/design/architecture majors
+ * - Music → Only for music/performing arts majors
+ * - Culinary → Only for culinary/hospitality majors
+ * - Technical/Vocational → OK for most applied/technical majors
+ * - Health Sciences → Only for health/medical/nursing majors
+ * - Graduate Schools → Filter out (no undergrad programs)
+ * - Default → Always OK (general universities)
+ *
+ * @param schoolCategory - School category from getSchoolCategory()
+ * @param studentMajor - Student's intended major
+ * @returns true if school category is relevant for student's major
+ */
+export function isSchoolCategoryRelevantForMajor(
+  schoolCategory: string,
+  studentMajor?: string
+): boolean {
+  // Default category (general universities) - always relevant
+  if (schoolCategory === 'default') {
+    return true;
+  }
+
+  // Graduate-only schools - hide from undergrad students
+  if (schoolCategory === 'graduate') {
+    return false;
+  }
+
+  // No major specified - be permissive (only exclude graduate schools)
+  if (!studentMajor) {
+    return schoolCategory !== 'graduate';
+  }
+
+  const majorLower = studentMajor.toLowerCase();
+
+  // Seminary/Religious schools - ONLY for religious studies majors
+  if (schoolCategory === 'seminary') {
+    return /theolog|relig|ministry|divinity|bible|pastoral/i.test(majorLower);
+  }
+
+  // Art/Design schools - ONLY for art/design/architecture majors
+  if (schoolCategory === 'art_design') {
+    return /art|design|architecture|graphic|visual|fashion|illustration|animation/i.test(majorLower);
+  }
+
+  // Music schools - ONLY for music/performing arts majors
+  if (schoolCategory === 'music') {
+    return /music|perform|theater|theatre|drama|dance|opera|instrument/i.test(majorLower);
+  }
+
+  // Culinary schools - ONLY for culinary/hospitality majors
+  if (schoolCategory === 'culinary') {
+    return /culinary|hospitality|chef|food|restaurant|hotel|tourism/i.test(majorLower);
+  }
+
+  // Health sciences schools - ONLY for health/medical/nursing majors
+  if (schoolCategory === 'health') {
+    return /health|medical|nursing|nurs|pharmacy|medicine|doctor|physician|therapist|therapy|kines|exercise/i.test(majorLower);
+  }
+
+  // Technical/Vocational schools - OK for applied/technical majors
+  if (schoolCategory === 'technical') {
+    // Good for: engineering, computer science, technology, applied sciences
+    // Bad for: liberal arts, humanities, pure sciences
+    const isAppliedField = /engineer|computer|technology|tech|applied|mechanic|electric|construction|manufacturing/i.test(majorLower);
+    const isTheoreticalField = /liberal arts|humanities|literature|philosophy|history|languages|pure.*science/i.test(majorLower);
+
+    return isAppliedField && !isTheoreticalField;
+  }
+
+  // Unknown category - be permissive
+  return true;
+}

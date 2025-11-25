@@ -67,6 +67,11 @@ export function importUserData(file: File): Promise<boolean> {
       }
     };
 
+    reader.onerror = (error) => {
+      console.error('❌ Error reading file:', error);
+      reject(new Error('Failed to read file'));
+    };
+
     reader.readAsText(file);
   });
 }

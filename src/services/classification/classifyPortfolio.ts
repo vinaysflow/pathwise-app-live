@@ -17,6 +17,11 @@ import {
   PORTFOLIO_SCORING,
   RISK_LEVELS,
 } from './constants/classificationConstants';
+import {
+  getDynamicPortfolioIdeal,
+  getDynamicPortfolioScoring,
+  getDynamicPortfolioRecommendations,
+} from './utils/dynamicPortfolio';
 
 /**
  * Calculates a portfolio balance score and provides recommendations
@@ -133,42 +138,48 @@ export function calculatePortfolioBalance(
     `📊 Portfolio counts: ${reach} reach, ${match} match, ${possible} possible, ${safety} safety (${total} total)`
   );
 
-  // Calculate balance score (0-100)
+  // CRITICAL FIX: Use dynamic ideals and scoring based on student's competitiveness
+  const dynamicIdeal = getDynamicPortfolioIdeal(student);
+  const dynamicScoring = getDynamicPortfolioScoring(student);
+
+  console.log(`📊 Using ${(student as any).competitiveness || 'balanced'} strategy ideals:`, dynamicIdeal);
+
+  // Calculate balance score (0-100) with dynamic scoring
   let score = 0;
 
-  // Safety schools scoring (0-35 points)
-  if (safety >= PORTFOLIO_IDEAL.safety.min && safety <= PORTFOLIO_IDEAL.safety.max) {
-    score += PORTFOLIO_SCORING.safety.ideal;
+  // Safety schools scoring (0-40 points depending on strategy)
+  if (safety >= dynamicIdeal.safety.min && safety <= dynamicIdeal.safety.max) {
+    score += dynamicScoring.safety.ideal;
   } else if (safety === 1) {
-    score += PORTFOLIO_SCORING.safety.single;
+    score += dynamicScoring.safety.single;
   } else if (safety === 4) {
-    score += PORTFOLIO_SCORING.safety.four;
+    score += dynamicScoring.safety.four;
   } else if (safety === 0) {
-    score += PORTFOLIO_SCORING.safety.none;
+    score += dynamicScoring.safety.none;
   }
 
   // Match schools scoring (0-45 points)
-  if (match >= PORTFOLIO_IDEAL.match.min && match <= PORTFOLIO_IDEAL.match.max) {
-    score += PORTFOLIO_SCORING.match.ideal;
+  if (match >= dynamicIdeal.match.min && match <= dynamicIdeal.match.max) {
+    score += dynamicScoring.match.ideal;
   } else if (match >= 2 && match <= 3) {
-    score += PORTFOLIO_SCORING.match.few;
+    score += dynamicScoring.match.few;
   } else if (match === 1) {
-    score += PORTFOLIO_SCORING.match.single;
+    score += dynamicScoring.match.single;
   } else if (match >= 7) {
-    score += PORTFOLIO_SCORING.match.many;
+    score += dynamicScoring.match.many;
   } else if (match === 0) {
-    score += PORTFOLIO_SCORING.match.none;
+    score += dynamicScoring.match.none;
   }
 
-  // Reach schools scoring (0-20 points)
-  if (reach >= PORTFOLIO_IDEAL.reach.min && reach <= PORTFOLIO_IDEAL.reach.max) {
-    score += PORTFOLIO_SCORING.reach.ideal;
+  // Reach schools scoring (0-40 points depending on strategy)
+  if (reach >= dynamicIdeal.reach.min && reach <= dynamicIdeal.reach.max) {
+    score += dynamicScoring.reach.ideal;
   } else if (reach === 1 || reach === 4) {
-    score += PORTFOLIO_SCORING.reach.moderate;
+    score += dynamicScoring.reach.moderate;
   } else if (reach >= 5) {
-    score += PORTFOLIO_SCORING.reach.tooMany;
+    score += dynamicScoring.reach.tooMany;
   } else if (reach === 0) {
-    score += PORTFOLIO_SCORING.reach.none;
+    score += dynamicScoring.reach.none;
   }
 
   // Determine risk level
@@ -183,28 +194,11 @@ export function calculatePortfolioBalance(
     riskColor = RISK_LEVELS.moderate.color;
   }
 
-  // Generate recommendations
-  const recommendations: string[] = [];
-
-  if (safety < PORTFOLIO_IDEAL.safety.min) {
-    const needed = PORTFOLIO_IDEAL.safety.min - safety;
-    recommendations.push(`Add ${needed} more safety school${needed > 1 ? 's' : ''}`);
-  }
-
-  if (match < PORTFOLIO_IDEAL.match.min) {
-    const needed = PORTFOLIO_IDEAL.match.min - match;
-    recommendations.push(`Add ${needed} more match school${needed > 1 ? 's' : ''}`);
-  }
-
-  if (reach > PORTFOLIO_IDEAL.reach.max) {
-    recommendations.push(`Consider reducing reach schools to ${PORTFOLIO_IDEAL.reach.max}`);
-  }
-
-  if (total < PORTFOLIO_IDEAL.total.min) {
-    recommendations.push(
-      `Aim for ${PORTFOLIO_IDEAL.total.min}-${PORTFOLIO_IDEAL.total.max} schools total for best outcomes`
-    );
-  }
+  // Generate recommendations using dynamic function
+  const recommendations = getDynamicPortfolioRecommendations(
+    { safety, match, reach, total },
+    student
+  );
 
   const result: PortfolioBalance = {
     safety,

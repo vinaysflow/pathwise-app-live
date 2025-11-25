@@ -6,6 +6,7 @@
 
 import { useMemo, useCallback } from 'react';
 import { calculateEnhancedMatch, calculateMatchScore } from '@/services/matching';
+import { filterSchoolsByRelevance } from '@/services/matching/filters/relevanceFilters';
 import type { StudentProfile, School, MatchScores } from '@/services/matching';
 
 /**
@@ -21,6 +22,9 @@ import type { StudentProfile, School, MatchScores } from '@/services/matching';
 export function useMatching(student: StudentProfile | null, schools: School[] | null) {
   /**
    * Calculate match scores for all schools
+   *
+   * CRITICAL FIX: Apply relevance filters BEFORE scoring
+   * Filters out irrelevant schools (seminary for STEM, wrong regions, etc.)
    */
   const matchedSchools = useMemo(() => {
     if (!student || !schools || schools.length === 0) {
@@ -28,7 +32,12 @@ export function useMatching(student: StudentProfile | null, schools: School[] | 
     }
 
     try {
-      return schools
+      // STEP 1: Filter schools by relevance (seminary bug fix + all other filters)
+      const relevantSchools = filterSchoolsByRelevance(schools, student);
+      console.log(`🔍 Filtered ${schools.length} schools to ${relevantSchools.length} relevant schools`);
+
+      // STEP 2: Score remaining schools
+      return relevantSchools
         .map((school) => ({
           school,
           scores: calculateEnhancedMatch(student, school),
@@ -119,15 +128,20 @@ export function useBatchMatching(
     }
 
     try {
-      // Limit schools for performance
-      const schoolsToMatch = schools.slice(0, maxSchools);
+      // STEP 1: Filter schools by relevance FIRST
+      const relevantSchools = filterSchoolsByRelevance(schools, student);
+      console.log(`🔍 Batch matching: Filtered ${schools.length} to ${relevantSchools.length} relevant schools`);
 
+      // STEP 2: Limit schools for performance
+      const schoolsToMatch = relevantSchools.slice(0, maxSchools);
+
+      // STEP 3: Score schools
       const matched = schoolsToMatch.map((school) => ({
         school,
         scores: calculateEnhancedMatch(student, school),
       }));
 
-      // Sort if requested
+      // STEP 4: Sort if requested
       if (sortByScore) {
         matched.sort((a, b) => b.scores.totalScore - a.scores.totalScore);
       }
