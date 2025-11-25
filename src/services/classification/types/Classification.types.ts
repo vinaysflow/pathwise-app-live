@@ -36,6 +36,12 @@ export interface Percentiles {
   satPercentile: number;
   /** Overall percentile - average of GPA and SAT (0-100) */
   overallPercentile: number;
+  /** True if percentiles are based on acceptance rate baseline inference */
+  isBaseline?: boolean;
+  /** Confidence level for baseline data (0-1) */
+  baselineConfidence?: number;
+  /** Description of baseline source */
+  baselineNote?: string;
   /** True if percentiles are based on national benchmarks rather than school-specific data */
   isBenchmark?: boolean;
   /** Confidence level for benchmark data (0-1) */

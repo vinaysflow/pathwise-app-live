@@ -19,6 +19,10 @@ import {
   isLikelyTestOptional,
   shouldHideFromRecommendations,
 } from '../constants/nationalBenchmarks';
+import {
+  getAcceptanceRateBaseline,
+  shouldUseAcceptanceRateBaseline,
+} from '../constants/acceptanceRateBaselines';
 
 /**
  * Normalizes school data to use consistent property names
@@ -201,13 +205,49 @@ export function computePercentiles(student: StudentProfile, school: School): Per
   const schoolSat25 = school?.sat25 || school?.sat_25th_inferred;
   const schoolSat75 = school?.sat75 || school?.sat_75th_inferred;
 
-  // ✅ ENHANCED FIX: Use national benchmarks for schools without real/inferred data
-  // This provides better classifications than raw acceptance rate for specialized schools
+  // ✅ ENHANCED FIX: 5-tier fallback system for schools without real/inferred data
+  // Priority 1: Real data (checked above)
+  // Priority 2: Inferred data (checked above)
+  // Priority 3: Acceptance rate baseline (NEW)
+  // Priority 4: National benchmarks
+  // Priority 5: Raw acceptance rate
   const hasGpaData = schoolGpa25 && schoolGpa75;
   const hasSatData = schoolSat25 && schoolSat75;
 
   if (!hasGpaData && !hasSatData) {
-    // Try national benchmarks as fallback
+    // Priority 3: Try acceptance rate baseline inference
+    if (shouldUseAcceptanceRateBaseline(school)) {
+      const acceptanceRate = school.acceptanceRate ?? school.acceptance_rate ?? school.ar;
+      if (acceptanceRate) {
+        const baseline = getAcceptanceRateBaseline(acceptanceRate);
+
+        const baselineGpaPercentile = calculatePercentile(gpa, baseline.gpa25, baseline.gpa75);
+        const baselineSatPercentile = sat > 0 ? calculatePercentile(sat, baseline.sat25, baseline.sat75) : 0;
+        const baselineOverall = sat > 0
+          ? (baselineGpaPercentile + baselineSatPercentile) / 2
+          : baselineGpaPercentile;
+
+        if (import.meta.env.DEV && Math.random() < 0.05) {
+          console.log('📊 Using acceptance rate baseline:', {
+            school: school.name || 'Unknown',
+            acceptanceRate: acceptanceRate.toFixed(1) + '%',
+            tier: baseline.description,
+            percentile: Math.round(baselineOverall)
+          });
+        }
+
+        return {
+          gpaPercentile: baselineGpaPercentile,
+          satPercentile: baselineSatPercentile,
+          overallPercentile: baselineOverall,
+          isBaseline: true,
+          baselineConfidence: baseline.confidence,
+          baselineNote: baseline.description
+        } as Percentiles;
+      }
+    }
+
+    // Priority 4: Try national benchmarks as fallback
     const category = getSchoolCategory(school);
     const benchmark = NATIONAL_BENCHMARKS[category];
 
