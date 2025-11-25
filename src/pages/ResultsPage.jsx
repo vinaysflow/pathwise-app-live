@@ -320,9 +320,23 @@ const ResultsPage = () => {
     // STEP 0.5: CRITICAL FIX - Apply relevance filters FIRST
     // Filter out irrelevant schools (seminary for STEM, wrong regions, etc.)
     // ============================================
+    console.error('🚨🚨🚨 RELEVANCE FILTER STARTING - IF YOU SEE THIS, FILTERS ARE RUNNING!');
     console.log(`🔍 BEFORE relevance filtering: ${availableSchools.length} schools`);
-    const relevantSchoolsBeforeScoring = filterSchoolsByRelevance(availableSchools, matchingProfile);
-    console.log(`🔍 AFTER relevance filtering: ${relevantSchoolsBeforeScoring.length} schools (filtered ${availableSchools.length - relevantSchoolsBeforeScoring.length})`);
+    console.log('🔍 Student profile for filtering:', {
+      major: matchingProfile.major,
+      careerPath: matchingProfile.careerPath,
+      schoolType: matchingProfile.schoolType,
+      locationPreferences: matchingProfile.locationPreferences
+    });
+
+    let relevantSchoolsBeforeScoring;
+    try {
+      relevantSchoolsBeforeScoring = filterSchoolsByRelevance(availableSchools, matchingProfile);
+      console.log(`🔍 AFTER relevance filtering: ${relevantSchoolsBeforeScoring.length} schools (filtered ${availableSchools.length - relevantSchoolsBeforeScoring.length})`);
+    } catch (error) {
+      console.error('❌ RELEVANCE FILTER CRASHED:', error);
+      relevantSchoolsBeforeScoring = availableSchools; // Fallback to no filtering
+    }
 
     // ============================================
     // STEP 1: Calculate match scores using alpha algorithm
