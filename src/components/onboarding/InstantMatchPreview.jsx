@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { calculateMatchScore } from '../../services/matching';
 import { classifySchool } from '../../services/classification/classifySchool';
+import { filterSchoolsByRelevance } from '../../services/matching/filters/relevanceFilters';
 import { ScholarshipMatchingService } from '../../services/scholarships/ScholarshipMatchingService';
 
 /**
@@ -111,8 +112,12 @@ const InstantMatchPreview = ({ onSignupClick }) => {
       console.log('🔍 Quick Match Profile:', minimalProfile);
       console.log('📚 Total schools fetched:', schools.length);
 
+      // CRITICAL FIX: Apply relevance filters FIRST (seminary bug fix, etc.)
+      const relevantSchools = filterSchoolsByRelevance(schools, minimalProfile);
+      console.log(`🔍 After relevance filtering: ${relevantSchools.length} schools (filtered ${schools.length - relevantSchools.length})`);
+
       // Score and classify schools
-      const scoredSchools = schools
+      const scoredSchools = relevantSchools
         .map(school => {
           const matchScore = calculateMatchScore(minimalProfile, school);
           const classification = classifySchool(minimalProfile, school, true);

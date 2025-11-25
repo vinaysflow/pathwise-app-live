@@ -7,6 +7,7 @@ import { ScholarshipService } from '../services/scholarships/ScholarshipService'
 import { ScholarshipMatchingService } from '../services/scholarships/ScholarshipMatchingService';
 import { calculateMatchScore, calculateProgramFit } from '../services/matching';
 import { classifySchool } from '../services/classification/classifySchool';
+import { filterSchoolsByRelevance } from '../services/matching/filters/relevanceFilters';
 import { StorageHelper } from '../utils/storage';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
 import Modal from '../components/ui/Modal';
@@ -316,9 +317,17 @@ const ResultsPage = () => {
     }
 
     // ============================================
+    // STEP 0.5: CRITICAL FIX - Apply relevance filters FIRST
+    // Filter out irrelevant schools (seminary for STEM, wrong regions, etc.)
+    // ============================================
+    console.log(`🔍 BEFORE relevance filtering: ${availableSchools.length} schools`);
+    const relevantSchoolsBeforeScoring = filterSchoolsByRelevance(availableSchools, matchingProfile);
+    console.log(`🔍 AFTER relevance filtering: ${relevantSchoolsBeforeScoring.length} schools (filtered ${availableSchools.length - relevantSchoolsBeforeScoring.length})`);
+
+    // ============================================
     // STEP 1: Calculate match scores using alpha algorithm
     // ============================================
-    const scoredSchools = availableSchools.map(school => {
+    const scoredSchools = relevantSchoolsBeforeScoring.map(school => {
       const matchScore = calculateMatchScore(matchingProfile, school);
       return {
         ...school,
