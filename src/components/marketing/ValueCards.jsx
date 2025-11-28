@@ -68,6 +68,25 @@ const GrowthIcon = () => (
 );
 
 export default function ValueCards() {
+  // Add animation keyframes
+  React.useEffect(() => {
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    `;
+    document.head.appendChild(style);
+    return () => document.head.removeChild(style);
+  }, []);
+
   const cards = [
     {
       icon: <MoneyIcon />,
@@ -92,22 +111,25 @@ export default function ValueCards() {
   ];
 
   return (
-    <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+    <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
       <div className="max-w-7xl mx-auto">
         <div
           data-testid="value-cards-grid"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"
         >
           {cards.map((card, index) => (
             <div
               key={index}
               data-testid="value-card"
-              className="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
+              className="group bg-gradient-to-br from-gray-50 to-white p-6 rounded-2xl border border-gray-100 hover:border-purple-200 hover:shadow-xl transition-all duration-500 hover:-translate-y-2 hover:scale-105"
+              style={{
+                animation: `fadeInUp 0.6s ease-out ${index * 0.1}s both`,
+              }}
             >
               {/* Icon */}
               <div
                 data-testid="card-icon"
-                className="mb-6 flex justify-center"
+                className="mb-6 flex justify-center transform group-hover:scale-110 transition-transform duration-500"
                 role="img"
                 aria-label={card.headline}
               >

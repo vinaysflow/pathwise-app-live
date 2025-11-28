@@ -1,0 +1,151 @@
+{
+  "parsing_summary": {
+    "parsed_at": "2025-11-19T03:25:44.567Z",
+    "total_schools": 6429,
+    "parse_duration_seconds": 1.82,
+    "source_file_size_mb": 64.67
+  },
+  "quality_distribution": [
+    {
+      "label": "Excellent (90-100)",
+      "count": 1059,
+      "percentage": 16.5
+    },
+    {
+      "label": "High (80-89)",
+      "count": 625,
+      "percentage": 9.7
+    },
+    {
+      "label": "Good (70-79)",
+      "count": 677,
+      "percentage": 10.5
+    },
+    {
+      "label": "Medium (60-69)",
+      "count": 1064,
+      "percentage": 16.6
+    },
+    {
+      "label": "Low (50-59)",
+      "count": 476,
+      "percentage": 7.4
+    },
+    {
+      "label": "Poor (<50)",
+      "count": 2528,
+      "percentage": 39.3
+    }
+  ],
+  "average_quality_score": 58.6,
+  "school_type_distribution": {
+    "public": 2056,
+    "private": 1953,
+    "for-profit": 2420,
+    "unknown": 0
+  },
+  "top_10_states": [
+    {
+      "state": "CA",
+      "count": 671,
+      "percentage": 10.4
+    },
+    {
+      "state": "NY",
+      "count": 428,
+      "percentage": 6.7
+    },
+    {
+      "state": "TX",
+      "count": 415,
+      "percentage": 6.5
+    },
+    {
+      "state": "FL",
+      "count": 393,
+      "percentage": 6.1
+    },
+    {
+      "state": "PA",
+      "count": 331,
+      "percentage": 5.1
+    },
+    {
+      "state": "OH",
+      "count": 286,
+      "percentage": 4.4
+    },
+    {
+      "state": "IL",
+      "count": 245,
+      "percentage": 3.8
+    },
+    {
+      "state": "NC",
+      "count": 175,
+      "percentage": 2.7
+    },
+    {
+      "state": "MI",
+      "count": 173,
+      "percentage": 2.7
+    },
+    {
+      "state": "GA",
+      "count": 167,
+      "percentage": 2.6
+    }
+  ],
+  "field_completeness": [
+    {
+      "field": "School Name",
+      "count": 6429,
+      "percentage": 100
+    },
+    {
+      "field": "State",
+      "count": 6429,
+      "percentage": 100
+    },
+    {
+      "field": "School Type",
+      "count": 6429,
+      "percentage": 100
+    },
+    {
+      "field": "Acceptance Rate",
+      "count": 1946,
+      "percentage": 30.3
+    },
+    {
+      "field": "SAT Average",
+      "count": 1076,
+      "percentage": 16.7
+    },
+    {
+      "field": "In-State Tuition",
+      "count": 3729,
+      "percentage": 58
+    },
+    {
+      "field": "Out-State Tuition",
+      "count": 3729,
+      "percentage": 58
+    },
+    {
+      "field": "4-Year Grad Rate",
+      "count": 2272,
+      "percentage": 35.3
+    },
+    {
+      "field": "Median Earnings",
+      "count": 0,
+      "percentage": 0
+    },
+    {
+      "field": "Total Enrollment",
+      "count": 5656,
+      "percentage": 88
+    }
+  ]
+}

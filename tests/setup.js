@@ -58,3 +58,36 @@ Object.defineProperty(window, 'matchMedia', {
     dispatchEvent: vi.fn(),
   })),
 })
+
+// Mock IntersectionObserver for scroll animations
+global.IntersectionObserver = class IntersectionObserver {
+  constructor(callback, options) {
+    this.callback = callback
+    this.options = options
+    this.elements = new Set()
+  }
+
+  observe(element) {
+    this.elements.add(element)
+    // Immediately trigger callback with intersecting entry
+    this.callback([
+      {
+        isIntersecting: true,
+        intersectionRatio: 1,
+        target: element,
+        boundingClientRect: element.getBoundingClientRect(),
+        intersectionRect: element.getBoundingClientRect(),
+        rootBounds: null,
+        time: Date.now(),
+      }
+    ], this)
+  }
+
+  unobserve(element) {
+    this.elements.delete(element)
+  }
+
+  disconnect() {
+    this.elements.clear()
+  }
+}

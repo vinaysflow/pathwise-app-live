@@ -2,11 +2,14 @@ import React from 'react';
 import MarketingNavbar from '../components/marketing/MarketingNavbar';
 import HeroSection from '../components/marketing/HeroSection';
 import ValueCards from '../components/marketing/ValueCards';
-import HowItWorks from '../components/marketing/HowItWorks';
+import MarketingFooter from '../components/marketing/MarketingFooter';
 
 /**
  * Preview page for testing marketing components
  * Accessible at /marketing-preview
+ *
+ * MINIMAL DESIGN: Only 2 screens (hero + value cards + footer)
+ * Gen Z/Alpha optimized - minimal scrolling, maximum impact
  */
 export default function MarketingPreview() {
   const handleCTAClick = () => {
@@ -19,12 +22,7 @@ export default function MarketingPreview() {
       <MarketingNavbar />
       <HeroSection onCTAClick={handleCTAClick} />
       <ValueCards />
-      <HowItWorks />
-
-      {/* Spacer for easier scrolling */}
-      <div className="h-96 bg-gray-100 flex items-center justify-center">
-        <p className="text-gray-500">More components coming soon...</p>
-      </div>
+      <MarketingFooter />
     </div>
   );
 }

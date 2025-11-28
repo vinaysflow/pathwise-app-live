@@ -1,0 +1,68 @@
+{
+  "merge_summary": {
+    "merged_at": "2025-11-19T03:36:12.086Z",
+    "total_schools": 6429,
+    "merge_duration_seconds": 0.05,
+    "primary_duration_seconds": 1.86,
+    "secondary_duration_seconds": 2.24
+  },
+  "data_improvement": {
+    "acceptance_rate": {
+      "before_count": 1946,
+      "after_count": 1946,
+      "improvement": 0,
+      "before_pct": 30.3,
+      "after_pct": 30.3
+    },
+    "sat_average": {
+      "before_count": 1076,
+      "after_count": 1076,
+      "improvement": 0,
+      "before_pct": 16.7,
+      "after_pct": 16.7
+    },
+    "tuition_in_state": {
+      "before_count": 3729,
+      "after_count": 3729,
+      "improvement": 0,
+      "before_pct": 58,
+      "after_pct": 58
+    },
+    "tuition_out_state": {
+      "before_count": 3729,
+      "after_count": 3729,
+      "improvement": 0,
+      "before_pct": 58,
+      "after_pct": 58
+    },
+    "graduation_rate_4yr": {
+      "before_count": 2272,
+      "after_count": 2272,
+      "improvement": 0,
+      "before_pct": 35.3,
+      "after_pct": 35.3
+    },
+    "median_earnings_10yr": {
+      "before_count": 0,
+      "after_count": 5280,
+      "improvement": 5280,
+      "before_pct": 0,
+      "after_pct": 82.1
+    },
+    "total_enrollment": {
+      "before_count": 5656,
+      "after_count": 5656,
+      "improvement": 0,
+      "before_pct": 88,
+      "after_pct": 88
+    }
+  },
+  "quality_improvement": {
+    "average_score_before": 58.6,
+    "average_score_after": 58.6,
+    "improvement_points": 0,
+    "high_quality_schools_before": 2361,
+    "high_quality_schools_after": 2361,
+    "high_quality_schools_added": 0
+  }
+}

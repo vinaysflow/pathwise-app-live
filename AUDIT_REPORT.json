@@ -1,0 +1,789 @@
+{
+  "timestamp": "2025-11-27T00:43:48.678Z",
+  "database": {
+    "totalFields": 110,
+    "coverage": {
+      "acceptance_rate": {
+        "type": "number",
+        "coverage": 52.2,
+        "count": 106,
+        "sampleValue": "64.53"
+      },
+      "act_25th": {
+        "type": "object",
+        "coverage": 11.8,
+        "count": 24,
+        "sampleValue": "null"
+      },
+      "act_75th": {
+        "type": "object",
+        "coverage": 11.8,
+        "count": 24,
+        "sampleValue": "null"
+      },
+      "act_lower": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "act_upper": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "average_net_price": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "average_net_price_by_income": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "avg_gpa": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "avg_net_price": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "books_supplies": {
+        "type": "object",
+        "coverage": 16.3,
+        "count": 33,
+        "sampleValue": "null"
+      },
+      "career_outcomes": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "carnegie_size_setting": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "city": {
+        "type": "string",
+        "coverage": 100,
+        "count": 203,
+        "sampleValue": "\"Charleston\""
+      },
+      "college_scorecard_id": {
+        "type": "string",
+        "coverage": 100,
+        "count": 203,
+        "sampleValue": "\"237312\""
+      },
+      "completion_rate_4yr": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "cost_of_attendance": {
+        "type": "number",
+        "coverage": 56.2,
+        "count": 114,
+        "sampleValue": "44031"
+      },
+      "country": {
+        "type": "string",
+        "coverage": 100,
+        "count": 203,
+        "sampleValue": "\"USA\""
+      },
+      "created_at": {
+        "type": "string",
+        "coverage": 100,
+        "count": 203,
+        "sampleValue": "\"2025-11-19T17:57:39.845057\""
+      },
+      "culture": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "data_completeness": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "data_source": {
+        "type": "string",
+        "coverage": 99,
+        "count": 201,
+        "sampleValue": "\"College Scorecard 2023-24\""
+      },
+      "default_rate": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "demographics": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "enrollment": {
+        "type": "number",
+        "coverage": 72.9,
+        "count": 148,
+        "sampleValue": "2083"
+      },
+      "features": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "financial_aid_generosity": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "first_generation_share": {
+        "type": "object",
+        "coverage": 15.3,
+        "count": 31,
+        "sampleValue": "null"
+      },
+      "four_year_graduation_rate": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "gpa_25": {
+        "type": "object",
+        "coverage": 16.7,
+        "count": 34,
+        "sampleValue": "null"
+      },
+      "gpa_25_inferred": {
+        "type": "object",
+        "coverage": 35,
+        "count": 71,
+        "sampleValue": "null"
+      },
+      "gpa_75": {
+        "type": "object",
+        "coverage": 16.7,
+        "count": 34,
+        "sampleValue": "null"
+      },
+      "gpa_75_inferred": {
+        "type": "object",
+        "coverage": 35,
+        "count": 71,
+        "sampleValue": "null"
+      },
+      "gpa_lower": {
+        "type": "number",
+        "coverage": 96.6,
+        "count": 196,
+        "sampleValue": "2.9"
+      },
+      "gpa_upper": {
+        "type": "number",
+        "coverage": 96.6,
+        "count": 196,
+        "sampleValue": "3.5"
+      },
+      "graduation_rate": {
+        "type": "number",
+        "coverage": 61.1,
+        "count": 124,
+        "sampleValue": "0.4633"
+      },
+      "id": {
+        "type": "string",
+        "coverage": 100,
+        "count": 203,
+        "sampleValue": "\"school-237312\""
+      },
+      "inference_confidence": {
+        "type": "object",
+        "coverage": 35,
+        "count": 71,
+        "sampleValue": "null"
+      },
+      "inference_date": {
+        "type": "object",
+        "coverage": 35,
+        "count": 71,
+        "sampleValue": "null"
+      },
+      "inference_source": {
+        "type": "object",
+        "coverage": 35,
+        "count": 71,
+        "sampleValue": "null"
+      },
+      "instructional_expenditure_per_fte": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "last_updated": {
+        "type": "string",
+        "coverage": 99,
+        "count": 201,
+        "sampleValue": "\"2025-11-19T21:17:43.357\""
+      },
+      "locale": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "location": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "majors": {
+        "type": "array",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "[]"
+      },
+      "median_debt_at_graduation": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "median_debt_completers": {
+        "type": "object",
+        "coverage": 16.7,
+        "count": 34,
+        "sampleValue": "null"
+      },
+      "median_earnings_10_yrs": {
+        "type": "object",
+        "coverage": 16.7,
+        "count": 34,
+        "sampleValue": "null"
+      },
+      "median_earnings_10yr": {
+        "type": "object",
+        "coverage": 16.7,
+        "count": 34,
+        "sampleValue": "null"
+      },
+      "median_earnings_6_yrs": {
+        "type": "object",
+        "coverage": 16.7,
+        "count": 34,
+        "sampleValue": "null"
+      },
+      "median_earnings_8_yrs": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "median_family_income": {
+        "type": "object",
+        "coverage": 16.7,
+        "count": 34,
+        "sampleValue": "null"
+      },
+      "merit_aid_available": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "name": {
+        "type": "string",
+        "coverage": 100,
+        "count": 203,
+        "sampleValue": "\"University of Charleston\""
+      },
+      "need_blind_admissions": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "net_price_0_30k": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "net_price_110k_plus": {
+        "type": "object",
+        "coverage": 16.7,
+        "count": 34,
+        "sampleValue": "null"
+      },
+      "net_price_30_48k": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "net_price_48_75k": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "net_price_75_110k": {
+        "type": "object",
+        "coverage": 16.7,
+        "count": 34,
+        "sampleValue": "null"
+      },
+      "net_price_calculator": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "net_price_private": {
+        "type": "number",
+        "coverage": 40.4,
+        "count": 82,
+        "sampleValue": "22012"
+      },
+      "net_price_public": {
+        "type": "object",
+        "coverage": 16.3,
+        "count": 33,
+        "sampleValue": "null"
+      },
+      "other_expenses": {
+        "type": "object",
+        "coverage": 14.8,
+        "count": 30,
+        "sampleValue": "null"
+      },
+      "over_23_share": {
+        "type": "object",
+        "coverage": 16.3,
+        "count": 33,
+        "sampleValue": "null"
+      },
+      "part_time_share": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "pct_students_pell_grant": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "pct_undergrads_federal_loan": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "pct_with_federal_loans": {
+        "type": "number",
+        "coverage": 68.5,
+        "count": 139,
+        "sampleValue": "0.3374"
+      },
+      "pell_grant_rate": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "percent_live_on_campus": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "programs": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "ranking": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "region": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "religious_affiliation": {
+        "type": "object",
+        "coverage": 4.9,
+        "count": 10,
+        "sampleValue": "null"
+      },
+      "retention_rate": {
+        "type": "object",
+        "coverage": 16.7,
+        "count": 34,
+        "sampleValue": "null"
+      },
+      "room_and_board": {
+        "type": "object",
+        "coverage": 14.8,
+        "count": 30,
+        "sampleValue": "null"
+      },
+      "sat_25th": {
+        "type": "object",
+        "coverage": 12.3,
+        "count": 25,
+        "sampleValue": "null"
+      },
+      "sat_25th_inferred": {
+        "type": "object",
+        "coverage": 35,
+        "count": 71,
+        "sampleValue": "null"
+      },
+      "sat_25th_math": {
+        "type": "object",
+        "coverage": 12.3,
+        "count": 25,
+        "sampleValue": "null"
+      },
+      "sat_25th_reading": {
+        "type": "object",
+        "coverage": 12.3,
+        "count": 25,
+        "sampleValue": "null"
+      },
+      "sat_75th": {
+        "type": "object",
+        "coverage": 12.3,
+        "count": 25,
+        "sampleValue": "null"
+      },
+      "sat_75th_inferred": {
+        "type": "object",
+        "coverage": 35,
+        "count": 71,
+        "sampleValue": "null"
+      },
+      "sat_75th_math": {
+        "type": "object",
+        "coverage": 12.3,
+        "count": 25,
+        "sampleValue": "null"
+      },
+      "sat_75th_reading": {
+        "type": "object",
+        "coverage": 12.3,
+        "count": 25,
+        "sampleValue": "null"
+      },
+      "sat_lower": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "sat_upper": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "setting": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "similar_school_count": {
+        "type": "object",
+        "coverage": 35,
+        "count": 71,
+        "sampleValue": "null"
+      },
+      "six_year_graduation_rate": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "size": {
+        "type": "object",
+        "coverage": 14.8,
+        "count": 30,
+        "sampleValue": "null"
+      },
+      "state": {
+        "type": "string",
+        "coverage": 100,
+        "count": 203,
+        "sampleValue": "\"West Virginia\""
+      },
+      "state_code": {
+        "type": "string",
+        "coverage": 100,
+        "count": 203,
+        "sampleValue": "\"WV\""
+      },
+      "strengths": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "student_faculty_ratio": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "test_optional": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "three_year_repayment_rate": {
+        "type": "object",
+        "coverage": 16.7,
+        "count": 34,
+        "sampleValue": "null"
+      },
+      "total_cost": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "total_cost_of_attendance": {
+        "type": "object",
+        "coverage": 16.7,
+        "count": 34,
+        "sampleValue": "null"
+      },
+      "total_students": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "tour": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "tuition": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "tuition_in_state": {
+        "type": "number",
+        "coverage": 64.5,
+        "count": 131,
+        "sampleValue": "32842"
+      },
+      "tuition_out_of_state": {
+        "type": "number",
+        "coverage": 64.5,
+        "count": 131,
+        "sampleValue": "32842"
+      },
+      "type": {
+        "type": "string",
+        "coverage": 99,
+        "count": 201,
+        "sampleValue": "\"Private\""
+      },
+      "urban_type": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "veteran_share": {
+        "type": "object",
+        "coverage": 6.4,
+        "count": 13,
+        "sampleValue": "null"
+      },
+      "website": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "women_share": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      },
+      "yield_rate": {
+        "type": "object",
+        "coverage": 0,
+        "count": 0,
+        "sampleValue": "null"
+      },
+      "zip_code": {
+        "type": "object",
+        "coverage": 17.2,
+        "count": 35,
+        "sampleValue": "null"
+      }
+    }
+  },
+  "codeUsage": {
+    "dataQualityScore": [
+      "src/services/matching/MatchingService.ts"
+    ],
+    "name": [
+      "src/services/matching/scorers/academicFit.ts",
+      "src/services/matching/scorers/programFit.ts",
+      "src/services/matching/scorers/campusFit.ts",
+      "src/services/matching/scorers/outcomesFit.ts",
+      "src/pages/ResultsPage.jsx"
+    ],
+    "sat25": [
+      "src/services/matching/scorers/academicFit.ts"
+    ],
+    "sat75": [
+      "src/services/matching/scorers/academicFit.ts"
+    ],
+    "gpa25": [
+      "src/services/matching/scorers/academicFit.ts"
+    ],
+    "gpa75": [
+      "src/services/matching/scorers/academicFit.ts"
+    ],
+    "ar": [
+      "src/services/matching/scorers/academicFit.ts"
+    ],
+    "acceptanceRate": [
+      "src/services/matching/scorers/academicFit.ts"
+    ],
+    "strengths": [
+      "src/services/matching/scorers/programFit.ts"
+    ],
+    "careerOutcomes": [
+      "src/services/matching/scorers/programFit.ts",
+      "src/services/matching/scorers/financialFit.ts",
+      "src/services/matching/scorers/outcomesFit.ts",
+      "src/pages/ResultsPage.jsx"
+    ],
+    "averageNetPriceByIncome": [
+      "src/services/matching/scorers/financialFit.ts"
+    ],
+    "tuitionInState": [
+      "src/services/matching/scorers/financialFit.ts"
+    ],
+    "tuitionOutState": [
+      "src/services/matching/scorers/financialFit.ts"
+    ],
+    "averageNetPrice": [
+      "src/services/matching/scorers/financialFit.ts",
+      "src/services/matching/scorers/outcomesFit.ts"
+    ],
+    "tuition": [
+      "src/services/matching/scorers/financialFit.ts",
+      "src/services/matching/scorers/outcomesFit.ts"
+    ],
+    "type": [
+      "src/services/matching/scorers/financialFit.ts",
+      "src/pages/ResultsPage.jsx"
+    ],
+    "stateCode": [
+      "src/services/matching/scorers/financialFit.ts"
+    ],
+    "size": [
+      "src/services/matching/scorers/campusFit.ts"
+    ],
+    "studentFacultyRatio": [
+      "src/services/matching/scorers/campusFit.ts"
+    ],
+    "demographics": [
+      "src/services/matching/scorers/campusFit.ts"
+    ],
+    "fourYearGraduationRate": [
+      "src/services/matching/scorers/outcomesFit.ts"
+    ],
+    "culture": [
+      "src/services/matching/scorers/activityFit.ts"
+    ],
+    "id": [
+      "src/pages/ResultsPage.jsx"
+    ],
+    "category": [
+      "src/pages/ResultsPage.jsx"
+    ],
+    "admissionProbability": [
+      "src/pages/ResultsPage.jsx"
+    ],
+    "city": [
+      "src/pages/ResultsPage.jsx"
+    ],
+    "state": [
+      "src/pages/ResultsPage.jsx"
+    ],
+    "acceptance_rate": [
+      "src/pages/ResultsPage.jsx"
+    ],
+    "tuition_in_state": [
+      "src/pages/ResultsPage.jsx"
+    ],
+    "tuition_out_state": [
+      "src/pages/ResultsPage.jsx"
+    ],
+    "matchScore": [
+      "src/pages/ResultsPage.jsx"
+    ],
+    "sat_25th": [
+      "src/pages/ResultsPage.jsx"
+    ],
+    "sat_75th": [
+      "src/pages/ResultsPage.jsx"
+    ],
+    "gpa_25th": [
+      "src/pages/ResultsPage.jsx"
+    ],
+    "gpa_75th": [
+      "src/pages/ResultsPage.jsx"
+    ],
+    "state_code": [
+      "src/pages/ResultsPage.jsx"
+    ]
+  },
+  "issues": 26
+}
