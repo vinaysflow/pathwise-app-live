@@ -10,7 +10,7 @@ export default function HeroSection({ onCTAClick = null }) {
 
   return (
     <section
-      className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12 bg-gradient-to-br from-purple-600 via-blue-500 to-pink-500 transition-all duration-700"
+      className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12 bg-gradient-to-br from-purple-600 via-blue-500 to-pink-500 transition-all duration-700"
     >
       <div className="max-w-4xl mx-auto text-center">
         {/* Main Headline */}
@@ -20,8 +20,8 @@ export default function HeroSection({ onCTAClick = null }) {
 
         {/* Subtitle / Value Proposition */}
         <p className="text-xl sm:text-2xl text-white/90 mb-10 max-w-3xl mx-auto leading-relaxed">
-          AI-powered personalized college matching that levels the playing field.
-          Get expert guidance without the $10,000 consultant price tag.
+          Data & AI powered personalized college matching that levels the playing field.
+          Get expert guidance without the $18,000 consultant price tag.
         </p>
 
         {/* CTA Button */}
@@ -32,6 +32,21 @@ export default function HeroSection({ onCTAClick = null }) {
         >
           Try it for FREE
         </button>
+      </div>
+
+      {/* Scroll Indicator */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <svg
+          className="w-6 h-6 text-white/70"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+        </svg>
       </div>
     </section>
   );
