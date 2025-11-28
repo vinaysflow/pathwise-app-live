@@ -68,25 +68,6 @@ const GrowthIcon = () => (
 );
 
 export default function ValueCards() {
-  // Add animation keyframes
-  React.useEffect(() => {
-    const style = document.createElement('style');
-    style.textContent = `
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-    `;
-    document.head.appendChild(style);
-    return () => document.head.removeChild(style);
-  }, []);
-
   const cards = [
     {
       icon: <MoneyIcon />,
@@ -121,15 +102,15 @@ export default function ValueCards() {
             <div
               key={index}
               data-testid="value-card"
-              className="group bg-gradient-to-br from-gray-50 to-white p-6 rounded-2xl border border-gray-100 hover:border-purple-200 hover:shadow-xl transition-all duration-500 hover:-translate-y-2 hover:scale-105"
+              className="value-card bg-gradient-to-br from-gray-50 to-white p-6 rounded-2xl border border-gray-100"
               style={{
-                animation: `fadeInUp 0.6s ease-out ${index * 0.1}s both`,
+                animation: `fadeInUp 0.6s ease-out ${index * 0.15}s both`,
               }}
             >
               {/* Icon */}
               <div
                 data-testid="card-icon"
-                className="mb-6 flex justify-center transform group-hover:scale-110 transition-transform duration-500"
+                className="value-card-icon mb-6 flex justify-center"
                 role="img"
                 aria-label={card.headline}
               >
