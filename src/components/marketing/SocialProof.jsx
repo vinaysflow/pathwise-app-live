@@ -38,23 +38,23 @@ export default function SocialProof() {
   const testimonials = [
     {
       id: 1,
-      quote: "PathWiz helped me find colleges I never knew existed. The matching algorithm really understood what I was looking for!",
-      author: "Sarah M.",
-      school: "UC Berkeley Class of 2029",
+      quote: "That percentage is definitely gonna help... they would be saving money on applications.",
+      author: "Maya",
+      school: "High School Senior",
       rating: 5
     },
     {
       id: 2,
-      quote: "Saved my family thousands on a private counselor. This is the future of college admissions guidance.",
-      author: "James L.",
-      role: "Parent",
+      quote: "I need a single place to see everything I need to do.",
+      author: "High School Senior",
+      role: "Paid User Testing, Oct 2025",
       rating: 5
     },
     {
       id: 3,
-      quote: "The financial aid matching feature alone was worth it. Found scholarships I qualified for that I had no idea about!",
-      author: "Maria G.",
-      school: "Stanford Class of 2028",
+      quote: "If somebody could use your app and see the numbers show this might not be a possibility for me, they would be saving money on applications.",
+      author: "Maya",
+      school: "High School Senior",
       rating: 5
     }
   ];
