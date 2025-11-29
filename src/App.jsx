@@ -72,8 +72,8 @@ function App() {
         />
         <Routes>
           {/* Public Routes */}
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/marketing-preview" element={<MarketingPreview />} /> {/* TEST ROUTE - Complete landing page */}
+          <Route path="/" element={<MarketingPreview />} /> {/* INVESTOR-READY: Marketing page is now home */}
+          <Route path="/splash" element={<LandingPage />} /> {/* Splash screen moved to /splash */}
           <Route path="/auth" element={<AuthPage />} />
           <Route path="/test-profile" element={<TestProfileForm />} />
           <Route path="/test-scores" element={<TestScoreBreakdown />} />
