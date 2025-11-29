@@ -60,7 +60,6 @@
     <!-- DNS Prefetch for CDN domains -->
     <link rel="dns-prefetch" href="https://unpkg.com">
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-    <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
     <link rel="dns-prefetch" href="https://fonts.googleapis.com">
     <link rel="dns-prefetch" href="https://fonts.gstatic.com">
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
@@ -75,9 +74,7 @@
     <link rel="preload" href="/js/app.js" as="script">
     <link rel="preload" href="/data/schools.json" as="fetch" crossorigin>
     
-    <!-- WARNING: Using Tailwind CDN in production is not recommended. 
-         For production, install Tailwind CSS as a PostCSS plugin or use the Tailwind CLI -->
-    <script src="https://cdn.tailwindcss.com" defer></script>
+    <!-- Tailwind CSS is already included via PostCSS in the Vite build (see tailwind.config.js) -->
     <script src="https://unpkg.com/react@18/umd/react.production.min.js" defer></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" defer></script>
     <!-- JavaScript precompiled - Babel standalone no longer needed -->

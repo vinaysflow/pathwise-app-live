@@ -11,6 +11,7 @@ import ProtectedRoute from './components/auth/ProtectedRoute';
 
 // Pages
 import LandingPage from './pages/LandingPage';
+import MarketingPreview from './pages/MarketingPreview'; // NEW: Complete marketing landing page
 import AuthPage from './pages/AuthPage';
 import ProfileSetupPage from './pages/QuickProfilePage'; // Lightweight 6-field quick profile
 import ProfileEnhancementPage from './pages/ProfileSetupPageEnhanced'; // Optional enhanced profile with ECAs
@@ -30,7 +31,6 @@ import TestScoreBreakdown from './pages/TestScoreBreakdown';
 import TestE2EFlow from './pages/TestE2EFlow';
 import TestSchoolData from './pages/TestSchoolData';
 import UpdateSchoolStrengths from './pages/UpdateSchoolStrengths';
-import MarketingPreview from './pages/MarketingPreview';
 
 /**
  * Main App Component
@@ -73,13 +73,13 @@ function App() {
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<LandingPage />} />
+          <Route path="/marketing-preview" element={<MarketingPreview />} /> {/* TEST ROUTE - Complete landing page */}
           <Route path="/auth" element={<AuthPage />} />
           <Route path="/test-profile" element={<TestProfileForm />} />
           <Route path="/test-scores" element={<TestScoreBreakdown />} />
           <Route path="/test-e2e" element={<TestE2EFlow />} />
           <Route path="/test-school-data" element={<TestSchoolData />} />
           <Route path="/update-strengths" element={<UpdateSchoolStrengths />} />
-          <Route path="/marketing-preview" element={<MarketingPreview />} />
 
           {/* Profile Setup - Protected but standalone */}
           <Route

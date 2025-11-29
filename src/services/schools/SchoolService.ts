@@ -139,58 +139,52 @@ export class SchoolService {
    * ```
    */
   static async getAll(): Promise<School[]> {
-    console.log('🚀 RAW FETCH ATTEMPT');
-
-    const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
-    console.log('ENV CHECK:', {
-      hasUrl: !!SUPABASE_URL,
-      hasKey: !!SUPABASE_KEY,
-      urlPrefix: SUPABASE_URL?.substring(0, 30),
-      keyPrefix: SUPABASE_KEY?.substring(0, 20) + '...'
-    });
-
-    console.log('🔐 SUPABASE CLIENT CHECK:', {
-      clientExists: !!supabase,
-      // @ts-ignore
-      url: supabase?.supabaseUrl,
-      // @ts-ignore
-      keyPrefix: supabase?.supabaseKey?.substring(0, 20) + '...',
-      // @ts-ignore
-      hasRestClient: !!supabase?.rest,
-      // @ts-ignore
-      restUrl: supabase?.rest?.url
-    });
+    console.log('🚀 FETCHING ALL SCHOOLS WITH PAGINATION');
 
     try {
-      const url = `${SUPABASE_URL}/rest/v1/schools?select=*&order=name.asc`;
-      console.log('🌐 Fetching:', url);
+      const allSchools: any[] = [];
+      const BATCH_SIZE = 1000;
+      let offset = 0;
+      let hasMore = true;
 
-      const response = await fetch(url, {
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json'
+      while (hasMore) {
+        console.log(`📦 Fetching batch starting at offset ${offset}...`);
+
+        const { data, error } = await supabase
+          .from('schools')
+          .select('*')
+          .order('name', { ascending: true })
+          .range(offset, offset + BATCH_SIZE - 1);
+
+        if (error) {
+          console.error('❌ Error fetching schools:', error);
+          throw new Error(`Failed to fetch schools: ${error.message}`);
         }
-      });
 
-      console.log('📥 Response:', response.status, response.statusText);
+        if (!data || data.length === 0) {
+          hasMore = false;
+          console.log('✅ No more schools to fetch');
+        } else {
+          console.log(`✅ Fetched ${data.length} schools in this batch`);
+          allSchools.push(...data);
 
-      if (!response.ok) {
-        const text = await response.text();
-        console.error('❌ Error response:', text);
-        throw new Error(`HTTP ${response.status}: ${text}`);
+          // If we got less than BATCH_SIZE, we've reached the end
+          if (data.length < BATCH_SIZE) {
+            hasMore = false;
+            console.log('✅ Reached end of schools');
+          } else {
+            offset += BATCH_SIZE;
+          }
+        }
       }
 
-      const data = await response.json();
-      console.log('✅ SUCCESS! Got', data.length, 'schools');
+      console.log(`✅ SUCCESS! Got ${allSchools.length} total schools`);
 
       // Transform using existing function
-      return data.map((row: any) => transformToSchool(row));
+      return allSchools.map((row: any) => transformToSchool(row));
 
     } catch (err) {
-      console.error('❌ RAW FETCH FAILED:', err);
+      console.error('❌ FETCH FAILED:', err);
       throw err;
     }
   }

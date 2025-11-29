@@ -64,8 +64,15 @@ export function calculateProgramFit(student: StudentProfile, school: School): nu
     console.log('  School strengths:', school.strengths);
     console.log('  Career outcomes:', school.careerOutcomes);
 
+    // CRITICAL FIX: Handle missing strengths data gracefully
+    // Schools without strengths data get a neutral score (5 points) instead of 0
+    // This prevents excluding good schools just because data is missing
+    if (student.major && (!school.strengths || !Array.isArray(school.strengths) || school.strengths.length === 0)) {
+      console.log('  ⚠️  Missing strengths data - giving neutral score of 5 points');
+      score += 5; // Neutral score - keeps school above threshold
+    }
     // Enhanced major availability in school strengths (10 points)
-    if (student.major && school.strengths && Array.isArray(school.strengths)) {
+    else if (student.major && school.strengths && Array.isArray(school.strengths)) {
       let majorMatches = 0;
       let partialMatches = 0;
 

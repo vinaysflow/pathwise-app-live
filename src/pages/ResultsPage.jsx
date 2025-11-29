@@ -7,6 +7,7 @@ import { ScholarshipService } from '../services/scholarships/ScholarshipService'
 import { ScholarshipMatchingService } from '../services/scholarships/ScholarshipMatchingService';
 import { calculateMatchScore, calculateProgramFit } from '../services/matching';
 import { classifySchool } from '../services/classification/classifySchool';
+import { filterIrrelevantSchools } from '../services/matching/filters/seminaryFilter';
 import { StorageHelper } from '../utils/storage';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
 import Modal from '../components/ui/Modal';
@@ -304,9 +305,23 @@ const ResultsPage = () => {
     }
 
     // ============================================
+    // STEP 0.5: Filter out irrelevant specialized schools (seminary bug fix)
+    // Remove seminary schools for STEM majors, art schools for non-art majors, etc.
+    // ============================================
+    console.log(`🔍 BEFORE seminary filter: ${availableSchools.length} schools`);
+    console.log(`📋 Major for filtering: ${matchingProfile.major || matchingProfile.interests || 'No major specified'}`);
+    const relevantSchoolsAfterSeminaryFilter = filterIrrelevantSchools(availableSchools, matchingProfile);
+    console.log(`✅ AFTER seminary filter: ${relevantSchoolsAfterSeminaryFilter.length} schools (filtered ${availableSchools.length - relevantSchoolsAfterSeminaryFilter.length})`);
+
+    // Debug: Show sample of what's left
+    if (relevantSchoolsAfterSeminaryFilter.length > 0 && relevantSchoolsAfterSeminaryFilter.length < 100) {
+      console.log(`📋 Sample schools after seminary filter:`, relevantSchoolsAfterSeminaryFilter.slice(0, 5).map(s => s.name));
+    }
+
+    // ============================================
     // STEP 1: Calculate match scores using alpha algorithm
     // ============================================
-    const scoredSchools = availableSchools.map(school => {
+    const scoredSchools = relevantSchoolsAfterSeminaryFilter.map(school => {
       const matchScore = calculateMatchScore(matchingProfile, school);
       return {
         ...school,
@@ -327,6 +342,21 @@ const ResultsPage = () => {
     const relevantSchools = scoredSchools.filter(school => {
       // Skip filter if student hasn't selected a major
       if (!matchingProfile.major) {
+        return true;
+      }
+
+      // ELITE SCHOOL BYPASS: Always show highly selective schools (< 15% acceptance)
+      // Elite schools (Stanford, MIT, Harvard, etc.) offer almost every major
+      // Don't filter them out due to missing strengths data
+      const acceptanceRate = school.acceptance_rate || school.acceptanceRate;
+
+      // Normalize acceptance rate - database may store as percentage (80) or decimal (0.8)
+      // If > 1, it's stored as percentage; if < 1, it's stored as decimal
+      const normalizedRate = acceptanceRate > 1 ? acceptanceRate / 100 : acceptanceRate;
+      const isEliteSchool = normalizedRate && normalizedRate < 0.15;
+
+      if (isEliteSchool) {
+        console.log(`✅ Elite school bypass: ${school.name} (${(normalizedRate * 100).toFixed(1)}% acceptance)`);
         return true;
       }
 
@@ -408,7 +438,7 @@ const ResultsPage = () => {
     }
 
     // ============================================
-    // STEP 5: Limit results for initial view (Progressive Enhancement)
+    // STEP 5: Store full results (state filtering will happen in render)
     // ============================================
 
     // Store TOTAL counts for engagement card
@@ -422,42 +452,11 @@ const ResultsPage = () => {
     const profileEnhanced = checkProfileEnhancement(profile);
     setIsProfileEnhanced(profileEnhanced);
 
-    // If NOT enhanced, show limited results
-    let displaySchools = categorized;
-    let displayScholarships = scholarships;
-
-    if (!profileEnhanced && showLimitedResults) {
-      console.log('📊 Limiting results for initial view...');
-
-      // Show top schools from each category
-      displaySchools = {
-        reach: categorized.reach.slice(0, 15),    // Top 15 reach
-        match: categorized.match.slice(0, 20),    // Top 20 match
-        safety: categorized.safety.slice(0, 15)   // Top 15 safety
-      };
-
-      // Limit scholarships to 5 initially (unlock more with profile enhancement)
-      displayScholarships = scholarships.slice(0, 5);
-
-      // Total: ~50 schools + 5 scholarships shown initially
-      console.log('✅ Limited to:', {
-        reach: displaySchools.reach.length,
-        match: displaySchools.match.length,
-        safety: displaySchools.safety.length,
-        total: displaySchools.reach.length + displaySchools.match.length + displaySchools.safety.length,
-        hidden: {
-          reach: categorized.reach.length - displaySchools.reach.length,
-          match: categorized.match.length - displaySchools.match.length,
-          safety: categorized.safety.length - displaySchools.safety.length
-        }
-      });
-    } else {
-      console.log('✅ Showing ALL results (profile enhanced or user unlocked)');
-    }
-
-    setMatchedSchools(displaySchools);
-    setMatchedScholarships(displayScholarships);
-    console.log('🎉 SUCCESS: Real matching complete!');
+    // Store ALL schools - filtering and limiting will happen in render phase
+    // This allows state tabs to work correctly with progressive enhancement
+    setMatchedSchools(categorized);
+    setMatchedScholarships(scholarships);
+    console.log('🎉 SUCCESS: Real matching complete! Stored all schools for filtering.');
   };
 
   // ============================================
@@ -639,7 +638,11 @@ const ResultsPage = () => {
     );
   }
 
-  // Filter schools by state based on stateFilter
+  // ============================================
+  // RENDER PHASE: Apply state filter FIRST, then progressive enhancement limiting
+  // ============================================
+
+  // STEP 1: Filter schools by state based on stateFilter
   const filterSchoolsByState = (schools) => {
     if (!userProfile || !userProfile.state || stateFilter === 'all') {
       return schools;
@@ -656,13 +659,52 @@ const ResultsPage = () => {
     return schools;
   };
 
-  const filteredMatchedSchools = {
+  // Apply state filtering to ALL matched schools first
+  const stateFilteredSchools = {
     reach: filterSchoolsByState(matchedSchools.reach),
     match: filterSchoolsByState(matchedSchools.match),
     safety: filterSchoolsByState(matchedSchools.safety)
   };
 
+  console.log('🗺️ After state filtering:', {
+    stateFilter,
+    reach: stateFilteredSchools.reach.length,
+    match: stateFilteredSchools.match.length,
+    safety: stateFilteredSchools.safety.length,
+    total: stateFilteredSchools.reach.length + stateFilteredSchools.match.length + stateFilteredSchools.safety.length
+  });
+
+  // STEP 2: Apply progressive enhancement limiting to state-filtered schools
+  let displaySchools = stateFilteredSchools;
+
+  if (!isProfileEnhanced && showLimitedResults) {
+    console.log('📊 Limiting state-filtered results for initial view...');
+
+    displaySchools = {
+      reach: stateFilteredSchools.reach.slice(0, 15),    // Top 15 reach
+      match: stateFilteredSchools.match.slice(0, 20),    // Top 20 match
+      safety: stateFilteredSchools.safety.slice(0, 15)   // Top 15 safety
+    };
+
+    console.log('✅ Limited to:', {
+      reach: displaySchools.reach.length,
+      match: displaySchools.match.length,
+      safety: displaySchools.safety.length,
+      total: displaySchools.reach.length + displaySchools.match.length + displaySchools.safety.length
+    });
+  }
+
+  // Final schools to display
+  const filteredMatchedSchools = displaySchools;
   const totalMatches = filteredMatchedSchools.reach.length + filteredMatchedSchools.match.length + filteredMatchedSchools.safety.length;
+
+  // STEP 3: Apply progressive enhancement limiting to scholarships
+  let displayScholarships = matchedScholarships;
+
+  if (!isProfileEnhanced && showLimitedResults && matchedScholarships.length > 5) {
+    displayScholarships = matchedScholarships.slice(0, 5);
+    console.log(`📚 Limiting scholarships: ${matchedScholarships.length} → ${displayScholarships.length}`);
+  }
 
   return (
     <div className="fade-in space-y-6">
@@ -762,12 +804,12 @@ const ResultsPage = () => {
         <EnhancementEngagementCard
           totalSchools={totalMatchedSchools}
           visibleSchools={{
-            reach: matchedSchools.reach.length,
-            match: matchedSchools.match.length,
-            safety: matchedSchools.safety.length
+            reach: filteredMatchedSchools.reach.length,
+            match: filteredMatchedSchools.match.length,
+            safety: filteredMatchedSchools.safety.length
           }}
-          totalScholarships={scholarships.length}
-          visibleScholarships={matchedScholarships.length}
+          totalScholarships={matchedScholarships.length}
+          visibleScholarships={displayScholarships.length}
           onEnhanceClick={() => {
             navigate('/profile-enhance'); // Navigate to enhanced profile (ECAs, exact scores, etc.)
           }}

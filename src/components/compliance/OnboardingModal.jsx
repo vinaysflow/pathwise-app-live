@@ -10,24 +10,35 @@ import React, { useState, useEffect } from 'react';
  * Mobile-first, Gen Alpha optimized design
  */
 
-const OnboardingModal = ({ onComplete }) => {
+const OnboardingModal = ({ onComplete, forceShow = false }) => {
   const [step, setStep] = useState(null); // null, 'age', 'consent', 'complete'
   const [isBlocked, setIsBlocked] = useState(false);
+  const hasCalledComplete = React.useRef(false);
 
-  // Check if already completed (use sessionStorage for auto-reset on tab close)
+  // Initialize step based on sessionStorage (but respect forceShow flag)
   useEffect(() => {
+    // If forceShow is true (from marketing page), always start from beginning
+    if (forceShow) {
+      setStep('age');
+      return;
+    }
+
+    // Otherwise check sessionStorage for resume capability
     const ageVerified = sessionStorage.getItem('age_verified');
     const consentGiven = sessionStorage.getItem('consent_given');
 
     if (ageVerified === 'true' && consentGiven === 'true') {
       setStep('complete');
-      setTimeout(() => onComplete(), 100);
+      if (!hasCalledComplete.current && onComplete) {
+        hasCalledComplete.current = true;
+        setTimeout(() => onComplete(), 100);
+      }
     } else if (ageVerified === 'true') {
       setStep('consent');
     } else {
       setStep('age');
     }
-  }, [onComplete]);
+  }, []); // Empty dependency array - only run once on mount
 
   const handleAgeVerified = () => {
     sessionStorage.setItem('age_verified', 'true');
@@ -39,10 +50,20 @@ const OnboardingModal = ({ onComplete }) => {
   };
 
   const handleConsentGiven = () => {
+    // Guard against multiple calls
+    if (hasCalledComplete.current) {
+      console.log('⚠️ Consent already processed');
+      return;
+    }
+
+    hasCalledComplete.current = true;
     sessionStorage.setItem('consent_given', 'true');
     sessionStorage.setItem('consent_date', new Date().toISOString());
     setStep('complete');
-    setTimeout(() => onComplete(), 500);
+
+    if (onComplete) {
+      setTimeout(() => onComplete(), 300);
+    }
   };
 
   // Don't render if complete

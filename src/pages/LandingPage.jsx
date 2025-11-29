@@ -3,7 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import OnboardingModal from '../components/compliance/OnboardingModal';
 import HeroSplash from '../components/branding/HeroSplash';
-import AlphaBadge from '../components/branding/AlphaBadge';
+import MarketingNavbar from '../components/marketing/MarketingNavbar';
+import HeroSection from '../components/marketing/HeroSection';
+import ValueCards from '../components/marketing/ValueCards';
+import MarketingFooter from '../components/marketing/MarketingFooter';
 
 /**
  * Landing Page - CORRECT FLOW (User Approved)
@@ -26,6 +29,16 @@ const LandingPage = () => {
   const [showSplash, setShowSplash] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  // Dark mode effect
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [isDarkMode]);
 
   // CORRECT FLOW: Splash → Consent → Profile → Results
   // IMPORTANT: Use sessionStorage for guest mode (auto-resets on tab close)
@@ -40,17 +53,15 @@ const LandingPage = () => {
       window.history.replaceState({}, '', window.location.pathname);
     }
 
-    // Check if splash has been shown this session
+    // Don't redirect if showing onboarding or splash - let marketing page show
     const splashShown = sessionStorage.getItem('splash_shown');
-
     if (!splashShown) {
-      // First time visitor this session - show splash
-      setShowSplash(true);
+      // First time visitor - just show marketing page (no auto-splash)
       setIsLoading(false);
       return;
     }
 
-    // Splash already shown, proceed with normal flow
+    // Check if they've completed consent
     const ageVerified = sessionStorage.getItem('age_verified');
     const consentGiven = sessionStorage.getItem('consent_given');
 
@@ -72,34 +83,37 @@ const LandingPage = () => {
     // If consent given, go directly to profile setup
     if (ageVerified === 'true' && consentGiven === 'true') {
       navigate('/profile-setup');
-    } else {
-      // New user - show consent FIRST (regulatory requirement)
-      setShowOnboarding(true);
     }
 
     // Done loading
     setIsLoading(false);
   }, [navigate]);
 
+  const handleCTAClick = () => {
+    // User clicked "Try it for FREE" button
+    sessionStorage.setItem('splash_shown', 'true');
+    setShowSplash(true);
+  };
+
   const handleSplashComplete = () => {
-    // Splash animation finished, now check consent
+    // Splash animation finished, now show onboarding
     setShowSplash(false);
-
-    const ageVerified = sessionStorage.getItem('age_verified');
-    const consentGiven = sessionStorage.getItem('consent_given');
-
-    if (ageVerified === 'true' && consentGiven === 'true') {
-      navigate('/profile-setup');
-    } else {
-      setShowOnboarding(true);
-    }
+    setShowOnboarding(true);
   };
 
   const handleOnboardingComplete = () => {
-    // Consent completed → Go directly to Quick Profile
+    // Consent completed → Sign in as guest and go to profile setup
     setShowOnboarding(false);
     signInAsGuest('student');
     navigate('/profile-setup');
+  };
+
+  const handleSignIn = () => {
+    navigate('/auth');
+  };
+
+  const toggleDarkMode = () => {
+    setIsDarkMode(!isDarkMode);
   };
 
   // Loading state
@@ -114,29 +128,28 @@ const LandingPage = () => {
     );
   }
 
-  // Show splash screen first
-  if (showSplash) {
-    return <HeroSplash onComplete={handleSplashComplete} />;
-  }
-
   return (
-    <div className="gradient-bg min-h-screen flex items-center justify-center p-4 md:p-6">
-      {/* Alpha Badge */}
-      <AlphaBadge />
+    <>
+      {/* Marketing Landing Page */}
+      <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
+        <MarketingNavbar
+          isDarkMode={isDarkMode}
+          onToggleDarkMode={toggleDarkMode}
+          onSignIn={handleSignIn}
+        />
+        <HeroSection onCTAClick={handleCTAClick} />
+        <ValueCards />
+        <MarketingFooter />
+      </div>
 
-      {/* Onboarding Modal - SHOW CONSENT FIRST (regulatory requirement) */}
+      {/* Splash Screen */}
+      {showSplash && <HeroSplash onComplete={handleSplashComplete} />}
+
+      {/* Onboarding Modal */}
       {showOnboarding && (
         <OnboardingModal onComplete={handleOnboardingComplete} />
       )}
-
-      {/* Placeholder - users will be redirected after consent */}
-      {!showOnboarding && (
-        <div className="text-center">
-          <div className="inline-block w-16 h-16 border-4 border-purple-500/30 border-t-purple-500 rounded-full animate-spin mb-4"></div>
-          <p className="text-white/70">Redirecting...</p>
-        </div>
-      )}
-    </div>
+    </>
   );
 };
 

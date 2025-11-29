@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Find Stanford</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <h1>Stanford Database Check</h1>
+  <button onclick="checkStanford()">Check for Stanford</button>
+  <pre id="output"></pre>
+
+  <script>
+    const supabase = window.supabase.createClient(
+      'https://ddrvxtyhgrvwdkfrqzwk.supabase.co',
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRkcnZ4dHloZ3J2d2RrZnJxendrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzA2NzkyMDAsImV4cCI6MjA0NjI1NTIwMH0.wrT5DV7pC0JoKvLR7lXAqKBgFyxJk62F1bJg1X-g-Rw'
+    );
+
+    async function checkStanford() {
+      const output = document.getElementById('output');
+      output.textContent = 'Searching...\n';
+
+      // Search for Stanford
+      const { data: stanford, error: stanfordError } = await supabase
+        .from('schools')
+        .select('id, name, state, state_code, acceptance_rate, strengths')
+        .ilike('name', '%Stanford%');
+
+      if (stanfordError) {
+        output.textContent += `ERROR: ${stanfordError.message}\n`;
+      } else if (!stanford || stanford.length === 0) {
+        output.textContent += '❌ STANFORD NOT FOUND IN DATABASE\n';
+      } else {
+        output.textContent += `✅ FOUND ${stanford.length} Stanford school(s):\n\n`;
+        stanford.forEach(s => {
+          output.textContent += `Name: ${s.name}\n`;
+          output.textContent += `State: ${s.state || s.state_code}\n`;
+          output.textContent += `Acceptance Rate: ${s.acceptance_rate}\n`;
+          output.textContent += `Has Strengths: ${s.strengths ? 'YES' : 'NO'}\n`;
+          output.textContent += `\n`;
+        });
+      }
+
+      // Count schools starting with S
+      const { data: sSchools, error: sError } = await supabase
+        .from('schools')
+        .select('name')
+        .ilike('name', 'S%')
+        .order('name')
+        .limit(20);
+
+      if (sError) {
+        output.textContent += `ERROR counting S schools: ${sError.message}\n`;
+      } else {
+        output.textContent += `\n📋 First 20 schools starting with S:\n`;
+        sSchools.forEach(s => {
+          output.textContent += `  - ${s.name}\n`;
+        });
+      }
+    }
+  </script>
+</body>
+</html>
