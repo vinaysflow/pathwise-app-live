@@ -31,7 +31,7 @@ export default function MarketingFooter() {
               Terms
             </a>
             <a
-              href="mailto:hello@mypathwiz.com"
+              href="mailto:support@aurviaglobal.com"
               className="hover:text-purple-600 transition-colors"
             >
               Contact
