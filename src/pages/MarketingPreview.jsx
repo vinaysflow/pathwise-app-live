@@ -33,7 +33,7 @@ import OnboardingModal from '../components/compliance/OnboardingModal';
 export default function MarketingPreview() {
   const navigate = useNavigate();
   const { signInAsGuest, currentUser } = useAuth();
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(true);
   const [showSplash, setShowSplash] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
   const onboardingCompleteRef = useRef(false);

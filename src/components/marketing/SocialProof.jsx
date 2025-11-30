@@ -1,37 +1,42 @@
 import React from 'react';
 
 /**
- * SocialProof Component
+ * Problem Statement Component (formerly SocialProof)
  *
- * Displays stats and testimonials to build trust and credibility.
+ * Highlights the core problem PathWiz solves - execution, not information.
+ * Based on investor pitch deck messaging.
  *
  * Placement: After AppPreview, before FinalCTA
  */
 export default function SocialProof() {
-  const stats = [
+  const problems = [
     {
       id: 1,
-      value: '1,000+',
-      label: 'Students Helped',
-      icon: '👥'
+      value: '$800',
+      label: 'Wasted on Apps With No Shot',
+      icon: '💸',
+      color: 'from-red-500 to-orange-500'
     },
     {
       id: 2,
-      value: '2,200+',
-      label: 'Colleges in Database',
-      icon: '🏛️'
+      value: '180',
+      label: 'Deadlines to Track',
+      icon: '📅',
+      color: 'from-purple-500 to-pink-500'
     },
     {
       id: 3,
-      value: '100%',
-      label: 'Free Forever',
-      icon: '✨'
+      value: '$2B',
+      label: 'Unclaimed Scholarships',
+      icon: '💰',
+      color: 'from-green-500 to-emerald-500'
     },
     {
       id: 4,
-      value: '$4K-30K',
-      label: 'Private Counselor Cost',
-      icon: '💵'
+      value: '<45 min',
+      label: 'Counseling Per Year',
+      icon: '⏱️',
+      color: 'from-blue-500 to-cyan-500'
     }
   ];
 
@@ -60,31 +65,52 @@ export default function SocialProof() {
   ];
 
   return (
-    <section className="py-20 px-4">
+    <section className="py-20 px-4 bg-gradient-to-b from-white to-gray-50 dark:from-gray-900 dark:to-gray-950">
       <div className="max-w-7xl mx-auto">
-        {/* Stats Section */}
+        {/* Problem Statement */}
         <div className="mb-20">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-12">
-            Trusted by Students Nationwide
-          </h2>
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+              The Real Problem?
+            </h2>
+            <p className="text-xl md:text-2xl text-gray-700 dark:text-white/80 font-semibold">
+              It's Not <span className="line-through opacity-50">Information</span> — It's <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Execution</span>
+            </p>
+            <p className="text-gray-600 dark:text-white/60 mt-4 max-w-2xl mx-auto">
+              Students have Google. What they don't have is someone to tell them the truth,
+              help them execute, and prevent them from wasting money and time.
+            </p>
+          </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat) => (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+            {problems.map((problem) => (
               <div
-                key={stat.id}
-                className="text-center group"
+                key={problem.id}
+                className="text-center group bg-white dark:bg-white/5 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105 border border-gray-100 dark:border-white/10"
               >
                 <div className="text-5xl mb-3 group-hover:scale-110 transition-transform">
-                  {stat.icon}
+                  {problem.icon}
                 </div>
-                <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-2">
-                  {stat.value}
+                <div className={`text-3xl md:text-4xl font-bold bg-gradient-to-r ${problem.color} bg-clip-text text-transparent mb-2`}>
+                  {problem.value}
                 </div>
-                <div className="text-sm md:text-base text-gray-600 dark:text-white/70">
-                  {stat.label}
+                <div className="text-xs md:text-sm text-gray-600 dark:text-white/70 font-medium">
+                  {problem.label}
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Key Insight */}
+          <div className="mt-12 max-w-4xl mx-auto">
+            <div className="bg-gradient-to-r from-purple-500/10 to-pink-500/10 dark:from-purple-500/20 dark:to-pink-500/20 border-2 border-purple-500/20 dark:border-purple-500/40 rounded-2xl p-8 text-center">
+              <p className="text-lg md:text-xl text-gray-800 dark:text-white font-semibold mb-2">
+                76% of students rate college applications as their <span className="text-purple-600 dark:text-purple-400">most stressful academic experience</span>
+              </p>
+              <p className="text-gray-600 dark:text-white/70">
+                90% get less than 45 minutes of counseling per year — when they need someone most.
+              </p>
+            </div>
           </div>
         </div>
 
