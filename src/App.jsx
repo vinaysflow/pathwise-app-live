@@ -26,6 +26,7 @@ import SettingsPage from './pages/SettingsPage';
 import MorePage from './pages/MorePage';
 import TestModal from './pages/TestModal';
 import ResultsPage from './pages/ResultsPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TestProfileForm from './pages/TestProfileForm';
 import TestScoreBreakdown from './pages/TestScoreBreakdown';
 import TestE2EFlow from './pages/TestE2EFlow';
@@ -75,6 +76,8 @@ function App() {
           <Route path="/" element={<MarketingPreview />} /> {/* INVESTOR-READY: Marketing page is now home */}
           <Route path="/splash" element={<LandingPage />} /> {/* Splash screen moved to /splash */}
           <Route path="/auth" element={<AuthPage />} />
+          <Route path="/privacy" element={<PrivacyPolicyPage />} /> {/* Privacy Policy */}
+          <Route path="/terms" element={<PrivacyPolicyPage />} /> {/* Terms (reuse privacy for now) */}
           <Route path="/test-profile" element={<TestProfileForm />} />
           <Route path="/test-scores" element={<TestScoreBreakdown />} />
           <Route path="/test-e2e" element={<TestE2EFlow />} />

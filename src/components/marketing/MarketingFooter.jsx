@@ -31,7 +31,7 @@ export default function MarketingFooter() {
               Terms
             </a>
             <a
-              href="mailto:support@mypathwiz.com"
+              href="mailto:hello@mypathwiz.com"
               className="hover:text-purple-600 transition-colors"
             >
               Contact

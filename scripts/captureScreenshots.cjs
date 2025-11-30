@@ -25,10 +25,10 @@ const screenshots = [
     description: 'Navigate after creating test profile'
   },
   {
-    name: 'school-search',
-    url: `${BASE_URL}/school-search`,
-    title: 'School Search & Details',
-    description: 'Browse schools page'
+    name: 'scholarships',
+    url: `${BASE_URL}/scholarships`,
+    title: 'Scholarship Discovery',
+    description: 'Browse scholarships page'
   },
   {
     name: 'financial-aid',
@@ -121,7 +121,14 @@ async function captureScreenshots() {
   // Wait for results
   await page.waitForURL('**/results', { timeout: 10000 });
 
-  console.log('✅ Profile created!\n');
+  // CRITICAL: Wait for matching algorithm to complete and schools to load
+  console.log('⏳ Waiting for matching algorithm to complete...');
+  await page.waitForTimeout(5000); // Wait for algorithm to finish
+
+  // Wait for school cards to appear
+  await page.waitForSelector('.school-card, [class*="rounded"]', { timeout: 10000 });
+
+  console.log('✅ Profile created and results loaded!\n');
 
   // Now capture screenshots
   for (const screenshot of screenshots) {
@@ -129,7 +136,7 @@ async function captureScreenshots() {
       console.log(`📸 Capturing: ${screenshot.title}...`);
 
       await page.goto(screenshot.url);
-      await page.waitForTimeout(2000); // Let page fully render
+      await page.waitForTimeout(3000); // Let page fully render + load data
 
       const filePath = path.join(SCREENSHOTS_DIR, `${screenshot.name}.png`);
       await page.screenshot({

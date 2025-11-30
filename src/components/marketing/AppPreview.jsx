@@ -19,22 +19,22 @@ export default function AppPreview() {
     },
     {
       id: 2,
-      title: 'Detailed School Insights',
-      description: 'Explore comprehensive school information including programs, campus life, and outcomes data',
-      image: '/screenshots/school-search.png',
-      icon: '🏫'
+      title: 'Scholarship Discovery',
+      description: 'Find scholarships you qualify for — stop leaving $2B on the table every year',
+      image: '/screenshots/scholarships.png',
+      icon: '💰'
     },
     {
       id: 3,
       title: 'Financial Fit Calculator',
-      description: 'Understand real costs with our net price calculator and discover matching scholarships',
+      description: 'Understand real costs with our net price calculator and financial aid estimates',
       image: '/screenshots/financial-aid.png',
-      icon: '💰'
+      icon: '📊'
     },
     {
       id: 4,
       title: 'Application Tracker',
-      description: 'Manage deadlines, essays, and documents all in one place. Never miss an important date',
+      description: 'Manage all 180 deadlines in one place. Never miss an important date',
       image: '/screenshots/applications.png',
       icon: '📋'
     }
