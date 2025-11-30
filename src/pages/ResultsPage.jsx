@@ -651,9 +651,19 @@ const ResultsPage = () => {
     const homeState = userProfile.state.toUpperCase();
 
     if (stateFilter === 'home') {
-      return schools.filter(school => school.state && school.state.toUpperCase() === homeState);
+      return schools.filter(school => {
+        // Check both state and state_code to handle inconsistencies
+        // (e.g., Stanford has state="California" while Berkeley has state="CA")
+        const schoolState = (school.state || '').toUpperCase();
+        const schoolStateCode = (school.stateCode || school.state_code || '').toUpperCase();
+        return schoolState === homeState || schoolStateCode === homeState;
+      });
     } else if (stateFilter === 'out-of-state') {
-      return schools.filter(school => school.state && school.state.toUpperCase() !== homeState);
+      return schools.filter(school => {
+        const schoolState = (school.state || '').toUpperCase();
+        const schoolStateCode = (school.stateCode || school.state_code || '').toUpperCase();
+        return schoolState !== homeState && schoolStateCode !== homeState;
+      });
     }
 
     return schools;
