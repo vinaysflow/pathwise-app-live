@@ -14,28 +14,28 @@ export default function AppPreview() {
       id: 1,
       title: 'Smart College Matches',
       description: 'Get personalized recommendations with reach, match, and safety schools tailored to your profile',
-      gradient: 'from-purple-500 to-pink-500',
+      image: '/screenshots/results-page.png',
       icon: '🎯'
     },
     {
       id: 2,
       title: 'Detailed School Insights',
       description: 'Explore comprehensive school information including programs, campus life, and outcomes data',
-      gradient: 'from-blue-500 to-cyan-500',
+      image: '/screenshots/school-search.png',
       icon: '🏫'
     },
     {
       id: 3,
       title: 'Financial Fit Calculator',
       description: 'Understand real costs with our net price calculator and discover matching scholarships',
-      gradient: 'from-green-500 to-emerald-500',
+      image: '/screenshots/financial-aid.png',
       icon: '💰'
     },
     {
       id: 4,
       title: 'Application Tracker',
       description: 'Manage deadlines, essays, and documents all in one place. Never miss an important date',
-      gradient: 'from-orange-500 to-red-500',
+      image: '/screenshots/applications.png',
       icon: '📋'
     }
   ];
@@ -60,24 +60,21 @@ export default function AppPreview() {
               key={screenshot.id}
               className="group bg-white dark:bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105"
             >
-              {/* Placeholder Image - Replace with real screenshots later */}
-              <div className={`relative h-64 bg-gradient-to-br ${screenshot.gradient} flex items-center justify-center`}>
+              {/* Real App Screenshot */}
+              <div className="relative h-64 bg-gray-100 dark:bg-gray-800 overflow-hidden">
                 {/* Mockup Window Chrome */}
-                <div className="absolute top-4 left-4 flex gap-2">
-                  <div className="w-3 h-3 rounded-full bg-white/30"></div>
-                  <div className="w-3 h-3 rounded-full bg-white/30"></div>
-                  <div className="w-3 h-3 rounded-full bg-white/30"></div>
+                <div className="absolute top-4 left-4 flex gap-2 z-10">
+                  <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                  <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
                 </div>
 
-                {/* Icon */}
-                <div className="text-8xl opacity-50">
-                  {screenshot.icon}
-                </div>
-
-                {/* "Screenshot" Label - Remove when adding real images */}
-                <div className="absolute bottom-4 right-4 px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-white text-xs font-medium">
-                  Screenshot Preview
-                </div>
+                {/* Screenshot Image */}
+                <img
+                  src={screenshot.image}
+                  alt={screenshot.title}
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
 
               {/* Description */}
@@ -96,7 +93,7 @@ export default function AppPreview() {
         {/* Bottom Note */}
         <div className="text-center mt-12">
           <p className="text-sm text-gray-500 dark:text-white/50">
-            Join thousands of students who found their dream schools with PathWiz
+            Stop wasting money on applications you have no shot at
           </p>
         </div>
       </div>
