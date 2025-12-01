@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { calculateMatchScore } from '../../services/matching';
+// HYBRID STRATEGY: Use sync frontend scoring for preview (10-15 schools)
+// Backend scoring reserved for high-volume ResultsPage (IP protection priority)
+import { calculateMatchScoreSync } from '../../services/matching';
 import { classifySchool } from '../../services/classification/classifySchool';
 import { ScholarshipMatchingService } from '../../services/scholarships/ScholarshipMatchingService';
 
@@ -114,7 +116,7 @@ const InstantMatchPreview = ({ onSignupClick }) => {
       // Score and classify schools
       const scoredSchools = schools
         .map(school => {
-          const matchScore = calculateMatchScore(minimalProfile, school);
+          const matchScore = calculateMatchScoreSync(minimalProfile, school);
           const classification = classifySchool(minimalProfile, school, true);
           return {
             ...school,

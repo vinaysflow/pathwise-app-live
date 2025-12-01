@@ -2,10 +2,15 @@
  * React Hook - useMatching
  *
  * Provides matching algorithm functionality to React components
+ *
+ * HYBRID STRATEGY: Uses sync frontend scoring only
+ * - React useMemo cannot return Promises (limitation of React hooks)
+ * - Backend scoring reserved for high-volume pages (ResultsPage)
+ * - This hook is for small-scale matching in components
  */
 
 import { useMemo, useCallback } from 'react';
-import { calculateEnhancedMatch, calculateMatchScore } from '@/services/matching';
+import { calculateMatchScoreSync, calculateMatchScoreFrontend } from '@/services/matching';
 import type { StudentProfile, School, MatchScores } from '@/services/matching';
 
 /**
@@ -31,7 +36,7 @@ export function useMatching(student: StudentProfile | null, schools: School[] | 
       return schools
         .map((school) => ({
           school,
-          scores: calculateEnhancedMatch(student, school),
+          scores: calculateMatchScoreFrontend(student, school),
         }))
         .sort((a, b) => b.scores.totalScore - a.scores.totalScore);
     } catch (error) {
@@ -48,7 +53,7 @@ export function useMatching(student: StudentProfile | null, schools: School[] | 
       if (!student) return null;
 
       try {
-        return calculateEnhancedMatch(student, school);
+        return calculateMatchScoreFrontend(student, school);
       } catch (error) {
         console.error('Error calculating match score:', error);
         return null;
@@ -65,7 +70,7 @@ export function useMatching(student: StudentProfile | null, schools: School[] | 
       if (!student) return 0;
 
       try {
-        return calculateMatchScore(student, school);
+        return calculateMatchScoreSync(student, school);
       } catch (error) {
         console.error('Error calculating legacy score:', error);
         return 0;
@@ -124,7 +129,7 @@ export function useBatchMatching(
 
       const matched = schoolsToMatch.map((school) => ({
         school,
-        scores: calculateEnhancedMatch(student, school),
+        scores: calculateMatchScoreFrontend(student, school),
       }));
 
       // Sort if requested

@@ -5,7 +5,8 @@ import { SchoolService } from '../services/schools/SchoolService';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { ScholarshipService } from '../services/scholarships/ScholarshipService';
 import { ScholarshipMatchingService } from '../services/scholarships/ScholarshipMatchingService';
-import { calculateMatchScore, calculateProgramFit } from '../services/matching';
+import { calculateProgramFit } from '../services/matching';
+import { batchedBackendMatching } from '../services/matching/batchedBackendMatching';
 import { classifySchool } from '../services/classification/classifySchool';
 import { filterIrrelevantSchools } from '../services/matching/filters/seminaryFilter';
 import { StorageHelper } from '../utils/storage';
@@ -154,9 +155,9 @@ const ResultsPage = () => {
       setScholarships(allScholarships);
       setUserProfile(profile);
 
-      // Run matching algorithm
+      // Run matching algorithm (await to prevent race condition)
       if (profile && allSchools.length > 0) {
-        runMatching(profile, allSchools, existingApps);
+        await runMatching(profile, allSchools, existingApps);
       } else {
         setError('No schools available for matching');
       }
@@ -165,7 +166,7 @@ const ResultsPage = () => {
       console.error('❌ Failed to load data:', err);
       setError(err.message || 'Failed to load schools');
     } finally {
-      setLoading(false);
+      setLoading(false); // Now sets loading false AFTER matching completes
     }
   };
 
@@ -235,7 +236,7 @@ const ResultsPage = () => {
     return hasECAs || hasAwards || hasDemographics;
   };
 
-  const runMatching = (profile, allSchools, existingApps) => {
+  const runMatching = async (profile, allSchools, existingApps) => {
     console.log('🎯 RUNNING REAL MATCHING ALGORITHMS FROM ALPHA');
     console.log('📊 Total schools received:', allSchools.length);
     console.log('👤 Original Profile:', profile);
@@ -326,15 +327,27 @@ const ResultsPage = () => {
     }
 
     // ============================================
-    // STEP 1: Calculate match scores using alpha algorithm
+    // STEP 1: Calculate match scores using batched backend/frontend matching
+    // Uses batchedBackendMatching for IP protection + performance optimization
     // ============================================
-    const scoredSchools = relevantSchoolsAfterSeminaryFilter.map(school => {
-      const matchScore = calculateMatchScore(matchingProfile, school);
-      return {
-        ...school,
-        matchScore: Math.round(matchScore) // Already returns 0-100
-      };
-    });
+    console.log(`🚀 Starting batched matching for ${relevantSchoolsAfterSeminaryFilter.length} schools...`);
+
+    const matchResults = await batchedBackendMatching(
+      matchingProfile,
+      relevantSchoolsAfterSeminaryFilter,
+      {
+        batchSize: 50,
+        fallbackToFrontend: true,
+        onProgress: (update) => {
+          console.log(`📊 Matching progress: ${update.percentage}% (${update.completed}/${update.total})`);
+        }
+      }
+    );
+
+    const scoredSchools = matchResults.map(result => ({
+      ...result.school,
+      matchScore: Math.round(result.score) // Already returns 0-100
+    }));
 
     console.log('✅ Calculated match scores for all schools');
 
