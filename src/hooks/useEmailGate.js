@@ -37,29 +37,39 @@ export const useEmailGate = () => {
    * @param {Object} context.metadata - Additional metadata (school_name, etc.)
    */
   const gateAction = useCallback((action, context = {}) => {
+    console.log('🎬 useEmailGate: gateAction called', {
+      feature: context.feature,
+      metadata: context.metadata
+    });
+
     const isGuest = StorageHelper.isGuest(user);
+    console.log('👤 useEmailGate: Guest check', {
+      isGuest,
+      userEmail: user?.email,
+      userId: user?.id
+    });
 
-    // ADDITIONAL CHECK: If user has completed profile (has email in localStorage), don't gate
-    const hasCompletedProfile = localStorage.getItem('pathwise-userEmail') ||
-                                 localStorage.getItem('userEmail') ||
-                                 localStorage.getItem('pathwise-profile');
-
-    if (isGuest && !hasCompletedProfile) {
+    // CHECK: Only bypass gate if user is authenticated (not a guest)
+    // Having a profile in localStorage doesn't count - we need their email!
+    if (isGuest) {
       // GUEST: Show email gate
-      console.log('🚪 Email gate triggered for:', context.feature);
+      console.log('🚪 useEmailGate: SHOWING GATE for:', context.feature);
 
       // Track gate shown in Google Analytics
       if (window.trackGAEvent) {
+        console.log('📊 useEmailGate: Tracking GA event');
         window.trackGAEvent('email_gate', 'show', context.feature || 'unknown');
       }
 
       // Store the pending action and context
+      console.log('💾 useEmailGate: Storing pending action and context');
       setPendingAction(() => action); // Wrap in function to store function reference
       setGateContext(context);
       setShowEmailGate(true);
+      console.log('✅ useEmailGate: showEmailGate set to TRUE');
     } else {
-      // AUTHENTICATED or HAS COMPLETED PROFILE: Execute immediately
-      console.log('✅ User authenticated or has profile - executing action directly');
+      // AUTHENTICATED: Execute immediately
+      console.log('✅ useEmailGate: User authenticated - executing action directly');
 
       // Track authenticated action in Google Analytics
       if (window.trackGAEvent) {

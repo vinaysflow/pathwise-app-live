@@ -4,6 +4,7 @@ import { FinancialAidService } from '../services/financial/FinancialAidService';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { useEmailGate } from '../hooks/useEmailGate';
 import EmailGateModal from '../components/auth/EmailGateModal';
+import { StorageHelper } from '../utils/storage';
 
 /**
  * Financial Aid Page - EFC calculator and net price estimator
@@ -44,12 +45,20 @@ const FinancialAidPage = () => {
 
   const loadExistingData = async () => {
     try {
+      // Check if guest mode OR if user has email captured but no valid session
       const isGuest = StorageHelper.isGuest(user);
-      console.log(`💰 FinancialAidPage: Loading data (Guest mode: ${isGuest})`);
+      const hasValidSession = user?.id && user?.email && !user?.email.includes('guest');
+
+      console.log('💰 FinancialAidPage: Load mode check:', {
+        isGuest,
+        hasValidSession,
+        userId: user?.id,
+        userEmail: user?.email
+      });
 
       // Load user profile to get home state (for in-state tuition calculation)
       let userProfile = null;
-      if (isGuest) {
+      if (isGuest || !hasValidSession) {
         userProfile = StorageHelper.load('profile');
       } else if (user?.id) {
         // For authenticated users, load from database (would need ProfileService)
@@ -61,7 +70,7 @@ const FinancialAidPage = () => {
       console.log(`🏠 User home state: ${userHomeState || 'Not set'}`);
 
       // Load existing financial profile (only for authenticated users)
-      if (!isGuest && user?.id) {
+      if (hasValidSession && user?.id) {
         const profile = await FinancialAidService.getProfile(user.id);
         if (profile) {
           setExistingProfile(profile);
@@ -87,14 +96,14 @@ const FinancialAidPage = () => {
       // Load user's applications WITH school cost data
       let apps = [];
 
-      if (isGuest) {
-        // GUEST MODE: Load from localStorage
-        console.log('💾 Loading applications from localStorage');
+      if (isGuest || !hasValidSession) {
+        // GUEST MODE or PENDING VERIFICATION: Load from localStorage
+        console.log('💾 Guest/pending mode - loading from localStorage');
         apps = StorageHelper.load('applications') || [];
         console.log(`✅ Found ${apps.length} applications in localStorage`);
       } else {
         // AUTHENTICATED MODE: Load from database
-        console.log('🔐 Loading applications from database');
+        console.log('🔐 Authenticated mode - loading from database');
         apps = await ApplicationsService.getAll(user.id);
         console.log(`✅ Found ${apps.length} applications in database`);
       }

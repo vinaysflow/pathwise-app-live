@@ -102,7 +102,14 @@ const ResultsPage = () => {
 
       // Check if guest mode
       const isGuest = StorageHelper.isGuest(user);
-      console.log(`🔍 Guest mode: ${isGuest}`);
+      const hasValidSession = user?.id && user?.email && !user?.email.includes('guest');
+
+      console.log('🔍 ResultsPage: Load mode check:', {
+        isGuest,
+        hasValidSession,
+        userId: user?.id,
+        userEmail: user?.email
+      });
 
       // Get profile first
       const profile = await getUserProfile();
@@ -116,9 +123,9 @@ const ResultsPage = () => {
       // Load schools, applications, and scholarships
       let allSchools, existingApps, allScholarships;
 
-      if (isGuest) {
-        // GUEST MODE: Load from localStorage
-        console.log('💾 Guest mode - loading from localStorage');
+      if (isGuest || !hasValidSession) {
+        // GUEST MODE or PENDING VERIFICATION: Load from localStorage
+        console.log('💾 Guest/pending mode - loading from localStorage');
         [allSchools, allScholarships] = await Promise.all([
           SchoolService.getAll(),
           ScholarshipService.getAll()
@@ -475,10 +482,18 @@ const ResultsPage = () => {
     try {
       // Check if guest mode
       const isGuest = StorageHelper.isGuest(user);
+      const hasValidSession = user?.id && user?.email && !user?.email.includes('guest');
 
-      if (isGuest) {
-        // GUEST MODE: Save to localStorage
-        console.log('💾 Guest mode - saving application to localStorage');
+      console.log('🔍 ResultsPage: Add mode check:', {
+        isGuest,
+        hasValidSession,
+        userId: user?.id,
+        userEmail: user?.email
+      });
+
+      if (isGuest || !hasValidSession) {
+        // GUEST MODE or PENDING VERIFICATION: Save to localStorage
+        console.log('💾 Guest/pending mode - saving application to localStorage');
         console.log('🏫 School being added:', school.name, 'ID:', school.id);
 
         // Load existing applications
@@ -644,11 +659,12 @@ const ResultsPage = () => {
 
   // STEP 1: Filter schools by state based on stateFilter
   const filterSchoolsByState = (schools) => {
-    if (!userProfile || !userProfile.state || stateFilter === 'all') {
+    const userState = userProfile?.state || userProfile?.homeState;
+    if (!userProfile || !userState || stateFilter === 'all') {
       return schools;
     }
 
-    const homeState = userProfile.state.toUpperCase();
+    const homeState = userState.toUpperCase();
 
     if (stateFilter === 'home') {
       return schools.filter(school => {
@@ -720,24 +736,14 @@ const ResultsPage = () => {
     <div className="fade-in space-y-6">
       <GuestModeBanner />
 
-      {/* Refine Profile Banner - P1.11 */}
-      <div className="glass rounded-xl p-4 md:p-6 border-2 border-purple-500/30 bg-gradient-to-r from-purple-500/10 to-pink-500/10">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="flex-1">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-2xl">✨</span>
-              <h3 className="text-lg md:text-xl font-bold text-white">Quick Match Results</h3>
-            </div>
-            <p className="text-white/70 text-sm md:text-base">
-              Want better matches? Add your GPA, test scores, and activities to see more personalized results
-            </p>
-          </div>
-          <button
-            onClick={() => navigate('/profile-setup')}
-            className="w-full md:w-auto px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-medium rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all shadow-lg whitespace-nowrap"
-          >
-            Refine Profile
-          </button>
+      {/* Financial Estimates Disclaimer - Legally Required */}
+      <div className="glass rounded-lg p-3 border border-blue-500/30 bg-blue-500/5">
+        <div className="flex items-start gap-2">
+          <span className="text-base">ℹ️</span>
+          <p className="text-white/70 text-xs leading-relaxed">
+            <strong className="text-white/90">Estimates Only:</strong> All costs, financial aid, and savings shown are estimates based on your profile.
+            Admission and financial aid are not guaranteed. Always verify with each school directly.
+          </p>
         </div>
       </div>
 
@@ -755,7 +761,7 @@ const ResultsPage = () => {
       </div>
 
       {/* State Filter Tabs */}
-      {userProfile && userProfile.state && (
+      {userProfile && (userProfile.state || userProfile.homeState) && (
         <div className="flex justify-center">
           <div className="glass rounded-lg p-1 inline-flex gap-1">
             <button
@@ -776,7 +782,7 @@ const ResultsPage = () => {
                   : 'text-white/70 hover:text-white hover:bg-white/10'
               }`}
             >
-              🏠 {userProfile.state} (Home)
+              🏠 {userProfile.state || userProfile.homeState} (Home)
             </button>
             <button
               onClick={() => setStateFilter('out-of-state')}
@@ -809,8 +815,8 @@ const ResultsPage = () => {
         </div>
       )}
 
-      {/* Show engagement card if results are limited */}
-      {showLimitedResults && !isProfileEnhanced && (
+      {/* Smart Profile Enhancement Card - Shows if profile incomplete */}
+      {!isProfileEnhanced && (
         <EnhancementEngagementCard
           totalSchools={totalMatchedSchools}
           visibleSchools={{
@@ -820,6 +826,8 @@ const ResultsPage = () => {
           }}
           totalScholarships={matchedScholarships.length}
           visibleScholarships={displayScholarships.length}
+          userProfile={userProfile}
+          showLimitedResults={showLimitedResults}
           onEnhanceClick={() => {
             navigate('/profile-enhance'); // Navigate to enhanced profile (ECAs, exact scores, etc.)
           }}
@@ -983,7 +991,8 @@ const SchoolCard = ({ school, userProfile, onAddToApplications, onViewDetails })
     }
 
     // Determine residency
-    const userHomeState = userProfile?.state?.toUpperCase();
+    const userStateValue = userProfile?.state || userProfile?.homeState;
+    const userHomeState = userStateValue?.toUpperCase();
     const schoolState = school.state?.toUpperCase();
     const isInState = userHomeState && schoolState && userHomeState === schoolState;
 
@@ -1067,6 +1076,50 @@ const SchoolCard = ({ school, userProfile, onAddToApplications, onViewDetails })
 
   const scholarshipEstimate = estimateScholarship();
 
+  // NEW: Calculate value/savings vs user's budget
+  const calculateValueSavings = () => {
+    if (!userProfile?.budget) return null;
+
+    // Get user's budget (convert from string to number)
+    const budgetMap = { 'low': 20000, 'medium': 35000, 'high': 60000 };
+    const userBudget = budgetMap[userProfile.budget] || 35000;
+
+    // Get school's net cost (tuition - estimated scholarship)
+    const userStateValue = userProfile?.state || userProfile?.homeState;
+    const userHomeState = userStateValue?.toUpperCase();
+    const schoolState = school.state?.toUpperCase();
+    const isInState = userHomeState && schoolState && userHomeState === schoolState;
+
+    const tuition = (isInState && school.tuition_in_state)
+      ? school.tuition_in_state
+      : school.tuition_out_state || school.tuition_in_state;
+
+    if (!tuition) return null;
+
+    const netCost = tuition - (scholarshipEstimate || 0);
+    const savings = userBudget - netCost;
+
+    // Only show if there are actual savings
+    if (savings <= 0) return null;
+
+    console.log(`💰 Value calc for ${school.name}:`, {
+      userBudget,
+      tuition,
+      scholarshipEstimate,
+      netCost,
+      savings
+    });
+
+    return {
+      savings: Math.round(savings),
+      savingsPerYear: Math.round(savings),
+      savings4Year: Math.round(savings * 4),
+      netCost: Math.round(netCost)
+    };
+  };
+
+  const valueSavings = calculateValueSavings();
+
   return (
     <div className="bg-white/5 rounded-xl p-4 md:p-5 hover:bg-white/10 transition-all hover:scale-105 duration-200 border border-white/10">
       {/* School Name & Location */}
@@ -1128,6 +1181,20 @@ const SchoolCard = ({ school, userProfile, onAddToApplications, onViewDetails })
               <span>Est. Scholarship:</span>
             </span>
             <span className="font-bold text-green-300">${(scholarshipEstimate / 1000).toFixed(0)}K</span>
+          </div>
+        )}
+
+        {/* NEW: Value/Savings Badge - if school is cheaper than budget */}
+        {valueSavings && (
+          <div className="flex justify-between items-center bg-blue-500/10 rounded-lg px-2 py-1.5 border border-blue-500/20">
+            <span className="flex items-center gap-1 text-blue-200 font-medium">
+              <span>💰</span>
+              <span className="text-xs">Est. Save vs Budget:</span>
+            </span>
+            <div className="text-right">
+              <div className="font-bold text-blue-300 text-sm">${(valueSavings.savingsPerYear / 1000).toFixed(0)}K/yr</div>
+              <div className="text-[9px] text-blue-300/60">*if admitted</div>
+            </div>
           </div>
         )}
       </div>

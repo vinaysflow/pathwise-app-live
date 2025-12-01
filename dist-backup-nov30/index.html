@@ -1,0 +1,393 @@
+<!-- v2.31.8-AI-BETA-CTA-20250127 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- SEO Meta Tags -->
+<title>College Application & Scholarship Planner | MyPathWiz</title>
+<meta name="description" content="MyPathWiz helps students plan college applications, find scholarships, and track admissions deadlines — all in one place. Start free and make your college journey easier.">
+<meta name="keywords" content="college application, scholarship finder, college planner, admissions tracker, college matching, financial aid, student planning, MyPathWiz">
+<meta name="robots" content="index, follow">
+<meta name="author" content="MyPathWiz Team">
+
+<!-- Open Graph / Social -->
+<meta property="og:title" content="MyPathWiz | College Application & Scholarship Planner">
+<meta property="og:description" content="Plan your college path smarter — track applications, find scholarships, and stay organized with MyPathWiz.">
+<meta property="og:url" content="https://mypathwiz.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mypathwiz.com/assets/og-image.svg">
+<!-- TODO: Create a proper 1200x630px JPG/PNG image at /assets/og-image.jpg for better social sharing compatibility -->
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MyPathWiz | College Application Planner">
+<meta name="twitter:description" content="Plan, track, and apply to colleges easily with MyPathWiz.">
+<meta name="twitter:image" content="https://mypathwiz.com/assets/og-image.svg">
+    <!-- EMERGENCY CACHE CLEAR - Remove after confirmed working -->
+    <script>
+        // Force clear all caches and service workers
+        if ('caches' in window) {
+            caches.keys().then(keys => {
+                keys.forEach(key => caches.delete(key));
+                console.log('🔄 Cleared', keys.length, 'caches');
+            });
+        }
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(regs => {
+                regs.forEach(reg => reg.unregister());
+                console.log('🔄 Unregistered', regs.length, 'service workers');
+            });
+        }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="MyPathWiz">
+    <meta name="application-name" content="MyPathWiz">
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="msapplication-TileColor" content="#3b82f6">
+    <meta name="msapplication-tap-highlight" content="no">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8xXzEpIi8+CjxwYXRoIGQ9Ik05NiA0OEw4MCA2NEw5NiA4MEwxMTIgNjRMOTYgNDhaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNODAgNjRMMTYgMTI4TDMyIDE0NEw4MCA4MEw4MCA2NFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xMTIgNjRMMTYwIDEyOEwxNDQgMTQ0TDExMiA4MEwxMTIgNjRaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTYgMTI4TDk2IDE5MkwxNzYgMTI4TDk2IDY0TDE2IDEyOFoiIGZpbGw9IndoaXRlIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMV8xIiB4MT0iMCIgeTE9IjAiIHgyPSIxOTIiIHkyPSIxOTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzNiODJmNiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K">
+    <!-- DNS Prefetch for CDN domains -->
+    <link rel="dns-prefetch" href="https://unpkg.com">
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+    
+    <!-- Preconnect to critical domains -->
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    
+    <!-- Preload critical scripts -->
+    <link rel="preload" href="https://unpkg.com/react@18/umd/react.production.min.js" as="script">
+    <link rel="preload" href="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" as="script">
+    <link rel="preload" href="/js/app.js" as="script">
+    <link rel="preload" href="/data/schools.json" as="fetch" crossorigin>
+    
+    <!-- Tailwind CSS is already included via PostCSS in the Vite build (see tailwind.config.js) -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" defer></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" defer></script>
+    <!-- JavaScript precompiled - Babel standalone no longer needed -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js" defer></script>
+    <!-- Chart.js will be loaded lazily when needed -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <!-- Enhanced Analytics Tracking Helper -->
+    <script>
+        // Lazy load Chart.js when needed
+        async function loadChartJS() {
+            if (typeof Chart !== 'undefined') {
+                return; // Already loaded
+            }
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js';
+                script.onload = () => resolve();
+                script.onerror = () => reject(new Error('Failed to load Chart.js'));
+                document.head.appendChild(script);
+            });
+        }
+        
+        // Generate or retrieve user identifier for repeat user detection
+        const getUserId = () => {
+            let userId = sessionStorage.getItem('pathwise_user_id');
+            if (!userId) {
+                userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                sessionStorage.setItem('pathwise_user_id', userId);
+            }
+            return userId;
+        };
+
+        // Helper function for consistent Google Analytics event tracking
+        const trackGAEvent = (eventName, category, label, value = null, customParams = {}) => {
+            const eventData = {
+                'event_category': category,
+                'event_label': label,
+                'user_id': getUserId(),  // For repeat user detection
+                ...customParams
+            };
+            
+            if (value !== null) {
+                eventData.value = value;
+            }
+            
+            if (typeof gtag !== 'undefined') {
+                gtag('event', eventName, eventData);
+                console.log('📊 GA Event:', eventName, eventData);
+            }
+        };
+    </script>
+    <!-- Font Loading - Async with preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    
+    <style>
+        
+        /* Mobile Web Responsiveness */
+        html, body {
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    margin: 0;
+    padding: 0;
+}
+
+        /* Mobile-First Modal Optimizations */
+        .modal-mobile {
+            padding: 1rem;
+            max-height: 95vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .modal-mobile .modal-content {
+            max-width: 100%;
+            margin: 0;
+            border-radius: 1rem;
+        }
+        
+        /* Touch-friendly buttons */
+        .touch-target {
+            min-height: 44px;
+            min-width: 44px;
+            padding: 12px 16px;
+        }
+        
+        /* Mobile touch targets - ensure all buttons and clickable elements are touch-friendly */
+        @media (max-width: 768px) {
+            button, .clickable, input[type="button"], input[type="submit"], 
+            select, a.button, [role="button"] {
+                min-height: 44px;
+                min-width: 44px;
+                padding: 12px 16px;
+            }
+            
+            /* Ensure form inputs are comfortable on mobile */
+            input[type="text"], input[type="email"], input[type="number"], 
+            input[type="range"], textarea, select {
+                min-height: 44px;
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
+        }
+        
+        /* Mobile grid optimizations */
+        .mobile-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .mobile-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .mobile-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        /* Mobile typography */
+        .mobile-text-sm {
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+        }
+        
+        .mobile-text-base {
+            font-size: 1rem;
+            line-height: 1.5rem;
+        }
+        
+        /* Mobile spacing */
+        .mobile-p-4 {
+            padding: 1rem;
+        }
+        
+        .mobile-gap-3 {
+            gap: 0.75rem;
+        }
+        
+        /* Progressive disclosure for mobile */
+        .mobile-collapsible {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .mobile-collapsible.open {
+            max-height: 1000px;
+}
+        
+        #root {
+            width: 100%;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* Prevent text selection during swipes */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+               -moz-user-select: none;
+                    user-select: none;
+        }
+        
+        /* Allow text selection in inputs */
+        input, textarea, select {
+            -moz-user-select: text;
+                 user-select: text;
+            -webkit-user-select: text;
+        }
+        
+        /* Mobile touch optimization */
+        input, button, select, textarea {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Ensure minimum touch target size (44px) */
+        button, input[type="button"], input[type="submit"], input[type="range"] {
+            min-height: 44px;
+            min-width: 44px;
+        }
+        
+        /* Smooth momentum scrolling */
+        .scroll-container {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+        }
+        
+        body { font-family: 'Inter', sans-serif; }
+        .glass { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.1); }
+        .gradient-bg { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .animate-pulse-slow { animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        .hidden { display: none; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+        
+        @keyframes pulse-border {
+            0%, 100% {
+                border-color: rgba(34, 197, 94, 0.5);
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+            }
+            50% {
+                border-color: rgba(34, 197, 94, 1);
+                box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+            }
+        }
+
+        .animate-pulse-border {
+            animation: pulse-border 2s ease-in-out infinite;
+        }
+        
+        @keyframes slide-in-right {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .animate-slide-in-right {
+            animation: slide-in-right 0.3s ease-out;
+        }
+               /* iOS-style range slider thumb */
+               input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            border: none;
+        }
+        
+        /* Slider track styling */
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            background: transparent;
+            border-radius: 8px;
+        }
+        
+        input[type="range"]::-moz-range-track {
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            background: transparent;
+            border-radius: 8px;
+        }
+        
+        /* Hide scrollbar but keep functionality */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+  <script type="module" crossorigin src="/assets/index-i8z3yPsT.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BeJhKkop.css">
+</head>
+<body class="gradient-bg min-h-screen">
+    <div id="root"></div>
+
+    <!-- React App Entry Point -->
+    
+    <!-- Google Analytics - Moved to end of body for non-blocking load -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7Z6Q0EVL69"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-7Z6Q0EVL69', {
+        'anonymize_ip': true,  // Anonymize IP addresses for privacy compliance
+        'allow_google_signals': false,  // Disable for COPPA compliance (13+ users)
+        'allow_ad_personalization_signals': false  // Disable for COPPA compliance
+      });
+    </script>
+</body>
+</html>
+
+

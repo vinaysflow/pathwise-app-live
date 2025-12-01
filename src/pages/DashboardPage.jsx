@@ -9,8 +9,6 @@ import GuestModeBanner from '../components/ui/GuestModeBanner';
 import PortfolioBalanceCard from '../components/portfolio/PortfolioBalanceCard';
 import { calculatePortfolioBalance } from '../services/classification/classifyPortfolio';
 import { SkeletonGrid } from '../components/loading/SkeletonCard';
-import { useEmailGate } from '../hooks/useEmailGate';
-import EmailGateModal from '../components/auth/EmailGateModal';
 
 /**
  * Dashboard Page - Real Supabase Data
@@ -23,14 +21,10 @@ const DashboardPage = () => {
   const { user, userRole } = useAuth();
   const navigate = useNavigate();
 
-  // Email gate for Applications card
-  const applicationsGate = useEmailGate();
-
   // State for real data
   const [applications, setApplications] = useState([]);
   const [essays, setEssays] = useState([]);
   const [schools, setSchools] = useState([]);
-  const [matchedSchools, setMatchedSchools] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -78,36 +72,34 @@ const DashboardPage = () => {
       setError(null);
 
       try {
-        // Check if guest mode
+        // Check if guest mode OR if user has email captured but no valid session
         const isGuest = StorageHelper.isGuest(user);
-        console.log(`🔍 DashboardPage: Guest mode: ${isGuest}`);
+        const hasValidSession = user?.id && user?.email && !user?.email.includes('guest');
 
-        if (isGuest) {
-          // GUEST MODE: Load from localStorage
-          console.log('💾 Guest mode - loading from localStorage');
+        console.log('🔍 DashboardPage: Load mode check:', {
+          isGuest,
+          hasValidSession,
+          userId: user?.id,
+          userEmail: user?.email
+        });
+
+        if (isGuest || !hasValidSession) {
+          // GUEST MODE or PENDING VERIFICATION: Load from localStorage
+          console.log('💾 Guest/pending mode - loading from localStorage');
 
           const appsData = StorageHelper.load('applications') || [];
           const essaysData = StorageHelper.load('essays') || [];
-          const matchedSchoolsData = StorageHelper.load('matched_schools') || [];
+          const schoolsData = await SchoolService.getAll(); // Schools still from API
 
           console.log('✅ DashboardPage: Loaded from localStorage:', {
             applications: appsData.length,
             essays: essaysData.length,
-            matchedSchools: matchedSchoolsData.length
+            schools: schoolsData.length
           });
 
           setApplications(appsData);
           setEssays(essaysData);
-          setMatchedSchools(matchedSchoolsData);
-
-          // Load only schools that are in applications for portfolio balance
-          const schoolIds = appsData.map(app => app.school_id).filter(Boolean);
-          if (schoolIds.length > 0) {
-            const schoolsData = await SchoolService.getByIds(schoolIds);
-            setSchools(schoolsData);
-          } else {
-            setSchools([]);
-          }
+          setSchools(schoolsData);
         } else {
           // AUTHENTICATED MODE: Load from database
           if (!user?.id) {
@@ -121,32 +113,21 @@ const DashboardPage = () => {
 
           console.log('🔐 Authenticated mode - loading from database');
 
-          const [appsData, essaysData] = await Promise.all([
+          const [appsData, essaysData, schoolsData] = await Promise.all([
             ApplicationsService.getAll(user.id),
-            EssayService.getAll(user.id)
+            EssayService.getAll(user.id),
+            SchoolService.getAll()
           ]);
-
-          // Load matched schools from localStorage (generated on results page)
-          const matchedSchoolsData = StorageHelper.load('matched_schools') || [];
 
           console.log('✅ DashboardPage: Loaded from database:', {
             applications: appsData?.length || 0,
             essays: essaysData?.length || 0,
-            matchedSchools: matchedSchoolsData.length
+            schools: schoolsData?.length || 0
           });
 
           setApplications(appsData || []);
           setEssays(essaysData || []);
-          setMatchedSchools(matchedSchoolsData);
-
-          // Load only schools that are in applications for portfolio balance
-          const schoolIds = (appsData || []).map(app => app.school_id).filter(Boolean);
-          if (schoolIds.length > 0) {
-            const schoolsData = await SchoolService.getByIds(schoolIds);
-            setSchools(schoolsData);
-          } else {
-            setSchools([]);
-          }
+          setSchools(schoolsData || []);
         }
       } catch (err) {
         console.error('Dashboard load error:', err);
@@ -248,14 +229,6 @@ const DashboardPage = () => {
       detail: 'Next 7 days',
       link: '/applications'
     },
-    {
-      label: 'Matched Schools',
-      value: matchedSchools.length,
-      icon: '🏫',
-      color: 'bg-blue-500',
-      detail: `${totalApplications} added to applications`,
-      link: '/results'
-    },
   ];
 
   // Loading state
@@ -269,7 +242,7 @@ const DashboardPage = () => {
         </div>
 
         {/* Stats grid skeleton */}
-        <SkeletonGrid count={4} />
+        <SkeletonGrid count={3} />
 
         {/* Additional content skeleton */}
         <div className="glass rounded-xl p-6">
@@ -330,9 +303,9 @@ const DashboardPage = () => {
               <span className="text-2xl md:text-3xl">🎯</span>
               <div>
                 <div className="text-xl md:text-2xl font-bold text-white">
-                  {totalApplications}/{matchedSchools.length} School{totalApplications !== 1 ? 's' : ''}
+                  {totalApplications}/{schools.length} School{totalApplications !== 1 ? 's' : ''}
                 </div>
-                <div className="text-xs md:text-sm text-white/60">Added / Matched</div>
+                <div className="text-xs md:text-sm text-white/60">Applications</div>
               </div>
             </div>
 
@@ -495,17 +468,7 @@ const DashboardPage = () => {
         </button>
 
         <button
-          onClick={() => {
-            applicationsGate.gateAction(
-              () => navigate('/applications'),
-              {
-                feature: 'View Applications',
-                metadata: {
-                  source: 'dashboard_quick_actions'
-                }
-              }
-            );
-          }}
+          onClick={() => navigate('/applications')}
           className="glass rounded-xl p-5 md:p-6 hover:scale-105 transition-transform text-left active:scale-95"
         >
           <div className="text-2xl md:text-3xl mb-2 md:mb-3">📝</div>
@@ -522,11 +485,6 @@ const DashboardPage = () => {
           <p className="text-white/60 text-xs md:text-sm">Calculate your costs</p>
         </button>
       </div>
-
-      {/* Email Gate Modal for Applications */}
-      {applicationsGate.showEmailGate && (
-        <EmailGateModal {...applicationsGate.emailGateProps} />
-      )}
     </div>
   );
 };

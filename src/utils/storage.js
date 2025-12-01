@@ -156,6 +156,13 @@ export const StorageHelper = {
   isGuest: (user) => {
     if (!user) return true;
 
+    // 🔑 CRITICAL: Check if user has submitted email (even if not clicked magic link yet)
+    const capturedEmail = localStorage.getItem('pathwise_captured_email');
+    if (capturedEmail) {
+      console.log('✅ StorageHelper.isGuest: User has captured email, treating as authenticated', capturedEmail);
+      return false; // Treat as authenticated - bypass gates
+    }
+
     const email = user?.email || '';
     const id = user?.id;
 
@@ -167,7 +174,16 @@ export const StorageHelper = {
 
     const hasNoId = !id || id === '' || id === 'guest';
 
-    return isGuestEmail || hasNoId;
+    const result = isGuestEmail || hasNoId;
+    console.log('👤 StorageHelper.isGuest:', {
+      result,
+      userEmail: email,
+      capturedEmail,
+      isGuestEmail,
+      hasNoId
+    });
+
+    return result;
   },
 
   /**

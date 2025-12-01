@@ -126,11 +126,18 @@ const ProfileSetupPage = () => {
     try {
       // Check if user is in guest mode
       const isGuest = StorageHelper.isGuest(user);
-      console.log(`🔍 Guest mode: ${isGuest}`);
+      const hasValidSession = user?.id && user?.email && !user?.email.includes('guest');
 
-      if (isGuest) {
-        // GUEST MODE: Save to localStorage only
-        console.log('💾 Guest mode detected - saving to localStorage');
+      console.log('🔍 ProfileSetupPage: Save mode check:', {
+        isGuest,
+        hasValidSession,
+        userId: user?.id,
+        userEmail: user?.email
+      });
+
+      if (isGuest || !hasValidSession) {
+        // GUEST MODE or PENDING VERIFICATION: Save to localStorage only
+        console.log('💾 Guest/pending mode - saving to localStorage');
 
         const saved = StorageHelper.save('profile', profileData);
 

@@ -294,22 +294,31 @@ export default function ProfileSetupPageEnhanced() {
 
     try {
       const isGuest = StorageHelper.isGuest(user);
-      console.log(`🔍 Guest mode: ${isGuest}`);
+      const hasValidSession = user?.id && user?.email && !user?.email.includes('guest');
 
-      if (isGuest) {
-        // Guest mode: localStorage only
+      console.log('🔍 ProfileSetupPageEnhanced: Save mode check:', {
+        isGuest,
+        hasValidSession,
+        userId: user?.id,
+        userEmail: user?.email
+      });
+
+      if (isGuest || !hasValidSession) {
+        // Guest mode or pending verification: localStorage only
+        console.log('💾 Guest/pending mode - saving profile to localStorage');
         const saved = StorageHelper.save('profile', profileData);
 
         if (!saved) {
           throw new Error('Failed to save profile to localStorage');
         }
 
-        console.log('✅ Guest profile saved to localStorage');
+        console.log('✅ Profile saved to localStorage');
         console.log('🎯 Navigating to /results');
         navigate('/results');
 
       } else {
         // Authenticated: Supabase + localStorage fallback
+        console.log('🔐 Authenticated mode - saving to database');
         try {
           const { data, error: updateError } = await updateUserProfile(user.id, {
             full_name: profileData.full_name,
