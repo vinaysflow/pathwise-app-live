@@ -2,17 +2,19 @@
  * Email Gate Modal
  *
  * Captures email when guest users try to access premium features.
- * Creates Supabase Auth account and tracks in Google Analytics.
+ * Sends magic link (passwordless) via Supabase OTP and tracks in Google Analytics.
  *
- * Design: Mobile-first, 2-field form (email + password)
+ * Design: Mobile-first, 1-field form (email only, no password)
  *
  * Props:
  * - isOpen: Boolean - Show/hide modal
  * - onClose: Function - Close handler
- * - onSuccess: Function - Success handler (receives new user)
+ * - onSuccess: Function - Success handler (receives user with email)
  * - schoolName: String - School name for context (legacy)
- * - feature: String - Feature name (e.g., "View School Details")
+ * - feature: String - Feature name (e.g., "Add to Applications")
  * - metadata: Object - Additional context (school_name, category, etc.)
+ *
+ * Pricing: Free tier with optional Premium ($89.99/year)
  */
 
 import React, { useState } from 'react';
@@ -72,35 +74,28 @@ const EmailGateModal = ({
   metadata = {}
 }) => {
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [magicLinkSent, setMagicLinkSent] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
 
     try {
-      // Validate inputs
-      if (!email || !password) {
-        toast.error('Please enter both email and password');
+      // Validate email
+      if (!email) {
+        toast.error('Please enter your email');
         setLoading(false);
         return;
       }
 
-      if (password.length < 6) {
-        toast.error('Password must be at least 6 characters');
-        setLoading(false);
-        return;
-      }
-
-      // Sign up with Supabase Auth
-      // Pass context metadata for admin notifications (database trigger reads this)
-      const { data, error } = await supabase.auth.signUp({
-        email,
-        password,
+      // Send magic link via Supabase OTP
+      const { data, error } = await supabase.auth.signInWithOtp({
+        email: email.toLowerCase().trim(),
         options: {
+          emailRedirectTo: `${window.location.origin}/results`,
           data: {
-            created_via: 'email_gate',
+            created_via: 'email_gate_magic_link',
             signup_context: feature,
             feature: feature,
             school_name: metadata.school_name || schoolName || 'N/A',
@@ -110,44 +105,56 @@ const EmailGateModal = ({
       });
 
       if (error) {
-        // Handle specific errors
-        if (error.message.includes('already registered')) {
-          toast.error('This email is already registered. Try signing in instead.');
-        } else {
-          toast.error(error.message);
-        }
+        toast.error(error.message);
         setLoading(false);
         return;
       }
 
-      // Track signup in Google Analytics
+      // Save email to beta_signups for tracking
+      try {
+        await supabase
+          .from('beta_signups')
+          .upsert({
+            email: email.toLowerCase().trim(),
+            role: 'student',
+            source: 'email_gate_magic_link',
+            created_at: new Date().toISOString()
+          }, {
+            onConflict: 'email'
+          });
+      } catch (err) {
+        console.warn('Failed to save to beta_signups:', err);
+        // Non-blocking
+      }
+
+      // Track email capture in Google Analytics
       if (typeof window.trackGAEvent === 'function') {
         window.trackGAEvent(
-          'sign_up',
-          'user_acquisition',
-          'email_gate_add_to_applications',
+          'email_captured',
+          'email_gate',
+          feature || 'unknown',
           null,
           {
-            method: 'email',
+            method: 'magic_link',
             school_name: schoolName,
           }
         );
       }
 
-      // ✨ Send admin notification (client-side, no database trigger needed!)
+      // ✨ Send admin notification
       sendAdminNotification(email, feature, metadata).catch(err => {
         console.error('⚠️ Admin notification failed (non-blocking):', err);
-        // Don't show error to user - this is just for admin
       });
 
-      // Success!
-      toast.success('Account created! Adding school to your list...', { duration: 2500 });
+      // Show success state
+      setMagicLinkSent(true);
+      toast.success('✅ Check your email for a login link!', { duration: 5000 });
 
-      // Close modal and trigger success callback
-      onSuccess(data.user);
+      // Execute pending action immediately (user can continue as guest with email)
+      onSuccess({ email, isGuest: true, pendingVerification: true });
 
     } catch (err) {
-      console.error('Signup error:', err);
+      console.error('Magic link error:', err);
       toast.error('Something went wrong. Please try again.');
     } finally {
       setLoading(false);
@@ -187,74 +194,84 @@ const EmailGateModal = ({
           </div>
         )}
 
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Email */}
-          <div>
-            <label className="block text-white/80 text-sm font-medium mb-2">
-              Email
-            </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="your@email.com"
-              className="w-full px-4 py-3 rounded-lg glass text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              disabled={loading}
-              required
-            />
-          </div>
+        {!magicLinkSent ? (
+          // Show email input form
+          <>
+            {/* Form */}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Email */}
+              <div>
+                <label className="block text-white/80 text-sm font-medium mb-2">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="your@email.com"
+                  className="w-full px-4 py-3 rounded-lg glass text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  disabled={loading}
+                  required
+                />
+                <p className="text-white/60 text-xs mt-2">
+                  ✨ No password needed - we'll email you a login link
+                </p>
+              </div>
 
-          {/* Password */}
-          <div>
-            <label className="block text-white/80 text-sm font-medium mb-2">
-              Password
-            </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="At least 6 characters"
-              className="w-full px-4 py-3 rounded-lg glass text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              disabled={loading}
-              required
-              minLength={6}
-            />
-            <p className="text-white/40 text-xs mt-1">
-              Minimum 6 characters
+              {/* Submit Button */}
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-3 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-lg font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {loading ? 'Sending Link...' : 'Save My List →'}
+              </button>
+
+              <p className="text-white/40 text-xs text-center">
+                Takes 5 seconds. 100% free. No credit card.
+              </p>
+            </form>
+
+            {/* Sign In Link */}
+            <div className="mt-4 text-center">
+              <p className="text-white/60 text-sm">
+                Already have an account?{' '}
+                <button
+                  onClick={handleSignInInstead}
+                  className="text-blue-400 hover:text-blue-300 font-medium"
+                >
+                  Sign in
+                </button>
+              </p>
+            </div>
+
+            {/* Privacy Note */}
+            <div className="mt-6 text-center">
+              <p className="text-white/40 text-xs">
+                We'll never share your email. Free forever.
+              </p>
+            </div>
+          </>
+        ) : (
+          // Show success state after sending
+          <div className="text-center py-8">
+            <div className="text-6xl mb-4">📧</div>
+            <h3 className="text-2xl font-bold text-white mb-2">Check Your Email!</h3>
+            <p className="text-white/70 mb-4">
+              We sent a login link to <strong>{email}</strong>
             </p>
-          </div>
-
-          {/* Submit Button */}
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-3 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-lg font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {loading ? 'Creating Account...' : 'Create Account & Add School'}
-          </button>
-        </form>
-
-        {/* Sign In Link */}
-        <div className="mt-4 text-center">
-          <p className="text-white/60 text-sm">
-            Already have an account?{' '}
+            <p className="text-white/60 text-sm mb-6">
+              Click the link in the email to access your saved schools.
+              You can keep browsing while you wait!
+            </p>
             <button
-              onClick={handleSignInInstead}
-              className="text-blue-400 hover:text-blue-300 font-medium"
+              onClick={onClose}
+              className="px-6 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-white transition-all"
             >
-              Sign in
+              Continue Browsing
             </button>
-          </p>
-        </div>
-
-        {/* Privacy Note */}
-        <div className="mt-6 text-center">
-          <p className="text-white/40 text-xs">
-            By creating an account, you agree to our Terms of Service and Privacy Policy.
-            We'll never share your email.
-          </p>
-        </div>
+          </div>
+        )}
       </div>
     </Modal>
   );
