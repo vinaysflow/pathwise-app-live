@@ -150,8 +150,12 @@ const EmailGateModal = ({
       setMagicLinkSent(true);
       toast.success('✅ Check your email for a login link!', { duration: 5000 });
 
+      // 🔑 CRITICAL: Save email to localStorage so we don't ask again
+      localStorage.setItem('pathwise_captured_email', email.toLowerCase().trim());
+      console.log('🔑 EmailGateModal: Saved email to localStorage - user will bypass future gates');
+
       // Execute pending action immediately (user can continue as guest with email)
-      onSuccess({ email, isGuest: true, pendingVerification: true });
+      onSuccess({ email, isGuest: true, pendingVerification: true, emailCaptured: true });
 
     } catch (err) {
       console.error('Magic link error:', err);

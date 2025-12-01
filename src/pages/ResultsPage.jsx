@@ -736,27 +736,6 @@ const ResultsPage = () => {
     <div className="fade-in space-y-6">
       <GuestModeBanner />
 
-      {/* Refine Profile Banner - P1.11 */}
-      <div className="glass rounded-xl p-4 md:p-6 border-2 border-purple-500/30 bg-gradient-to-r from-purple-500/10 to-pink-500/10">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="flex-1">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-2xl">✨</span>
-              <h3 className="text-lg md:text-xl font-bold text-white">Quick Match Results</h3>
-            </div>
-            <p className="text-white/70 text-sm md:text-base">
-              Want better matches? Add your GPA, test scores, and activities to see more personalized results
-            </p>
-          </div>
-          <button
-            onClick={() => navigate('/profile-setup')}
-            className="w-full md:w-auto px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-medium rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all shadow-lg whitespace-nowrap"
-          >
-            Refine Profile
-          </button>
-        </div>
-      </div>
-
       {/* Financial Estimates Disclaimer - Legally Required */}
       <div className="glass rounded-lg p-3 border border-blue-500/30 bg-blue-500/5">
         <div className="flex items-start gap-2">
@@ -836,8 +815,8 @@ const ResultsPage = () => {
         </div>
       )}
 
-      {/* Show engagement card if results are limited */}
-      {showLimitedResults && !isProfileEnhanced && (
+      {/* Smart Profile Enhancement Card - Shows if profile incomplete */}
+      {!isProfileEnhanced && (
         <EnhancementEngagementCard
           totalSchools={totalMatchedSchools}
           visibleSchools={{
@@ -847,6 +826,8 @@ const ResultsPage = () => {
           }}
           totalScholarships={matchedScholarships.length}
           visibleScholarships={displayScholarships.length}
+          userProfile={userProfile}
+          showLimitedResults={showLimitedResults}
           onEnhanceClick={() => {
             navigate('/profile-enhance'); // Navigate to enhanced profile (ECAs, exact scores, etc.)
           }}
