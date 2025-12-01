@@ -62,7 +62,7 @@ function calculateMatchScoreFrontend(student: StudentProfile, school: School): M
   let totalScore = academicFit + financialFit + programFit + campusFit + outcomesFit + activityFit;
 
   // Apply data quality multiplier
-  const qualityMultiplier = school.dataQualityScore
+  const qualityMultiplier = school?.dataQualityScore
     ? school.dataQualityScore / 100
     : DEFAULT_QUALITY_MULTIPLIER;
   totalScore = Math.min(MAX_TOTAL_SCORE, totalScore * qualityMultiplier);
@@ -76,7 +76,7 @@ function calculateMatchScoreFrontend(student: StudentProfile, school: School): M
     campusFit: Math.round(campusFit),
     outcomesFit: Math.round(outcomesFit),
     activityFit: Math.round(activityFit),
-    qualityScore: Math.round((school.dataQualityScore || 100) * qualityMultiplier),
+    qualityScore: Math.round((school?.dataQualityScore || 100) * qualityMultiplier),
   };
 }
 
@@ -236,6 +236,26 @@ export function calculateMatchScore(student: StudentProfile, school: School): nu
     return enhanced.totalScore || 0;
   } catch (error) {
     console.warn('Error in calculateMatchScore:', (error as Error).message);
+    return 0;
+  }
+}
+
+/**
+ * SYNCHRONOUS match score calculation
+ *
+ * CRITICAL: This function ALWAYS uses frontend algorithms and returns a number immediately.
+ * Use this for synchronous contexts like Array.map() where Promises cannot be awaited.
+ *
+ * @param student - Student profile
+ * @param school - School data
+ * @returns Total match score (0-100) - ALWAYS synchronous
+ */
+export function calculateMatchScoreSync(student: StudentProfile, school: School): number {
+  try {
+    const enhanced = calculateMatchScoreFrontend(student, school);
+    return enhanced.totalScore || 0;
+  } catch (error) {
+    console.warn('Error in calculateMatchScoreSync:', (error as Error).message);
     return 0;
   }
 }
