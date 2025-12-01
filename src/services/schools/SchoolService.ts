@@ -223,6 +223,38 @@ export class SchoolService {
   }
 
   /**
+   * Get multiple schools by their IDs
+   *
+   * Efficiently fetches schools in a single query using IN clause.
+   *
+   * @param ids - Array of school IDs
+   * @returns Promise<School[]> - Matching schools
+   *
+   * @example
+   * ```typescript
+   * const schools = await SchoolService.getByIds(['id1', 'id2', 'id3']);
+   * console.log(`Found ${schools.length} schools`);
+   * ```
+   */
+  static async getByIds(ids: string[]): Promise<School[]> {
+    if (!ids || ids.length === 0) {
+      return [];
+    }
+
+    const { data, error } = await supabase
+      .from('schools')
+      .select('*')
+      .in('id', ids);
+
+    if (error) {
+      console.error('Error fetching schools by IDs:', error);
+      throw new Error(`Failed to fetch schools: ${error.message}`);
+    }
+
+    return data ? data.map(transformToSchool) : [];
+  }
+
+  /**
    * Search schools by name or location
    *
    * Uses case-insensitive pattern matching.

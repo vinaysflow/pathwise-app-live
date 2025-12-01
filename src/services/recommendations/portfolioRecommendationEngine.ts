@@ -544,9 +544,12 @@ export function findBetterMatch(
 }
 
 /**
- * Calculates program similarity between schools using REAL strength data
+ * Calculates program similarity between schools using HYBRID TIERED data
  *
- * ENHANCED based on CC Research Insight #4: Program fit matters
+ * ENHANCED with Tiered Data Strategy:
+ * - Tier 1 (College Scorecard): Full tier-based comparison with earnings data
+ * - Tier 2 (Web scraped): Simple program matching without tier weighting
+ * - Tier 3 (No data): Neutral fallback using acceptance rate similarity
  *
  * Uses school.strengths (Top-Tier, Strong, Solid, Developing) to compare:
  * 1. Shared top-tier strengths (engineering, CS, business, etc.)
@@ -560,6 +563,18 @@ export function programSimilarity(school1: School, school2: School): number {
   const hasStrengths1 = school1.strengths && Object.keys(school1.strengths).length > 0;
   const hasStrengths2 = school2.strengths && Object.keys(school2.strengths).length > 0;
 
+  // TIER 3: If neither has data, use acceptance rate similarity (neutral fallback)
+  if (!hasStrengths1 && !hasStrengths2) {
+    return calculateAcceptanceRateSimilarity(school1, school2);
+  }
+
+  // TIER 3 + TIER 1/2: If only one has data, partial match based on acceptance rate
+  // Don't penalize the school without data, but give credit for comparable selectivity
+  if (!hasStrengths1 || !hasStrengths2) {
+    return calculateAcceptanceRateSimilarity(school1, school2) * 0.7; // Slightly lower than full match
+  }
+
+  // TIER 1 & TIER 2: Both have program data
   if (hasStrengths1 && hasStrengths2) {
     // REAL PROGRAM SIMILARITY using strengths data
     const strengths1 = school1.strengths!;
@@ -603,7 +618,18 @@ export function programSimilarity(school1: School, school2: School): number {
     return Math.min(1.0, similarityScore); // Cap at 100%
   }
 
-  // FALLBACK: Use old heuristic if no strengths data
+  // Should never reach here due to early returns above
+  return calculateAcceptanceRateSimilarity(school1, school2);
+}
+
+/**
+ * Helper: Calculate similarity based on acceptance rate (Tier 3 fallback)
+ *
+ * Used when schools lack program data. Provides neutral comparison
+ * based on academic selectivity to avoid penalizing data gaps.
+ */
+function calculateAcceptanceRateSimilarity(school1: School, school2: School): number {
+  // Check for specialized schools that shouldn't be compared
   const specializedSchools = ['juilliard', 'curtis', 'berklee', 'risd', 'parsons'];
   const name1 = school1.name.toLowerCase();
   const name2 = school2.name.toLowerCase();
@@ -616,7 +642,7 @@ export function programSimilarity(school1: School, school2: School): number {
     return 0;
   }
 
-  // Otherwise use acceptance rate as proxy
+  // Use acceptance rate as proxy for academic level
   const ar1 = school1.acceptanceRate || 50;
   const ar2 = school2.acceptanceRate || 50;
   const diff = Math.abs(ar1 - ar2);

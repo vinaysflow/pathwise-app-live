@@ -392,28 +392,28 @@ describe('enrichSchool', () => {
 // ============================================================================
 
 describe('estimateTimeToAdd', () => {
-  test('returns 15 minutes for Common App only', () => {
+  test('returns 20 minutes for Common App only (REALISTIC estimate)', () => {
     const time = estimateTimeToAdd(true, 0, 0);
 
-    expect(time).toBe(15);
+    expect(time).toBe(20); // Was 15, now 20 (realistic)
   });
 
-  test('adds 30 minutes per supplemental essay', () => {
+  test('adds 60 minutes per medium supplemental essay (REALISTIC estimate)', () => {
     const time = estimateTimeToAdd(true, 1, 250);
 
-    expect(time).toBe(45); // 15 base + 30 supplement
+    expect(time).toBe(80); // 20 base + 60 medium supplement (was 45)
   });
 
-  test('adds 45 minutes for 500+ word supplements', () => {
+  test('adds 90 minutes for 500+ word supplements (REALISTIC estimate)', () => {
     const time = estimateTimeToAdd(true, 1, 600);
 
-    expect(time).toBe(60); // 15 base + 45 long supplement
+    expect(time).toBe(110); // 20 base + 90 long supplement (was 60)
   });
 
-  test('returns 60 minutes for non-Common App schools', () => {
+  test('returns 90 minutes for non-Common App schools (REALISTIC estimate)', () => {
     const time = estimateTimeToAdd(false, 0, 0);
 
-    expect(time).toBe(60);
+    expect(time).toBe(90); // Was 60, now 90 (realistic for unfamiliar interface)
   });
 });
 
@@ -434,7 +434,8 @@ describe('generateFitReasons', () => {
     const student: StudentProfile = { gpa: 3.8, satScore: 1500 };
     const reasons = generateFitReasons(student, mockSafetySchool);
 
-    const satReason = reasons.find((r) => r.includes('SAT'));
+    // Look for test score reason (uses emoji 🎯 not "SAT" text)
+    const satReason = reasons.find((r) => r.toLowerCase().includes('test score'));
     expect(satReason).toBeDefined();
   });
 

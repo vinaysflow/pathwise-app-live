@@ -31,6 +31,12 @@ import React from 'react';
 import type { SchoolCardProps, School } from './SchoolCard.types';
 import { getSchoolRecommendation } from '../../services/recommendations/recommendationEngine';
 import RecommendationBadge from '../recommendations/RecommendationBadge';
+import {
+  shouldShowProgramSection,
+  getProgramBadgeText,
+  detectProgramDataTier,
+  ProgramDataTier
+} from '../../utils/tieredProgramData';
 
 /**
  * SchoolCard Component
@@ -185,6 +191,59 @@ export const SchoolCard: React.FC<SchoolCardProps> = ({
               // Private school (same rate for all)
               <div className="text-white/80 text-sm">
                 💰 ${school.tuitionInState.toLocaleString()} tuition
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Program Strengths Section - Conditional based on tier */}
+        {shouldShowProgramSection(school) && school.strengths && (
+          <div className="mt-3 p-3 bg-white/10 rounded-lg">
+            {/* Badge */}
+            {getProgramBadgeText(school) && (
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-white text-sm">✓</span>
+                <span className="text-white/90 font-semibold text-sm">
+                  {getProgramBadgeText(school)}
+                </span>
+              </div>
+            )}
+
+            {/* Program List */}
+            <div className="flex flex-wrap gap-2">
+              {Object.entries(school.strengths)
+                .slice(0, 6) // Show max 6 programs
+                .map(([program, tier]) => {
+                  const dataTier = detectProgramDataTier(school);
+                  const showTier = dataTier === ProgramDataTier.TIER_1_SCORECARD;
+
+                  // Tier colors
+                  const tierColors = {
+                    'Top-Tier': 'from-emerald-500/80 to-green-500/80 border-emerald-400/70',
+                    'Strong': 'from-blue-500/80 to-indigo-500/80 border-blue-400/70',
+                    'Solid': 'from-purple-500/80 to-violet-500/80 border-purple-400/70',
+                    'Developing': 'from-gray-500/80 to-slate-500/80 border-gray-400/70'
+                  };
+
+                  return (
+                    <div
+                      key={program}
+                      className={`px-2 py-1 rounded-lg text-xs text-white ${
+                        showTier
+                          ? `bg-gradient-to-br ${tierColors[tier]} border`
+                          : 'bg-white/20'
+                      }`}
+                    >
+                      {showTier ? `${program} (${tier})` : program}
+                    </div>
+                  );
+                })}
+            </div>
+
+            {/* More programs indicator */}
+            {Object.keys(school.strengths).length > 6 && (
+              <div className="mt-2 text-xs text-white/60">
+                +{Object.keys(school.strengths).length - 6} more programs
               </div>
             )}
           </div>
