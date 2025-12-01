@@ -102,7 +102,14 @@ const ResultsPage = () => {
 
       // Check if guest mode
       const isGuest = StorageHelper.isGuest(user);
-      console.log(`🔍 Guest mode: ${isGuest}`);
+      const hasValidSession = user?.id && user?.email && !user?.email.includes('guest');
+
+      console.log('🔍 ResultsPage: Load mode check:', {
+        isGuest,
+        hasValidSession,
+        userId: user?.id,
+        userEmail: user?.email
+      });
 
       // Get profile first
       const profile = await getUserProfile();
@@ -116,9 +123,9 @@ const ResultsPage = () => {
       // Load schools, applications, and scholarships
       let allSchools, existingApps, allScholarships;
 
-      if (isGuest) {
-        // GUEST MODE: Load from localStorage
-        console.log('💾 Guest mode - loading from localStorage');
+      if (isGuest || !hasValidSession) {
+        // GUEST MODE or PENDING VERIFICATION: Load from localStorage
+        console.log('💾 Guest/pending mode - loading from localStorage');
         [allSchools, allScholarships] = await Promise.all([
           SchoolService.getAll(),
           ScholarshipService.getAll()
@@ -475,10 +482,18 @@ const ResultsPage = () => {
     try {
       // Check if guest mode
       const isGuest = StorageHelper.isGuest(user);
+      const hasValidSession = user?.id && user?.email && !user?.email.includes('guest');
 
-      if (isGuest) {
-        // GUEST MODE: Save to localStorage
-        console.log('💾 Guest mode - saving application to localStorage');
+      console.log('🔍 ResultsPage: Add mode check:', {
+        isGuest,
+        hasValidSession,
+        userId: user?.id,
+        userEmail: user?.email
+      });
+
+      if (isGuest || !hasValidSession) {
+        // GUEST MODE or PENDING VERIFICATION: Save to localStorage
+        console.log('💾 Guest/pending mode - saving application to localStorage');
         console.log('🏫 School being added:', school.name, 'ID:', school.id);
 
         // Load existing applications

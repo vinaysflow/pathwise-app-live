@@ -72,13 +72,20 @@ const DashboardPage = () => {
       setError(null);
 
       try {
-        // Check if guest mode
+        // Check if guest mode OR if user has email captured but no valid session
         const isGuest = StorageHelper.isGuest(user);
-        console.log(`🔍 DashboardPage: Guest mode: ${isGuest}`);
+        const hasValidSession = user?.id && user?.email && !user?.email.includes('guest');
 
-        if (isGuest) {
-          // GUEST MODE: Load from localStorage
-          console.log('💾 Guest mode - loading from localStorage');
+        console.log('🔍 DashboardPage: Load mode check:', {
+          isGuest,
+          hasValidSession,
+          userId: user?.id,
+          userEmail: user?.email
+        });
+
+        if (isGuest || !hasValidSession) {
+          // GUEST MODE or PENDING VERIFICATION: Load from localStorage
+          console.log('💾 Guest/pending mode - loading from localStorage');
 
           const appsData = StorageHelper.load('applications') || [];
           const essaysData = StorageHelper.load('essays') || [];
@@ -222,14 +229,6 @@ const DashboardPage = () => {
       detail: 'Next 7 days',
       link: '/applications'
     },
-    {
-      label: 'Schools',
-      value: schools.length,
-      icon: '🏫',
-      color: 'bg-blue-500',
-      detail: `${reachApps} reach, ${matchApps} match, ${safetyApps} safety`,
-      link: '/schools'
-    },
   ];
 
   // Loading state
@@ -243,7 +242,7 @@ const DashboardPage = () => {
         </div>
 
         {/* Stats grid skeleton */}
-        <SkeletonGrid count={4} />
+        <SkeletonGrid count={3} />
 
         {/* Additional content skeleton */}
         <div className="glass rounded-xl p-6">

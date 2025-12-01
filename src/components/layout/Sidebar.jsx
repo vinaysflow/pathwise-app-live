@@ -9,7 +9,7 @@ import { NavLink } from 'react-router-dom';
 
 const Sidebar = () => {
   const navItems = [
-    { path: '/dashboard', icon: '📊', label: 'Dashboard' },
+    { path: '/dashboard', icon: '📊', label: 'Home' },
     { path: '/results', icon: '🎯', label: 'My Matches' },
     { path: '/schools', icon: '🏫', label: 'Schools' },
     { path: '/applications', icon: '📝', label: 'Applications' },

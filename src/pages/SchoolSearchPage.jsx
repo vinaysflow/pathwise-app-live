@@ -5,8 +5,6 @@ import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
 import { StorageHelper } from '../utils/storage';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
-import { useEmailGate } from '../hooks/useEmailGate';
-import EmailGateModal from '../components/auth/EmailGateModal';
 
 /**
  * School Search Page
@@ -27,9 +25,6 @@ const SchoolSearchPage = () => {
   const [savingSchool, setSavingSchool] = useState(null);
   const [addedApplications, setAddedApplications] = useState(new Set());
   const [addingApplication, setAddingApplication] = useState(null);
-
-  // ✨ Email gate for adding schools (High-impact Gate #3)
-  const addSchoolGate = useEmailGate();
 
   // Fetch all schools on mount
   useEffect(() => {
@@ -116,49 +111,49 @@ const SchoolSearchPage = () => {
   const handleAddToApplication = async (school, e) => {
     e.stopPropagation();
 
+    console.log('🎯 SchoolSearchPage: Add to Applications clicked', {
+      schoolName: school.name,
+      schoolId: school.id
+    });
+
     const schoolId = school.id || school.name;
 
     // Check if already added
     if (addedApplications.has(schoolId)) {
+      console.log('⚠️ SchoolSearchPage: School already added, showing alert');
       alert('This school is already in your applications');
       return;
     }
 
-    // Check if guest mode
-    const isGuest = StorageHelper.isGuest(user);
-
-    if (isGuest) {
-      // ✨ GUEST: Show email gate before adding
-      addSchoolGate.gateAction(
-        () => executeAddToApplication(school, schoolId),
-        {
-          feature: 'Add to Applications',
-          metadata: {
-            school_name: school.name,
-            location: school.location
-          }
-        }
-      );
-      return; // Stop here - will continue after signup
-    }
-
-    // Authenticated: Add immediately
+    console.log('✅ SchoolSearchPage: Adding directly (NO GATE) - gate will show when viewing Applications tab');
+    // Add directly (no gate) - gate will show when user views Applications tab
     executeAddToApplication(school, schoolId);
   };
 
   // Actual add logic (called after gate or immediately for authenticated users)
   const executeAddToApplication = async (school, schoolId) => {
     try {
-      setAddingApplication(schoolId);
+      console.log('🔧 SchoolSearchPage: executeAddToApplication START', {
+        schoolName: school.name,
+        schoolId
+      });
 
-      console.log('➕ Adding to applications:', school.name);
+      setAddingApplication(schoolId);
 
       // Check if guest mode
       const isGuest = StorageHelper.isGuest(user);
+      const hasValidSession = user?.id && user?.email && !user?.email.includes('guest');
 
-      if (isGuest) {
-        // GUEST MODE: Save to localStorage
-        console.log('💾 Guest mode - saving application to localStorage');
+      console.log('🔍 SchoolSearchPage: Add mode check:', {
+        isGuest,
+        hasValidSession,
+        userId: user?.id,
+        userEmail: user?.email
+      });
+
+      if (isGuest || !hasValidSession) {
+        // GUEST MODE or PENDING VERIFICATION: Save to localStorage
+        console.log('💾 SchoolSearchPage: Guest/pending mode - saving to localStorage');
 
         // Load existing applications
         const existingApps = StorageHelper.load('applications') || [];
@@ -213,9 +208,13 @@ const SchoolSearchPage = () => {
 
         // Save to localStorage
         const updated = [...existingApps, newApp];
-        StorageHelper.save('applications', updated);
+        const saveResult = StorageHelper.save('applications', updated);
 
-        console.log('✅ Application saved to localStorage');
+        console.log('✅ SchoolSearchPage: Application saved to localStorage', {
+          saveResult,
+          totalApplications: updated.length,
+          newSchool: school.name
+        });
       } else {
         // AUTHENTICATED MODE: Save to database
         if (!user?.id) {
@@ -478,11 +477,6 @@ const SchoolSearchPage = () => {
           )}
         </div>
       </div>
-
-      {/* Email Gate Modal - Add to Applications */}
-      {addSchoolGate.showEmailGate && (
-        <EmailGateModal {...addSchoolGate.emailGateProps} />
-      )}
     </div>
   );
 };
