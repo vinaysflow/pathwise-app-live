@@ -756,6 +756,17 @@ const ResultsPage = () => {
         </div>
       </div>
 
+      {/* Financial Estimates Disclaimer - Legally Required */}
+      <div className="glass rounded-lg p-3 border border-blue-500/30 bg-blue-500/5">
+        <div className="flex items-start gap-2">
+          <span className="text-base">ℹ️</span>
+          <p className="text-white/70 text-xs leading-relaxed">
+            <strong className="text-white/90">Estimates Only:</strong> All costs, financial aid, and savings shown are estimates based on your profile.
+            Admission and financial aid are not guaranteed. Always verify with each school directly.
+          </p>
+        </div>
+      </div>
+
       {/* Page Header - Mobile Responsive */}
       <div className="text-center">
         <h1 className="text-3xl md:text-4xl font-bold text-white mb-3 md:mb-4">Your College Matches</h1>
@@ -1082,6 +1093,49 @@ const SchoolCard = ({ school, userProfile, onAddToApplications, onViewDetails })
 
   const scholarshipEstimate = estimateScholarship();
 
+  // NEW: Calculate value/savings vs user's budget
+  const calculateValueSavings = () => {
+    if (!userProfile?.budget) return null;
+
+    // Get user's budget (convert from string to number)
+    const budgetMap = { 'low': 20000, 'medium': 35000, 'high': 60000 };
+    const userBudget = budgetMap[userProfile.budget] || 35000;
+
+    // Get school's net cost (tuition - estimated scholarship)
+    const userHomeState = userProfile?.state?.toUpperCase();
+    const schoolState = school.state?.toUpperCase();
+    const isInState = userHomeState && schoolState && userHomeState === schoolState;
+
+    const tuition = (isInState && school.tuition_in_state)
+      ? school.tuition_in_state
+      : school.tuition_out_state || school.tuition_in_state;
+
+    if (!tuition) return null;
+
+    const netCost = tuition - (scholarshipEstimate || 0);
+    const savings = userBudget - netCost;
+
+    // Only show if there are actual savings
+    if (savings <= 0) return null;
+
+    console.log(`💰 Value calc for ${school.name}:`, {
+      userBudget,
+      tuition,
+      scholarshipEstimate,
+      netCost,
+      savings
+    });
+
+    return {
+      savings: Math.round(savings),
+      savingsPerYear: Math.round(savings),
+      savings4Year: Math.round(savings * 4),
+      netCost: Math.round(netCost)
+    };
+  };
+
+  const valueSavings = calculateValueSavings();
+
   return (
     <div className="bg-white/5 rounded-xl p-4 md:p-5 hover:bg-white/10 transition-all hover:scale-105 duration-200 border border-white/10">
       {/* School Name & Location */}
@@ -1143,6 +1197,20 @@ const SchoolCard = ({ school, userProfile, onAddToApplications, onViewDetails })
               <span>Est. Scholarship:</span>
             </span>
             <span className="font-bold text-green-300">${(scholarshipEstimate / 1000).toFixed(0)}K</span>
+          </div>
+        )}
+
+        {/* NEW: Value/Savings Badge - if school is cheaper than budget */}
+        {valueSavings && (
+          <div className="flex justify-between items-center bg-blue-500/10 rounded-lg px-2 py-1.5 border border-blue-500/20">
+            <span className="flex items-center gap-1 text-blue-200 font-medium">
+              <span>💰</span>
+              <span className="text-xs">Est. Save vs Budget:</span>
+            </span>
+            <div className="text-right">
+              <div className="font-bold text-blue-300 text-sm">${(valueSavings.savingsPerYear / 1000).toFixed(0)}K/yr</div>
+              <div className="text-[9px] text-blue-300/60">*if admitted</div>
+            </div>
           </div>
         )}
       </div>
