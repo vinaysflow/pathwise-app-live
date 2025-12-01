@@ -16,7 +16,8 @@ const FINANCIAL_FIT_CONFIG = {
   // Maximum points per category
   AFFORDABILITY_MAX_POINTS: 15,
   DEBT_RATIO_MAX_POINTS: 5,
-  IN_STATE_BONUS_POINTS: 5,
+  IN_STATE_BONUS_POINTS: 8, // ENHANCED: Increased from 5 to 8 for stronger value signal
+  VALUE_SAVINGS_BONUS_MAX: 7, // NEW: Bonus for schools significantly under budget
 
   // Affordability ratio thresholds (budget/cost)
   AFFORDABILITY_EXCELLENT_THRESHOLD: 1.2,
@@ -38,6 +39,11 @@ const FINANCIAL_FIT_CONFIG = {
   DEBT_RATIO_GOOD_POINTS: 3,
   DEBT_RATIO_ACCEPTABLE_POINTS: 1,
 
+  // NEW: Value savings bonus thresholds (how much under budget)
+  VALUE_SAVINGS_EXCEPTIONAL_THRESHOLD: 0.5, // Cost is 50% of budget or less
+  VALUE_SAVINGS_EXCELLENT_THRESHOLD: 0.7,   // Cost is 70% of budget or less
+  VALUE_SAVINGS_GOOD_THRESHOLD: 0.85,       // Cost is 85% of budget or less
+
   // Out-of-state tuition estimate if not available
   OUT_OF_STATE_PREMIUM: 20000,
 } as const;
@@ -45,20 +51,23 @@ const FINANCIAL_FIT_CONFIG = {
 /**
  * Calculates financial fit score between student budget and school cost
  *
- * Evaluates three factors:
+ * VALUE-DRIVEN SCORING - Evaluates four factors:
  * 1. Affordability match (15 points max) - Compares budget to actual net price
  * 2. Debt-to-earnings ratio (5 points max) - Compares 4-year cost to starting salary
- * 3. In-state bonus (5 points max) - Bonus for in-state public schools
+ * 3. In-state bonus (8 points max) - ENHANCED bonus for in-state public schools
+ * 4. Value savings bonus (7 points max) - NEW! Rewards schools significantly under budget
+ *
+ * Maximum possible score: 35 points (up from 25)
  *
  * @param student - Student financial profile
  * @param school - School cost and financial aid data
- * @returns Financial fit score (0-25 points)
+ * @returns Financial fit score (0-35 points)
  *
  * @example
  * calculateFinancialFit(
  *   { budget: 60000, familyIncome: "75k-110k", homeState: "CA" },
  *   { averageNetPriceByIncome: { "75k-110k": 50000 }, stateCode: "CA", careerOutcomes: { medianStartingSalary: 70000 } }
- * ) // Returns ~23-25 points
+ * ) // Returns ~30-35 points (includes value bonus)
  */
 export function calculateFinancialFit(student: StudentProfile, school: School): number {
   try {
@@ -163,17 +172,60 @@ export function calculateFinancialFit(student: StudentProfile, school: School): 
       }
     }
 
-    // In-state/out-of-state logic (5 points)
+    // In-state/out-of-state logic (8 points) - ENHANCED
     if (student.homeState === school.stateCode) {
-      console.log('  In-state bonus! +5 points');
+      console.log('  In-state bonus! +8 points (ENHANCED)');
       score += FINANCIAL_FIT_CONFIG.IN_STATE_BONUS_POINTS;
+    }
+
+    // NEW: Value Savings Bonus (7 points max) - Reward schools significantly under budget
+    // This incentivizes affordable options and helps students see financial value
+    if (school.averageNetPrice || school.tuitionInState || school.tuitionOutState) {
+      let actualCost: number;
+
+      // Get actual cost using same logic as affordability calculation
+      if (school.averageNetPriceByIncome && student.familyIncome) {
+        const incomeLevel = mapIncomeLevel(student.familyIncome);
+        actualCost = school.averageNetPriceByIncome[incomeLevel] || 0;
+      } else {
+        const isPublicSchool = school.type?.toLowerCase() === 'public';
+        const hasResidencyPricing = school.tuitionInState && school.tuitionOutState;
+        const isInState = student.homeState === school.stateCode;
+
+        if (isPublicSchool && hasResidencyPricing) {
+          actualCost = isInState ? school.tuitionInState : school.tuitionOutState;
+        } else if (school.averageNetPrice) {
+          actualCost = school.averageNetPrice;
+        } else if (hasResidencyPricing) {
+          actualCost = isInState ? school.tuitionInState : school.tuitionOutState;
+        } else {
+          actualCost = (school.tuition || 0) + (isInState ? 0 : FINANCIAL_FIT_CONFIG.OUT_OF_STATE_PREMIUM);
+        }
+      }
+
+      if (actualCost > 0 && studentBudget > 0) {
+        const costToBudgetRatio = actualCost / studentBudget;
+        const annualSavings = Math.max(0, studentBudget - actualCost);
+
+        if (costToBudgetRatio <= FINANCIAL_FIT_CONFIG.VALUE_SAVINGS_EXCEPTIONAL_THRESHOLD) {
+          score += 7; // Exceptional value - cost is 50% or less of budget
+          console.log(`  💰 VALUE BONUS: Exceptional! +7 points (saves $${(annualSavings / 1000).toFixed(0)}K/yr)`);
+        } else if (costToBudgetRatio <= FINANCIAL_FIT_CONFIG.VALUE_SAVINGS_EXCELLENT_THRESHOLD) {
+          score += 5; // Excellent value - cost is 70% or less of budget
+          console.log(`  💰 VALUE BONUS: Excellent! +5 points (saves $${(annualSavings / 1000).toFixed(0)}K/yr)`);
+        } else if (costToBudgetRatio <= FINANCIAL_FIT_CONFIG.VALUE_SAVINGS_GOOD_THRESHOLD) {
+          score += 3; // Good value - cost is 85% or less of budget
+          console.log(`  💰 VALUE BONUS: Good! +3 points (saves $${(annualSavings / 1000).toFixed(0)}K/yr)`);
+        }
+      }
     }
 
     console.log('  Final FinancialFit score:', score);
     return Math.min(
       FINANCIAL_FIT_CONFIG.AFFORDABILITY_MAX_POINTS +
         FINANCIAL_FIT_CONFIG.DEBT_RATIO_MAX_POINTS +
-        FINANCIAL_FIT_CONFIG.IN_STATE_BONUS_POINTS,
+        FINANCIAL_FIT_CONFIG.IN_STATE_BONUS_POINTS +
+        FINANCIAL_FIT_CONFIG.VALUE_SAVINGS_BONUS_MAX,
       score
     );
   } catch (error) {
