@@ -3,6 +3,11 @@
  *
  * Coordinates all scoring functions and applies quality adjustments
  * to calculate comprehensive student-school fit scores.
+ *
+ * BACKEND MIGRATION: This file now supports three modes via feature flags:
+ * - 'frontend': Use frontend algorithms (default)
+ * - 'backend': Use Supabase Edge Functions (IP protection)
+ * - 'mirror': Run both and compare (validation)
  */
 
 import type { StudentProfile, School, MatchScores } from './types';
@@ -15,6 +20,9 @@ import {
   calculateActivityFit,
 } from './scorers';
 import { EnhancedMatchingService } from './EnhancedMatchingService';
+import { FeatureFlags, getScoringModeDescription } from '../../config/featureFlags';
+import { calculateMatchScoreBackendWithRetry } from '../api/matchingApi';
+import { runMirrorTest, logMirrorTestResults } from '../api/mirrorTesting';
 
 /**
  * Maximum total score cap
@@ -25,6 +33,97 @@ const MAX_TOTAL_SCORE = 100;
  * Default data quality multiplier if not specified
  */
 const DEFAULT_QUALITY_MULTIPLIER = 1.0;
+
+/**
+ * Log scoring mode on first use
+ */
+let scoringModeLogged = false;
+function logScoringMode() {
+  if (!scoringModeLogged) {
+    console.log(`🔧 Scoring Mode: ${getScoringModeDescription()}`);
+    scoringModeLogged = true;
+  }
+}
+
+/**
+ * Calculate match score using FRONTEND algorithms
+ * This is the original implementation that stays for backwards compatibility
+ */
+function calculateMatchScoreFrontend(student: StudentProfile, school: School): MatchScores {
+  // Calculate individual dimension scores
+  const academicFit = calculateAcademicFit(student, school);
+  const financialFit = calculateFinancialFit(student, school);
+  const programFit = calculateProgramFit(student, school);
+  const campusFit = calculateCampusFit(student, school);
+  const outcomesFit = calculateOutcomesFit(student, school);
+  const activityFit = calculateActivityFit(student, school);
+
+  // Calculate total score
+  let totalScore = academicFit + financialFit + programFit + campusFit + outcomesFit + activityFit;
+
+  // Apply data quality multiplier
+  const qualityMultiplier = school.dataQualityScore
+    ? school.dataQualityScore / 100
+    : DEFAULT_QUALITY_MULTIPLIER;
+  totalScore = Math.min(MAX_TOTAL_SCORE, totalScore * qualityMultiplier);
+
+  // Return full object with all scores
+  return {
+    totalScore: Math.round(totalScore),
+    academicFit: Math.round(academicFit),
+    financialFit: Math.round(financialFit),
+    programFit: Math.round(programFit),
+    campusFit: Math.round(campusFit),
+    outcomesFit: Math.round(outcomesFit),
+    activityFit: Math.round(activityFit),
+    qualityScore: Math.round((school.dataQualityScore || 100) * qualityMultiplier),
+  };
+}
+
+/**
+ * Calculate match score using BACKEND Edge Functions
+ * Calls Supabase Edge Function for IP protection
+ */
+async function calculateMatchScoreBackend(student: StudentProfile, school: School): Promise<MatchScores> {
+  try {
+    const response = await calculateMatchScoreBackendWithRetry(student, school);
+
+    // Convert backend response to MatchScores format
+    return {
+      totalScore: Math.round(response.totalScore),
+      academicFit: Math.round(response.breakdown.academicFit),
+      financialFit: Math.round(response.breakdown.financialFit),
+      programFit: Math.round(response.breakdown.programFit),
+      campusFit: Math.round(response.breakdown.campusFit),
+      outcomesFit: Math.round(response.breakdown.outcomesFit),
+      activityFit: Math.round(response.breakdown.activityFit),
+      qualityScore: 100, // Backend doesn't have quality score yet
+    };
+  } catch (error) {
+    console.error('Backend scoring failed, falling back to frontend:', error);
+    // Fallback to frontend if backend fails
+    return calculateMatchScoreFrontend(student, school);
+  }
+}
+
+/**
+ * Calculate match score using MIRROR mode
+ * Runs both frontend and backend, compares results, returns frontend score
+ */
+async function calculateMatchScoreMirror(student: StudentProfile, school: School): Promise<MatchScores> {
+  try {
+    // Run mirror test
+    const mirrorResult = await runMirrorTest(student, school);
+    logMirrorTestResults(mirrorResult, school.name || 'Unknown School');
+
+    // Always return frontend score in mirror mode
+    return calculateMatchScoreFrontend(student, school);
+  } catch (error) {
+    console.error('Mirror test failed:', error);
+    // Fallback to frontend only
+    return calculateMatchScoreFrontend(student, school);
+  }
+}
 
 /**
  * Calculates comprehensive match score across all dimensions
@@ -70,36 +169,27 @@ const DEFAULT_QUALITY_MULTIPLIER = 1.0;
  * );
  * // Returns: { totalScore: 75, academicFit: 22, financialFit: 20, activityFit: 7, ... }
  */
-export function calculateEnhancedMatch(student: StudentProfile, school: School): MatchScores {
+export function calculateEnhancedMatch(student: StudentProfile, school: School): MatchScores | Promise<MatchScores> {
   try {
-    // Calculate individual dimension scores
-    const academicFit = calculateAcademicFit(student, school);
-    const financialFit = calculateFinancialFit(student, school);
-    const programFit = calculateProgramFit(student, school);
-    const campusFit = calculateCampusFit(student, school);
-    const outcomesFit = calculateOutcomesFit(student, school);
-    const activityFit = calculateActivityFit(student, school);
+    logScoringMode();
 
-    // Calculate total score
-    let totalScore = academicFit + financialFit + programFit + campusFit + outcomesFit + activityFit;
+    // Route to appropriate implementation based on feature flag
+    const scoringMode = FeatureFlags.useBackendScoring;
 
-    // Apply data quality multiplier
-    const qualityMultiplier = school.dataQualityScore
-      ? school.dataQualityScore / 100
-      : DEFAULT_QUALITY_MULTIPLIER;
-    totalScore = Math.min(MAX_TOTAL_SCORE, totalScore * qualityMultiplier);
+    switch (scoringMode) {
+      case 'backend':
+        // Use backend Edge Functions
+        return calculateMatchScoreBackend(student, school);
 
-    // Return full object with all scores
-    return {
-      totalScore: Math.round(totalScore),
-      academicFit: Math.round(academicFit),
-      financialFit: Math.round(financialFit),
-      programFit: Math.round(programFit),
-      campusFit: Math.round(campusFit),
-      outcomesFit: Math.round(outcomesFit),
-      activityFit: Math.round(activityFit),
-      qualityScore: Math.round((school.dataQualityScore || 100) * qualityMultiplier),
-    };
+      case 'mirror':
+        // Run both and compare
+        return calculateMatchScoreMirror(student, school);
+
+      case 'frontend':
+      default:
+        // Use frontend algorithms (default, safest)
+        return calculateMatchScoreFrontend(student, school);
+    }
   } catch (error) {
     console.warn('Error in calculateEnhancedMatch:', (error as Error).message);
     return {
@@ -116,6 +206,12 @@ export function calculateEnhancedMatch(student: StudentProfile, school: School):
 }
 
 /**
+ * Export frontend version for mirror testing
+ * This allows mirror testing to call the frontend algorithm directly
+ */
+export { calculateMatchScoreFrontend };
+
+/**
  * Legacy compatibility function - returns only total score
  *
  * Maintained for backwards compatibility with existing code that expects
@@ -123,14 +219,20 @@ export function calculateEnhancedMatch(student: StudentProfile, school: School):
  *
  * @param student - Student profile
  * @param school - School data
- * @returns Total match score (0-100)
+ * @returns Total match score (0-100) or Promise<number> if using backend/mirror mode
  *
  * @deprecated Use calculateEnhancedMatch() instead for full score breakdown
  */
-export function calculateMatchScore(student: StudentProfile, school: School): number {
+export function calculateMatchScore(student: StudentProfile, school: School): number | Promise<number> {
   try {
     // Use enhanced matching but return just the total score
     const enhanced = calculateEnhancedMatch(student, school);
+
+    // Handle both sync and async returns
+    if (enhanced instanceof Promise) {
+      return enhanced.then(result => result.totalScore || 0);
+    }
+
     return enhanced.totalScore || 0;
   } catch (error) {
     console.warn('Error in calculateMatchScore:', (error as Error).message);
