@@ -296,9 +296,10 @@ export function generateFitReasons(student: StudentProfile, school: School): str
     if (costDiff > 10000) {
       const savings = Math.round(costDiff / 1000);
       reasons.push(`💰 Great value - Saves you ~$${savings}K/year vs budget`);
-    } else if (costDiff > 0) {
+    } else if (costDiff >= 0) { // FIXED: Include exact match (costDiff = 0)
       reasons.push(`💵 Within budget - Financially manageable`);
     }
+    // If costDiff < 0 (over budget), don't add any financial reason
   }
 
   // Program strength match (NEW - uses school.strengths data)
