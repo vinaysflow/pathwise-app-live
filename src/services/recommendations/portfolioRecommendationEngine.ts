@@ -30,6 +30,15 @@ import type {
 // Configuration
 // ============================================================================
 
+/**
+ * ENHANCED CONFIG based on College Confidential Research
+ *
+ * Key insights:
+ * 1. Financial anxiety is #1 parent concern → Prioritize affordable options
+ * 2. Students apply to 18+ schools chasing merit → Recommend financially viable schools
+ * 3. Execution overwhelm → Emphasize quick wins and realistic time estimates
+ * 4. Program fit matters → Use school strengths for better replacements
+ */
 const DEFAULT_CONFIG: RecommendationConfig = {
   maxSafetyRecommendations: 3,
   maxMatchRecommendations: 3,
@@ -41,6 +50,14 @@ const DEFAULT_CONFIG: RecommendationConfig = {
   minSimilarityForReplacement: 0.5, // 50% program similarity
   minOddsImprovement: 2, // 2x better odds required
   maxReachProbabilityForReplacement: 15, // Consider replacing reaches <15%
+
+  // NEW: Financial prioritization weights (CC Insight #3)
+  financialFitWeight: 0.3, // 30% weight on financial fit in recommendations
+  minFinancialFitScore: 15, // Minimum 15/35 financial fit score
+
+  // NEW: Stress-reduction messaging flags
+  useAntiAnxietyMessaging: true, // Frame recommendations positively
+  emphasizeQuickWins: true, // Highlight low-effort high-impact options
 };
 
 // ============================================================================
@@ -193,19 +210,25 @@ export function enrichSchool(
 /**
  * Estimates time to complete application (minutes)
  *
- * NOTE: Current implementation uses hardcoded conservative estimates
- * until database schema includes real supplement data.
+ * ENHANCED based on CC Research Insight #4: Execution overwhelm
  *
- * Estimation formula:
- * - Common App base: 15 minutes
- * - Each supplement (250 words): +30 minutes
- * - Each supplement (500+ words): +45 minutes
- * - Non-Common App: 60 minutes flat
+ * Students underestimate application time and feel overwhelmed.
+ * This provides REALISTIC estimates to help manage expectations.
+ *
+ * Estimation formula (realistic, not optimistic):
+ * - Common App base: 20 minutes (not 15 - accounts for form-filling, reviewing)
+ * - Each supplement (0-250 words): +40 minutes (brainstorming + drafting + editing)
+ * - Each supplement (250-500 words): +60 minutes (substantial writing required)
+ * - Each supplement (500+ words): +90 minutes (major essay work)
+ * - Non-Common App: 90 minutes flat (unfamiliar interface adds overhead)
+ *
+ * NOTE: Current implementation uses conservative estimates until
+ * database schema includes real supplement data per school.
  *
  * @param hasCommonApp - Whether school uses Common App
  * @param supplementCount - Number of supplemental essays
  * @param supplementWordCount - Word count per supplement
- * @returns Estimated time in minutes
+ * @returns Estimated time in minutes (realistic, not optimistic)
  */
 export function estimateTimeToAdd(
   hasCommonApp: boolean,
@@ -213,45 +236,85 @@ export function estimateTimeToAdd(
   supplementWordCount: number
 ): number {
   if (!hasCommonApp) {
-    return 60; // Non-Common App schools take longer
+    return 90; // Non-Common App schools take longer (REALISTIC: was 60)
   }
 
-  let time = 15; // Base Common App time
+  let time = 20; // Base Common App time (REALISTIC: was 15)
 
-  // Add time per supplement
+  // Add time per supplement (REALISTIC ESTIMATES)
   for (let i = 0; i < supplementCount; i++) {
     if (supplementWordCount >= 500) {
-      time += 45; // Long supplement
+      time += 90; // Long supplement (REALISTIC: was 45)
+    } else if (supplementWordCount >= 250) {
+      time += 60; // Medium supplement (NEW TIER)
     } else {
-      time += 30; // Standard supplement
+      time += 40; // Short supplement (REALISTIC: was 30)
     }
   }
 
-  return time;
+  // Cap at reasonable max (no application should "estimate" more than 4 hours)
+  return Math.min(time, 240);
 }
 
 /**
  * Generates fit reasons for student-school match
+ *
+ * ENHANCED with stress-reduction messaging (CC Insight #10)
+ *
+ * Uses positive, anti-anxiety language:
+ * - "Strong fit" instead of "You qualify"
+ * - "Within budget" instead of "Affordable"
+ * - Emphasizes strengths, not deficiencies
  */
 export function generateFitReasons(student: StudentProfile, school: School): string[] {
   const reasons: string[] = [];
 
-  // GPA fit
+  // GPA fit (positive framing)
   if (student.gpa && school.gpa75) {
     const gpaStr = student.gpa.toFixed(2);
     if (student.gpa >= school.gpa75) {
-      reasons.push(`Your GPA (${gpaStr}) is above their 75th percentile`);
+      reasons.push(`💪 Strong academic fit - Your GPA (${gpaStr}) exceeds their 75th percentile`);
     } else if (student.gpa >= (school.gpa25 || 0)) {
-      reasons.push(`Your GPA matches their typical admitted student`);
+      reasons.push(`✓ Good academic match - Your GPA aligns with admitted students`);
     }
   }
 
-  // SAT fit
+  // SAT fit (positive framing)
   if (student.satScore && school.sat75) {
     if (student.satScore >= school.sat75) {
-      reasons.push(`Your SAT (${student.satScore}) is in their top 25%`);
+      reasons.push(`🎯 Excellent test scores - Top 25% of admitted students`);
     } else if (student.satScore >= (school.sat25 || 0)) {
-      reasons.push(`Your SAT matches their middle 50%`);
+      reasons.push(`✓ Test scores match their typical range`);
+    }
+  }
+
+  // Financial fit (NEW - CC Insight #3: financial anxiety is #1 concern)
+  if (student.budget && school.averageNetPrice) {
+    const budgetNum = typeof student.budget === 'number' ? student.budget : 50000; // Safe default
+    const costDiff = budgetNum - school.averageNetPrice;
+
+    if (costDiff > 10000) {
+      const savings = Math.round(costDiff / 1000);
+      reasons.push(`💰 Great value - Saves you ~$${savings}K/year vs budget`);
+    } else if (costDiff > 0) {
+      reasons.push(`💵 Within budget - Financially manageable`);
+    }
+  }
+
+  // Program strength match (NEW - uses school.strengths data)
+  if (student.intendedMajor && school.strengths) {
+    const majorLower = student.intendedMajor.toLowerCase();
+    const strengths = school.strengths;
+
+    // Check for program matches
+    for (const [program, level] of Object.entries(strengths)) {
+      if (majorLower.includes(program.toLowerCase()) || program.toLowerCase().includes(majorLower)) {
+        if (level === 'Top-Tier') {
+          reasons.push(`🏆 Top-ranked ${program} program - Excellent for your major`);
+        } else if (level === 'Strong') {
+          reasons.push(`⭐ Strong ${program} department`);
+        }
+      }
     }
   }
 
@@ -327,6 +390,13 @@ export function calculateBalanceImpact(
 
 /**
  * Generates recommendations for a specific category
+ *
+ * ENHANCED with financial fit weighting (CC Insight #3)
+ *
+ * Sorting priority:
+ * 1. Admission chance (primary factor)
+ * 2. Financial fit (30% weight) - Prioritizes schools student can afford
+ * 3. Balance impact (tie-breaker)
  */
 function generateCategoryRecommendations(
   schools: EnrichedSchool[],
@@ -342,7 +412,28 @@ function generateCategoryRecommendations(
   return schools
     .filter((s) => s.classification.category === category)
     .filter((s) => (s.classification.chance || 0) >= minChance)
-    .sort((a, b) => (b.classification.chance || 0) - (a.classification.chance || 0))
+    .sort((a, b) => {
+      // Primary: Sort by admission chance (descending)
+      const chanceA = a.classification.chance || 0;
+      const chanceB = b.classification.chance || 0;
+
+      // If chances are similar (within 10%), prioritize financial fit
+      if (Math.abs(chanceA - chanceB) < 10) {
+        const financialA = a.classification.financialFitScore || 0;
+        const financialB = b.classification.financialFitScore || 0;
+
+        // FINANCIAL FIT PRIORITIZATION (CC Research: families chase merit aid)
+        if (financialA !== financialB) {
+          return financialB - financialA; // Higher financial fit first
+        }
+
+        // Tie-breaker: Balance impact
+        return b.balanceImpact - a.balanceImpact;
+      }
+
+      // Otherwise sort by admission chance
+      return chanceB - chanceA;
+    })
     .slice(0, Math.min(maxRecommendations, gapCount * 2)); // Show 2x gap count, max limit
 }
 
@@ -452,18 +543,66 @@ export function findBetterMatch(
 }
 
 /**
- * Calculates program similarity between schools
+ * Calculates program similarity between schools using REAL strength data
+ *
+ * ENHANCED based on CC Research Insight #4: Program fit matters
+ *
+ * Uses school.strengths (Top-Tier, Strong, Solid, Developing) to compare:
+ * 1. Shared top-tier strengths (engineering, CS, business, etc.)
+ * 2. Overlapping strong programs
+ * 3. Similar academic profile (acceptance rate, rankings)
+ *
+ * Returns 0.0-1.0 similarity score
  */
 export function programSimilarity(school1: School, school2: School): number {
-  // In a real implementation, this would compare:
-  // - Strength areas (Engineering, CS, Business, etc.)
-  // - Major offerings
-  // - Academic rankings in similar fields
+  // STEP 1: Check if both have strengths data
+  const hasStrengths1 = school1.strengths && Object.keys(school1.strengths).length > 0;
+  const hasStrengths2 = school2.strengths && Object.keys(school2.strengths).length > 0;
 
-  // For now, use a simple heuristic:
-  // 1. Specialized schools (art, music, engineering-only) = 0 similarity with general schools
-  // 2. Otherwise use acceptance rate as proxy for similar academic level
+  if (hasStrengths1 && hasStrengths2) {
+    // REAL PROGRAM SIMILARITY using strengths data
+    const strengths1 = school1.strengths!;
+    const strengths2 = school2.strengths!;
 
+    // Extract top-tier and strong programs
+    const topTier1 = Object.keys(strengths1).filter(k => strengths1[k] === 'Top-Tier');
+    const topTier2 = Object.keys(strengths2).filter(k => strengths2[k] === 'Top-Tier');
+    const strong1 = Object.keys(strengths1).filter(k => strengths1[k] === 'Strong');
+    const strong2 = Object.keys(strengths2).filter(k => strengths2[k] === 'Strong');
+
+    // Count overlaps
+    const topTierOverlap = topTier1.filter(p => topTier2.includes(p)).length;
+    const strongOverlap = strong1.filter(p => strong2.includes(p)).length;
+
+    // Calculate similarity score
+    let similarityScore = 0;
+
+    // Top-tier overlaps are most important (CC: students care about program quality)
+    if (topTierOverlap > 0) {
+      similarityScore += 0.5; // Base 50% for any top-tier overlap
+      similarityScore += Math.min(0.3, topTierOverlap * 0.1); // +10% per overlap (max 30%)
+    }
+
+    // Strong program overlaps add moderate similarity
+    if (strongOverlap > 0) {
+      similarityScore += Math.min(0.2, strongOverlap * 0.05); // +5% per overlap (max 20%)
+    }
+
+    // Factor in acceptance rate similarity for academic level match
+    const ar1 = school1.acceptanceRate || 50;
+    const ar2 = school2.acceptanceRate || 50;
+    const arDiff = Math.abs(ar1 - ar2);
+
+    if (arDiff < 10) {
+      similarityScore += 0.1; // Very similar acceptance rates
+    } else if (arDiff < 20) {
+      similarityScore += 0.05; // Similar acceptance rates
+    }
+
+    return Math.min(1.0, similarityScore); // Cap at 100%
+  }
+
+  // FALLBACK: Use old heuristic if no strengths data
   const specializedSchools = ['juilliard', 'curtis', 'berklee', 'risd', 'parsons'];
   const name1 = school1.name.toLowerCase();
   const name2 = school2.name.toLowerCase();

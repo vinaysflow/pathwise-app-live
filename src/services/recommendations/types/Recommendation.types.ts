@@ -108,6 +108,8 @@ export interface RecommendationInput {
 
 /**
  * Configuration for recommendation algorithm
+ *
+ * ENHANCED based on College Confidential Research
  */
 export interface RecommendationConfig {
   /** Maximum number of safety schools to recommend */
@@ -130,6 +132,18 @@ export interface RecommendationConfig {
   minOddsImprovement: number;
   /** Maximum reach probability to consider for replacement (%) */
   maxReachProbabilityForReplacement: number;
+
+  // NEW: Financial prioritization (CC Insight #3)
+  /** Weight for financial fit in ranking recommendations (0-1) */
+  financialFitWeight?: number;
+  /** Minimum financial fit score to recommend (out of 35) */
+  minFinancialFitScore?: number;
+
+  // NEW: Stress-reduction messaging (CC Insight #10)
+  /** Use positive, anti-anxiety language in recommendations */
+  useAntiAnxietyMessaging?: boolean;
+  /** Emphasize quick wins to reduce execution overwhelm */
+  emphasizeQuickWins?: boolean;
 }
 
 /**
