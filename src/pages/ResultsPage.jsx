@@ -659,11 +659,12 @@ const ResultsPage = () => {
 
   // STEP 1: Filter schools by state based on stateFilter
   const filterSchoolsByState = (schools) => {
-    if (!userProfile || !userProfile.state || stateFilter === 'all') {
+    const userState = userProfile?.state || userProfile?.homeState;
+    if (!userProfile || !userState || stateFilter === 'all') {
       return schools;
     }
 
-    const homeState = userProfile.state.toUpperCase();
+    const homeState = userState.toUpperCase();
 
     if (stateFilter === 'home') {
       return schools.filter(school => {
@@ -781,7 +782,7 @@ const ResultsPage = () => {
       </div>
 
       {/* State Filter Tabs */}
-      {userProfile && userProfile.state && (
+      {userProfile && (userProfile.state || userProfile.homeState) && (
         <div className="flex justify-center">
           <div className="glass rounded-lg p-1 inline-flex gap-1">
             <button
@@ -802,7 +803,7 @@ const ResultsPage = () => {
                   : 'text-white/70 hover:text-white hover:bg-white/10'
               }`}
             >
-              🏠 {userProfile.state} (Home)
+              🏠 {userProfile.state || userProfile.homeState} (Home)
             </button>
             <button
               onClick={() => setStateFilter('out-of-state')}
@@ -1009,7 +1010,8 @@ const SchoolCard = ({ school, userProfile, onAddToApplications, onViewDetails })
     }
 
     // Determine residency
-    const userHomeState = userProfile?.state?.toUpperCase();
+    const userStateValue = userProfile?.state || userProfile?.homeState;
+    const userHomeState = userStateValue?.toUpperCase();
     const schoolState = school.state?.toUpperCase();
     const isInState = userHomeState && schoolState && userHomeState === schoolState;
 
@@ -1102,7 +1104,8 @@ const SchoolCard = ({ school, userProfile, onAddToApplications, onViewDetails })
     const userBudget = budgetMap[userProfile.budget] || 35000;
 
     // Get school's net cost (tuition - estimated scholarship)
-    const userHomeState = userProfile?.state?.toUpperCase();
+    const userStateValue = userProfile?.state || userProfile?.homeState;
+    const userHomeState = userStateValue?.toUpperCase();
     const schoolState = school.state?.toUpperCase();
     const isInState = userHomeState && schoolState && userHomeState === schoolState;
 
