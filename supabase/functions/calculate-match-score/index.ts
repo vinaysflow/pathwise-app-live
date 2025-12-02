@@ -379,7 +379,7 @@ serve(async (req) => {
   }
 
   try {
-    // Verify authentication
+    // Verify authentication by validating JWT token
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
       return new Response(
@@ -387,6 +387,31 @@ serve(async (req) => {
         { status: 401, headers: { 'Content-Type': 'application/json' } }
       );
     }
+
+    // Create Supabase client to verify the JWT token
+    const supabaseClient = createClient(
+      Deno.env.get('SUPABASE_URL') ?? '',
+      Deno.env.get('SUPABASE_ANON_KEY') ?? '',
+      {
+        global: {
+          headers: { Authorization: authHeader },
+        },
+      }
+    );
+
+    // Verify the JWT token and get user
+    const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+      console.error('Authentication failed:', authError);
+      return new Response(
+        JSON.stringify({ error: 'Invalid or expired authentication token' }),
+        { status: 401, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // Log successful authentication (for debugging, remove in production)
+    console.log(`✅ Authenticated user: ${user.id}`);
 
     // Parse request body
     const { student, school }: MatchScoreRequest = await req.json();

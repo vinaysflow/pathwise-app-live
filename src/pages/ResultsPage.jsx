@@ -481,8 +481,26 @@ const ResultsPage = () => {
     // CRITICAL: Save matched schools to localStorage for Dashboard
     // ============================================
     // Dashboard needs this to show "X / Y Matched Schools"
-    StorageHelper.save('matched_schools', sortedSchools);
-    console.log(`💾 Saved ${sortedSchools.length} matched schools to localStorage for Dashboard`);
+    // Save only schools with decent match scores (50+) and in user's state by default
+    const userState = matchingProfile.homeState;
+    const relevantMatchedSchools = sortedSchools.filter(school => {
+      // Filter by match score >= 50 (good matches only)
+      if (school.matchScore < 50) return false;
+
+      // If user has a home state, prioritize schools in their state or nearby
+      // But also include highly ranked schools from anywhere (matchScore >= 70)
+      if (userState) {
+        const schoolState = (school.state || school.state_code || '').toUpperCase();
+        const isHomeState = schoolState === userState.toUpperCase();
+        const isHighMatch = school.matchScore >= 70;
+        return isHomeState || isHighMatch;
+      }
+
+      return true; // No state preference, include all good matches
+    });
+
+    StorageHelper.save('matched_schools', relevantMatchedSchools);
+    console.log(`💾 Saved ${relevantMatchedSchools.length} relevant matched schools (from ${sortedSchools.length} total) to localStorage for Dashboard`);
 
     console.log('🎉 SUCCESS: Real matching complete! Stored all schools for filtering.');
   };
