@@ -25,6 +25,7 @@ const DashboardPage = () => {
   const [applications, setApplications] = useState([]);
   const [essays, setEssays] = useState([]);
   const [schools, setSchools] = useState([]);
+  const [matchedSchools, setMatchedSchools] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -89,17 +90,26 @@ const DashboardPage = () => {
 
           const appsData = StorageHelper.load('applications') || [];
           const essaysData = StorageHelper.load('essays') || [];
-          const schoolsData = await SchoolService.getAll(); // Schools still from API
+          const matchedSchoolsData = StorageHelper.load('matched_schools') || [];
 
           console.log('✅ DashboardPage: Loaded from localStorage:', {
             applications: appsData.length,
             essays: essaysData.length,
-            schools: schoolsData.length
+            matchedSchools: matchedSchoolsData.length
           });
 
           setApplications(appsData);
           setEssays(essaysData);
-          setSchools(schoolsData);
+          setMatchedSchools(matchedSchoolsData);
+
+          // Load only schools that are in applications for portfolio balance
+          const schoolIds = appsData.map(app => app.school_id).filter(Boolean);
+          if (schoolIds.length > 0) {
+            const schoolsData = await SchoolService.getByIds(schoolIds);
+            setSchools(schoolsData);
+          } else {
+            setSchools([]);
+          }
         } else {
           // AUTHENTICATED MODE: Load from database
           if (!user?.id) {
@@ -113,21 +123,32 @@ const DashboardPage = () => {
 
           console.log('🔐 Authenticated mode - loading from database');
 
-          const [appsData, essaysData, schoolsData] = await Promise.all([
+          const [appsData, essaysData] = await Promise.all([
             ApplicationsService.getAll(user.id),
-            EssayService.getAll(user.id),
-            SchoolService.getAll()
+            EssayService.getAll(user.id)
           ]);
+
+          // Load matched schools from localStorage (generated on results page)
+          const matchedSchoolsData = StorageHelper.load('matched_schools') || [];
 
           console.log('✅ DashboardPage: Loaded from database:', {
             applications: appsData?.length || 0,
             essays: essaysData?.length || 0,
-            schools: schoolsData?.length || 0
+            matchedSchools: matchedSchoolsData.length
           });
 
           setApplications(appsData || []);
           setEssays(essaysData || []);
-          setSchools(schoolsData || []);
+          setMatchedSchools(matchedSchoolsData);
+
+          // Load only schools that are in applications for portfolio balance
+          const schoolIds = (appsData || []).map(app => app.school_id).filter(Boolean);
+          if (schoolIds.length > 0) {
+            const schoolsData = await SchoolService.getByIds(schoolIds);
+            setSchools(schoolsData);
+          } else {
+            setSchools([]);
+          }
         }
       } catch (err) {
         console.error('Dashboard load error:', err);
@@ -303,9 +324,9 @@ const DashboardPage = () => {
               <span className="text-2xl md:text-3xl">🎯</span>
               <div>
                 <div className="text-xl md:text-2xl font-bold text-white">
-                  {totalApplications}/{schools.length} School{totalApplications !== 1 ? 's' : ''}
+                  {totalApplications}/{matchedSchools.length} School{totalApplications !== 1 ? 's' : ''}
                 </div>
-                <div className="text-xs md:text-sm text-white/60">Applications</div>
+                <div className="text-xs md:text-sm text-white/60">Added / Matched</div>
               </div>
             </div>
 
