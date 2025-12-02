@@ -476,6 +476,14 @@ const ResultsPage = () => {
     // This allows state tabs to work correctly with progressive enhancement
     setMatchedSchools(categorized);
     setMatchedScholarships(scholarships);
+
+    // ============================================
+    // CRITICAL: Save matched schools to localStorage for Dashboard
+    // ============================================
+    // Dashboard needs this to show "X / Y Matched Schools"
+    StorageHelper.save('matched_schools', sortedSchools);
+    console.log(`💾 Saved ${sortedSchools.length} matched schools to localStorage for Dashboard`);
+
     console.log('🎉 SUCCESS: Real matching complete! Stored all schools for filtering.');
   };
 
