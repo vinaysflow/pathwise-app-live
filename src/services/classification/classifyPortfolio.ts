@@ -60,7 +60,6 @@ export function calculatePortfolioBalance(
 ): PortfolioBalance | null {
   // Validate inputs
   if (!applications || applications.length === 0) {
-    console.log('📊 Portfolio Balance: No applications to analyze');
     return null;
   }
 
@@ -68,13 +67,6 @@ export function calculatePortfolioBalance(
     console.error('❌ Portfolio Balance: student profile is required');
     return null;
   }
-
-  console.log(`📊 Calculating Portfolio Balance for ${applications.length} applications`);
-  console.log('📊 Current student profile:', {
-    gpa: student.gpa,
-    sat: student.satScore,
-    act: student.actScore,
-  });
 
   // Classify or reclassify each application
   const classifiedApps: ClassifiedApplication[] = applications.map((app) => {
@@ -101,7 +93,6 @@ export function calculatePortfolioBalance(
 
       if (reclassify || !classification) {
         classification = classifySchool(student, schoolData);
-        console.log(`  📍 ${schoolData.name}: ${classification.label} (${classification.chance}%)`);
       }
 
       return {
@@ -128,10 +119,6 @@ export function calculatePortfolioBalance(
     (app) => app.classification?.category === 'possible'
   ).length;
   const total = applications.length;
-
-  console.log(
-    `📊 Portfolio counts: ${reach} reach, ${match} match, ${possible} possible, ${safety} safety (${total} total)`
-  );
 
   // Calculate balance score (0-100)
   let score = 0;
@@ -218,7 +205,6 @@ export function calculatePortfolioBalance(
     recommendations,
   };
 
-  console.log('📊 Portfolio Balance Result:', result);
   return result;
 }
 

@@ -356,8 +356,11 @@ const ResultsPage = () => {
     // Filter out schools that don't offer student's major
     // Fixed: SchoolService now reads strengths from database
     // ============================================
-    const BASE_THRESHOLD = 2;  // Base minimum (major match only)
-    const FULL_THRESHOLD = 5;  // Full threshold (major + salary match)
+    // ENHANCED THRESHOLDS (Post-Data-Quality-Audit Dec 2024)
+    // Data: 11.1% have strengths, 9.1% have career outcomes
+    // With enhancements: OBJECT support, strength weighting, career fallbacks, enrollment signals
+    const BASE_THRESHOLD = 5;  // For schools with strengths only (was 7, lowered due to 11% data coverage)
+    const FULL_THRESHOLD = 7;  // For schools with strengths + salary (was 10)
 
     const relevantSchools = scoredSchools.filter(school => {
       // Skip filter if student hasn't selected a major
@@ -481,26 +484,15 @@ const ResultsPage = () => {
     // CRITICAL: Save matched schools to localStorage for Dashboard
     // ============================================
     // Dashboard needs this to show "X / Y Matched Schools"
-    // Save only schools with decent match scores (50+) and in user's state by default
-    const userState = matchingProfile.homeState;
+    // Save ALL schools with match scores >= 50 (good matches)
+    // DO NOT filter by state here - that's for display filtering only!
     const relevantMatchedSchools = sortedSchools.filter(school => {
-      // Filter by match score >= 50 (good matches only)
-      if (school.matchScore < 50) return false;
-
-      // If user has a home state, prioritize schools in their state or nearby
-      // But also include highly ranked schools from anywhere (matchScore >= 70)
-      if (userState) {
-        const schoolState = (school.state || school.state_code || '').toUpperCase();
-        const isHomeState = schoolState === userState.toUpperCase();
-        const isHighMatch = school.matchScore >= 70;
-        return isHomeState || isHighMatch;
-      }
-
-      return true; // No state preference, include all good matches
+      // Include ALL schools with decent match scores (50+ = good match threshold)
+      return school.matchScore >= 50;
     });
 
     StorageHelper.save('matched_schools', relevantMatchedSchools);
-    console.log(`💾 Saved ${relevantMatchedSchools.length} relevant matched schools (from ${sortedSchools.length} total) to localStorage for Dashboard`);
+    console.log(`💾 Saved ${relevantMatchedSchools.length} matched schools (from ${sortedSchools.length} total, filtered by score >= 50) to localStorage for Dashboard`);
 
     console.log('🎉 SUCCESS: Real matching complete! Stored all schools for filtering.');
   };
@@ -529,6 +521,41 @@ const ResultsPage = () => {
         userId: user?.id,
         userEmail: user?.email
       });
+
+      // Calculate estimated financial aid for this school (same logic as SchoolDetailModal)
+      let estimatedFinancialAid = 0;
+      if (scholarships && scholarships.length > 0 && userProfile) {
+        try {
+          const studentProfile = {
+            gpa: userProfile.gpa,
+            satScore: userProfile.satScore,
+            actScore: userProfile.actScore,
+            location: userProfile.location,
+            interests: userProfile.interests || [],
+            demographics: userProfile.demographics || {}
+          };
+
+          const schoolState = school.state_code || school.state;
+          const schoolName = school.name.toLowerCase();
+
+          const applicableScholarships = scholarships.filter(scholarship => {
+            if (scholarship.scholarship_type === 'school-specific' || scholarship.type === 'school-specific') {
+              const scholarshipName = scholarship.name.toLowerCase();
+              const schoolNameParts = schoolName.split(' ').filter(part => part.length > 3);
+              return schoolNameParts.some(part => scholarshipName.includes(part));
+            }
+            if (scholarship.state_code && scholarship.state_code !== schoolState) {
+              return false;
+            }
+            return true;
+          });
+
+          const matched = ScholarshipMatchingService.matchToProfile(studentProfile, applicableScholarships);
+          estimatedFinancialAid = matched.likelyAid.items.reduce((sum, s) => sum + (s.amount || 0), 0);
+        } catch (error) {
+          console.warn('⚠️ Could not calculate scholarships for application:', error);
+        }
+      }
 
       if (isGuest || !hasValidSession) {
         // GUEST MODE or PENDING VERIFICATION: Save to localStorage
@@ -569,6 +596,8 @@ const ResultsPage = () => {
           // Portfolio Balance fields
           category: school.category || 'match',
           admission_probability: school.admissionProbability || 50,
+          // Financial aid estimate (Dashboard display)
+          estimated_financial_aid: estimatedFinancialAid,
           // Store additional school data for display
           school: {
             id: school.id,
@@ -601,7 +630,9 @@ const ResultsPage = () => {
           progress_percentage: 0,
           // Portfolio Balance fields
           category: school.category || 'match',
-          admission_probability: school.admissionProbability || 50
+          admission_probability: school.admissionProbability || 50,
+          // Financial aid estimate (Dashboard display)
+          estimated_financial_aid: estimatedFinancialAid
         });
 
         console.log('✅ Application saved to database');

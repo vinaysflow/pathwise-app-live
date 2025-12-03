@@ -36,7 +36,7 @@ const CATEGORY_COLORS = {
  * @param {string} category - Category override (safety|match|reach)
  * @param {Function} onAdd - Callback when "Add to Applications" clicked
  */
-const SchoolRecommendationCard = ({ school, category, onAdd }) => {
+const SchoolRecommendationCard = ({ school, category = null, onAdd = null }) => {
   // Determine category from school classification or prop
   const schoolCategory = category || school.classification?.category || 'match';
   const categoryColor = CATEGORY_COLORS[schoolCategory] || CATEGORY_COLORS.match;
@@ -103,7 +103,7 @@ const SchoolRecommendationCard = ({ school, category, onAdd }) => {
       {/* Match Info */}
       <div className="flex items-center gap-2 mb-2">
         <div className="text-xs text-white/70">
-          =Ê <span className="font-semibold text-green-400">
+          =ï¿½ <span className="font-semibold text-green-400">
             {chance}% match
           </span> for your profile
         </div>
@@ -122,13 +122,13 @@ const SchoolRecommendationCard = ({ school, category, onAdd }) => {
 
       {/* Supplement Info */}
       <div className="text-xs text-white/60 mb-2">
-        =Ý {getSupplementInfo()}
+        =ï¿½ {getSupplementInfo()}
       </div>
 
       {/* Time & Impact */}
       <div className="flex items-center justify-between text-xs mb-2">
         <div className="text-white/60">
-          ñ  {timeToAdd} min to add
+          ï¿½  {timeToAdd} min to add
         </div>
         <div className="text-green-400 font-semibold">
           +{balanceImpact} points
@@ -168,11 +168,6 @@ SchoolRecommendationCard.propTypes = {
   }).isRequired,
   category: PropTypes.oneOf(['safety', 'match', 'reach']),
   onAdd: PropTypes.func,
-};
-
-SchoolRecommendationCard.defaultProps = {
-  category: null,
-  onAdd: null,
 };
 
 export default SchoolRecommendationCard;
