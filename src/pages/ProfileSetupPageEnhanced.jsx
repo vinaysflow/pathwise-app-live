@@ -290,6 +290,7 @@ export default function ProfileSetupPageEnhanced() {
       // Awards & Honors (Holistic admissions)
       awards: awards,
       profile_complete: true,
+      enhanced_profile_submitted: true,
     };
 
     try {

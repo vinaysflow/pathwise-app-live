@@ -30,6 +30,18 @@ const EnhancementEngagementCard = ({
   const hasBasicInfo = userProfile?.gpa_range || userProfile?.test_score_range || userProfile?.gpa;
   const needsBasicInfo = !hasBasicInfo;
 
+  // Check if user has enhanced profile data OR has visited enhanced profile page
+  const hasEnhancedProfile = userProfile?.enhanced_profile_submitted || (
+    (userProfile?.extracurriculars && userProfile.extracurriculars.length > 0) ||
+    (userProfile?.demographics && userProfile.demographics !== '') ||
+    (userProfile?.awards && userProfile.awards.length > 0)
+  );
+
+  // Don't show card if user has both basic info AND enhanced profile
+  if (hasBasicInfo && hasEnhancedProfile) {
+    return null;
+  }
+
   return (
     <div className="glass p-6 rounded-2xl border-2 border-purple-500/50 bg-gradient-to-br from-purple-900/50 to-pink-900/50 mb-6">
       {/* Header */}

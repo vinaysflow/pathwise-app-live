@@ -42,7 +42,7 @@ const DashboardPage = () => {
       const newApplication = {
         user_id: user?.id || 'guest',
         school_id: school.id || school.name,
-        status: 'Researching',
+        status: 'not_started',
         deadline: null,
       };
 
@@ -409,7 +409,7 @@ const DashboardPage = () => {
           actScore: (StorageHelper.load('profile') || {}).actScore,
         } : null}
         applications={applications}
-        allSchools={schools}
+        allSchools={matchedSchools}
         onAddSchool={handleAddSchool}
       />
 

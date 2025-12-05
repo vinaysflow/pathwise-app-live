@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { SchoolService } from '../services/schools/SchoolService';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { ScholarshipService } from '../services/scholarships/ScholarshipService';
@@ -38,6 +38,7 @@ import { useStatePersistence } from '../hooks/useStatePersistence';
 const ResultsPage = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   // State
   const [loading, setLoading] = useState(true);
@@ -94,7 +95,7 @@ const ResultsPage = () => {
   useEffect(() => {
     // Run for both authenticated and guest users
     loadDataAndMatch();
-  }, [user]);
+  }, [user, location.key]);
 
   const loadDataAndMatch = async () => {
     try {
