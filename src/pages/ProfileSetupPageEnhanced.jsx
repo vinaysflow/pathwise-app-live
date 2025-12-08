@@ -17,7 +17,7 @@ import AwardsInput from '../components/profile/AwardsInput';
  */
 
 export default function ProfileSetupPageEnhanced() {
-  const { user, profile } = useAuth();
+  const { user, profile, refreshProfile } = useAuth(); // ✅ FIX: Add refreshProfile to sync AuthContext
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -271,11 +271,11 @@ export default function ProfileSetupPageEnhanced() {
       grade: formData.grade,
       graduation_year: parseInt(formData.graduation_year),
       state: formData.state,
-      // Academic fields (NEW)
+      // Academic fields (NEW) - ✅ FIX: Use camelCase for edge function compatibility
       gpa: formData.gpa ? parseFloat(formData.gpa) : null,
-      test_type: formData.test_type || null,
-      sat_score: formData.sat_score ? parseInt(formData.sat_score) : null,
-      act_score: formData.act_score ? parseInt(formData.act_score) : null,
+      testType: formData.test_type || null,
+      satScore: formData.sat_score ? parseInt(formData.sat_score) : null,
+      actScore: formData.act_score ? parseInt(formData.act_score) : null,
       // Interests
       interests: formData.interests,
       specific_major: formData.specific_major || null, // NEW
@@ -307,13 +307,23 @@ export default function ProfileSetupPageEnhanced() {
       if (isGuest || !hasValidSession) {
         // Guest mode or pending verification: localStorage only
         console.log('💾 Guest/pending mode - saving profile to localStorage');
-        const saved = StorageHelper.save('profile', profileData);
+        const profileDataWithCompletion = {
+          ...profileData,
+          profile_complete: true, // Mark profile as complete for dashboard access
+          enhanced_profile_submitted: true // ✅ FIX: Hide enhancement CTA after completion
+        };
+        const saved = StorageHelper.save('profile', profileDataWithCompletion);
 
         if (!saved) {
           throw new Error('Failed to save profile to localStorage');
         }
 
-        console.log('✅ Profile saved to localStorage');
+        console.log('✅ Profile saved to localStorage (marked complete)');
+
+        // ✅ FIX: Refresh AuthContext so ResultsPage sees the updated profile with enhanced_profile_submitted flag
+        await refreshProfile();
+        console.log('✅ AuthContext refreshed with updated profile');
+
         console.log('🎯 Navigating to /results');
         navigate('/results');
 
@@ -355,7 +365,15 @@ export default function ProfileSetupPageEnhanced() {
           console.log('✅ Profile marked as complete in database');
 
           // Save to localStorage as well
-          StorageHelper.save('profile', profileData);
+          const profileDataWithFlags = {
+            ...profileData,
+            enhanced_profile_submitted: true // ✅ FIX: Hide enhancement CTA after completion
+          };
+          StorageHelper.save('profile', profileDataWithFlags);
+
+          // ✅ FIX: Refresh AuthContext so ResultsPage sees the updated profile
+          await refreshProfile();
+          console.log('✅ AuthContext refreshed with updated profile');
 
           console.log('🎯 Navigating to /results');
           navigate('/results');
@@ -363,13 +381,22 @@ export default function ProfileSetupPageEnhanced() {
         } catch (dbError) {
           console.warn('⚠️ Database save failed, falling back to localStorage', dbError);
 
-          const saved = StorageHelper.save('profile', profileData);
+          const profileDataWithFlags = {
+            ...profileData,
+            enhanced_profile_submitted: true // ✅ FIX: Hide enhancement CTA after completion
+          };
+          const saved = StorageHelper.save('profile', profileDataWithFlags);
 
           if (!saved) {
             throw new Error('Failed to save profile (database and localStorage both failed)');
           }
 
           console.log('✅ Profile saved to localStorage (fallback)');
+
+          // ✅ FIX: Refresh AuthContext so ResultsPage sees the updated profile
+          await refreshProfile();
+          console.log('✅ AuthContext refreshed with updated profile');
+
           console.log('🎯 Navigating to /results');
           navigate('/results');
         }

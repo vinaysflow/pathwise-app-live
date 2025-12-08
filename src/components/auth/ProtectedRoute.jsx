@@ -27,8 +27,8 @@ const ProtectedRoute = ({ children, requireProfileComplete = true }) => {
     );
   }
 
-  // Allow profile-setup page to be accessed without completed profile
-  const isProfileSetupPage = location.pathname === '/profile-setup';
+  // Allow profile-setup and profile-enhanced pages to be accessed without completed profile
+  const isProfileSetupPage = location.pathname === '/profile-setup' || location.pathname === '/profile-enhanced';
 
   // Redirect to auth page if not authenticated and not a guest
   if (!user && !isGuest) {

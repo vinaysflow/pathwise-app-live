@@ -261,6 +261,27 @@ export const SchoolCard: React.FC<SchoolCardProps> = ({
         </div>
       )}
 
+      {/* Match Score Display - Comprehensive school fit indicator */}
+      {school.matchScore !== undefined && (
+        <div className="mt-3 mb-3 px-1">
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center gap-2">
+              <span className="text-white/80 text-sm font-medium">📊 Overall Match</span>
+            </div>
+            <span className="text-white font-bold text-base">{Math.round(school.matchScore)}%</span>
+          </div>
+          <div className="h-2.5 bg-white/10 rounded-full overflow-hidden shadow-inner">
+            <div
+              className="h-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 transition-all duration-500 rounded-full"
+              style={{ width: `${Math.min(100, Math.max(0, school.matchScore))}%` }}
+            ></div>
+          </div>
+          <p className="text-white/60 text-xs mt-1.5 italic">
+            Based on academics, financial fit, programs, campus culture, and outcomes
+          </p>
+        </div>
+      )}
+
       {/* Recommendation Badge - "Should I Apply?" - Shows on ALL cards */}
       <div className="mt-4">
         <RecommendationBadge recommendation={recommendation} />

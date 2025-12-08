@@ -337,29 +337,289 @@ function calculateProgramFit(student: StudentProfile, school: School): number {
 }
 
 // ============================================================================
-// SIMPLIFIED SCORERS (for now, will expand later)
+// FULL IMPLEMENTATION - ACTIVITY, CAMPUS, AND OUTCOMES FIT
 // ============================================================================
 
-function calculateOutcomesFit(_student: StudentProfile, school: School): number {
-  try {
-    // Simple implementation - can be expanded
-    if (school.careerOutcomes?.employmentRate) {
-      return Math.min(10, school.careerOutcomes.employmentRate / 10);
+/**
+ * Activity Impact Scorer - Ported from frontend ImpactScorer
+ */
+class ImpactScorer {
+  private calculateTotalHours(
+    hoursPerWeek: number,
+    weeksPerYear: number,
+    yearsOfParticipation: number
+  ): number {
+    return hoursPerWeek * weeksPerYear * yearsOfParticipation;
+  }
+
+  private clamp(value: number, min: number, max: number): number {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  scoreCommitment(activity: any): number {
+    const totalHours = this.calculateTotalHours(
+      activity.hoursPerWeek || 0,
+      activity.weeksPerYear || 0,
+      activity.yearsOfParticipation || 0
+    );
+
+    // Normalize to 0-100 scale
+    // Max commitment: 20 hrs/week × 40 weeks/year × 4 years = 3200 hours
+    const MAX_HOURS = 3200;
+    return this.clamp((totalHours / MAX_HOURS) * 100, 0, 100);
+  }
+
+  scoreLeadership(activity: any): number {
+    if (!activity.hasLeadershipRole) {
+      return 0;
     }
-    return 5; // Neutral score
-  } catch {
+
+    // Base leadership score
+    let score = 50;
+
+    // Boost for specific titles
+    const title = (activity.leadershipTitle || '').toLowerCase();
+    if (title.includes('president') || title.includes('founder')) {
+      score = 100;
+    } else if (title.includes('captain') || title.includes('director')) {
+      score = 90;
+    } else if (title.includes('vp') || title.includes('vice')) {
+      score = 80;
+    } else if (title.includes('officer') || title.includes('secretary')) {
+      score = 70;
+    } else if (title.includes('lead') || title.includes('chair')) {
+      score = 75;
+    }
+
+    return score;
+  }
+
+  scoreAchievement(activity: any): number {
+    const awards = activity.awardsReceived || [];
+
+    if (awards.length === 0) {
+      return 0;
+    }
+
+    let score = 0;
+
+    awards.forEach((award: string) => {
+      const lowerAward = award.toLowerCase();
+
+      // National/International
+      if (
+        lowerAward.includes('national') ||
+        lowerAward.includes('international') ||
+        lowerAward.includes('world')
+      ) {
+        score += 40;
+      }
+      // State/Regional
+      else if (lowerAward.includes('state') || lowerAward.includes('regional')) {
+        score += 25;
+      }
+      // Local/School
+      else {
+        score += 10;
+      }
+    });
+
+    return this.clamp(score, 0, 100);
+  }
+}
+
+/**
+ * Calculate activity fit score (0-10 points)
+ * Mirrors frontend implementation exactly
+ */
+function calculateActivityFit(student: StudentProfile, school: School): number {
+  try {
+    // If no activities, return 0 (no penalty, just no boost)
+    if (!student.extracurriculars || student.extracurriculars.length === 0) {
+      return 0;
+    }
+
+    // Use ImpactScorer to evaluate all activities
+    const impactScorer = new ImpactScorer();
+
+    // Calculate impact scores for each activity
+    let maxImpact = 0;
+
+    for (const activity of student.extracurriculars) {
+      const commitment = impactScorer.scoreCommitment(activity);
+      const leadership = impactScorer.scoreLeadership(activity);
+      const achievement = impactScorer.scoreAchievement(activity);
+
+      // Weighted composite: commitment (30%), leadership (50%), achievement (20%)
+      const activityScore = (commitment * 0.3) + (leadership * 0.5) + (achievement * 0.2);
+
+      if (activityScore > maxImpact) {
+        maxImpact = activityScore;
+      }
+    }
+
+    const clampedImpact = Math.max(0, Math.min(100, maxImpact));
+
+    // Award points based on impact level
+    let points = 0;
+    const THRESHOLDS = {
+      EXCEPTIONAL: { min: 80, points: 10 },
+      STRONG: { min: 60, points: 7 },
+      MODERATE: { min: 40, points: 4 },
+      LIGHT: { points: 2 }
+    };
+
+    if (clampedImpact >= THRESHOLDS.EXCEPTIONAL.min) {
+      points = THRESHOLDS.EXCEPTIONAL.points; // 10
+      // Bonus for collaborative culture schools
+      if (school.culture && Array.isArray(school.culture)) {
+        const hasCollaborativeCulture = school.culture.some((c: string) =>
+          c.toLowerCase().includes('collaborative') ||
+          c.toLowerCase().includes('student-centered')
+        );
+        if (hasCollaborativeCulture) {
+          points = 10; // Max points
+        }
+      }
+    } else if (clampedImpact >= THRESHOLDS.STRONG.min) {
+      points = THRESHOLDS.STRONG.points; // 7
+    } else if (clampedImpact >= THRESHOLDS.MODERATE.min) {
+      points = THRESHOLDS.MODERATE.points; // 4
+    } else {
+      points = THRESHOLDS.LIGHT.points; // 2
+    }
+
+    return Math.min(points, 10);
+  } catch (error) {
+    console.warn('Error in calculateActivityFit:', (error as Error).message);
     return 0;
   }
 }
 
-function calculateCampusFit(_student: StudentProfile, _school: School): number {
-  // Simple neutral score for now
-  return 5;
+/**
+ * Calculate campus fit score (0-15 points)
+ * Mirrors frontend implementation exactly
+ */
+function calculateCampusFit(student: StudentProfile, school: School): number {
+  try {
+    let score = 0;
+
+    const CONFIG = {
+      SIZE_MAX_POINTS: 5,
+      FACULTY_RATIO_MAX_POINTS: 5,
+      FIRST_GEN_MAX_POINTS: 5,
+      SMALL_CLASS_RATIO_THRESHOLD: 10,
+      LARGE_CLASS_RATIO_THRESHOLD: 20,
+      FIRST_GEN_THRESHOLD: 20,
+    };
+
+    // Campus size preference (5 points)
+    if (student.preferredSize === school.size) {
+      score += CONFIG.SIZE_MAX_POINTS;
+    }
+
+    // Student-faculty ratio (5 points)
+    if (school.studentFacultyRatio && typeof school.studentFacultyRatio === 'number') {
+      const ratio = school.studentFacultyRatio;
+
+      if (
+        student.preferredClassSize === 'small' &&
+        ratio < CONFIG.SMALL_CLASS_RATIO_THRESHOLD
+      ) {
+        score += CONFIG.FACULTY_RATIO_MAX_POINTS;
+      } else if (
+        student.preferredClassSize === 'medium' &&
+        ratio >= CONFIG.SMALL_CLASS_RATIO_THRESHOLD &&
+        ratio < CONFIG.LARGE_CLASS_RATIO_THRESHOLD
+      ) {
+        score += CONFIG.FACULTY_RATIO_MAX_POINTS;
+      } else if (
+        student.preferredClassSize === 'large' &&
+        ratio >= CONFIG.LARGE_CLASS_RATIO_THRESHOLD
+      ) {
+        score += CONFIG.FACULTY_RATIO_MAX_POINTS;
+      }
+    }
+
+    // First-generation support (5 points)
+    if (
+      student.firstGeneration &&
+      school.demographics &&
+      school.demographics.firstGeneration &&
+      school.demographics.firstGeneration > CONFIG.FIRST_GEN_THRESHOLD
+    ) {
+      score += CONFIG.FIRST_GEN_MAX_POINTS;
+    }
+
+    return Math.min(CONFIG.SIZE_MAX_POINTS + CONFIG.FACULTY_RATIO_MAX_POINTS + CONFIG.FIRST_GEN_MAX_POINTS, score);
+  } catch (error) {
+    console.warn('Error in calculateCampusFit:', (error as Error).message);
+    return 0;
+  }
 }
 
-function calculateActivityFit(_student: StudentProfile, _school: School): number {
-  // Simple neutral score for now
-  return 5;
+/**
+ * Calculate outcomes fit score (0-10 points)
+ * Mirrors frontend implementation exactly
+ */
+function calculateOutcomesFit(student: StudentProfile, school: School): number {
+  try {
+    let score = 0;
+
+    const CONFIG = {
+      GRADUATION_RATE_MAX_POINTS: 5,
+      ROI_MAX_POINTS: 5,
+      GRADUATION_RATE_EXCELLENT_THRESHOLD: 0.8,
+      GRADUATION_RATE_GOOD_THRESHOLD: 0.6,
+      GRADUATION_RATE_EXCELLENT_POINTS: 5,
+      GRADUATION_RATE_GOOD_POINTS: 3,
+      GRADUATION_RATE_ACCEPTABLE_POINTS: 1,
+      ROI_EXCELLENT_THRESHOLD: 2.0,
+      ROI_GOOD_THRESHOLD: 1.0,
+      ROI_EXCELLENT_POINTS: 5,
+      ROI_GOOD_POINTS: 3,
+      ROI_ACCEPTABLE_POINTS: 1,
+    };
+
+    // Graduation rate (5 points)
+    if (school.fourYearGraduationRate && typeof school.fourYearGraduationRate === 'number') {
+      const gradRate = school.fourYearGraduationRate / 100;
+
+      if (gradRate >= CONFIG.GRADUATION_RATE_EXCELLENT_THRESHOLD) {
+        score += CONFIG.GRADUATION_RATE_EXCELLENT_POINTS;
+      } else if (gradRate >= CONFIG.GRADUATION_RATE_GOOD_THRESHOLD) {
+        score += CONFIG.GRADUATION_RATE_GOOD_POINTS;
+      } else {
+        score += CONFIG.GRADUATION_RATE_ACCEPTABLE_POINTS;
+      }
+    }
+
+    // ROI calculation (5 points)
+    if (
+      school.careerOutcomes &&
+      school.careerOutcomes.medianStartingSalary &&
+      school.averageNetPrice
+    ) {
+      const netPrice = school.averageNetPrice || school.tuition;
+      if (netPrice && netPrice > 0) {
+        const roi =
+          (school.careerOutcomes.medianStartingSalary - netPrice * 4) / (netPrice * 4);
+
+        if (roi >= CONFIG.ROI_EXCELLENT_THRESHOLD) {
+          score += CONFIG.ROI_EXCELLENT_POINTS;
+        } else if (roi >= CONFIG.ROI_GOOD_THRESHOLD) {
+          score += CONFIG.ROI_GOOD_POINTS;
+        } else {
+          score += CONFIG.ROI_ACCEPTABLE_POINTS;
+        }
+      }
+    }
+
+    return Math.min(CONFIG.GRADUATION_RATE_MAX_POINTS + CONFIG.ROI_MAX_POINTS, score);
+  } catch (error) {
+    console.warn('Error in calculateOutcomesFit:', (error as Error).message);
+    return 0;
+  }
 }
 
 // ============================================================================

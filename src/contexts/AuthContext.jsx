@@ -64,6 +64,34 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  /**
+   * ✅ FIX #4: Refresh profile from localStorage (for guest users) or database
+   * Call this after profile updates to sync AuthContext with latest data
+   */
+  const refreshProfile = useCallback(async () => {
+    console.log('🔄 AuthContext: Refreshing profile...');
+
+    // For guest users: reload from localStorage
+    const isGuestUser = user?.isGuest === true || sessionStorage.getItem('guestUser') === 'true';
+
+    if (isGuestUser) {
+      const storedProfile = localStorage.getItem('pathwise-profile');
+      if (storedProfile) {
+        try {
+          const parsedProfile = JSON.parse(storedProfile);
+          setProfile(parsedProfile);
+          console.log('✅ AuthContext: Profile refreshed from localStorage');
+        } catch (error) {
+          console.error('Error parsing stored profile:', error);
+        }
+      }
+    } else if (user?.id) {
+      // For authenticated users: re-fetch from database
+      await fetchUserProfile(user.id);
+      console.log('✅ AuthContext: Profile refreshed from database');
+    }
+  }, [user]);
+
   // Initialize auth state
   useEffect(() => {
     let mounted = true;
@@ -117,6 +145,30 @@ if (savedRole) {
     console.log('✅ AuthContext: Initialization complete (bypassed getSession)');
 
     return () => { mounted = false; };
+  }, []);
+
+  // ✅ FIX #4: Listen for localStorage changes (cross-tab sync)
+  useEffect(() => {
+    const handleStorageChange = (event) => {
+      // Only respond to profile changes
+      if (event.key === 'pathwise-profile' && event.newValue) {
+        console.log('🔄 AuthContext: Profile changed in another tab, syncing...');
+        try {
+          const updatedProfile = JSON.parse(event.newValue);
+          setProfile(updatedProfile);
+          console.log('✅ AuthContext: Profile synced across tabs');
+        } catch (error) {
+          console.error('Error syncing profile across tabs:', error);
+        }
+      }
+    };
+
+    // Listen for storage events (fired when localStorage changes in OTHER tabs)
+    window.addEventListener('storage', handleStorageChange);
+
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+    };
   }, []);
 
   /**
@@ -268,6 +320,7 @@ if (savedRole) {
     signInAsGuest,
     isGuest: isGuest(),
     profileCompleted: profile?.profile_complete || false, // FIX: Use 'profile_complete' not 'profile_completed'
+    refreshProfile, // ✅ FIX #4: Expose refreshProfile method for components
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

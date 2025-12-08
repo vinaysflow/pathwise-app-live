@@ -53,6 +53,9 @@ export interface School {
   smartExplanation?: string;
   personalizedReasons?: string[];
   nextSteps?: NextStep[];
+
+  // Match Score (0-100) - Overall school fit
+  matchScore?: number;
 }
 
 export interface StudentData {
