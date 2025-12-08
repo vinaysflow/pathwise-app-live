@@ -205,12 +205,16 @@ const FinancialAidPage = () => {
   };
 
   const handleSaveProfile = async () => {
-    if (!user?.id || !efcResult) return;
+    if (!efcResult) return;
+
+    // ✅ FIX: Detect guest mode
+    const isGuest = StorageHelper.isGuest(user);
+    const hasValidSession = user?.id && user?.email && !user?.email.includes('guest');
 
     setSaving(true);
     try {
       const profileData = {
-        userId: user.id,
+        userId: user?.id,
         annualIncome: parseFloat(formData.parentIncome) || 0,
         householdSize: parseInt(formData.householdSize) || 4,
         numInCollege: parseInt(formData.numInCollege) || 1,
@@ -219,13 +223,27 @@ const FinancialAidPage = () => {
         calculatedEFC: efcResult.estimatedEFC,
       };
 
-      if (existingProfile) {
-        await FinancialAidService.updateProfile(existingProfile.id, profileData);
-        alert('✓ Profile updated successfully!');
+      if (isGuest || !hasValidSession) {
+        // ✅ FIX: Guest mode - save to localStorage
+        console.log('💾 Guest mode - saving financial data to localStorage');
+        const saved = StorageHelper.save('financial-aid', profileData);
+
+        if (!saved) {
+          throw new Error('Failed to save financial data to localStorage');
+        }
+
+        console.log('✅ Financial data saved to localStorage');
+        alert('✓ Financial data saved locally!');
       } else {
-        const created = await FinancialAidService.createProfile(profileData);
-        setExistingProfile(created);
-        alert('✓ Profile saved successfully!');
+        // Authenticated user - save to database
+        if (existingProfile) {
+          await FinancialAidService.updateProfile(existingProfile.id, profileData);
+          alert('✓ Profile updated successfully!');
+        } else {
+          const created = await FinancialAidService.createProfile(profileData);
+          setExistingProfile(created);
+          alert('✓ Profile saved successfully!');
+        }
       }
     } catch (err) {
       console.error('Failed to save profile:', err);

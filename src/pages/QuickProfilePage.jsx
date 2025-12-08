@@ -19,7 +19,7 @@ import { StartFreshService } from '../services/data/StartFreshService';
 
 export default function QuickProfilePage() {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, refreshProfile } = useAuth(); // ✅ FIX: Add refreshProfile to sync AuthContext
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [showEmailModal, setShowEmailModal] = useState(false);
@@ -158,10 +158,18 @@ export default function QuickProfilePage() {
       if (isGuest) {
         StorageHelper.save('profile', profileData);
         console.log('✅ Quick profile saved to localStorage');
+
+        // ✅ FIX: Refresh AuthContext so other pages see the updated profile
+        await refreshProfile();
+        console.log('✅ AuthContext refreshed with updated profile');
       } else {
         // Save to Supabase if logged in
         // TODO: implement Supabase save
         StorageHelper.save('profile', profileData);
+
+        // ✅ FIX: Refresh AuthContext so other pages see the updated profile
+        await refreshProfile();
+        console.log('✅ AuthContext refreshed with updated profile');
       }
 
       // Save profile data for later

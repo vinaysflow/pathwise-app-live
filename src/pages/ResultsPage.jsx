@@ -229,6 +229,15 @@ const ResultsPage = () => {
   // Check if profile has enhancements (ECAs, Awards, Demographics)
   // ============================================
   const checkProfileEnhancement = (profile) => {
+    // ✅ FIX: Check flag FIRST - single source of truth
+    // If user completed enhanced profile flow, honor that flag
+    if (profile.enhanced_profile_submitted) {
+      console.log('✅ Enhanced profile flag detected');
+      return true;
+    }
+
+    // Fallback: check for actual enhanced data
+    // This catches users who added data without going through enhanced flow
     const hasECAs = profile.extracurriculars && profile.extracurriculars.length > 0;
     const hasAwards = profile.awards && profile.awards.length > 0;
     const hasDemographics = profile.first_generation !== undefined ||
@@ -900,7 +909,7 @@ const ResultsPage = () => {
           userProfile={userProfile}
           showLimitedResults={showLimitedResults}
           onEnhanceClick={() => {
-            navigate('/profile-enhance'); // Navigate to enhanced profile (ECAs, exact scores, etc.)
+            navigate('/profile-enhanced'); // Navigate to enhanced profile (ECAs, exact scores, etc.)
           }}
         />
       )}

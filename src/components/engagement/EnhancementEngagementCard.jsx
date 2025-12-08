@@ -27,7 +27,14 @@ const EnhancementEngagementCard = ({
   const estimatedScholarshipValue = hiddenScholarshipsCount * 3500; // ~$3.5K avg per scholarship
 
   // Detect what's missing in profile
-  const hasBasicInfo = userProfile?.gpa_range || userProfile?.test_score_range || userProfile?.gpa;
+  // ✅ FIX: Handle both profile formats (QuickProfile uses ranges, Enhanced uses single values)
+  const hasBasicInfo = userProfile?.gpa_range ||
+                       userProfile?.test_score_range ||
+                       userProfile?.gpa ||
+                       userProfile?.satScore ||
+                       userProfile?.sat_score ||
+                       userProfile?.actScore ||
+                       userProfile?.act_score;
   const needsBasicInfo = !hasBasicInfo;
 
   // Check if user has enhanced profile data OR has visited enhanced profile page

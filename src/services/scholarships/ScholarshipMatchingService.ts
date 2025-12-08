@@ -144,9 +144,10 @@ export class ScholarshipMatchingService {
       reasons.push(`Requires GPA ${criteria.gpa_min}, you have ${student.gpa}`);
     }
 
-    // SAT check
-    if (criteria.sat_min && student.sat_score && student.sat_score < criteria.sat_min) {
-      reasons.push(`Requires SAT ${criteria.sat_min}, you have ${student.sat_score}`);
+    // ✅ P1 FIX: SAT check - support both snake_case and camelCase for backwards compatibility
+    const satScore = student.satScore || student.sat_score;
+    if (criteria.sat_min && satScore && satScore < criteria.sat_min) {
+      reasons.push(`Requires SAT ${criteria.sat_min}, you have ${satScore}`);
     }
 
     // Income check (if applicable)

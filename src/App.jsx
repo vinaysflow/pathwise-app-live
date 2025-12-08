@@ -96,7 +96,7 @@ function App() {
 
           {/* Profile Enhancement - Optional detailed profile */}
           <Route
-            path="/profile-enhance"
+            path="/profile-enhanced"
             element={
               <ProtectedRoute requireProfileComplete={false}>
                 <ProfileEnhancementPage />
