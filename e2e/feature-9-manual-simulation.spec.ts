@@ -63,8 +63,8 @@ test.describe('Feature #9: Manual Testing Simulation', () => {
     if (url.includes('profile-setup')) {
       console.log('Already on profile setup page');
     } else {
-      // Try to find "Get Started" button
-      const getStartedBtn = page.locator('button:has-text("Get Started"), a:has-text("Get Started")').first();
+      // Try to find "Try it for FREE" button
+      const getStartedBtn = page.locator('button:has-text("Try it for FREE"), a:has-text("Try it for FREE")').first();
       if (await getStartedBtn.isVisible().catch(() => false)) {
         await getStartedBtn.click();
         await page.waitForTimeout(1000);

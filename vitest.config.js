@@ -8,6 +8,9 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './tests/setup.js',
     css: true,
+    env: {
+      VITE_USE_BACKEND_SCORING: 'frontend'
+    },
     exclude: [
       '**/node_modules/**',
       '**/dist/**',

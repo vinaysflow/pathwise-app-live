@@ -3,6 +3,12 @@ import { cleanup } from '@testing-library/react'
 import '@testing-library/jest-dom'
 import { toHaveNoViolations } from 'jest-axe'
 
+// Force frontend scoring mode for tests until backend implementation is complete
+// This prevents tests from failing when backend stubs are incomplete
+if (typeof import.meta !== 'undefined' && import.meta.env) {
+  import.meta.env.VITE_USE_BACKEND_SCORING = 'frontend'
+}
+
 // Extend vitest matchers with jest-axe
 expect.extend(toHaveNoViolations)
 

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug localStorage - PathWiz</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1a1a1a; color: #00ff00; }
+        pre { background: #000; padding: 10px; border: 1px solid #00ff00; }
+        h2 { color: #00ff00; }
+        .error { color: #ff0000; }
+        .warning { color: #ffaa00; }
+    </style>
+</head>
+<body>
+    <h1>🔍 PathWiz localStorage Debugger</h1>
+    <p>Open this file at: <code>http://localhost:3000/debug_localStorage.html</code></p>
+
+    <h2>📊 matched_schools</h2>
+    <pre id="matched-schools"></pre>
+
+    <h2>📝 applications</h2>
+    <pre id="applications"></pre>
+
+    <h2>👤 profile</h2>
+    <pre id="profile"></pre>
+
+    <h2>📧 Email Capture</h2>
+    <pre id="email"></pre>
+
+    <script>
+        // Check matched_schools
+        const matchedSchools = localStorage.getItem('matched_schools');
+        document.getElementById('matched-schools').textContent = matchedSchools
+            ? JSON.stringify(JSON.parse(matchedSchools), null, 2)
+            : '❌ NOT FOUND';
+
+        // Check applications
+        const applications = localStorage.getItem('applications');
+        document.getElementById('applications').textContent = applications
+            ? JSON.stringify(JSON.parse(applications), null, 2)
+            : '❌ NOT FOUND';
+
+        // Check profile
+        const profile = localStorage.getItem('profile');
+        document.getElementById('profile').textContent = profile
+            ? JSON.stringify(JSON.parse(profile), null, 2)
+            : '❌ NOT FOUND';
+
+        // Check email
+        const email = localStorage.getItem('pathwise_captured_email');
+        document.getElementById('email').textContent = email || '❌ NOT FOUND';
+
+        // Summary
+        console.log('=== LOCALSTORAGE DEBUG ===');
+        console.log('matched_schools count:', matchedSchools ? JSON.parse(matchedSchools).length : 0);
+        console.log('applications count:', applications ? JSON.parse(applications).length : 0);
+        console.log('captured email:', email);
+    </script>
+</body>
+</html>

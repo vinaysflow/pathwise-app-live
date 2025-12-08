@@ -48,8 +48,8 @@ async function completeOnboarding(page: Page) {
   const splashVisible = await page.locator('text=Welcome to MyPathWiz').isVisible().catch(() => false);
 
   if (splashVisible) {
-    // Click "Get Started" on splash
-    await page.click('button:has-text("Get Started")');
+    // Click "Try it for FREE" on splash
+    await page.click('button:has-text("Try it for FREE")');
     await page.waitForTimeout(500);
   }
 
@@ -68,6 +68,10 @@ async function completeOnboarding(page: Page) {
     await page.click('button:has-text("I Agree")');
     await page.waitForTimeout(500);
   }
+
+  // Wait for Quick Profile page to load
+  const heading = page.locator('h1:has-text("Tell Us About Yourself")').first();
+  await heading.waitFor({ state: 'visible', timeout: 15000 });
 }
 
 /**
