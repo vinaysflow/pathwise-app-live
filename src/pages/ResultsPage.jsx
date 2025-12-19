@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { SchoolService } from '../services/schools/SchoolService';
@@ -802,7 +802,23 @@ const ResultsPage = () => {
 
   // Final schools to display
   const filteredMatchedSchools = displaySchools;
-  const totalMatches = filteredMatchedSchools.reach.length + filteredMatchedSchools.match.length + filteredMatchedSchools.safety.length;
+
+  // Calculate total matches - simple direct calculation
+  const totalMatches =
+    (filteredMatchedSchools?.reach || []).length +
+    (filteredMatchedSchools?.match || []).length +
+    (filteredMatchedSchools?.safety || []).length;
+
+  // Debug logging - this will run on every render when stateFilter changes
+  console.log('🔢 COUNTER VALUE:', {
+    stateFilter,
+    reachCount: (filteredMatchedSchools?.reach || []).length,
+    matchCount: (filteredMatchedSchools?.match || []).length,
+    safetyCount: (filteredMatchedSchools?.safety || []).length,
+    TOTAL: totalMatches,
+    isProfileEnhanced,
+    showLimitedResults
+  });
 
   // STEP 3: Apply progressive enhancement limiting to scholarships
   let displayScholarships = matchedScholarships;

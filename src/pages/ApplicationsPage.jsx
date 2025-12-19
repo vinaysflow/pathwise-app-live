@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { StorageHelper } from '../utils/storage';
@@ -7,6 +7,8 @@ import { SkeletonList } from '../components/loading/SkeletonCard';
 import toast from 'react-hot-toast';
 import { useEmailGate } from '../hooks/useEmailGate';
 import EmailGateModal from '../components/auth/EmailGateModal';
+import { DeadlineAlertWidget } from '../components/applications/DeadlineAlertWidget';
+import { DeadlineWarningLevel } from '../services/applications/types';
 
 const STATUS_OPTIONS = [
   { value: 'not_started', label: 'Not Started' },
@@ -391,6 +393,49 @@ const ApplicationsPage = () => {
     return deadline >= now && deadline <= weekFromNow;
   }).length;
 
+  // Calculate deadline alerts for widget
+  const deadlineAlerts = useMemo(() => {
+    const calculateDaysUntil = (deadlineString) => {
+      if (!deadlineString) return 999;
+      const deadline = new Date(deadlineString);
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      deadline.setHours(0, 0, 0, 0);
+      const diffTime = deadline - now;
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      return diffDays;
+    };
+
+    const getWarningLevel = (daysUntil) => {
+      if (daysUntil < 0) return DeadlineWarningLevel.OVERDUE;
+      if (daysUntil === 0) return DeadlineWarningLevel.DUE_TODAY;
+      if (daysUntil <= 3) return DeadlineWarningLevel.URGENT;
+      if (daysUntil <= 7) return DeadlineWarningLevel.WARNING;
+      if (daysUntil <= 14) return DeadlineWarningLevel.UPCOMING;
+      return DeadlineWarningLevel.OK;
+    };
+
+    return applications
+      .filter(app => app.deadline) // Only apps with deadlines
+      .map(app => {
+        const daysUntil = calculateDaysUntil(app.deadline);
+        const warningLevel = getWarningLevel(daysUntil);
+
+        return {
+          id: app.id,
+          schoolName: app.school_name || 'Unknown School',
+          deadline: app.deadline,
+          daysUntil,
+          warningLevel,
+        };
+      })
+      .filter(alert => alert.daysUntil <= 14 || alert.daysUntil < 0) // Show alerts for urgent deadlines (within 2 weeks or overdue)
+      .sort((a, b) => {
+        // Sort by urgency: overdue first, then by days until
+        return a.daysUntil - b.daysUntil;
+      });
+  }, [applications]);
+
   // Loading state
   if (loading) {
     return (
@@ -456,6 +501,29 @@ const ApplicationsPage = () => {
           <div className="text-white/70 text-sm">Deadlines This Week</div>
         </div>
       </div>
+
+      {/* Deadline Alert Widget */}
+      {deadlineAlerts.length > 0 && (
+        <div className="mb-6">
+          <DeadlineAlertWidget
+            deadlines={deadlineAlerts}
+            onClick={(appId) => {
+              // Scroll to the application in the list
+              const element = document.getElementById(`app-${appId}`);
+              if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                // Highlight the application briefly
+                element.style.transition = 'box-shadow 0.3s';
+                element.style.boxShadow = '0 0 20px rgba(59, 130, 246, 0.5)';
+                setTimeout(() => {
+                  element.style.boxShadow = '';
+                }, 2000);
+              }
+            }}
+            maxDisplay={5}
+          />
+        </div>
+      )}
 
       <div className="glass rounded-xl p-6">
         <h2 className="text-xl font-bold text-white mb-6">All Applications</h2>
@@ -529,7 +597,7 @@ const ApplicationsPage = () => {
           return (
             <div className="space-y-4">
               {applications.map((app) => (
-                <div key={app.id} className="bg-white/5 rounded-lg p-4 transition-colors">
+                <div key={app.id} id={`app-${app.id}`} className="bg-white/5 rounded-lg p-4 transition-colors">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
                     <div className="flex-1">
                       <h3 className="text-lg font-semibold text-white mb-2">

@@ -65,13 +65,15 @@ const LandingPage = () => {
     const ageVerified = sessionStorage.getItem('age_verified');
     const consentGiven = sessionStorage.getItem('consent_given');
 
-    // Check if profile is complete
-    const profileData = sessionStorage.getItem('profile');
+    // Check if profile is complete (check both localStorage and sessionStorage)
+    // IMPORTANT: Profile is stored in localStorage with key 'pathwise-profile'
+    const profileData = localStorage.getItem('pathwise-profile') || sessionStorage.getItem('profile');
     if (profileData) {
       try {
         const profile = JSON.parse(profileData);
         if (profile.profile_complete) {
           // User has completed everything, redirect to results
+          console.log('✅ LandingPage: Profile complete, redirecting to /results');
           navigate('/results');
           return;
         }

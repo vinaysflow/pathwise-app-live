@@ -57,11 +57,12 @@ export class DeadlineManager {
           applicationId: app.id,
           applicationName: app.schoolName,
           deadline: app.primaryDeadline,
-          deadlineType: app.deadlines[0]?.type || 'regular',
+          deadlineType: 'primary',
           warning,
           daysUntil,
           status: app.status,
           progress: app.progress,
+          application: app, // Include full application object
         });
       }
     });
@@ -87,11 +88,12 @@ export class DeadlineManager {
           applicationId: app.id,
           applicationName: app.schoolName,
           deadline: app.primaryDeadline,
-          deadlineType: app.deadlines[0]?.type || 'regular',
+          deadlineType: 'primary',
           warning,
           daysUntil,
           status: app.status,
           progress: app.progress,
+          application: app, // Include full application object
         });
       }
     });
@@ -117,11 +119,12 @@ export class DeadlineManager {
           applicationId: app.id,
           applicationName: app.schoolName,
           deadline: app.primaryDeadline,
-          deadlineType: app.deadlines[0]?.type || 'regular',
+          deadlineType: 'primary',
           warning,
           daysUntil,
           status: app.status,
           progress: app.progress,
+          application: app, // Include full application object
         });
       }
     });
@@ -144,21 +147,22 @@ export class DeadlineManager {
         applicationId: app.id,
         applicationName: app.schoolName,
         deadline: app.primaryDeadline,
-        deadlineType: app.deadlines[0]?.type || 'regular',
+        deadlineType: 'primary',
         warning,
         daysUntil,
         status: app.status,
         progress: app.progress,
+        application: app, // Include full application object
       };
     });
 
     // Apply filters
-    if (options.minDaysAway !== undefined) {
-      deadlines = deadlines.filter((d) => d.daysUntil >= options.minDaysAway!);
+    if (options.minDays !== undefined) {
+      deadlines = deadlines.filter((d) => d.daysUntil >= options.minDays!);
     }
 
-    if (options.maxDaysAway !== undefined) {
-      deadlines = deadlines.filter((d) => d.daysUntil <= options.maxDaysAway!);
+    if (options.maxDays !== undefined) {
+      deadlines = deadlines.filter((d) => d.daysUntil <= options.maxDays!);
     }
 
     if (options.warningLevel) {
@@ -172,8 +176,12 @@ export class DeadlineManager {
       deadlines = deadlines.filter((d) => d.daysUntil >= 0);
     }
 
-    // Sort by days until
-    deadlines.sort((a, b) => a.daysUntil - b.daysUntil);
+    // Sort by days until (ascending by default, or by sortOrder if specified)
+    if (options.sortOrder === 'desc') {
+      deadlines.sort((a, b) => b.daysUntil - a.daysUntil);
+    } else {
+      deadlines.sort((a, b) => a.daysUntil - b.daysUntil);
+    }
 
     // Apply limit
     if (options.limit) {
@@ -193,12 +201,21 @@ export class DeadlineManager {
     if (total === 0) {
       return {
         total: 0,
+        upcoming: 0,
         upcoming30Days: 0,
         upcoming14Days: 0,
         upcoming7Days: 0,
+        urgent: 0,
         dueToday: 0,
         overdue: 0,
-        byWarningLevel: {} as Record<DeadlineWarningLevel, number>,
+        byWarningLevel: {
+          [DeadlineWarningLevel.OVERDUE]: 0,
+          [DeadlineWarningLevel.DUE_TODAY]: 0,
+          [DeadlineWarningLevel.URGENT]: 0,
+          [DeadlineWarningLevel.WARNING]: 0,
+          [DeadlineWarningLevel.UPCOMING]: 0,
+          [DeadlineWarningLevel.OK]: 0,
+        },
         averageDaysUntilDeadline: 0,
       };
     }
@@ -254,9 +271,11 @@ export class DeadlineManager {
 
     return {
       total,
+      upcoming: upcoming14Days + upcoming30Days,
       upcoming30Days,
       upcoming14Days,
       upcoming7Days,
+      urgent: upcoming7Days,
       dueToday,
       overdue,
       byWarningLevel: byWarningLevel as Record<DeadlineWarningLevel, number>,
@@ -282,19 +301,24 @@ export class DeadlineManager {
    */
   groupByWarningLevel(): Record<DeadlineWarningLevel, Application[]> {
     const applications = Array.from(this.applications.values());
-    const grouped: Partial<Record<DeadlineWarningLevel, Application[]>> = {};
+
+    // Initialize all warning levels with empty arrays
+    const grouped: Record<DeadlineWarningLevel, Application[]> = {
+      [DeadlineWarningLevel.OVERDUE]: [],
+      [DeadlineWarningLevel.DUE_TODAY]: [],
+      [DeadlineWarningLevel.URGENT]: [],
+      [DeadlineWarningLevel.WARNING]: [],
+      [DeadlineWarningLevel.UPCOMING]: [],
+      [DeadlineWarningLevel.OK]: [],
+    };
 
     applications.forEach((app) => {
       const daysUntil = calculateDaysUntil(app.primaryDeadline);
       const level = getDeadlineWarningLevel(daysUntil);
-
-      if (!grouped[level]) {
-        grouped[level] = [];
-      }
-      grouped[level]!.push(app);
+      grouped[level].push(app);
     });
 
-    return grouped as Record<DeadlineWarningLevel, Application[]>;
+    return grouped;
   }
 
   /**
@@ -314,7 +338,7 @@ export class DeadlineManager {
     if (!app) return false;
 
     const daysUntil = calculateDaysUntil(app.primaryDeadline);
-    return daysUntil <= 7 && daysUntil >= 0;
+    return daysUntil <= 7;
   }
 
   /**

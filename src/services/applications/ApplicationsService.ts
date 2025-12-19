@@ -8,6 +8,8 @@
  * to avoid authentication hangs. RLS must be disabled for guest access.
  */
 
+import { NotificationScheduler } from '../notifications/NotificationScheduler';
+
 /**
  * Application data from Supabase
  */
@@ -129,8 +131,25 @@ export class ApplicationsService {
       }
 
       const data = await response.json();
-      console.log('✅ Created application:', data[0]);
-      return data[0];
+      const createdApplication = data[0];
+      console.log('✅ Created application:', createdApplication);
+
+      // Schedule deadline notifications if deadline exists
+      if (createdApplication.deadline && application.user_id) {
+        try {
+          await NotificationScheduler.scheduleForApplication(
+            application.user_id,
+            createdApplication.id,
+            new Date(createdApplication.deadline)
+          );
+          console.log('📅 Scheduled notifications for deadline:', createdApplication.deadline);
+        } catch (notifErr) {
+          console.error('⚠️ Failed to schedule notifications (non-blocking):', notifErr);
+          // Don't throw - application was created successfully
+        }
+      }
+
+      return createdApplication;
 
     } catch (err) {
       console.error('❌ Failed to create application:', err);
@@ -175,8 +194,24 @@ export class ApplicationsService {
       }
 
       const data = await response.json();
-      console.log('✅ Updated application:', data[0]);
-      return data[0];
+      const updatedApplication = data[0];
+      console.log('✅ Updated application:', updatedApplication);
+
+      // Reschedule notifications if deadline was updated
+      if (updates.deadline !== undefined) {
+        try {
+          await NotificationScheduler.rescheduleForApplication(
+            id,
+            new Date(updates.deadline)
+          );
+          console.log('📅 Rescheduled notifications for new deadline:', updates.deadline);
+        } catch (notifErr) {
+          console.error('⚠️ Failed to reschedule notifications (non-blocking):', notifErr);
+          // Don't throw - application was updated successfully
+        }
+      }
+
+      return updatedApplication;
 
     } catch (err) {
       console.error('❌ Failed to update application:', err);
@@ -215,6 +250,15 @@ export class ApplicationsService {
       }
 
       console.log('✅ Deleted application');
+
+      // Cancel scheduled notifications for this application
+      try {
+        await NotificationScheduler.cancelScheduleForApplication(id);
+        console.log('📅 Canceled notifications for application:', id);
+      } catch (notifErr) {
+        console.error('⚠️ Failed to cancel notifications (non-blocking):', notifErr);
+        // Don't throw - application was deleted successfully
+      }
 
     } catch (err) {
       console.error('❌ Failed to delete application:', err);

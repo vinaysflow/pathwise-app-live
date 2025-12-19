@@ -61,17 +61,29 @@ export function getIncompleteRequiredRequirements(
 /**
  * Calculate days until deadline
  * Returns negative number if overdue
+ *
+ * TIMEZONE FIX: Normalize both dates to UTC to avoid timezone-related off-by-one errors.
+ * When new Date(deadline) parses "2023-01-01", it interprets as UTC midnight.
+ * We must normalize "today" in UTC as well for consistent comparison.
  */
 export function calculateDaysUntil(deadline: string): number {
-  const deadlineDate = new Date(deadline);
-  const today = new Date();
+  // Parse deadline as UTC date (YYYY-MM-DD format is always interpreted as UTC midnight)
+  const deadlineDate = new Date(deadline + 'T00:00:00.000Z');
 
-  // Reset time to midnight for accurate day calculation
-  deadlineDate.setHours(0, 0, 0, 0);
-  today.setHours(0, 0, 0, 0);
+  // Get today's date in UTC, normalized to midnight
+  const now = new Date();
+  const today = new Date(Date.UTC(
+    now.getUTCFullYear(),
+    now.getUTCMonth(),
+    now.getUTCDate(),
+    0, 0, 0, 0
+  ));
 
+  // Calculate difference in milliseconds
   const diffMs = deadlineDate.getTime() - today.getTime();
-  const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+
+  // Convert to days (use Math.round for consistent rounding)
+  const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
 
   return diffDays;
 }

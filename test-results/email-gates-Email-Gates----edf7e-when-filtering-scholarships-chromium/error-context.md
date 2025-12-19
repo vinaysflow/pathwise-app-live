@@ -1,0 +1,283 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e9]: ALPHA
+  - generic [ref=e10]:
+    - banner [ref=e11]:
+      - generic [ref=e12]:
+        - heading "Guest undefinedUser!" [level=2] [ref=e14]
+        - generic [ref=e15]:
+          - button "Notifications" [ref=e17] [cursor=pointer]: 🔔
+          - button "🚪" [ref=e18] [cursor=pointer]:
+            - generic [ref=e19]: 🚪
+    - main [ref=e20]:
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - heading "Scholarships" [level=1] [ref=e24]
+          - paragraph [ref=e25]: Personalized matches • 16 scholarships analyzed
+        - generic [ref=e27]:
+          - generic [ref=e28]: ⚠️
+          - generic [ref=e29]:
+            - heading "Important Notice" [level=3] [ref=e30]
+            - paragraph [ref=e31]:
+              - text: These scholarship matches are personalized suggestions based on your profile.
+              - strong [ref=e32]: Always verify eligibility requirements, deadlines, and application details
+              - text: on the official scholarship website before applying. We are not responsible for accuracy of matches or scholarship information.
+        - generic [ref=e33]:
+          - generic [ref=e34] [cursor=pointer]:
+            - generic [ref=e35]: 🎯
+            - generic [ref=e36]: $18k
+            - generic [ref=e37]: Likely Aid (4)
+          - generic [ref=e38] [cursor=pointer]:
+            - generic [ref=e39]: ⭐
+            - generic [ref=e40]: $49k
+            - generic [ref=e41]: Priority (7)
+          - generic [ref=e42] [cursor=pointer]:
+            - generic [ref=e43]: 🚀
+            - generic [ref=e44]: $1893k
+            - generic [ref=e45]: Reach (5)
+        - generic [ref=e46]:
+          - button "All (16)" [ref=e47] [cursor=pointer]
+          - button "🎯 Likely Aid (4)" [ref=e48] [cursor=pointer]
+          - button "⭐ Priority (7)" [ref=e49] [cursor=pointer]
+          - button "🚀 Reach (5)" [ref=e50] [cursor=pointer]
+        - textbox "Search scholarships by name, organization, or description..." [ref=e52]
+        - generic [ref=e53]:
+          - heading "All Scholarships (16)" [level=2] [ref=e54]
+          - generic [ref=e55]:
+            - generic [ref=e57]:
+              - generic [ref=e58]:
+                - heading "Federal Pell Grant" [level=3] [ref=e59]
+                - paragraph [ref=e60]: Grant for undergraduate students with exceptional financial need
+                - generic [ref=e61]:
+                  - generic [ref=e62]: EASY WIN
+                  - generic [ref=e63]: AUTO-QUALIFY ✅
+                  - generic [ref=e64]: NO ESSAY
+                - generic [ref=e65]:
+                  - generic [ref=e66]: 💰 $1k - $7k
+                  - generic [ref=e67]: Renewable
+              - link "Apply" [ref=e68] [cursor=pointer]:
+                - /url: https://studentaid.gov/understand-aid/types/grants/pell
+            - generic [ref=e70]:
+              - generic [ref=e71]:
+                - heading "Federal Supplemental Educational Opportunity Grant (FSEOG)" [level=3] [ref=e72]
+                - paragraph [ref=e73]: Grant for undergraduate students with exceptional financial need
+                - generic [ref=e74]:
+                  - generic [ref=e75]: EASY WIN
+                  - generic [ref=e76]: AUTO-QUALIFY ✅
+                  - generic [ref=e77]: NO ESSAY
+                - generic [ref=e78]:
+                  - generic [ref=e79]: 💰 $0k - $4k
+                  - generic [ref=e80]: Renewable
+              - link "Apply" [ref=e81] [cursor=pointer]:
+                - /url: https://studentaid.gov/understand-aid/types/grants/fseog
+            - generic [ref=e83]:
+              - generic [ref=e84]:
+                - heading "Iraq and Afghanistan Service Grant" [level=3] [ref=e85]
+                - paragraph [ref=e86]: Grant for students whose parent or guardian died in Iraq or Afghanistan military service
+                - generic [ref=e87]:
+                  - generic [ref=e88]: EASY WIN
+                  - generic [ref=e89]: AUTO-QUALIFY ✅
+                  - generic [ref=e90]: NO ESSAY
+                - generic [ref=e91]:
+                  - generic [ref=e92]: 💰 $7k
+                  - generic [ref=e93]: Renewable
+              - link "Apply" [ref=e94] [cursor=pointer]:
+                - /url: https://studentaid.gov/understand-aid/types/grants/iraq-afghanistan-service
+            - generic [ref=e96]:
+              - generic [ref=e97]:
+                - heading "Teacher Education Assistance for College and Higher Education (TEACH) Grant" [level=3] [ref=e98]
+                - paragraph [ref=e99]: Grant for students who plan to teach in high-need field at low-income school
+                - generic [ref=e100]:
+                  - generic [ref=e101]: EASY WIN
+                  - generic [ref=e102]: AUTO-QUALIFY ✅
+                  - generic [ref=e103]: NO ESSAY
+                  - generic [ref=e104]: EDUCATION
+                - generic [ref=e105]:
+                  - generic [ref=e106]: 💰 $4k
+                  - generic [ref=e107]: Renewable
+              - link "Apply" [ref=e108] [cursor=pointer]:
+                - /url: https://studentaid.gov/understand-aid/types/grants/teach
+            - generic [ref=e110]:
+              - generic [ref=e111]:
+                - heading "UC Berkeley Regents Scholarship" [level=3] [ref=e112]
+                - generic [ref=e113]:
+                  - generic [ref=e114]: NO ESSAY
+                  - generic [ref=e115]: ALL
+                - generic [ref=e116]:
+                  - generic [ref=e117]: 💰 $9k
+                  - generic [ref=e118]: "📅 Deadline: Mar 1"
+                  - generic [ref=e119]: medium effort
+                  - generic [ref=e120]: Renewable
+              - link "Apply" [ref=e121] [cursor=pointer]:
+                - /url: https://financialaid.berkeley.edu/types-of-aid-at-berkeley/scholarships/regents-and-chancellors-scholarship
+            - generic [ref=e123]:
+              - generic [ref=e124]:
+                - heading "UC Davis Regents Scholarship" [level=3] [ref=e125]
+                - generic [ref=e126]:
+                  - generic [ref=e127]: NO ESSAY
+                  - generic [ref=e128]: ALL
+                - generic [ref=e129]:
+                  - generic [ref=e130]: 💰 $7k
+                  - generic [ref=e131]: "📅 Deadline: Mar 1"
+                  - generic [ref=e132]: medium effort
+                  - generic [ref=e133]: Renewable
+              - link "Apply" [ref=e134] [cursor=pointer]:
+                - /url: https://financialaid.ucdavis.edu/
+            - generic [ref=e136]:
+              - generic [ref=e137]:
+                - heading "UC Irvine Regents Scholarship" [level=3] [ref=e138]
+                - generic [ref=e139]:
+                  - generic [ref=e140]: NO ESSAY
+                  - generic [ref=e141]: ALL
+                - generic [ref=e142]:
+                  - generic [ref=e143]: 💰 $6k
+                  - generic [ref=e144]: "📅 Deadline: Mar 1"
+                  - generic [ref=e145]: medium effort
+                  - generic [ref=e146]: Renewable
+              - link "Apply" [ref=e147] [cursor=pointer]:
+                - /url: https://ofas.uci.edu/
+            - generic [ref=e149]:
+              - generic [ref=e150]:
+                - heading "UC San Diego Regents Scholarship" [level=3] [ref=e151]
+                - generic [ref=e152]:
+                  - generic [ref=e153]: NO ESSAY
+                  - generic [ref=e154]: ALL
+                - generic [ref=e155]:
+                  - generic [ref=e156]: 💰 $8k
+                  - generic [ref=e157]: "📅 Deadline: Mar 1"
+                  - generic [ref=e158]: medium effort
+                  - generic [ref=e159]: Renewable
+              - link "Apply" [ref=e160] [cursor=pointer]:
+                - /url: https://finaid.ucsd.edu/
+            - generic [ref=e162]:
+              - generic [ref=e163]:
+                - heading "UC Santa Barbara Regents Scholarship" [level=3] [ref=e164]
+                - generic [ref=e165]:
+                  - generic [ref=e166]: NO ESSAY
+                  - generic [ref=e167]: ALL
+                - generic [ref=e168]:
+                  - generic [ref=e169]: 💰 $7k
+                  - generic [ref=e170]: "📅 Deadline: Mar 1"
+                  - generic [ref=e171]: medium effort
+                  - generic [ref=e172]: Renewable
+              - link "Apply" [ref=e173] [cursor=pointer]:
+                - /url: https://finaid.sa.ucsb.edu/
+            - generic [ref=e175]:
+              - generic [ref=e176]:
+                - heading "UC Santa Cruz Regents Scholarship" [level=3] [ref=e177]
+                - generic [ref=e178]:
+                  - generic [ref=e179]: NO ESSAY
+                  - generic [ref=e180]: ALL
+                - generic [ref=e181]:
+                  - generic [ref=e182]: 💰 $6k
+                  - generic [ref=e183]: "📅 Deadline: Mar 1"
+                  - generic [ref=e184]: medium effort
+                  - generic [ref=e185]: Renewable
+              - link "Apply" [ref=e186] [cursor=pointer]:
+                - /url: https://financialaid.ucsc.edu/
+            - generic [ref=e188]:
+              - generic [ref=e189]:
+                - heading "UCLA Regents Scholarship" [level=3] [ref=e190]
+                - generic [ref=e191]:
+                  - generic [ref=e192]: NO ESSAY
+                  - generic [ref=e193]: ALL
+                - generic [ref=e194]:
+                  - generic [ref=e195]: 💰 $8k
+                  - generic [ref=e196]: "📅 Deadline: Mar 1"
+                  - generic [ref=e197]: medium effort
+                  - generic [ref=e198]: Renewable
+              - link "Apply" [ref=e199] [cursor=pointer]:
+                - /url: https://www.financialaid.ucla.edu/scholarships/regents-scholarship
+            - generic [ref=e201]:
+              - generic [ref=e202]:
+                - heading "Ronald McDonald House Charities Scholarship" [level=3] [ref=e203]
+                - generic [ref=e204]:
+                  - generic [ref=e205]: BIG $$
+                  - generic [ref=e206]: HUGE 💰
+                  - generic [ref=e207]: NO ESSAY
+                  - generic [ref=e208]: ALL
+                - generic [ref=e209]:
+                  - generic [ref=e210]: 💰 $100k
+                  - generic [ref=e211]: "📅 Deadline: Jan 16"
+                  - generic [ref=e212]: high effort
+              - link "Apply" [ref=e213] [cursor=pointer]:
+                - /url: https://www.rmhc.org/scholarships
+            - generic [ref=e215]:
+              - generic [ref=e216]:
+                - heading "Ronald McDonald House Charities Scholarship" [level=3] [ref=e217]
+                - generic [ref=e218]:
+                  - generic [ref=e219]: BIG $$
+                  - generic [ref=e220]: HUGE 💰
+                  - generic [ref=e221]: NO ESSAY
+                  - generic [ref=e222]: ALL
+                - generic [ref=e223]:
+                  - generic [ref=e224]: 💰 $100k
+                  - generic [ref=e225]: "📅 Deadline: Jan 16"
+                  - generic [ref=e226]: high effort
+              - link "Apply" [ref=e227] [cursor=pointer]:
+                - /url: https://www.rmhc.org/scholarships
+            - generic [ref=e229]:
+              - generic [ref=e230]:
+                - heading "Davidson Fellows Scholarship" [level=3] [ref=e231]
+                - generic [ref=e232]:
+                  - generic [ref=e233]: BIG $$
+                  - generic [ref=e234]: HUGE 💰
+                  - generic [ref=e235]: NO ESSAY
+                  - generic [ref=e236]: ALL
+                - generic [ref=e237]:
+                  - generic [ref=e238]: 💰 $50k
+                  - generic [ref=e239]: "📅 Deadline: Feb 12"
+                  - generic [ref=e240]: high effort
+              - link "Apply" [ref=e241] [cursor=pointer]:
+                - /url: https://www.davidsongifted.org/fellows-scholarship
+            - generic [ref=e243]:
+              - generic [ref=e244]:
+                - heading "Amazon Future Engineer Scholarship" [level=3] [ref=e245]
+                - generic [ref=e246]:
+                  - generic [ref=e247]: BIG $$
+                  - generic [ref=e248]: HUGE 💰
+                  - generic [ref=e249]: NO ESSAY
+                  - generic [ref=e250]: COMPUTER SCIENCE
+                - generic [ref=e251]:
+                  - generic [ref=e252]: 💰 $40k
+                  - generic [ref=e253]: "📅 Deadline: Jan 25"
+                  - generic [ref=e254]: high effort
+                  - generic [ref=e255]: Renewable
+              - link "Apply" [ref=e256] [cursor=pointer]:
+                - /url: https://www.amazonfutureengineer.com/scholarships
+            - generic [ref=e258]:
+              - generic [ref=e259]:
+                - heading "Jack Kent Cooke Foundation College Scholarship" [level=3] [ref=e260]
+                - generic [ref=e261]:
+                  - generic [ref=e262]: BIG $$
+                  - generic [ref=e263]: HUGE 💰
+                  - generic [ref=e264]: NO ESSAY
+                  - generic [ref=e265]: ALL
+                - generic [ref=e266]:
+                  - generic [ref=e267]: 💰 $40k
+                  - generic [ref=e268]: "📅 Deadline: Sep 14"
+                  - generic [ref=e269]: high effort
+                  - generic [ref=e270]: Renewable
+              - link "Apply" [ref=e271] [cursor=pointer]:
+                - /url: https://www.jkcf.org/
+        - generic [ref=e274]:
+          - button "Close modal" [ref=e275] [cursor=pointer]: ×
+          - generic [ref=e276]:
+            - generic [ref=e277]:
+              - generic [ref=e278]: 📚
+              - heading "Save Your College List" [level=2] [ref=e279]
+              - paragraph [ref=e280]: Create a free account to track applications and get personalized recommendations
+            - generic [ref=e281]:
+              - generic [ref=e282]:
+                - generic [ref=e283]: Email
+                - textbox "your@email.com" [ref=e284]: test-scholarship@example.com
+                - paragraph [ref=e285]: ✨ No password needed - we'll email you a login link
+              - button "Save My List →" [ref=e286] [cursor=pointer]
+              - paragraph [ref=e287]: Takes 5 seconds. 100% free. No credit card.
+            - paragraph [ref=e289]:
+              - text: Already have an account?
+              - button "Sign in" [ref=e290] [cursor=pointer]
+            - paragraph [ref=e292]: We'll never share your email. Free forever.
+```

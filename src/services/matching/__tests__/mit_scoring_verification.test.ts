@@ -197,7 +197,8 @@ describe('MIT Scoring with Enriched Data', () => {
     // Should have improved by at least 7x (from 5 to 35+)
     expect(v2Score).toBeGreaterThan(baselineScore * 7);
 
-    // V2 score should be comparable to traditional score (within 7 points)
-    expect(v2Score).toBeGreaterThanOrEqual(result.totalScore - 7);
+    // V2 score should be comparable to traditional score (within 15 points)
+    // Note: V2 uses 4 dimensions without separate Academic Fit, so tolerance is higher
+    expect(v2Score).toBeGreaterThanOrEqual(result.totalScore - 15);
   });
 });

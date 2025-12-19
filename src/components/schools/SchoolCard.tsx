@@ -141,6 +141,22 @@ export const SchoolCard: React.FC<SchoolCardProps> = ({
         </div>
       )}
 
+      {/* School Type Badge - Below Classification Badge */}
+      {school.type && (
+        <div className="absolute top-14 left-2 z-10">
+          <div
+            className={`bg-gradient-to-br ${
+              school.type.toLowerCase() === 'public'
+                ? 'from-blue-500 to-blue-600'
+                : 'from-purple-500 to-purple-600'
+            } text-white px-3 py-1.5 rounded-lg font-semibold shadow-lg text-xs flex items-center gap-1`}
+          >
+            <span>{school.type.toLowerCase() === 'public' ? '🏛️' : '🎓'}</span>
+            <span>{school.type.toUpperCase()}</span>
+          </div>
+        </div>
+      )}
+
       {/* School Info */}
       <div className="pt-12 pb-2">
         <div className="flex items-center justify-between mb-1">

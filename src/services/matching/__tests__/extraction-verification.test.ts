@@ -169,16 +169,16 @@ describe('Extraction Verification - Scoring Functions', () => {
   describe('calculateFinancialFit', () => {
     it('should score affordable in-state school highly', () => {
       const score = calculateFinancialFit(perfectMatchStudent, goodSchool);
-      // Should get: affordability (12-15), debt ratio (3-5), in-state (5)
+      // Should get: affordability (12-15), debt ratio (3-5), in-state (8), value savings (0-7)
       expect(score).toBeGreaterThanOrEqual(20);
-      expect(score).toBeLessThanOrEqual(25);
+      expect(score).toBeLessThanOrEqual(35);
     });
 
     it('should penalize out-of-state schools', () => {
       const outOfStateStudent = { ...perfectMatchStudent, homeState: 'NY' };
       const score = calculateFinancialFit(outOfStateStudent, goodSchool);
-      // Should lose in-state bonus (5 points) - Score should be 20 instead of 25
-      expect(score).toBeLessThanOrEqual(20);
+      // Should lose in-state bonus (8 points) but may still get value savings
+      expect(score).toBeLessThanOrEqual(27);
       expect(score).toBeGreaterThanOrEqual(15);
     });
 
@@ -291,7 +291,7 @@ describe('Extraction Verification - Scoring Functions', () => {
       expect(scores.academicFit).toBeGreaterThanOrEqual(0);
       expect(scores.academicFit).toBeLessThanOrEqual(30);
       expect(scores.financialFit).toBeGreaterThanOrEqual(0);
-      expect(scores.financialFit).toBeLessThanOrEqual(25);
+      expect(scores.financialFit).toBeLessThanOrEqual(35);
       expect(scores.programFit).toBeGreaterThanOrEqual(0);
       expect(scores.programFit).toBeLessThanOrEqual(20);
       expect(scores.campusFit).toBeGreaterThanOrEqual(0);

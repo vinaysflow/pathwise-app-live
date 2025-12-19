@@ -43,22 +43,27 @@ export const useEmailGate = () => {
     });
 
     const isGuest = StorageHelper.isGuest(user);
+    const capturedEmail = localStorage.getItem('pathwise_captured_email');
+
     console.log('👤 useEmailGate: Guest check', {
       isGuest,
       userEmail: user?.email,
-      userId: user?.id
+      userId: user?.id,
+      hasCapturedEmail: !!capturedEmail
     });
 
-    // CHECK: Only bypass gate if user is authenticated (not a guest)
-    // Having a profile in localStorage doesn't count - we need their email!
-    if (isGuest) {
-      // GUEST: Show email gate
+    // CHECK: Bypass gate if user is authenticated OR has captured email
+    if (isGuest && !capturedEmail) {
+      // GUEST WITHOUT EMAIL: Show email gate
       console.log('🚪 useEmailGate: SHOWING GATE for:', context.feature);
 
       // Track gate shown in Google Analytics
       if (window.trackGAEvent) {
         console.log('📊 useEmailGate: Tracking GA event');
-        window.trackGAEvent('email_gate', 'show', context.feature || 'unknown');
+        window.trackGAEvent('email_gate', 'show', context.feature || 'unknown', null, {
+          feature: context.feature,
+          ...context.metadata
+        });
       }
 
       // Store the pending action and context
@@ -68,12 +73,29 @@ export const useEmailGate = () => {
       setShowEmailGate(true);
       console.log('✅ useEmailGate: showEmailGate set to TRUE');
     } else {
-      // AUTHENTICATED: Execute immediately
-      console.log('✅ useEmailGate: User authenticated - executing action directly');
+      // AUTHENTICATED OR EMAIL CAPTURED: Execute immediately
+      const accessType = !isGuest ? 'authenticated' : 'email_captured';
+      console.log(`✅ useEmailGate: User ${accessType} - executing action directly`);
 
-      // Track authenticated action in Google Analytics
+      // Track feature access in Google Analytics with persisted email
       if (window.trackGAEvent) {
-        window.trackGAEvent('feature_use', 'authenticated', context.feature || 'unknown');
+        window.trackGAEvent(
+          'feature_access',
+          accessType,
+          context.feature || 'unknown',
+          null,
+          {
+            feature: context.feature,
+            email: capturedEmail || user?.email,
+            timestamp: new Date().toISOString(),
+            ...context.metadata
+          }
+        );
+        console.log('📊 GA: Tracked feature_access', {
+          feature: context.feature,
+          accessType,
+          email: capturedEmail || user?.email
+        });
       }
 
       // Execute action (handle both sync and async)

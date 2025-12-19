@@ -1,0 +1,88 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e9]: ALPHA
+  - generic [ref=e10]:
+    - banner [ref=e11]:
+      - generic [ref=e12]:
+        - heading "Guest undefinedUser!" [level=2] [ref=e14]
+        - generic [ref=e15]:
+          - button "Notifications" [ref=e17] [cursor=pointer]: 🔔
+          - button "🚪" [ref=e18] [cursor=pointer]:
+            - generic [ref=e19]: 🚪
+    - main [ref=e20]:
+      - generic [ref=e22]:
+        - generic [ref=e25]:
+          - generic [ref=e26]:
+            - generic [ref=e27]: 👤
+            - generic [ref=e28]:
+              - paragraph [ref=e29]: Guest Mode - Data saved locally
+              - paragraph [ref=e30]: Create an account to sync your data across devices
+          - button "Create Account" [ref=e31] [cursor=pointer]
+        - generic [ref=e32]:
+          - heading "Applications" [level=1] [ref=e33]
+          - paragraph [ref=e34]: Track your college applications
+        - generic [ref=e35]:
+          - generic [ref=e36]:
+            - generic [ref=e37]: 📝
+            - generic [ref=e38]: "1"
+            - generic [ref=e39]: Total Applications
+          - generic [ref=e40]:
+            - generic [ref=e41]: ✅
+            - generic [ref=e42]: "0"
+            - generic [ref=e43]: Submitted
+          - generic [ref=e44]:
+            - generic [ref=e45]: ⏰
+            - generic [ref=e46]: "0"
+            - generic [ref=e47]: Deadlines This Week
+        - generic [ref=e49]:
+          - heading "Deadline Alerts(1)" [level=3] [ref=e51]:
+            - text: Deadline Alerts
+            - generic [ref=e52]: (1)
+          - alert "Stanford University deadline 718 days overdue, Overdue" [ref=e54] [cursor=pointer]:
+            - generic [ref=e56]:
+              - generic [ref=e57]: 🚨
+              - generic [ref=e58]:
+                - heading "Stanford University" [level=4] [ref=e59]
+                - text: Overdue
+            - generic [ref=e60]:
+              - paragraph [ref=e61]: 718 days overdue
+              - paragraph [ref=e62]: December 31, 2023
+            - generic [ref=e64]:
+              - button "Add to Google Calendar" [ref=e65]:
+                - generic [ref=e66]: 📅
+                - generic [ref=e67]: Google Calendar
+              - button "Add to Outlook Calendar" [ref=e68]:
+                - generic [ref=e69]: 📆
+                - generic [ref=e70]: Outlook
+              - button "Download iCal file" [ref=e71]:
+                - generic [ref=e72]: ⬇️
+                - generic [ref=e73]: Download iCal
+        - generic [ref=e74]:
+          - heading "All Applications" [level=2] [ref=e75]
+          - generic [ref=e76]:
+            - generic [ref=e77]: 🔒
+            - heading "Save Your College List" [level=3] [ref=e78]
+            - paragraph [ref=e79]: Enter your email to access your saved applications
+            - paragraph [ref=e80]: We'll send you a magic link - no password needed
+            - button "Enter Email to Continue" [ref=e81] [cursor=pointer]
+        - generic [ref=e84]:
+          - button "Close modal" [ref=e85] [cursor=pointer]: ×
+          - generic [ref=e86]:
+            - generic [ref=e87]:
+              - generic [ref=e88]: 📚
+              - heading "Save Your College List" [level=2] [ref=e89]
+              - paragraph [ref=e90]: Create a free account to track applications and get personalized recommendations
+            - generic [ref=e91]:
+              - generic [ref=e92]:
+                - generic [ref=e93]: Email
+                - textbox "your@email.com" [ref=e94]
+                - paragraph [ref=e95]: ✨ No password needed - we'll email you a login link
+              - button "Save My List →" [ref=e96] [cursor=pointer]
+              - paragraph [ref=e97]: Takes 5 seconds. 100% free. No credit card.
+            - paragraph [ref=e99]:
+              - text: Already have an account?
+              - button "Sign in" [ref=e100] [cursor=pointer]
+            - paragraph [ref=e102]: We'll never share your email. Free forever.
+```

@@ -1,0 +1,159 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e4]:
+  - generic [ref=e5]:
+    - generic [ref=e6]: ✨
+    - heading "Tell Us About Yourself" [level=1] [ref=e7]
+    - paragraph [ref=e8]: Just 6 quick questions to find your perfect college matches
+  - generic [ref=e9]:
+    - generic [ref=e10]: Please fill in all fields
+    - generic [ref=e11]:
+      - generic [ref=e12]: 🎓 What grade are you in?
+      - generic [ref=e13]:
+        - button "🎒 9th Grade" [ref=e14] [cursor=pointer]:
+          - generic [ref=e15]: 🎒
+          - generic [ref=e16]: 9th Grade
+        - button "📚 10th Grade" [ref=e17] [cursor=pointer]:
+          - generic [ref=e18]: 📚
+          - generic [ref=e19]: 10th Grade
+        - button "📖 11th Grade" [ref=e20] [cursor=pointer]:
+          - generic [ref=e21]: 📖
+          - generic [ref=e22]: 11th Grade
+        - button "🎓 12th Grade" [ref=e23] [cursor=pointer]:
+          - generic [ref=e24]: 🎓
+          - generic [ref=e25]: 12th Grade
+    - generic [ref=e26]:
+      - generic [ref=e27]: 📍 What state do you live in?
+      - combobox [ref=e28]:
+        - option "Select your state" [selected]
+        - option "AL"
+        - option "AK"
+        - option "AZ"
+        - option "AR"
+        - option "CA"
+        - option "CO"
+        - option "CT"
+        - option "DE"
+        - option "FL"
+        - option "GA"
+        - option "HI"
+        - option "ID"
+        - option "IL"
+        - option "IN"
+        - option "IA"
+        - option "KS"
+        - option "KY"
+        - option "LA"
+        - option "ME"
+        - option "MD"
+        - option "MA"
+        - option "MI"
+        - option "MN"
+        - option "MS"
+        - option "MO"
+        - option "MT"
+        - option "NE"
+        - option "NV"
+        - option "NH"
+        - option "NJ"
+        - option "NM"
+        - option "NY"
+        - option "NC"
+        - option "ND"
+        - option "OH"
+        - option "OK"
+        - option "OR"
+        - option "PA"
+        - option "RI"
+        - option "SC"
+        - option "SD"
+        - option "TN"
+        - option "TX"
+        - option "UT"
+        - option "VT"
+        - option "VA"
+        - option "WA"
+        - option "WV"
+        - option "WI"
+        - option "WY"
+    - generic [ref=e29]:
+      - generic [ref=e30]: 📊 What's your GPA range?
+      - generic [ref=e31]:
+        - button "🌟 4.0+" [ref=e32] [cursor=pointer]:
+          - generic [ref=e33]: 🌟
+          - generic [ref=e34]: 4.0+
+        - button "⭐ 3.5-3.9" [ref=e35] [cursor=pointer]:
+          - generic [ref=e36]: ⭐
+          - generic [ref=e37]: 3.5-3.9
+        - button "✨ 3.0-3.4" [ref=e38] [cursor=pointer]:
+          - generic [ref=e39]: ✨
+          - generic [ref=e40]: 3.0-3.4
+        - button "💫 2.5-2.9" [ref=e41] [cursor=pointer]:
+          - generic [ref=e42]: 💫
+          - generic [ref=e43]: 2.5-2.9
+        - button "📚 Below 2.5" [ref=e44] [cursor=pointer]:
+          - generic [ref=e45]: 📚
+          - generic [ref=e46]: Below 2.5
+    - generic [ref=e47]:
+      - generic [ref=e48]: 🎯 What's your test score range?
+      - generic [ref=e49]:
+        - button "🎯 1400+ SAT / 32+ ACT" [ref=e50] [cursor=pointer]:
+          - generic [ref=e51]: 🎯
+          - generic [ref=e52]: 1400+ SAT / 32+ ACT
+        - button "📊 1200-1390 SAT / 26-31 ACT" [ref=e53] [cursor=pointer]:
+          - generic [ref=e54]: 📊
+          - generic [ref=e55]: 1200-1390 SAT / 26-31 ACT
+        - button "📈 1000-1190 SAT / 20-25 ACT" [ref=e56] [cursor=pointer]:
+          - generic [ref=e57]: 📈
+          - generic [ref=e58]: 1000-1190 SAT / 20-25 ACT
+        - button "📝 800-990 SAT / 14-19 ACT" [ref=e59] [cursor=pointer]:
+          - generic [ref=e60]: 📝
+          - generic [ref=e61]: 800-990 SAT / 14-19 ACT
+        - button "⏳ Haven't taken yet" [ref=e62] [cursor=pointer]:
+          - generic [ref=e63]: ⏳
+          - generic [ref=e64]: Haven't taken yet
+    - generic [ref=e65]:
+      - generic [ref=e66]: 💰 What's your annual college budget?
+      - generic [ref=e67]:
+        - button "💵 Need Aid Under $20K/year" [ref=e68] [cursor=pointer]:
+          - generic [ref=e69]: 💵
+          - generic [ref=e70]: Need Aid
+          - generic [ref=e71]: Under $20K/year
+        - button "💰 Moderate $20K-$50K/year" [ref=e72] [cursor=pointer]:
+          - generic [ref=e73]: 💰
+          - generic [ref=e74]: Moderate
+          - generic [ref=e75]: $20K-$50K/year
+        - button "💎 Full Pay $50K+/year" [ref=e76] [cursor=pointer]:
+          - generic [ref=e77]: 💎
+          - generic [ref=e78]: Full Pay
+          - generic [ref=e79]: $50K+/year
+    - generic [ref=e80]:
+      - generic [ref=e81]: 💡 What are you interested in studying?
+      - generic [ref=e82]:
+        - button "💻 Technology" [ref=e83] [cursor=pointer]:
+          - generic [ref=e84]: 💻
+          - generic [ref=e85]: Technology
+        - button "💼 Business" [ref=e86] [cursor=pointer]:
+          - generic [ref=e87]: 💼
+          - generic [ref=e88]: Business
+        - button "🎨 Arts" [ref=e89] [cursor=pointer]:
+          - generic [ref=e90]: 🎨
+          - generic [ref=e91]: Arts
+        - button "🔬 Science" [ref=e92] [cursor=pointer]:
+          - generic [ref=e93]: 🔬
+          - generic [ref=e94]: Science
+        - button "🏥 Health" [ref=e95] [cursor=pointer]:
+          - generic [ref=e96]: 🏥
+          - generic [ref=e97]: Health
+        - button "📚 Education" [ref=e98] [cursor=pointer]:
+          - generic [ref=e99]: 📚
+          - generic [ref=e100]: Education
+        - button "⚙️ Engineering" [ref=e101] [cursor=pointer]:
+          - generic [ref=e102]: ⚙️
+          - generic [ref=e103]: Engineering
+        - button "🤔 Undecided" [ref=e104] [cursor=pointer]:
+          - generic [ref=e105]: 🤔
+          - generic [ref=e106]: Undecided
+    - button "🎯 Find My Perfect Colleges" [active] [ref=e107] [cursor=pointer]
+```

@@ -205,7 +205,34 @@ export default function ProfileSetupPageEnhanced() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+
+    // GPA validation: enforce 0.0-5.0 range (for weighted GPAs)
+    if (name === 'gpa') {
+      const numValue = parseFloat(value);
+      if (!isNaN(numValue)) {
+        // Clamp value between 0.0 and 5.0
+        const clampedValue = Math.max(0.0, Math.min(5.0, numValue));
+        setFormData(prev => ({ ...prev, [name]: clampedValue.toString() }));
+        return;
+      }
+    }
+
     setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleBlur = (e) => {
+    const { name, value } = e.target;
+
+    // GPA validation on blur: ensures value is clamped even if onChange didn't fire
+    if (name === 'gpa' && value) {
+      const numValue = parseFloat(value);
+      if (!isNaN(numValue)) {
+        const clampedValue = Math.max(0.0, Math.min(5.0, numValue));
+        if (numValue !== clampedValue) {
+          setFormData(prev => ({ ...prev, [name]: clampedValue.toString() }));
+        }
+      }
+    }
   };
 
   const handleCardSelect = (field, value) => {
@@ -506,16 +533,17 @@ export default function ProfileSetupPageEnhanced() {
                 {/* GPA */}
                 <div>
                   <label className="block text-white/90 mb-2 text-sm">
-                    GPA (0.0 - 4.0)
+                    GPA (0.0 - 5.0)
                   </label>
                   <input
                     type="number"
                     name="gpa"
                     value={formData.gpa}
                     onChange={handleChange}
-                    min="0"
-                    max="4.0"
-                    step="0.1"
+                    onBlur={handleBlur}
+                    min="0.0"
+                    max="5.0"
+                    step="0.01"
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     placeholder="3.5"
                   />

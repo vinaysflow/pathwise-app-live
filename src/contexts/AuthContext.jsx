@@ -141,6 +141,22 @@ if (savedRole) {
   setUserRole(savedRole);
 }
 
+// ✅ FIX #2: Load guest profile from localStorage on initialization
+// This syncs AuthContext.profile state with localStorage (source of truth for guests)
+const storedProfile = localStorage.getItem('pathwise-profile');
+if (storedProfile) {
+  try {
+    const parsedProfile = JSON.parse(storedProfile);
+    setProfile(parsedProfile);
+    console.log('✅ AuthContext: Loaded profile from localStorage', {
+      profile_complete: parsedProfile.profile_complete,
+      enhanced_profile_submitted: parsedProfile.enhanced_profile_submitted
+    });
+  } catch (error) {
+    console.error('❌ AuthContext: Error parsing stored profile:', error);
+  }
+}
+
     setLoading(false);
     console.log('✅ AuthContext: Initialization complete (bypassed getSession)');
 
@@ -295,16 +311,17 @@ if (savedRole) {
     setUserRole(role);
     localStorage.setItem('userRole', role);
     localStorage.setItem('guestUser', JSON.stringify(guestUser));
-    localStorage.setItem('pathwise_guest_id', guestUser.id); // Store UUID
+    // Note: guest_id already stored in sessionStorage (lines 108-115) - session-based for security
 
     return { data: { user: guestUser }, error: null };
   }, []);
 
   /**
    * Check if current user is a guest
+   * ✅ FIX: Use sessionStorage to match initialization storage (line 132)
    */
   const isGuest = () => {
-    return user?.isGuest === true || localStorage.getItem('guestUser') !== null;
+    return user?.isGuest === true || sessionStorage.getItem('guestUser') !== null;
   };
 
   const value = {

@@ -1,0 +1,178 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - navigation "Main navigation" [ref=e4]:
+      - generic [ref=e6]:
+        - img "MyPathWiz" [ref=e8]
+        - generic [ref=e9]:
+          - button "Switch to light mode" [ref=e10] [cursor=pointer]:
+            - img [ref=e11]
+          - button "Sign in" [ref=e13] [cursor=pointer]: Sign In
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - heading "Navigate College Admissions with Confidence" [level=1] [ref=e16]
+        - paragraph [ref=e17]: AI-powered college matching finds schools you'll love and can afford. Track deadlines, write essays, and plan financial aid - all in one place. Professional guidance for $89/year vs. $5,000+ consultants.
+        - button "Try it for FREE" [active] [ref=e18] [cursor=pointer]
+      - img [ref=e20]
+    - generic [ref=e24]:
+      - generic [ref=e25]:
+        - img "Professional Guidance, Affordable Price" [ref=e26]:
+          - img [ref=e27]:
+            - generic [ref=e30]: $
+        - heading "Professional Guidance, Affordable Price" [level=3] [ref=e31]
+        - paragraph [ref=e32]: $89/year for consultant-quality advice vs. $5,000-$30,000 for private consultants. Smart college planning shouldn't cost more than college itself.
+      - generic [ref=e33]:
+        - img "Never Miss a Deadline" [ref=e34]:
+          - img [ref=e35]
+        - heading "Never Miss a Deadline" [level=3] [ref=e42]
+        - paragraph [ref=e43]: Stay organized with automated reminders for applications, essays, financial aid, and scholarships. Everything you need in one dashboard.
+      - generic [ref=e44]:
+        - img "Find Schools You Can Actually Afford" [ref=e45]:
+          - img [ref=e46]
+        - heading "Find Schools You Can Actually Afford" [level=3] [ref=e52]
+        - paragraph [ref=e53]: Our AI analyzes your profile and budget to recommend colleges where you'll thrive academically and financially - no surprises.
+      - generic [ref=e54]:
+        - img "You're Not Alone" [ref=e55]:
+          - img [ref=e56]
+        - heading "You're Not Alone" [level=3] [ref=e65]
+        - paragraph [ref=e66]: Get personalized recommendations, smart insights, and step-by-step guidance through every stage of the college admissions process.
+    - generic [ref=e68]:
+      - generic [ref=e69]:
+        - heading "See PathWiz in Action" [level=2] [ref=e70]
+        - paragraph [ref=e71]: Real results from students just like you
+      - generic [ref=e72]:
+        - generic [ref=e73]:
+          - img "Smart College Matches" [ref=e79]
+          - generic [ref=e80]:
+            - heading "Smart College Matches" [level=3] [ref=e81]
+            - paragraph [ref=e82]: Get personalized recommendations with reach, match, and safety schools tailored to your profile
+        - generic [ref=e83]:
+          - img "Scholarship Discovery" [ref=e89]
+          - generic [ref=e90]:
+            - heading "Scholarship Discovery" [level=3] [ref=e91]
+            - paragraph [ref=e92]: Find scholarships you qualify for — stop leaving $2B on the table every year
+        - generic [ref=e93]:
+          - img "Financial Fit Calculator" [ref=e99]
+          - generic [ref=e100]:
+            - heading "Financial Fit Calculator" [level=3] [ref=e101]
+            - paragraph [ref=e102]: Understand real costs with our net price calculator and financial aid estimates
+        - generic [ref=e103]:
+          - img "Application Tracker" [ref=e109]
+          - generic [ref=e110]:
+            - heading "Application Tracker" [level=3] [ref=e111]
+            - paragraph [ref=e112]: Manage all 180 deadlines in one place. Never miss an important date
+      - paragraph [ref=e114]: Stop wasting money on applications you have no shot at
+    - generic [ref=e116]:
+      - generic [ref=e117]:
+        - generic [ref=e118]:
+          - heading "The Real Problem?" [level=2] [ref=e119]
+          - paragraph [ref=e120]: It's Not Information — It's Execution
+          - paragraph [ref=e121]: Students have Google. What they don't have is someone to tell them the truth, help them execute, and prevent them from wasting money and time.
+        - generic [ref=e122]:
+          - generic [ref=e123]:
+            - generic [ref=e124]: 💸
+            - generic [ref=e125]: $800
+            - generic [ref=e126]: Wasted on Apps With No Shot
+          - generic [ref=e127]:
+            - generic [ref=e128]: 📅
+            - generic [ref=e129]: "180"
+            - generic [ref=e130]: Deadlines to Track
+          - generic [ref=e131]:
+            - generic [ref=e132]: 💰
+            - generic [ref=e133]: $2B
+            - generic [ref=e134]: Unclaimed Scholarships
+          - generic [ref=e135]:
+            - generic [ref=e136]: ⏱️
+            - generic [ref=e137]: <45 min
+            - generic [ref=e138]: Counseling Per Year
+        - generic [ref=e140]:
+          - paragraph [ref=e141]: 76% of students rate college applications as their most stressful academic experience
+          - paragraph [ref=e142]: 90% get less than 45 minutes of counseling per year — when they need someone most.
+      - generic [ref=e143]:
+        - heading "What Students Say" [level=2] [ref=e144]
+        - generic [ref=e145]:
+          - generic [ref=e146]:
+            - generic [ref=e147]:
+              - img [ref=e148]
+              - img [ref=e150]
+              - img [ref=e152]
+              - img [ref=e154]
+              - img [ref=e156]
+            - paragraph [ref=e158]: "\"That percentage is definitely gonna help... they would be saving money on applications.\""
+            - generic [ref=e159]:
+              - generic [ref=e160]: Maya
+              - generic [ref=e161]: High School Senior
+          - generic [ref=e162]:
+            - generic [ref=e163]:
+              - img [ref=e164]
+              - img [ref=e166]
+              - img [ref=e168]
+              - img [ref=e170]
+              - img [ref=e172]
+            - paragraph [ref=e174]: "\"I need a single place to see everything I need to do.\""
+            - generic [ref=e175]:
+              - generic [ref=e176]: High School Senior
+              - generic [ref=e177]: Paid User Testing, Oct 2025
+          - generic [ref=e178]:
+            - generic [ref=e179]:
+              - img [ref=e180]
+              - img [ref=e182]
+              - img [ref=e184]
+              - img [ref=e186]
+              - img [ref=e188]
+            - paragraph [ref=e190]: "\"If somebody could use your app and see the numbers show this might not be a possibility for me, they would be saving money on applications.\""
+            - generic [ref=e191]:
+              - generic [ref=e192]: Maya
+              - generic [ref=e193]: High School Senior
+      - generic [ref=e194]:
+        - generic [ref=e195]: 🔒 Student Privacy Protected
+        - generic [ref=e196]: ✓ FERPA Compliant
+        - generic [ref=e197]: 💳 No Credit Card Required
+    - generic [ref=e199]:
+      - generic [ref=e200]:
+        - generic [ref=e201]: ⏰
+        - generic [ref=e202]: College application season is here
+      - heading "Ready to Find Your Perfect Colleges?" [level=2] [ref=e203]:
+        - text: Ready to Find Your
+        - text: Perfect Colleges?
+      - paragraph [ref=e204]: Join thousands of students who found their dream schools with PathWiz
+      - button "Get Started - It's Free" [ref=e205] [cursor=pointer]:
+        - generic [ref=e206]:
+          - text: Get Started - It's Free
+          - img [ref=e207]
+      - generic [ref=e210]:
+        - generic [ref=e211]:
+          - img [ref=e212]
+          - generic [ref=e214]: No credit card required
+        - generic [ref=e215]:
+          - img [ref=e216]
+          - generic [ref=e218]: Setup takes 2 minutes
+        - generic [ref=e219]:
+          - img [ref=e220]
+          - generic [ref=e222]: 100% free forever
+      - paragraph [ref=e224]:
+        - strong [ref=e225]: Why wait?
+        - text: Students who start early have more time to research, refine their lists, and prepare stronger applications. Get your personalized matches now and stay ahead of deadlines.
+    - contentinfo [ref=e226]:
+      - generic [ref=e228]:
+        - generic [ref=e229]: © 2025 PathWiz. All rights reserved.
+        - generic [ref=e230]:
+          - link "Privacy" [ref=e231] [cursor=pointer]:
+            - /url: /privacy
+          - link "Terms" [ref=e232] [cursor=pointer]:
+            - /url: /terms
+          - link "Contact" [ref=e233] [cursor=pointer]:
+            - /url: mailto:support@aurviaglobal.com
+  - generic [ref=e236]:
+    - generic [ref=e240]: 🎓
+    - heading "Quick Check" [level=2] [ref=e241]
+    - paragraph [ref=e242]: Are you 13 or older?
+    - generic [ref=e243]:
+      - button "Yes, I'm 13+" [ref=e244] [cursor=pointer]
+      - button "No, I'm under 13" [ref=e245] [cursor=pointer]
+    - paragraph [ref=e247]:
+      - strong [ref=e248]: "COPPA:"
+      - text: We need to verify you're 13+ to continue. No account needed yet!
+```

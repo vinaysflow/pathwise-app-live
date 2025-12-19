@@ -15,18 +15,18 @@ const ConsentModal = ({ onConsent }) => {
   const navigate = useNavigate();
   const { user } = useAuth();
 
-  // Check if already consented
+  // Check if already consented (session-based for security)
   useEffect(() => {
-    const consented = localStorage.getItem('consent_given');
+    const consented = sessionStorage.getItem('consent_given');
     if (consented === 'true') {
       onConsent();
     }
   }, [onConsent]);
 
   const handleAccept = () => {
-    // Store consent in localStorage
-    localStorage.setItem('consent_given', 'true');
-    localStorage.setItem('consent_date', new Date().toISOString());
+    // Store consent in sessionStorage (clears when browser closes for security)
+    sessionStorage.setItem('consent_given', 'true');
+    sessionStorage.setItem('consent_date', new Date().toISOString());
 
     // If user is logged in, also save to Supabase
     if (user) {

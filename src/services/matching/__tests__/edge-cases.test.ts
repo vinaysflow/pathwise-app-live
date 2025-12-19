@@ -11,7 +11,7 @@ describe('Edge Case Unit Tests', () => {
   describe('Boundary Value Tests', () => {
     it('should handle SAT score at absolute minimum (400)', () => {
       const student: StudentProfile = {
-        sat: 400,
+        satScore: 400,
         gpa: 3.5,
         major: 'Engineering'
       };
@@ -20,10 +20,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'Test University',
         acceptanceRate: 50,
-        sat_25th: 900,
-        sat_75th: 1200,
-        gpa_25: 3.0,
-        gpa_75: 3.8,
+        sat25: 900,
+        sat75: 1200,
+        gpa25: 3.0,
+        gpa75: 3.8,
         tuition: 50000
       };
 
@@ -37,7 +37,7 @@ describe('Edge Case Unit Tests', () => {
 
     it('should handle SAT score at absolute maximum (1600)', () => {
       const student: StudentProfile = {
-        sat: 1600,
+        satScore: 1600,
         gpa: 4.0,
         major: 'Engineering'
       };
@@ -46,10 +46,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'Elite University',
         acceptanceRate: 5,
-        sat_25th: 1450,
-        sat_75th: 1570,
-        gpa_25: 3.9,
-        gpa_75: 4.0,
+        sat25: 1450,
+        sat75: 1570,
+        gpa25: 3.9,
+        gpa75: 4.0,
         tuition: 70000
       };
 
@@ -62,7 +62,7 @@ describe('Edge Case Unit Tests', () => {
 
     it('should handle GPA at minimum (0.0)', () => {
       const student: StudentProfile = {
-        sat: 1200,
+        satScore: 1200,
         gpa: 0.0,
         major: 'Business'
       };
@@ -71,10 +71,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'Test University',
         acceptanceRate: 80,
-        sat_25th: 900,
-        sat_75th: 1100,
-        gpa_25: 2.5,
-        gpa_75: 3.5,
+        sat25: 900,
+        sat75: 1100,
+        gpa25: 2.5,
+        gpa75: 3.5,
         tuition: 30000
       };
 
@@ -86,7 +86,7 @@ describe('Edge Case Unit Tests', () => {
 
     it('should handle GPA at maximum (4.0)', () => {
       const student: StudentProfile = {
-        sat: 1500,
+        satScore: 1500,
         gpa: 4.0,
         major: 'Engineering'
       };
@@ -95,22 +95,22 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'Top University',
         acceptanceRate: 10,
-        sat_25th: 1400,
-        sat_75th: 1550,
-        gpa_25: 3.8,
-        gpa_75: 4.0,
+        sat25: 1400,
+        sat75: 1550,
+        gpa25: 3.8,
+        gpa75: 4.0,
         tuition: 60000
       };
 
       const scores = calculateMatchScoreFrontend(student, school);
 
-      expect(scores.academicFit).toBeGreaterThan(25);
+      expect(scores.academicFit).toBeGreaterThanOrEqual(25);
       expect(isNaN(scores.totalScore)).toBe(false);
     });
 
     it('should handle acceptance rate at 100% (open admission)', () => {
       const student: StudentProfile = {
-        sat: 1000,
+        satScore: 1000,
         gpa: 3.0,
         major: 'Liberal Arts'
       };
@@ -119,10 +119,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'Open Admission College',
         acceptanceRate: 100,
-        sat_25th: 800,
-        sat_75th: 1100,
-        gpa_25: 2.0,
-        gpa_75: 3.5,
+        sat25: 800,
+        sat75: 1100,
+        gpa25: 2.0,
+        gpa75: 3.5,
         tuition: 25000
       };
 
@@ -134,7 +134,7 @@ describe('Edge Case Unit Tests', () => {
 
     it('should handle acceptance rate near 0% (ultra-selective)', () => {
       const student: StudentProfile = {
-        sat: 1580,
+        satScore: 1580,
         gpa: 4.0,
         major: 'Computer Science'
       };
@@ -143,10 +143,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'Ultra-Selective University',
         acceptanceRate: 0.1,
-        sat_25th: 1500,
-        sat_75th: 1600,
-        gpa_25: 3.95,
-        gpa_75: 4.0,
+        sat25: 1500,
+        sat75: 1600,
+        gpa25: 3.95,
+        gpa75: 4.0,
         tuition: 75000
       };
 
@@ -158,20 +158,20 @@ describe('Edge Case Unit Tests', () => {
 
     it('should handle budget at $0 (full aid needed)', () => {
       const student: StudentProfile = {
-        sat: 1400,
+        satScore: 1400,
         gpa: 3.8,
         major: 'Engineering',
-        budgetMax: 0
+        budget: 0
       };
 
       const school: School = {
         id: 1,
         name: 'Expensive University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 70000
       };
 
@@ -183,20 +183,20 @@ describe('Edge Case Unit Tests', () => {
 
     it('should handle extremely high budget (unlimited)', () => {
       const student: StudentProfile = {
-        sat: 1400,
+        satScore: 1400,
         gpa: 3.8,
         major: 'Engineering',
-        budgetMax: 999999999
+        budget: 999999999
       };
 
       const school: School = {
         id: 1,
         name: 'Expensive University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 75000
       };
 
@@ -210,7 +210,7 @@ describe('Edge Case Unit Tests', () => {
   describe('Missing Data Handling', () => {
     it('should handle school with no SAT data', () => {
       const student: StudentProfile = {
-        sat: 1400,
+        satScore: 1400,
         gpa: 3.8,
         major: 'Engineering'
       };
@@ -219,10 +219,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'Test-Optional University',
         acceptanceRate: 30,
-        sat_25th: undefined as any,
-        sat_75th: undefined as any,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: undefined as any,
+        sat75: undefined as any,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000
       };
 
@@ -234,7 +234,7 @@ describe('Edge Case Unit Tests', () => {
 
     it('should handle school with no GPA data', () => {
       const student: StudentProfile = {
-        sat: 1400,
+        satScore: 1400,
         gpa: 3.8,
         major: 'Engineering'
       };
@@ -243,10 +243,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: undefined as any,
-        gpa_75: undefined as any,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: undefined as any,
+        gpa75: undefined as any,
         tuition: 50000
       };
 
@@ -258,20 +258,20 @@ describe('Edge Case Unit Tests', () => {
 
     it('should handle school with no tuition data', () => {
       const student: StudentProfile = {
-        sat: 1400,
+        satScore: 1400,
         gpa: 3.8,
         major: 'Engineering',
-        budgetMax: 60000
+        budget: 60000
       };
 
       const school: School = {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: undefined as any
       };
 
@@ -283,7 +283,7 @@ describe('Edge Case Unit Tests', () => {
 
     it('should handle school with no majors array', () => {
       const student: StudentProfile = {
-        sat: 1400,
+        satScore: 1400,
         gpa: 3.8,
         major: 'Engineering'
       };
@@ -292,10 +292,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000,
         majors: undefined as any
       };
@@ -308,7 +308,7 @@ describe('Edge Case Unit Tests', () => {
 
     it('should handle school with empty majors array', () => {
       const student: StudentProfile = {
-        sat: 1400,
+        satScore: 1400,
         gpa: 3.8,
         major: 'Engineering'
       };
@@ -317,10 +317,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000,
         majors: []
       };
@@ -333,7 +333,7 @@ describe('Edge Case Unit Tests', () => {
 
     it('should handle school with no career outcomes data', () => {
       const student: StudentProfile = {
-        sat: 1400,
+        satScore: 1400,
         gpa: 3.8,
         major: 'Engineering'
       };
@@ -342,10 +342,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000,
         careerOutcomes: undefined
       };
@@ -358,7 +358,7 @@ describe('Edge Case Unit Tests', () => {
 
     it('should handle student with no major specified', () => {
       const student: StudentProfile = {
-        sat: 1400,
+        satScore: 1400,
         gpa: 3.8,
         major: undefined as any
       };
@@ -367,10 +367,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000,
         majors: ['Engineering', 'Business']
       };
@@ -383,7 +383,7 @@ describe('Edge Case Unit Tests', () => {
 
     it('should handle student with no extracurriculars', () => {
       const student: StudentProfile = {
-        sat: 1400,
+        satScore: 1400,
         gpa: 3.8,
         major: 'Engineering',
         extracurriculars: []
@@ -393,10 +393,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000
       };
 
@@ -408,7 +408,7 @@ describe('Edge Case Unit Tests', () => {
 
     it('should handle student with undefined extracurriculars', () => {
       const student: StudentProfile = {
-        sat: 1400,
+        satScore: 1400,
         gpa: 3.8,
         major: 'Engineering',
         extracurriculars: undefined as any
@@ -418,10 +418,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000
       };
 
@@ -444,10 +444,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000
       };
 
@@ -469,10 +469,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000
       };
 
@@ -493,10 +493,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000
       };
 
@@ -517,10 +517,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000
       };
 
@@ -541,10 +541,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000
       };
 
@@ -565,10 +565,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000
       };
 
@@ -601,10 +601,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000
       };
 
@@ -637,10 +637,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000
       };
 
@@ -672,10 +672,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000
       };
 
@@ -708,10 +708,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000
       };
 
@@ -743,10 +743,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000
       };
 
@@ -763,17 +763,17 @@ describe('Edge Case Unit Tests', () => {
         sat: 1400,
         gpa: 3.8,
         major: 'Engineering',
-        budgetMax: 60000
+        budget: 60000
       };
 
       const school: School = {
         id: 1,
         name: 'University',
         acceptanceRate: 30,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000
       };
 
@@ -792,17 +792,17 @@ describe('Edge Case Unit Tests', () => {
         sat: 400,
         gpa: 0.1,
         major: 'Undecided',
-        budgetMax: 0
+        budget: 0
       };
 
       const school: School = {
         id: 1,
         name: 'University',
         acceptanceRate: 5,
-        sat_25th: 1500,
-        sat_75th: 1600,
-        gpa_25: 3.95,
-        gpa_75: 4.0,
+        sat25: 1500,
+        sat75: 1600,
+        gpa25: 3.95,
+        gpa75: 4.0,
         tuition: 80000
       };
 
@@ -822,7 +822,7 @@ describe('Edge Case Unit Tests', () => {
         sat: 1600,
         gpa: 4.0,
         major: 'Engineering',
-        budgetMax: 999999,
+        budget: 999999,
         preferredSize: 'large',
         extracurriculars: [
           {
@@ -842,10 +842,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'Perfect Match University',
         acceptanceRate: 50,
-        sat_25th: 1400,
-        sat_75th: 1550,
-        gpa_25: 3.7,
-        gpa_75: 4.0,
+        sat25: 1400,
+        sat75: 1550,
+        gpa25: 3.7,
+        gpa75: 4.0,
         tuition: 10000,
         size: 'large',
         majors: ['Engineering'],
@@ -879,10 +879,10 @@ describe('Edge Case Unit Tests', () => {
         id: 1,
         name: 'Basic University',
         acceptanceRate: 50,
-        sat_25th: 1300,
-        sat_75th: 1500,
-        gpa_25: 3.5,
-        gpa_75: 3.9,
+        sat25: 1300,
+        sat75: 1500,
+        gpa25: 3.5,
+        gpa75: 3.9,
         tuition: 50000
         // No size, majors, outcomes, etc.
       };

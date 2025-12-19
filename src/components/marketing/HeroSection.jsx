@@ -21,13 +21,13 @@ export default function HeroSection({ onCTAClick = null }) {
       <div className="max-w-4xl mx-auto text-center">
         {/* Main Headline */}
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-          Democratizing College Admissions
+          Navigate College Admissions with Confidence
         </h1>
 
         {/* Subtitle / Value Proposition */}
         <p className="text-xl sm:text-2xl text-white/90 mb-10 max-w-3xl mx-auto leading-relaxed">
-          Data & AI powered personalized college matching that levels the playing field.
-          Get expert guidance without the $18,000 consultant price tag.
+          AI-powered college matching finds schools you'll love and can afford. Track deadlines, write essays,
+          and plan financial aid - all in one place. Professional guidance for $89/year vs. $5,000+ consultants.
         </p>
 
         {/* CTA Button */}

@@ -63,14 +63,17 @@ export interface DeadlineQueryOptions {
   endDate?: string; // ISO date string
 
   // Days range
-  minDaysAway?: number;
-  maxDaysAway?: number;
+  minDays?: number;
+  maxDays?: number;
 
   // Warning level
   warningLevel?: DeadlineWarningLevel | DeadlineWarningLevel[];
 
   // Include overdue
   includeOverdue?: boolean;
+
+  // Sort order
+  sortOrder?: 'asc' | 'desc';
 
   // Limit results
   limit?: number;
@@ -89,6 +92,7 @@ export interface DeadlineWithApplication {
   daysUntil: number;
   status: string;
   progress: number;
+  application: Application; // Full application object for test access
 }
 
 // ===== DEADLINE REMINDER TYPES =====

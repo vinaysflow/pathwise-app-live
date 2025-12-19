@@ -44,10 +44,12 @@ const createLocalStorageMock = () => {
 }
 
 global.localStorage = createLocalStorageMock()
+global.sessionStorage = createLocalStorageMock()
 
-// Reset localStorage before each test
+// Reset localStorage and sessionStorage before each test
 beforeEach(() => {
   global.localStorage = createLocalStorageMock()
+  global.sessionStorage = createLocalStorageMock()
 })
 
 // Mock window.matchMedia

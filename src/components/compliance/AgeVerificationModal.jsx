@@ -14,9 +14,9 @@ const AgeVerificationModal = ({ onVerified }) => {
   const [isBlocked, setIsBlocked] = useState(false);
   const [blockedReason, setBlockedReason] = useState('');
 
-  // Check if already verified
+  // Check if already verified (session-based for security)
   useEffect(() => {
-    const verified = localStorage.getItem('age_verified');
+    const verified = sessionStorage.getItem('age_verified');
     if (verified === 'true') {
       onVerified();
     }
@@ -24,7 +24,7 @@ const AgeVerificationModal = ({ onVerified }) => {
 
   const handleAgeVerification = (is13Plus) => {
     if (is13Plus) {
-      localStorage.setItem('age_verified', 'true');
+      sessionStorage.setItem('age_verified', 'true');
       onVerified();
     } else {
       // Block access with clear message
@@ -37,7 +37,7 @@ const AgeVerificationModal = ({ onVerified }) => {
     const grade = parseInt(currentGrade);
     if (grade >= 9) {
       // Grade 9+ students are typically 14+ years old
-      localStorage.setItem('age_verified', 'true');
+      sessionStorage.setItem('age_verified', 'true');
       onVerified();
     } else {
       // Block access - too young

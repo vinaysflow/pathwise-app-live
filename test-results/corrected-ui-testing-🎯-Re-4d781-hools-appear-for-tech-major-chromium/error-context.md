@@ -1,0 +1,453 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e9]: ALPHA
+  - generic [ref=e10]:
+    - banner [ref=e11]:
+      - generic [ref=e12]:
+        - heading "Guest undefinedUser!" [level=2] [ref=e14]
+        - generic [ref=e15]:
+          - button "Notifications" [ref=e17] [cursor=pointer]: 🔔
+          - button "🚪" [ref=e18] [cursor=pointer]:
+            - generic [ref=e19]: 🚪
+    - main [ref=e20]:
+      - generic [ref=e22]:
+        - generic [ref=e25]:
+          - generic [ref=e26]:
+            - generic [ref=e27]: 👤
+            - generic [ref=e28]:
+              - paragraph [ref=e29]: Guest Mode - Data saved locally
+              - paragraph [ref=e30]: Create an account to sync your data across devices
+          - button "Create Account" [ref=e31] [cursor=pointer]
+        - generic [ref=e33]:
+          - generic [ref=e34]: ℹ️
+          - paragraph [ref=e35]:
+            - strong [ref=e36]: "Estimates Only:"
+            - text: All costs, financial aid, and savings shown are estimates based on your profile. Admission and financial aid are not guaranteed. Always verify with each school directly.
+        - generic [ref=e37]:
+          - heading "Your College Matches" [level=1] [ref=e38]
+          - paragraph [ref=e39]: Based on your profile, here are your personalized recommendations
+          - generic [ref=e41]: 🎯 50 schools matched
+        - generic [ref=e43]:
+          - button "All States" [ref=e44] [cursor=pointer]
+          - button "🏠 CA (Home)" [ref=e45] [cursor=pointer]
+          - button "🌎 Out of State" [ref=e46] [cursor=pointer]
+        - generic [ref=e47]:
+          - generic [ref=e48]:
+            - generic [ref=e49]: 🔓
+            - generic [ref=e50]:
+              - heading "Unlock More Opportunities" [level=3] [ref=e51]
+              - paragraph [ref=e52]: Add extracurriculars, awards, and demographics to unlock everything!
+          - generic [ref=e53]:
+            - generic [ref=e54]:
+              - generic [ref=e55]: "1854"
+              - generic [ref=e56]: More Schools Hidden
+            - generic [ref=e57]:
+              - generic [ref=e58]: $0K+
+              - generic [ref=e59]: More Scholarship Value
+          - generic [ref=e60]:
+            - generic [ref=e61]:
+              - generic [ref=e62]: 🎯
+              - generic [ref=e63]:
+                - strong [ref=e64]: "Add Activities:"
+                - text: Unlock +25 scholarships (~$95K)
+            - generic [ref=e65]:
+              - generic [ref=e66]: 🏆
+              - generic [ref=e67]:
+                - strong [ref=e68]: "Add Awards:"
+                - text: Unlock +10 scholarships (~$45K)
+            - generic [ref=e69]:
+              - generic [ref=e70]: 📊
+              - generic [ref=e71]:
+                - strong [ref=e72]: "Add Demographics:"
+                - text: Unlock +15 schools
+          - button "Enhance Profile (5 minutes) →" [ref=e73] [cursor=pointer]
+          - generic [ref=e74]: Optional • Your choice • Skip anytime
+        - generic [ref=e75]:
+          - generic [ref=e76]:
+            - heading "🎯 Great Matches" [level=2] [ref=e77]
+            - paragraph [ref=e78]: Schools where you're a competitive applicant
+            - paragraph [ref=e79]: 20 schools
+          - generic [ref=e80]:
+            - generic [ref=e81]:
+              - generic [ref=e82]:
+                - generic [ref=e83]:
+                  - heading "California State University-Long Beach" [level=3] [ref=e84]
+                  - generic [ref=e85]: public
+                - paragraph [ref=e86]:
+                  - generic [ref=e87]: 📍
+                  - text: ", CA"
+              - generic [ref=e89]:
+                - generic [ref=e90]: 🎯
+                - generic [ref=e91]: 66% Admission Chance
+              - generic [ref=e93]:
+                - generic [ref=e94]: ⚡
+                - generic [ref=e95]: Match
+              - generic [ref=e96]:
+                - generic [ref=e97]:
+                  - generic [ref=e98]: "Acceptance:"
+                  - generic [ref=e99]: 47.1%
+                - generic [ref=e100]:
+                  - generic [ref=e101]:
+                    - text: In-State Tuition
+                    - generic [ref=e102]: In-State
+                  - generic [ref=e103]: $7K/year
+                - generic [ref=e104]:
+                  - generic [ref=e105]:
+                    - generic [ref=e106]: 🎓
+                    - generic [ref=e107]: "Est. Scholarship:"
+                  - generic [ref=e108]: $2K
+                - generic [ref=e109]:
+                  - generic [ref=e110]:
+                    - generic [ref=e111]: 💰
+                    - generic [ref=e112]: "Est. Save vs Budget:"
+                  - generic [ref=e113]:
+                    - generic [ref=e114]: $30K/yr
+                    - generic [ref=e115]: "*if admitted"
+              - generic [ref=e117]:
+                - generic [ref=e118]: Match Score
+                - generic [ref=e119]: 64%
+              - generic [ref=e122]:
+                - button "+ Add to Apps" [ref=e123] [cursor=pointer]
+                - button "Details" [ref=e124] [cursor=pointer]
+            - generic [ref=e125]:
+              - generic [ref=e126]:
+                - generic [ref=e127]:
+                  - heading "Concordia University-Irvine" [level=3] [ref=e128]
+                  - generic [ref=e129]: private
+                - paragraph [ref=e130]:
+                  - generic [ref=e131]: 📍
+                  - text: ", CA"
+              - generic [ref=e133]:
+                - generic [ref=e134]: 🎯
+                - generic [ref=e135]: 75% Admission Chance
+              - generic [ref=e137]:
+                - generic [ref=e138]: ⚡
+                - generic [ref=e139]: Match
+              - generic [ref=e140]:
+                - generic [ref=e141]:
+                  - generic [ref=e142]: "Acceptance:"
+                  - generic [ref=e143]: 59.9%
+                - generic [ref=e144]:
+                  - generic [ref=e145]:
+                    - text: In-State Tuition
+                    - generic [ref=e146]: In-State
+                  - generic [ref=e147]: $41K/year
+                - generic [ref=e148]:
+                  - generic [ref=e149]:
+                    - generic [ref=e150]: 🎓
+                    - generic [ref=e151]: "Est. Scholarship:"
+                  - generic [ref=e152]: $9K
+                - generic [ref=e153]:
+                  - generic [ref=e154]:
+                    - generic [ref=e155]: 💰
+                    - generic [ref=e156]: "Est. Save vs Budget:"
+                  - generic [ref=e157]:
+                    - generic [ref=e158]: $2K/yr
+                    - generic [ref=e159]: "*if admitted"
+              - generic [ref=e161]:
+                - generic [ref=e162]: Match Score
+                - generic [ref=e163]: 62%
+              - generic [ref=e166]:
+                - button "+ Add to Apps" [ref=e167] [cursor=pointer]
+                - button "Details" [ref=e168] [cursor=pointer]
+            - generic [ref=e169]:
+              - generic [ref=e170]:
+                - generic [ref=e171]:
+                  - heading "Charles R Drew University of Medicine and Science" [level=3] [ref=e172]
+                  - generic [ref=e173]: private
+                - paragraph [ref=e174]:
+                  - generic [ref=e175]: 📍
+                  - text: ", CA"
+              - generic [ref=e177]:
+                - generic [ref=e178]: 🎯
+                - generic [ref=e179]: 54% Admission Chance
+              - generic [ref=e181]:
+                - generic [ref=e182]: ⚡
+                - generic [ref=e183]: Match
+              - generic [ref=e184]:
+                - generic [ref=e185]:
+                  - generic [ref=e186]: "Acceptance:"
+                  - generic [ref=e187]: 38.8%
+                - generic [ref=e188]:
+                  - generic [ref=e189]:
+                    - text: In-State Tuition
+                    - generic [ref=e190]: In-State
+                  - generic [ref=e191]: $19K/year
+                - generic [ref=e192]:
+                  - generic [ref=e193]:
+                    - generic [ref=e194]: 🎓
+                    - generic [ref=e195]: "Est. Scholarship:"
+                  - generic [ref=e196]: $3K
+                - generic [ref=e197]:
+                  - generic [ref=e198]:
+                    - generic [ref=e199]: 💰
+                    - generic [ref=e200]: "Est. Save vs Budget:"
+                  - generic [ref=e201]:
+                    - generic [ref=e202]: $19K/yr
+                    - generic [ref=e203]: "*if admitted"
+              - generic [ref=e205]:
+                - generic [ref=e206]: Match Score
+                - generic [ref=e207]: 60%
+              - generic [ref=e210]:
+                - button "+ Add to Apps" [ref=e211] [cursor=pointer]
+                - button "Details" [ref=e212] [cursor=pointer]
+          - button "👇 Show 17 More" [ref=e214] [cursor=pointer]
+        - generic [ref=e215]:
+          - generic [ref=e216]:
+            - heading "🚀 Reach Schools" [level=2] [ref=e217]
+            - paragraph [ref=e218]: Selective schools - worth the effort!
+            - paragraph [ref=e219]: 15 schools
+          - generic [ref=e220]:
+            - generic [ref=e221]:
+              - generic [ref=e222]:
+                - generic [ref=e223]:
+                  - heading "Florida State University" [level=3] [ref=e224]
+                  - generic [ref=e225]: public
+                - paragraph [ref=e226]:
+                  - generic [ref=e227]: 📍
+                  - text: ", FL"
+              - generic [ref=e229]:
+                - generic [ref=e230]: 🎯
+                - generic [ref=e231]: 30% Admission Chance
+              - generic [ref=e233]:
+                - generic [ref=e234]: 🎯
+                - generic [ref=e235]: Reach
+              - generic [ref=e236]:
+                - generic [ref=e237]:
+                  - generic [ref=e238]: "Acceptance:"
+                  - generic [ref=e239]: 25.4%
+                - generic [ref=e240]:
+                  - generic [ref=e241]:
+                    - text: Out-of-State Tuition
+                    - generic [ref=e242]: Out-of-State
+                  - generic [ref=e243]: $19K/year
+                - generic [ref=e244]:
+                  - generic [ref=e245]:
+                    - generic [ref=e246]: 🎓
+                    - generic [ref=e247]: "Est. Scholarship:"
+                  - generic [ref=e248]: $1K
+                - generic [ref=e249]:
+                  - generic [ref=e250]:
+                    - generic [ref=e251]: 💰
+                    - generic [ref=e252]: "Est. Save vs Budget:"
+                  - generic [ref=e253]:
+                    - generic [ref=e254]: $17K/yr
+                    - generic [ref=e255]: "*if admitted"
+              - generic [ref=e257]:
+                - generic [ref=e258]: Match Score
+                - generic [ref=e259]: 57%
+              - generic [ref=e262]:
+                - button "+ Add to Apps" [ref=e263] [cursor=pointer]
+                - button "Details" [ref=e264] [cursor=pointer]
+            - generic [ref=e265]:
+              - generic [ref=e266]:
+                - generic [ref=e267]:
+                  - heading "Berea College" [level=3] [ref=e268]
+                  - generic [ref=e269]: private
+                - paragraph [ref=e270]:
+                  - generic [ref=e271]: 📍
+                  - text: ", KY"
+              - generic [ref=e273]:
+                - generic [ref=e274]: 🎯
+                - generic [ref=e275]: 46% Admission Chance
+              - generic [ref=e277]:
+                - generic [ref=e278]: 🎯
+                - generic [ref=e279]: Reach
+              - generic [ref=e280]:
+                - generic [ref=e281]:
+                  - generic [ref=e282]: "Acceptance:"
+                  - generic [ref=e283]: 32.7%
+                - generic [ref=e284]:
+                  - generic [ref=e285]:
+                    - text: Out-of-State Tuition
+                    - generic [ref=e286]: Out-of-State
+                  - generic [ref=e287]: $49K/year
+                - generic [ref=e288]:
+                  - generic [ref=e289]:
+                    - generic [ref=e290]: 🎓
+                    - generic [ref=e291]: "Est. Scholarship:"
+                  - generic [ref=e292]: $9K
+              - generic [ref=e294]:
+                - generic [ref=e295]: Match Score
+                - generic [ref=e296]: 53%
+              - generic [ref=e299]:
+                - button "+ Add to Apps" [ref=e300] [cursor=pointer]
+                - button "Details" [ref=e301] [cursor=pointer]
+            - generic [ref=e302]:
+              - generic [ref=e303]:
+                - generic [ref=e304]:
+                  - heading "Florida Agricultural and Mechanical University" [level=3] [ref=e305]
+                  - generic [ref=e306]: public
+                - paragraph [ref=e307]:
+                  - generic [ref=e308]: 📍
+                  - text: ", FL"
+              - generic [ref=e310]:
+                - generic [ref=e311]: 🎯
+                - generic [ref=e312]: 30% Admission Chance
+              - generic [ref=e314]:
+                - generic [ref=e315]: 🎯
+                - generic [ref=e316]: Reach
+              - generic [ref=e317]:
+                - generic [ref=e318]:
+                  - generic [ref=e319]: "Acceptance:"
+                  - generic [ref=e320]: 21.1%
+                - generic [ref=e321]:
+                  - generic [ref=e322]:
+                    - text: Out-of-State Tuition
+                    - generic [ref=e323]: Out-of-State
+                  - generic [ref=e324]: $18K/year
+                - generic [ref=e325]:
+                  - generic [ref=e326]:
+                    - generic [ref=e327]: 🎓
+                    - generic [ref=e328]: "Est. Scholarship:"
+                  - generic [ref=e329]: $1K
+                - generic [ref=e330]:
+                  - generic [ref=e331]:
+                    - generic [ref=e332]: 💰
+                    - generic [ref=e333]: "Est. Save vs Budget:"
+                  - generic [ref=e334]:
+                    - generic [ref=e335]: $18K/yr
+                    - generic [ref=e336]: "*if admitted"
+              - generic [ref=e338]:
+                - generic [ref=e339]: Match Score
+                - generic [ref=e340]: 53%
+              - generic [ref=e343]:
+                - button "+ Add to Apps" [ref=e344] [cursor=pointer]
+                - button "Details" [ref=e345] [cursor=pointer]
+          - button "👇 Show 12 More" [ref=e347] [cursor=pointer]
+        - generic [ref=e348]:
+          - generic [ref=e349]:
+            - heading "✅ Safety Schools" [level=2] [ref=e350]
+            - paragraph [ref=e351]: Strong likelihood of admission
+            - paragraph [ref=e352]: 15 schools
+          - generic [ref=e353]:
+            - generic [ref=e354]:
+              - generic [ref=e355]:
+                - generic [ref=e356]:
+                  - heading "California State University-Bakersfield" [level=3] [ref=e357]
+                  - generic [ref=e358]: public
+                - paragraph [ref=e359]:
+                  - generic [ref=e360]: 📍
+                  - text: ", CA"
+              - generic [ref=e362]:
+                - generic [ref=e363]: 🎯
+                - generic [ref=e364]: 85% Admission Chance
+              - generic [ref=e366]:
+                - generic [ref=e367]: ✅
+                - generic [ref=e368]: Safety
+              - generic [ref=e369]:
+                - generic [ref=e370]:
+                  - generic [ref=e371]: "Acceptance:"
+                  - generic [ref=e372]: 88.2%
+                - generic [ref=e373]:
+                  - generic [ref=e374]:
+                    - text: In-State Tuition
+                    - generic [ref=e375]: In-State
+                  - generic [ref=e376]: $8K/year
+                - generic [ref=e377]:
+                  - generic [ref=e378]:
+                    - generic [ref=e379]: 🎓
+                    - generic [ref=e380]: "Est. Scholarship:"
+                  - generic [ref=e381]: $3K
+                - generic [ref=e382]:
+                  - generic [ref=e383]:
+                    - generic [ref=e384]: 💰
+                    - generic [ref=e385]: "Est. Save vs Budget:"
+                  - generic [ref=e386]:
+                    - generic [ref=e387]: $30K/yr
+                    - generic [ref=e388]: "*if admitted"
+              - generic [ref=e390]:
+                - generic [ref=e391]: Match Score
+                - generic [ref=e392]: 65%
+              - generic [ref=e395]:
+                - button "+ Add to Apps" [ref=e396] [cursor=pointer]
+                - button "Details" [ref=e397] [cursor=pointer]
+            - generic [ref=e398]:
+              - generic [ref=e399]:
+                - generic [ref=e400]:
+                  - heading "California State University-Channel Islands" [level=3] [ref=e401]
+                  - generic [ref=e402]: public
+                - paragraph [ref=e403]:
+                  - generic [ref=e404]: 📍
+                  - text: ", CA"
+              - generic [ref=e406]:
+                - generic [ref=e407]: 🎯
+                - generic [ref=e408]: 85% Admission Chance
+              - generic [ref=e410]:
+                - generic [ref=e411]: ✅
+                - generic [ref=e412]: Safety
+              - generic [ref=e413]:
+                - generic [ref=e414]:
+                  - generic [ref=e415]: "Acceptance:"
+                  - generic [ref=e416]: 93.1%
+                - generic [ref=e417]:
+                  - generic [ref=e418]:
+                    - text: In-State Tuition
+                    - generic [ref=e419]: In-State
+                  - generic [ref=e420]: $7K/year
+                - generic [ref=e421]:
+                  - generic [ref=e422]:
+                    - generic [ref=e423]: 🎓
+                    - generic [ref=e424]: "Est. Scholarship:"
+                  - generic [ref=e425]: $3K
+                - generic [ref=e426]:
+                  - generic [ref=e427]:
+                    - generic [ref=e428]: 💰
+                    - generic [ref=e429]: "Est. Save vs Budget:"
+                  - generic [ref=e430]:
+                    - generic [ref=e431]: $31K/yr
+                    - generic [ref=e432]: "*if admitted"
+              - generic [ref=e434]:
+                - generic [ref=e435]: Match Score
+                - generic [ref=e436]: 65%
+              - generic [ref=e439]:
+                - button "+ Add to Apps" [ref=e440] [cursor=pointer]
+                - button "Details" [ref=e441] [cursor=pointer]
+            - generic [ref=e442]:
+              - generic [ref=e443]:
+                - generic [ref=e444]:
+                  - heading "California State University-Chico" [level=3] [ref=e445]
+                  - generic [ref=e446]: public
+                - paragraph [ref=e447]:
+                  - generic [ref=e448]: 📍
+                  - text: ", CA"
+              - generic [ref=e450]:
+                - generic [ref=e451]: 🎯
+                - generic [ref=e452]: 85% Admission Chance
+              - generic [ref=e454]:
+                - generic [ref=e455]: ✅
+                - generic [ref=e456]: Safety
+              - generic [ref=e457]:
+                - generic [ref=e458]:
+                  - generic [ref=e459]: "Acceptance:"
+                  - generic [ref=e460]: 93.7%
+                - generic [ref=e461]:
+                  - generic [ref=e462]:
+                    - text: In-State Tuition
+                    - generic [ref=e463]: In-State
+                  - generic [ref=e464]: $8K/year
+                - generic [ref=e465]:
+                  - generic [ref=e466]:
+                    - generic [ref=e467]: 🎓
+                    - generic [ref=e468]: "Est. Scholarship:"
+                  - generic [ref=e469]: $4K
+                - generic [ref=e470]:
+                  - generic [ref=e471]:
+                    - generic [ref=e472]: 💰
+                    - generic [ref=e473]: "Est. Save vs Budget:"
+                  - generic [ref=e474]:
+                    - generic [ref=e475]: $31K/yr
+                    - generic [ref=e476]: "*if admitted"
+              - generic [ref=e478]:
+                - generic [ref=e479]: Match Score
+                - generic [ref=e480]: 65%
+              - generic [ref=e483]:
+                - button "+ Add to Apps" [ref=e484] [cursor=pointer]
+                - button "Details" [ref=e485] [cursor=pointer]
+          - button "👇 Show 12 More" [ref=e487] [cursor=pointer]
+        - generic [ref=e488]:
+          - button "Update Profile" [ref=e489] [cursor=pointer]
+          - button "View Applications" [ref=e490] [cursor=pointer]
+```

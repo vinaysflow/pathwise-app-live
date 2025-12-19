@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { NotificationBell } from '../notifications/NotificationBell';
+import { NotificationPanel } from '../notifications/NotificationPanel';
 
 /**
  * Header Component
@@ -11,10 +13,15 @@ import { useAuth } from '../../contexts/AuthContext';
 const Header = () => {
   const { user, userRole, signOut, isGuest } = useAuth();
   const navigate = useNavigate();
+  const [showNotificationPanel, setShowNotificationPanel] = useState(false);
 
   const handleLogout = async () => {
     await signOut();
     navigate('/');
+  };
+
+  const handleNotificationClick = () => {
+    setShowNotificationPanel(!showNotificationPanel);
   };
 
   // Get user display name
@@ -61,15 +68,14 @@ const Header = () => {
 
         {/* Right Side Actions - Responsive */}
         <div className="flex items-center gap-2 md:gap-4">
-          {/* Notifications Button */}
-          <button
-            className="relative p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors text-white"
-            title="Notifications"
-          >
-            <span className="text-xl md:text-2xl">🔔</span>
-            {/* Notification Badge */}
-            <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-          </button>
+          {/* Notifications - Bell + Panel */}
+          <div className="relative">
+            <NotificationBell onClick={handleNotificationClick} />
+            <NotificationPanel
+              isOpen={showNotificationPanel}
+              onClose={() => setShowNotificationPanel(false)}
+            />
+          </div>
 
           {/* Logout Button - Hide text on mobile */}
           <button

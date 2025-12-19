@@ -4,6 +4,9 @@ import { ScholarshipMatchingService } from '../services/scholarships/Scholarship
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { SchoolService } from '../services/schools/SchoolService';
 import { useAuth } from '../contexts/AuthContext';
+import { useEmailGate } from '../hooks/useEmailGate';
+import { StorageHelper } from '../utils/storage';
+import EmailGateModal from '../components/auth/EmailGateModal';
 
 /**
  * Scholarships Page - Find and track scholarship opportunities
@@ -19,6 +22,9 @@ const ScholarshipsPage = () => {
   const [error, setError] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
+
+  // Email gate for filtering scholarships
+  const emailGate = useEmailGate();
 
   // Fetch scholarships and run matching algorithm on mount
   useEffect(() => {
@@ -205,9 +211,31 @@ const ScholarshipsPage = () => {
     return scholarships;
   };
 
-  // Handler for category change
+  // Handler for category change - with email gate for guest users
   const handleCategoryChange = (category) => {
-    setActiveCategory(category);
+    // Get category-specific metadata for analytics
+    const categoryData = {
+      all: { label: 'All Scholarships', total: matchedBundle?.allMatches?.length || 0 },
+      likely: { label: 'Likely Aid', total: matchedBundle?.likelyAid?.items?.length || 0 },
+      priority: { label: 'Priority Applications', total: matchedBundle?.priorityApplications?.items?.length || 0 },
+      reach: { label: 'Reach Opportunities', total: matchedBundle?.reachOpportunities?.items?.length || 0 }
+    };
+
+    const categoryInfo = categoryData[category] || categoryData.all;
+
+    // Use email gate for guest users trying to filter scholarships
+    emailGate.gateAction(
+      () => setActiveCategory(category),
+      {
+        feature: 'Filter Scholarships',
+        metadata: {
+          category: category,
+          category_label: categoryInfo.label,
+          scholarships_count: categoryInfo.total,
+          total_scholarships: allScholarships.length
+        }
+      }
+    );
   };
 
   const displayScholarships = getDisplayScholarships();
@@ -484,6 +512,9 @@ const ScholarshipsPage = () => {
           </div>
         )}
       </div>
+
+      {/* Email Gate Modal - Captures email before allowing scholarship filtering */}
+      <EmailGateModal {...emailGate.emailGateProps} />
     </div>
   );
 };

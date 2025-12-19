@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import NotificationPreferences from '../components/notifications/NotificationPreferences';
 
 /**
  * Settings Page - User preferences and account settings
@@ -70,30 +71,7 @@ const SettingsPage = () => {
         </div>
 
         {/* Notifications */}
-        <div className="glass rounded-xl p-6">
-          <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-            <span>🔔</span>
-            Notifications
-          </h2>
-          <div className="space-y-3">
-            <label className="flex items-center justify-between">
-              <span className="text-white/80 text-sm">Email Notifications</span>
-              <input type="checkbox" defaultChecked className="rounded" />
-            </label>
-            <label className="flex items-center justify-between">
-              <span className="text-white/80 text-sm">Deadline Reminders</span>
-              <input type="checkbox" defaultChecked className="rounded" />
-            </label>
-            <label className="flex items-center justify-between">
-              <span className="text-white/80 text-sm">Application Updates</span>
-              <input type="checkbox" defaultChecked className="rounded" />
-            </label>
-            <label className="flex items-center justify-between">
-              <span className="text-white/80 text-sm">Scholarship Matches</span>
-              <input type="checkbox" defaultChecked className="rounded" />
-            </label>
-          </div>
-        </div>
+        <NotificationPreferences />
 
         {/* Preferences */}
         <div className="glass rounded-xl p-6">

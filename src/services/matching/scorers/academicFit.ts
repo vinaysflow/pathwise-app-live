@@ -83,10 +83,10 @@ export function calculateAcademicFit(student: StudentProfile, school: School): n
       hasTestScore = true;
       const satMid = (school.sat25 + school.sat75) / 2;
 
-      // If student is above 75th percentile, treat as safety school (still good fit)
-      if (student.satScore > school.sat75) {
-        score += ACADEMIC_FIT_CONFIG.SAT_GOOD_POINTS; // 12 points for safety school
-        console.log('  SAT matching - Above range (safety):', student.satScore, '>', school.sat75);
+      // If student is at or above 75th percentile, treat as excellent fit (safety school)
+      if (student.satScore >= school.sat75) {
+        score += ACADEMIC_FIT_CONFIG.SAT_EXCELLENT_POINTS; // 15 points for excellent fit
+        console.log('  SAT matching - At/above 75th percentile (excellent):', student.satScore, '>=', school.sat75);
       } else {
         const scoreDiff = Math.abs(student.satScore - satMid);
         console.log('  SAT matching - Mid:', satMid, 'Diff:', scoreDiff);
@@ -112,10 +112,10 @@ export function calculateAcademicFit(student: StudentProfile, school: School): n
       // If test-optional, reallocate SAT points (15) to GPA weight (25 total)
       const gpaWeight = hasTestScore ? 1 : 2.5;
 
-      // If student is above 75th percentile, treat as safety school (still good fit)
-      if (student.gpa > school.gpa75) {
-        score += ACADEMIC_FIT_CONFIG.GPA_GOOD_POINTS * gpaWeight; // 8 points (or 20 if test-optional)
-        console.log('  GPA matching - Above range (safety):', student.gpa, '>', school.gpa75);
+      // If student is at or above 75th percentile, treat as excellent fit (safety school)
+      if (student.gpa >= school.gpa75) {
+        score += ACADEMIC_FIT_CONFIG.GPA_EXCELLENT_POINTS * gpaWeight; // 10 points (or 25 if test-optional)
+        console.log('  GPA matching - At/above 75th percentile (excellent):', student.gpa, '>=', school.gpa75);
       } else {
         const gpaDiff = Math.abs(student.gpa - gpaMid);
         console.log('  GPA matching - Mid:', gpaMid, 'Diff:', gpaDiff);

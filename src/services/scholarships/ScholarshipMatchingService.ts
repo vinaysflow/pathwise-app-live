@@ -85,8 +85,32 @@ export class ScholarshipMatchingService {
   ): ScholarshipBundle {
     const today = new Date();
 
+    // STEP 0: Exclude loans and invalid scholarships (LOAN EXCLUSION FIX)
+    const validScholarships = allScholarships.filter(scholarship => {
+      // Exclude if categories contain 'loan'
+      if (scholarship.categories?.includes('loan')) {
+        return false;
+      }
+
+      // Exclude if scholarship_type contains 'loan' keyword
+      if (scholarship.scholarship_type?.toLowerCase().includes('loan')) {
+        return false;
+      }
+
+      // Exclude $0 amount scholarships (both min and max are 0 or null/undefined)
+      const hasValidAmount =
+        (scholarship.amount_min && scholarship.amount_min > 0) ||
+        (scholarship.amount_max && scholarship.amount_max > 0);
+
+      if (!hasValidAmount) {
+        return false;
+      }
+
+      return true;
+    });
+
     // STEP 1: Filter by basic eligibility
-    const eligibleScholarships = allScholarships.map(scholarship => {
+    const eligibleScholarships = validScholarships.map(scholarship => {
       const { eligible, reasons } = this.checkEligibility(student, scholarship);
       return {
         scholarship,

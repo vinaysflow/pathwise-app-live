@@ -175,10 +175,11 @@ export default function QuickProfilePage() {
       // Save profile data for later
       setSavedProfileData(profileData);
 
-      // Check if email already provided (use sessionStorage for auto-reset)
-      const savedEmail = sessionStorage.getItem('beta_email');
-      if (savedEmail || sessionStorage.getItem('guest_mode') === 'true') {
-        // Email already provided or guest mode, go directly to results
+      // Check if email already captured via email gate
+      const capturedEmail = localStorage.getItem('pathwise_captured_email');
+      if (capturedEmail) {
+        // Email already captured via email gate, go directly to results
+        console.log('✅ Email already captured, skipping email modal');
         navigate('/results');
       } else {
         // Show email modal
@@ -210,8 +211,8 @@ export default function QuickProfilePage() {
     });
 
     if (result.success) {
-      // Also save to sessionStorage (auto-clears on tab close for guest mode)
-      sessionStorage.setItem('beta_email', email);
+      // Also save to localStorage (consistent with email gate system)
+      localStorage.setItem('pathwise_captured_email', email);
       console.log('✅ Email saved to Supabase:', email);
       navigate('/results');
     } else {
@@ -341,7 +342,6 @@ export default function QuickProfilePage() {
             <select
               value={formData.state}
               onChange={(e) => handleChange('state', e.target.value)}
-              required
               className="w-full px-4 py-3 md:py-4 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 text-base md:text-lg"
             >
               <option value="">Select your state</option>

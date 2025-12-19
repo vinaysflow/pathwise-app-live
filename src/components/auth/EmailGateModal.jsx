@@ -127,8 +127,17 @@ const EmailGateModal = ({
         // Non-blocking
       }
 
-      // Track email capture in Google Analytics
+      // Track email capture in Google Analytics with enhanced metadata
       if (typeof window.trackGAEvent === 'function') {
+        // 1. Set User ID for cross-session tracking
+        if (typeof window.gtag === 'function') {
+          window.gtag('config', window.GA_MEASUREMENT_ID || 'G-XXXXXXXXXX', {
+            'user_id': email.toLowerCase().trim()
+          });
+          console.log('📊 GA: Set User ID:', email.toLowerCase().trim());
+        }
+
+        // 2. Track email_captured event with comprehensive metadata
         window.trackGAEvent(
           'email_captured',
           'email_gate',
@@ -136,9 +145,19 @@ const EmailGateModal = ({
           null,
           {
             method: 'magic_link',
-            school_name: schoolName,
+            email: email.toLowerCase().trim(), // Track email for analytics
+            feature: feature,
+            school_name: metadata.school_name || schoolName,
+            category: metadata.category,
+            timestamp: new Date().toISOString(),
+            ...metadata // Include all additional metadata
           }
         );
+        console.log('📊 GA: Tracked email_captured event', {
+          feature,
+          email: email.toLowerCase().trim(),
+          metadata
+        });
       }
 
       // ✨ Send admin notification
