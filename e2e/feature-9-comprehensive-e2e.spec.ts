@@ -15,26 +15,41 @@
  */
 
 import { test, expect } from '@playwright/test';
+import { TEST_CONFIG } from './config/test.config';
+import { fillQuickProfile } from './helpers/profileHelpers';
+import { HIGH_STATS_PROFILE } from './config/testProfiles';
 
-const BASE_URL = 'http://localhost:3000';
-
-// Test profile data
-const TEST_PROFILE = {
-  gpa: '3.7',
-  satScore: '1450',
-  major: 'Computer Science',
-  homeState: 'MA'
-};
+const BASE_URL = TEST_CONFIG.getBaseURL();
 
 /**
- * Setup: Navigate to results page with profile
+ * Setup: Complete onboarding and profile setup, navigate to results
  */
 async function setupProfileAndNavigate(page: any) {
-  await page.goto(`${BASE_URL}/results`);
-
-  // Wait for page to load
+  // Navigate to splash page
+  await page.goto(TEST_CONFIG.getURL('splash'));
   await page.waitForLoadState('networkidle');
-  await page.waitForTimeout(2000);
+
+  // Complete onboarding flow
+  const splashButton = page.locator('button:has-text("Try it for FREE")');
+  await splashButton.waitFor({ state: 'visible', timeout: 5000 });
+  await splashButton.click();
+
+  const ageButton = page.locator('button:has-text("Yes, I\'m 13+")');
+  await ageButton.waitFor({ state: 'visible', timeout: 5000 });
+  await ageButton.click();
+
+  const consentButton = page.locator('button:has-text("I Accept - Let\'s Go!")');
+  await consentButton.waitFor({ state: 'visible', timeout: 5000 });
+  await consentButton.click();
+
+  // Wait for Quick Profile page
+  await page.waitForSelector('h1:has-text("Tell Us About Yourself")', { timeout: 10000 });
+
+  // Fill Quick Profile using centralized helper
+  // This includes the enhanced_profile_submitted flag fix
+  await fillQuickProfile(page, HIGH_STATS_PROFILE);
+
+  // Now on results page with schools loaded
 }
 
 test.describe('Feature #9: "Should I Apply?" Decision Helper - E2E', () => {
@@ -44,8 +59,8 @@ test.describe('Feature #9: "Should I Apply?" Decision Helper - E2E', () => {
     test('should display recommendation badges on school cards', async ({ page }) => {
       await setupProfileAndNavigate(page);
 
-      // Look for school cards
-      const schoolCards = page.locator('[data-testid="school-card"], .school-card');
+      // Look for school cards by h3 headings (school names)
+      const schoolCards = page.locator('h3');
       const cardCount = await schoolCards.count();
 
       console.log(`Found ${cardCount} school cards`);
