@@ -2,7 +2,7 @@
  * Financial Fit Scorer
  *
  * Calculates financial fit score based on budget, income, and cost data.
- * Maximum score: 25 points
+ * Maximum score: 35 points (enhanced Nov 2024: added value savings bonus)
  */
 
 import type { StudentProfile, School } from '../types';
