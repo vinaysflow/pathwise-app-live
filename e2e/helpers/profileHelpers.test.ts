@@ -14,6 +14,7 @@
 import { test, expect } from '@playwright/test';
 import { fillQuickProfile } from './profileHelpers';
 import { TEST_CONFIG } from '../config/test.config';
+import { CA_RESIDENT_PROFILE, TX_RESIDENT_PROFILE } from '../config/testProfiles';
 
 test.describe('Profile Helpers - Isolated Testing', () => {
   test.setTimeout(TEST_CONFIG.timeouts.standardTest);
@@ -49,14 +50,8 @@ test.describe('Profile Helpers - Isolated Testing', () => {
     console.log('✅ Quick Profile page loaded');
 
     // TEST THE HELPER - This is what we're verifying
-    await fillQuickProfile(page, {
-      grade: '12th',
-      state: 'CA',
-      gpaRange: '3.5-3.9',
-      testScoreRange: '1400+',
-      budget: 'medium',
-      majorInterests: ['tech', 'engineering']
-    });
+    // Using centralized test profile for consistency
+    await fillQuickProfile(page, CA_RESIDENT_PROFILE);
 
     // Verify we reached results page
     await expect(page).toHaveURL(/results/);
@@ -96,15 +91,8 @@ test.describe('Profile Helpers - Isolated Testing', () => {
 
     await page.waitForSelector('h1:has-text("Tell Us About Yourself")', { timeout: 10000 });
 
-    // Test with minimal required fields
-    await fillQuickProfile(page, {
-      grade: '11th',
-      state: 'TX',
-      gpaRange: '3.0-3.4',
-      testScoreRange: 'not_taken',
-      budget: 'low',
-      majorInterests: ['undecided']
-    });
+    // Test with different profile - Texas resident
+    await fillQuickProfile(page, TX_RESIDENT_PROFILE);
 
     // Verify navigation
     await expect(page).toHaveURL(/results/);
