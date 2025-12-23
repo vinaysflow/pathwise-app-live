@@ -15,6 +15,7 @@ export default defineConfig({
       '**/node_modules/**',
       '**/dist/**',
       '**/e2e/**',  // Exclude Playwright tests (run via npx playwright test)
+      '**/supabase/**',  // Exclude Deno edge function tests (run via deno test)
       '**/.{idea,git,cache,output,temp}/**'
     ],
     coverage: {
