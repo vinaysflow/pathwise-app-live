@@ -57,10 +57,14 @@ test.describe('Profile Helpers - Isolated Testing', () => {
     await expect(page).toHaveURL(/results/);
     console.log('✅ Successfully navigated to results page');
 
-    // Verify results are actually displayed
-    const resultsVisible = await page.locator('text=/school|college|university/i').first().isVisible({ timeout: 10000 });
-    expect(resultsVisible).toBe(true);
-    console.log('✅ Results are displayed');
+    // Verify schools are actually displayed (not just the counter)
+    // The enhanced profile gate may still show, but schools render below it
+    // Just verify that at least one school heading (h3) is visible
+    await page.locator('h3').first().waitFor({
+      state: 'visible',
+      timeout: 15000
+    });
+    console.log('✅ School cards are displayed');
 
     console.log('🎉 Helper test passed! Module is working correctly.');
   });

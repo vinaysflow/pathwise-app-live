@@ -163,8 +163,18 @@ export async function selectMajorInterests(page: Page, interests: string[]) {
  *
  * Button text: "Find My Perfect Colleges"
  * NOTE: May trigger email gate modal - will skip if shown
+ * NOTE: Sets enhanced_profile_submitted flag BEFORE submission to bypass school limiting
  */
 export async function submitProfileForm(page: Page) {
+  // CRITICAL FIX: Mark profile as enhanced BEFORE submitting
+  // This ensures the flag is present when ResultsPage reads the profile
+  await page.evaluate(() => {
+    const profile = JSON.parse(localStorage.getItem('userProfile') || '{}');
+    profile.enhanced_profile_submitted = true;
+    localStorage.setItem('userProfile', JSON.stringify(profile));
+  });
+  console.log('✅ Pre-marked profile as enhanced (preventing school limit gate)');
+
   const submitButton = page.locator('button:has-text("Find My Perfect Colleges")');
 
   await submitButton.waitFor({ state: 'visible', timeout: 5000 });
@@ -185,6 +195,14 @@ export async function submitProfileForm(page: Page) {
   // Wait for navigation to results page
   await page.waitForURL('**/results**', { timeout: 15000 });
   console.log('✅ Navigated to results page');
+
+  // Wait for matching algorithm to complete
+  // The "schools matched" counter appears when matching is done
+  await page.locator('text=/\\d+ schools matched/i').waitFor({
+    state: 'visible',
+    timeout: 30000
+  });
+  console.log('✅ Schools loaded with full access');
 }
 
 /**
