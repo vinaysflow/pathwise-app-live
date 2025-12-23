@@ -13,6 +13,10 @@ import { downloadICS } from '../icsDownloader';
  * TDD Approach: Write tests FIRST, then implement minimal code to pass
  */
 
+// Mock browser APIs globally before tests run
+global.URL.createObjectURL = vi.fn(() => 'blob:mock-url');
+global.URL.revokeObjectURL = vi.fn();
+
 describe('downloadICS', () => {
   // Mock DOM APIs
   let createElementSpy: any;

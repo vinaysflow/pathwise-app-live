@@ -30,7 +30,7 @@ describe('AgeVerificationModal', () => {
     });
 
     it('displays three verification options', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       expect(screen.getByText(/I'm 13\+ years old/i)).toBeInTheDocument();
       expect(screen.getByText(/I'm in grade 9 or above/i)).toBeInTheDocument();
@@ -38,7 +38,7 @@ describe('AgeVerificationModal', () => {
     });
 
     it('displays FERPA notice', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       expect(screen.getByText(/FERPA Notice:/i)).toBeInTheDocument();
     });
@@ -46,19 +46,19 @@ describe('AgeVerificationModal', () => {
 
   describe('Direct Age Verification', () => {
     it('calls onVerified and stores in sessionStorage when user selects 13+', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       const button = screen.getByText(/I'm 13\+ years old/i);
       fireEvent.click(button);
 
-      expect(mockOnAgeVerified).toHaveBeenCalledTimes(1);
+      expect(mockOnVerified).toHaveBeenCalledTimes(1);
       expect(sessionStorage.getItem(AGE_VERIFICATION_CONSTANTS.STORAGE_KEY)).toBe(
         AGE_VERIFICATION_CONSTANTS.VERIFIED_VALUE
       );
     });
 
     it('blocks user when they select under 13', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       const button = screen.getByText(/I'm under 13/i);
       fireEvent.click(button);
@@ -67,14 +67,14 @@ describe('AgeVerificationModal', () => {
       expect(screen.getByText((content, element) => {
         return element?.textContent === 'This application is designed for users 13 years and older.';
       })).toBeInTheDocument();
-      expect(mockOnAgeVerified).not.toHaveBeenCalled();
+      expect(mockOnVerified).not.toHaveBeenCalled();
       expect(sessionStorage.getItem(AGE_VERIFICATION_CONSTANTS.STORAGE_KEY)).toBeNull();
     });
   });
 
   describe('Grade-Based Verification', () => {
     it('shows grade input when user selects grade option', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       const button = screen.getByText(/I'm in grade 9 or above/i);
       fireEvent.click(button);
@@ -84,7 +84,7 @@ describe('AgeVerificationModal', () => {
     });
 
     it('allows user in grade 9 or above', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       // Click grade option
       fireEvent.click(screen.getByText(/I'm in grade 9 or above/i));
@@ -97,25 +97,25 @@ describe('AgeVerificationModal', () => {
       const verifyButton = screen.getByText(/Verify Grade/i);
       fireEvent.click(verifyButton);
 
-      expect(mockOnAgeVerified).toHaveBeenCalledTimes(1);
+      expect(mockOnVerified).toHaveBeenCalledTimes(1);
       expect(sessionStorage.getItem(AGE_VERIFICATION_CONSTANTS.STORAGE_KEY)).toBe(
         AGE_VERIFICATION_CONSTANTS.VERIFIED_VALUE
       );
     });
 
     it('allows user in grade 12', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       fireEvent.click(screen.getByText(/I'm in grade 9 or above/i));
       const select = screen.getByRole('combobox');
       fireEvent.change(select, { target: { value: '12' } });
       fireEvent.click(screen.getByText(/Verify Grade/i));
 
-      expect(mockOnAgeVerified).toHaveBeenCalledTimes(1);
+      expect(mockOnVerified).toHaveBeenCalledTimes(1);
     });
 
     it('blocks user in grade below 9', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       // Click grade option
       fireEvent.click(screen.getByText(/I'm in grade 9 or above/i));
@@ -134,12 +134,12 @@ describe('AgeVerificationModal', () => {
                element?.textContent?.includes('This application is designed for') &&
                element?.textContent?.includes('high school students');
       })).toBeInTheDocument();
-      expect(mockOnAgeVerified).not.toHaveBeenCalled();
+      expect(mockOnVerified).not.toHaveBeenCalled();
       expect(sessionStorage.getItem(AGE_VERIFICATION_CONSTANTS.STORAGE_KEY)).toBeNull();
     });
 
     it('disables Verify Grade button when no grade is selected', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       fireEvent.click(screen.getByText(/I'm in grade 9 or above/i));
 
@@ -148,7 +148,7 @@ describe('AgeVerificationModal', () => {
     });
 
     it('enables Verify Grade button when grade is selected', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       fireEvent.click(screen.getByText(/I'm in grade 9 or above/i));
 
@@ -160,7 +160,7 @@ describe('AgeVerificationModal', () => {
     });
 
     it('allows going back from grade selection', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       // Go to grade input
       fireEvent.click(screen.getByText(/I'm in grade 9 or above/i));
@@ -176,7 +176,7 @@ describe('AgeVerificationModal', () => {
 
   describe('Blocked State', () => {
     it('shows different message for under 13 block', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       fireEvent.click(screen.getByText(/I'm under 13/i));
 
@@ -187,7 +187,7 @@ describe('AgeVerificationModal', () => {
     });
 
     it('shows different message for grade-based block', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       fireEvent.click(screen.getByText(/I'm in grade 9 or above/i));
       const select = screen.getByRole('combobox');
@@ -202,7 +202,7 @@ describe('AgeVerificationModal', () => {
     });
 
     it('allows retry after being blocked', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       // Get blocked
       fireEvent.click(screen.getByText(/I'm under 13/i));
@@ -219,7 +219,7 @@ describe('AgeVerificationModal', () => {
 
   describe('SessionStorage', () => {
     it('stores verification status with correct key and value', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       fireEvent.click(screen.getByText(/I'm 13\+ years old/i));
 
@@ -228,7 +228,7 @@ describe('AgeVerificationModal', () => {
     });
 
     it('does not store anything when blocked', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       fireEvent.click(screen.getByText(/I'm under 13/i));
 
@@ -238,7 +238,7 @@ describe('AgeVerificationModal', () => {
 
   describe('Accessibility', () => {
     it('has proper button labels', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       // All buttons should have descriptive text
       expect(screen.getByText(/I'm 13\+ years old/i)).toBeInTheDocument();
@@ -247,7 +247,7 @@ describe('AgeVerificationModal', () => {
     });
 
     it('uses semantic select element for grade picker', () => {
-      render(<AgeVerificationModal onVerified={mockOnAgeVerified} />);
+      render(<AgeVerificationModal onVerified={mockOnVerified} />);
 
       fireEvent.click(screen.getByText(/I'm in grade 9 or above/i));
 

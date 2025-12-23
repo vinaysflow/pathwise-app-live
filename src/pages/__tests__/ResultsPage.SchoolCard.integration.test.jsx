@@ -51,7 +51,7 @@ describe('ResultsPage - SchoolCard Integration (TDD)', () => {
     matchScore: 85
   };
 
-  beforeEach(() => {
+  beforeEach(async () => {
     vi.clearAllMocks();
 
     // Setup localStorage mock
@@ -67,19 +67,19 @@ describe('ResultsPage - SchoolCard Integration (TDD)', () => {
     global.localStorage = localStorageMock;
 
     // Mock SchoolService
-    const { SchoolService } = require('../../services/schools/SchoolService');
+    const { SchoolService } = await import('../../services/schools/SchoolService');
     SchoolService.getAll = vi.fn().mockResolvedValue([mockSchool]);
 
     // Mock ApplicationsService
-    const { ApplicationsService } = require('../../services/applications/ApplicationsService');
+    const { ApplicationsService } = await import('../../services/applications/ApplicationsService');
     ApplicationsService.getAll = vi.fn().mockResolvedValue([]);
 
     // Mock ScholarshipService
-    const { ScholarshipService } = require('../../services/scholarships/ScholarshipService');
+    const { ScholarshipService } = await import('../../services/scholarships/ScholarshipService');
     ScholarshipService.getAll = vi.fn().mockResolvedValue([]);
 
     // Mock AuthContext
-    const { useAuth } = require('../../contexts/AuthContext');
+    const { useAuth } = await import('../../contexts/AuthContext');
     useAuth.mockReturnValue({
       user: null,
       userRole: 'guest'
@@ -379,7 +379,7 @@ describe('ResultsPage - SchoolCard Integration (TDD)', () => {
 
     it('should handle schools without matchScore', async () => {
       const schoolWithoutMatchScore = { ...mockSchool, matchScore: undefined };
-      const { SchoolService } = require('../../services/schools/SchoolService');
+      const { SchoolService } = await import('../../services/schools/SchoolService');
       SchoolService.getAll = vi.fn().mockResolvedValue([schoolWithoutMatchScore]);
 
       render(
@@ -402,7 +402,7 @@ describe('ResultsPage - SchoolCard Integration (TDD)', () => {
         { ...mockSchool, id: 3, name: 'School 3' }
       ];
 
-      const { SchoolService } = require('../../services/schools/SchoolService');
+      const { SchoolService } = await import('../../services/schools/SchoolService');
       SchoolService.getAll = vi.fn().mockResolvedValue(mockSchools);
 
       render(
