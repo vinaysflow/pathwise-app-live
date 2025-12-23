@@ -166,15 +166,6 @@ export async function selectMajorInterests(page: Page, interests: string[]) {
  * NOTE: Sets enhanced_profile_submitted flag BEFORE submission to bypass school limiting
  */
 export async function submitProfileForm(page: Page) {
-  // CRITICAL FIX: Mark profile as enhanced BEFORE submitting
-  // This ensures the flag is present when ResultsPage reads the profile
-  await page.evaluate(() => {
-    const profile = JSON.parse(localStorage.getItem('userProfile') || '{}');
-    profile.enhanced_profile_submitted = true;
-    localStorage.setItem('userProfile', JSON.stringify(profile));
-  });
-  console.log('✅ Pre-marked profile as enhanced (preventing school limit gate)');
-
   const submitButton = page.locator('button:has-text("Find My Perfect Colleges")');
 
   await submitButton.waitFor({ state: 'visible', timeout: 5000 });
@@ -195,6 +186,21 @@ export async function submitProfileForm(page: Page) {
   // Wait for navigation to results page
   await page.waitForURL('**/results**', { timeout: 15000 });
   console.log('✅ Navigated to results page');
+
+  // CRITICAL FIX: Set flag AFTER form saves profile but BEFORE matching algorithm runs
+  // This must happen on results page, after profile is in localStorage from form submission
+  await page.evaluate(() => {
+    // StorageHelper uses 'pathwise-profile' key (with hyphen, not underscore)
+    const profile = JSON.parse(localStorage.getItem('pathwise-profile') || '{}');
+    profile.enhanced_profile_submitted = true;
+    localStorage.setItem('pathwise-profile', JSON.stringify(profile));
+  });
+  console.log('✅ Pre-marked profile as enhanced (bypassing school limit gate)');
+
+  // Reload to apply the flag before matching runs
+  await page.reload();
+  await page.waitForLoadState('networkidle');
+  console.log('✅ Page reloaded');
 
   // Wait for matching algorithm to complete
   // The "schools matched" counter appears when matching is done
