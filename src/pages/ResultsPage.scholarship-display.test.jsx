@@ -11,8 +11,8 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import { BrowserRouter } from 'react-router-dom';
+import { screen } from '@testing-library/react';
+import { renderWithAuthAndRouter } from '../../tests/utils/testWrappers';
 
 // Mock services
 vi.mock('../services/scholarships/ScholarshipMatchingService', () => ({
@@ -126,11 +126,7 @@ describe('🎓 SchoolCard Real Scholarship Display (TDD)', () => {
       localStorage.setItem('matched_schools', JSON.stringify([mockSchool]));
 
       // Render ResultsPage
-      render(
-        <BrowserRouter>
-          <ResultsPage />
-        </BrowserRouter>
-      );
+      renderWithAuthAndRouter(<ResultsPage />);
 
       // EXPECT: Should NOT see scholarship estimate section
       // The text "Est. Scholarship:" should NOT be present
@@ -142,11 +138,7 @@ describe('🎓 SchoolCard Real Scholarship Display (TDD)', () => {
       localStorage.setItem('profile', JSON.stringify(mockUserProfileBasic));
       localStorage.setItem('matched_schools', JSON.stringify([mockSchool]));
 
-      render(
-        <BrowserRouter>
-          <ResultsPage />
-        </BrowserRouter>
-      );
+      renderWithAuthAndRouter(<ResultsPage />);
 
       // EXPECT: School name should be visible (card rendered successfully)
       expect(screen.getByText('Test University')).toBeInTheDocument();
@@ -172,11 +164,7 @@ describe('🎓 SchoolCard Real Scholarship Display (TDD)', () => {
       const { ScholarshipService } = await import('../services/scholarships/ScholarshipService');
       ScholarshipService.getAll.mockResolvedValue(mockScholarships);
 
-      render(
-        <BrowserRouter>
-          <ResultsPage />
-        </BrowserRouter>
-      );
+      renderWithAuthAndRouter(<ResultsPage />);
 
       // EXPECT: Should see "Est. Scholarship:" label
       // Note: May need to wait for async data loading
@@ -198,11 +186,7 @@ describe('🎓 SchoolCard Real Scholarship Display (TDD)', () => {
       const { ScholarshipService } = await import('../services/scholarships/ScholarshipService');
       ScholarshipService.getAll.mockResolvedValue(mockScholarships);
 
-      render(
-        <BrowserRouter>
-          <ResultsPage />
-        </BrowserRouter>
-      );
+      renderWithAuthAndRouter(<ResultsPage />);
 
       // Wait for async operations
       await new Promise(resolve => setTimeout(resolve, 1000));
@@ -248,11 +232,7 @@ describe('🎓 SchoolCard Real Scholarship Display (TDD)', () => {
 
       const { ScholarshipMatchingService } = await import('../services/scholarships/ScholarshipMatchingService');
 
-      render(
-        <BrowserRouter>
-          <ResultsPage />
-        </BrowserRouter>
-      );
+      renderWithAuthAndRouter(<ResultsPage />);
 
       await new Promise(resolve => setTimeout(resolve, 1000));
 
@@ -284,11 +264,7 @@ describe('🎓 SchoolCard Real Scholarship Display (TDD)', () => {
 
       // No scholarships in service
 
-      render(
-        <BrowserRouter>
-          <ResultsPage />
-        </BrowserRouter>
-      );
+      renderWithAuthAndRouter(<ResultsPage />);
 
       // EXPECT: Should render without errors
       expect(screen.getByText('Test University')).toBeInTheDocument();
@@ -326,11 +302,7 @@ describe('🎓 SchoolCard Real Scholarship Display (TDD)', () => {
       // No profile in localStorage
       localStorage.setItem('matched_schools', JSON.stringify([mockSchool]));
 
-      render(
-        <BrowserRouter>
-          <ResultsPage />
-        </BrowserRouter>
-      );
+      renderWithAuthAndRouter(<ResultsPage />);
 
       // EXPECT: Should render without crashing
       // May show "loading" or "no profile" state
@@ -346,11 +318,7 @@ describe('🎓 SchoolCard Real Scholarship Display (TDD)', () => {
       localStorage.setItem('profile', JSON.stringify(mockUserProfileBasic));
       localStorage.setItem('matched_schools', JSON.stringify([mockSchool]));
 
-      render(
-        <BrowserRouter>
-          <ResultsPage />
-        </BrowserRouter>
-      );
+      renderWithAuthAndRouter(<ResultsPage />);
 
       // EXPECT: Should render normally with defaults
       expect(screen.getByText('Test University')).toBeInTheDocument();
