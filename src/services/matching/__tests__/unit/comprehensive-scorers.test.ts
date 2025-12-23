@@ -99,8 +99,8 @@ describe('Financial Fit Scorer', () => {
       { ...averageStudent, homeState: 'TX' },
       publicIvyInState
     );
-    expect(inStateScore).toBeGreaterThan(outStateScore); // Should differ by 5 points
-    expect(inStateScore - outStateScore).toBe(5);
+    expect(inStateScore).toBeGreaterThan(outStateScore); // Should differ by 8 points (enhanced bonus)
+    expect(inStateScore - outStateScore).toBe(8);
   });
 
   it('should handle high-income student at expensive school', () => {
@@ -112,13 +112,13 @@ describe('Financial Fit Scorer', () => {
   it('should identify unaffordable schools for low-income students', () => {
     const student = { ...lowIncomeStudent, homeState: 'TX' }; // Out of state
     const score = calculateFinancialFit(student, eliteSchool);
-    expect(score).toBeLessThan(25); // Gets some points for good aid but not full score
+    expect(score).toBeLessThan(35); // Gets some points for good aid but not full score
   });
 
   it('should reward good debt-to-earnings ratio', () => {
     const score = calculateFinancialFit(averageStudent, completeDataSchool);
     expect(score).toBeGreaterThanOrEqual(0);
-    expect(score).toBeLessThanOrEqual(25);
+    expect(score).toBeLessThanOrEqual(35);
   });
 
   it('should use income-based net price when available', () => {
@@ -135,10 +135,10 @@ describe('Financial Fit Scorer', () => {
     expect(score).toBeGreaterThanOrEqual(0);
   });
 
-  it('should always cap at maximum 25 points', () => {
+  it('should always cap at maximum 35 points', () => {
     const student = { ...perfectStudent, homeState: 'CA', budget: 200000 };
     const score = calculateFinancialFit(student, publicIvyInState);
-    expect(score).toBeLessThanOrEqual(25);
+    expect(score).toBeLessThanOrEqual(35);
   });
 });
 
@@ -269,10 +269,10 @@ describe('Score Range Validations', () => {
         expect(score).toBeLessThanOrEqual(30);
       });
 
-      it('financial fit should be 0-25', () => {
+      it('financial fit should be 0-35', () => {
         const score = calculateFinancialFit(student, school);
         expect(score).toBeGreaterThanOrEqual(0);
-        expect(score).toBeLessThanOrEqual(25);
+        expect(score).toBeLessThanOrEqual(35);
       });
 
       it('program fit should be 0-20', () => {
