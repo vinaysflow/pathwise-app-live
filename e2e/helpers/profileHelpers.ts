@@ -20,18 +20,19 @@ import { Page } from '@playwright/test';
  */
 export async function selectGrade(page: Page, grade: '9th' | '10th' | '11th' | '12th') {
   const gradeMap = {
-    '9th': '🎒 9th Grade',
-    '10th': '📚 10th Grade',
-    '11th': '📖 11th Grade',
-    '12th': '🎓 12th Grade'
+    '9th': '9th Grade',
+    '10th': '10th Grade',
+    '11th': '11th Grade',
+    '12th': '12th Grade'
   };
 
   const buttonText = gradeMap[grade];
+  // Match just the text part since emoji is in separate child element
   const button = page.locator(`button:has-text("${buttonText}")`);
-  
+
   await button.waitFor({ state: 'visible', timeout: 5000 });
   await button.click();
-  
+
   console.log(`✅ Selected grade: ${grade}`);
 }
 
@@ -159,16 +160,27 @@ export async function selectMajorInterests(page: Page, interests: string[]) {
 /**
  * Submit profile form helper
  * Clicks the submit button and waits for navigation
- * 
+ *
  * Button text: "Find My Perfect Colleges"
+ * NOTE: May trigger email gate modal - will skip if shown
  */
 export async function submitProfileForm(page: Page) {
   const submitButton = page.locator('button:has-text("Find My Perfect Colleges")');
-  
+
   await submitButton.waitFor({ state: 'visible', timeout: 5000 });
   await submitButton.click();
-  
+
   console.log('✅ Clicked submit button');
+
+  // Handle email gate modal if shown
+  try {
+    const skipButton = page.locator('button:has-text("Skip for now")');
+    await skipButton.waitFor({ state: 'visible', timeout: 3000 });
+    await skipButton.click();
+    console.log('✅ Skipped email gate');
+  } catch (e) {
+    console.log('ℹ️  No email gate shown');
+  }
 
   // Wait for navigation to results page
   await page.waitForURL('**/results**', { timeout: 15000 });
