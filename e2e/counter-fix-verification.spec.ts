@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { TEST_CONFIG } from './config/test.config';
 
 test.describe('🔢 Counter Fix Verification', () => {
   test('Top counter should update correctly when switching state filters', async ({ page }) => {
@@ -6,8 +7,8 @@ test.describe('🔢 Counter Fix Verification', () => {
     console.log('TEST: Counter updates with state filter changes');
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
-    // Step 1: Navigate to homepage
-    await page.goto('http://localhost:3001/');
+    // Step 1: Navigate to onboarding page
+    await page.goto(TEST_CONFIG.getURL('splash'));
     console.log('✅ Navigated to homepage');
 
     // Step 2: Fill Quick Profile

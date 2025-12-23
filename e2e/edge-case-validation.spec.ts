@@ -17,9 +17,10 @@
  */
 
 import { test, expect, type Page } from '@playwright/test';
+import { TEST_CONFIG } from './config/test.config';
 
-const BASE_URL = 'http://localhost:3000';
-const TEST_TIMEOUT = 30000;
+const BASE_URL = TEST_CONFIG.getBaseURL();
+const TEST_TIMEOUT = TEST_CONFIG.timeouts.standardTest;
 
 // Helper: Clear storage and navigate to profile
 async function resetAndNavigateToProfile(page: Page) {

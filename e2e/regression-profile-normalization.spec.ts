@@ -12,9 +12,10 @@
  */
 
 import { test, expect } from '@playwright/test';
+import { TEST_CONFIG } from './config/test.config';
 
 // Test configuration
-const BASE_URL = 'http://localhost:3001';
+const BASE_URL = TEST_CONFIG.getBaseURL();
 
 /**
  * Helper: Clear all localStorage and cookies before each test

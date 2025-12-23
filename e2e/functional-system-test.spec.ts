@@ -14,10 +14,11 @@
  */
 
 import { test, expect, type Page } from '@playwright/test';
+import { TEST_CONFIG } from './config/test.config';
 
 // Configuration
-const BASE_URL = 'http://localhost:3000';
-const TEST_TIMEOUT = 30000;
+const BASE_URL = TEST_CONFIG.getBaseURL();
+const TEST_TIMEOUT = TEST_CONFIG.timeouts.standardTest;
 
 // Test profile data (using current UI structure)
 const TEST_PROFILE = {

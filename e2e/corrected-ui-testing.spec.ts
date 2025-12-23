@@ -9,8 +9,9 @@
  */
 
 import { test, expect, Page } from '@playwright/test';
+import { TEST_CONFIG } from './config/test.config';
 
-const BASE_URL = 'http://localhost:3000';
+const BASE_URL = TEST_CONFIG.getURL('splash');
 
 // Helper to clear storage (sessionStorage for guest mode)
 async function clearAllStorage(page: Page) {

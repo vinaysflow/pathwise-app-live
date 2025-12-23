@@ -6,9 +6,10 @@
  */
 
 import { test, expect, Page } from '@playwright/test';
+import { TEST_CONFIG } from './config/test.config';
 
 // Test configuration
-const BASE_URL = 'http://localhost:3000';
+const BASE_URL = TEST_CONFIG.getBaseURL();
 
 // Helper to wait for navigation
 async function waitForNavigation(page: Page, url: string) {

@@ -11,8 +11,9 @@
  */
 
 import { test, expect } from '@playwright/test';
+import { TEST_CONFIG } from './config/test.config';
 
-const BASE_URL = 'http://localhost:3000';
+const BASE_URL = TEST_CONFIG.getBaseURL();
 
 test.describe('Feature #9: Manual Testing Simulation', () => {
 

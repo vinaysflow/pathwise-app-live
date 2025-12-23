@@ -139,7 +139,7 @@ describe('calculateEnhancedMatch', () => {
     expect(scores.academicFit).toBeGreaterThanOrEqual(0);
     expect(scores.academicFit).toBeLessThanOrEqual(30);
     expect(scores.financialFit).toBeGreaterThanOrEqual(0);
-    expect(scores.financialFit).toBeLessThanOrEqual(25);
+    expect(scores.financialFit).toBeLessThanOrEqual(35); // Updated: max is 35, not 25
     expect(scores.programFit).toBeGreaterThanOrEqual(0);
     expect(scores.programFit).toBeLessThanOrEqual(20);
     expect(scores.campusFit).toBeGreaterThanOrEqual(0);

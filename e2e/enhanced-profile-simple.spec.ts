@@ -10,9 +10,10 @@
  */
 
 import { test, expect, Page } from '@playwright/test';
+import { TEST_CONFIG } from './config/test.config';
 
-const BASE_URL = 'http://localhost:3000';
-const TEST_TIMEOUT = 60000;
+const BASE_URL = TEST_CONFIG.getBaseURL();
+const TEST_TIMEOUT = TEST_CONFIG.timeouts.standardTest;
 
 // Helper to set up a complete profile in localStorage
 async function setupEnhancedProfile(page: Page) {
