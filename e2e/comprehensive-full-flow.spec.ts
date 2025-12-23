@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { TEST_CONFIG } from './config/test.config';
 
 /**
  * COMPREHENSIVE FULL USER FLOW TEST
@@ -18,8 +19,8 @@ import { test, expect } from '@playwright/test';
  * - Scholarship matching based on family income
  */
 
-const BASE_URL = 'http://localhost:3000';
-const TEST_TIMEOUT = 180000; // 3 minutes for full flow
+const BASE_URL = TEST_CONFIG.getBaseURL();
+const TEST_TIMEOUT = TEST_CONFIG.timeouts.standardTest;
 
 // Test data
 const QUICK_PROFILE = {
@@ -261,22 +262,25 @@ test.describe('🚀 COMPREHENSIVE FULL USER FLOW', () => {
     console.log('━━━ STEP 1: Landing → Quick Profile ━━━');
 
     await page.goto(BASE_URL);
-    await skipOnboarding(page);
+    await page.waitForLoadState('networkidle');
 
-    // Click "Get Started" or navigate to profile
-    const getStartedButton = page.locator('button:has-text("Get Started"), button:has-text("Try it"), a:has-text("Get Started")').first();
-    if (await getStartedButton.isVisible({ timeout: 5000 }).catch(() => false)) {
-      await getStartedButton.click();
-      console.log('✅ Clicked "Get Started" button');
-      // Wait for navigation to profile page
-      await page.waitForURL(/\/(profile|quick-profile)/, { timeout: 10000 });
-      console.log(`✅ Navigated to: ${page.url()}`);
-    } else {
-      await page.goto(`${BASE_URL}/profile`);
-      console.log('✅ Navigated to profile via URL');
-    }
+    // Click "Get Started" button
+    const getStartedButton = page.locator('button:has-text("Try it for FREE")').first();
+    await getStartedButton.waitFor({ state: 'visible', timeout: 5000 });
+    await getStartedButton.click();
+    console.log('✅ Clicked "Try it for FREE" button');
 
-    await skipOnboarding(page);
+    // Handle age verification modal
+    const ageButton = page.locator('button:has-text("Yes, I\'m 13+")');
+    await ageButton.waitFor({ state: 'visible', timeout: 5000 });
+    await ageButton.click();
+    console.log('✅ Completed age verification');
+
+    // Handle consent modal
+    const consentButton = page.locator('button:has-text("I Accept - Let\'s Go!")');
+    await consentButton.waitFor({ state: 'visible', timeout: 5000 });
+    await consentButton.click();
+    console.log('✅ Completed consent');
 
     // Wait for the form heading to be visible (confirms page loaded)
     await page.waitForSelector('text="Tell Us About Yourself"', { timeout: 10000 });
