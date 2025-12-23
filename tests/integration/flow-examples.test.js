@@ -268,7 +268,7 @@ describe('Flow Examples - Integration Tests', () => {
       // User returns later
       const restored = StorageHelper.loadProfile();
       expect(restored.full_name).toBe('Emily Chen');
-      expect(restored.gpa).toBeNull(); // Step 2 not filled yet
+      expect(restored.gpa).toBeUndefined(); // Step 2 not filled yet (field not saved)
       console.log('  📦 Data restored:', {
         name: restored.full_name,
         grade: restored.grade,
