@@ -15,9 +15,10 @@
  */
 
 import { test, expect, Page } from '@playwright/test';
+import { TEST_CONFIG } from './config/test.config';
 
-const BASE_URL = 'http://localhost:3000';
-const TEST_TIMEOUT = 60000;
+const BASE_URL = TEST_CONFIG.getBaseURL();
+const TEST_TIMEOUT = TEST_CONFIG.timeouts.standardTest;
 
 // Enhanced test profile with detailed data
 const ENHANCED_PROFILE = {
@@ -181,13 +182,12 @@ async function fillEnhancedProfile(page: Page) {
   await page.waitForTimeout(500);
   console.log(`  ✅ Entered SPECIFIC GPA: ${ENHANCED_PROFILE.gpa} (not range!)`);
 
-  // Select test type
-  const testTypeButton = page.locator('button:has-text("SAT only")').first();
-  if (await testTypeButton.isVisible({ timeout: 2000 }).catch(() => false)) {
-    await testTypeButton.click();
-    await page.waitForTimeout(500);
-    console.log('  ✅ Selected test type: SAT');
-  }
+  // Select test type (dropdown, not buttons)
+  const testTypeSelect = page.locator('select[name="test_type"]').first();
+  await testTypeSelect.waitFor({ state: 'visible', timeout: 5000 });
+  await testTypeSelect.selectOption('sat'); // value is 'sat', not 'SAT only'
+  await page.waitForTimeout(500);
+  console.log('  ✅ Selected test type: SAT');
 
   // SPECIFIC SAT score (not range!)
   const satInput = page.locator('input[name="sat_score"], input[placeholder*="SAT"]').first();
