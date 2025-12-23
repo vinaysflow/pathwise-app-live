@@ -16,103 +16,36 @@
  */
 
 import { test, expect, type Page } from '@playwright/test';
+import { TEST_CONFIG } from './config/test.config';
+import { fillQuickProfile } from './helpers/profileHelpers';
+import { CA_RESIDENT_PROFILE, TX_RESIDENT_PROFILE } from './config/testProfiles';
 
 // Configuration
-const BASE_URL = 'http://localhost:3000';
-const TEST_TIMEOUT = 30000;
-
-// Test data
-const CA_RESIDENT_PROFILE = {
-  gpa: '3.8',
-  state: 'California',
-  sat: '1400',
-  major: 'Computer Science',
-  budget: '40000',
-  activities: '5'
-};
-
-const TX_RESIDENT_PROFILE = {
-  gpa: '3.8',
-  state: 'Texas',
-  sat: '1400',
-  major: 'Computer Science',
-  budget: '40000',
-  activities: '5'
-};
+const BASE_URL = TEST_CONFIG.getURL('splash');
+const TEST_TIMEOUT = TEST_CONFIG.timeouts.standardTest;
 
 /**
  * Helper: Complete onboarding flow (splash, age, consent)
  */
 async function completeOnboarding(page: Page) {
-  // Check if splash is shown
-  const splashVisible = await page.locator('text=Welcome to MyPathWiz').isVisible().catch(() => false);
+  // Step 1: Click splash button
+  const splashButton = page.locator('button:has-text("Try it for FREE")');
+  await splashButton.waitFor({ state: 'visible', timeout: 5000 });
+  await splashButton.click();
 
-  if (splashVisible) {
-    // Click "Try it for FREE" on splash
-    await page.click('button:has-text("Try it for FREE")');
-    await page.waitForTimeout(500);
-  }
+  // Step 2: Handle age verification modal
+  const ageButton = page.locator('button:has-text("Yes, I\'m 13+")');
+  await ageButton.waitFor({ state: 'visible', timeout: 5000 });
+  await ageButton.click();
 
-  // Handle age verification if shown
-  const ageVerificationVisible = await page.locator('text=Are you at least 13 years old').isVisible().catch(() => false);
-
-  if (ageVerificationVisible) {
-    await page.click('button:has-text("Yes")');
-    await page.waitForTimeout(500);
-  }
-
-  // Handle consent if shown
-  const consentVisible = await page.locator('text=Terms and Privacy').isVisible().catch(() => false);
-
-  if (consentVisible) {
-    await page.click('button:has-text("I Agree")');
-    await page.waitForTimeout(500);
-  }
+  // Step 3: Handle consent dialog
+  const consentButton = page.locator('button:has-text("I Accept - Let\'s Go!")');
+  await consentButton.waitFor({ state: 'visible', timeout: 5000 });
+  await consentButton.click();
 
   // Wait for Quick Profile page to load
   const heading = page.locator('h1:has-text("Tell Us About Yourself")').first();
   await heading.waitFor({ state: 'visible', timeout: 15000 });
-}
-
-/**
- * Helper: Fill Quick Profile form
- */
-async function fillQuickProfile(page: Page, profile: typeof CA_RESIDENT_PROFILE) {
-  await page.waitForSelector('form', { timeout: 10000 });
-
-  // Fill GPA
-  const gpaInput = page.locator('input[name="gpa"], input[placeholder*="GPA" i]').first();
-  await gpaInput.fill(profile.gpa);
-
-  // Select State
-  const stateSelect = page.locator('select[name="state"], select:has(option:has-text("California"))').first();
-  await stateSelect.selectOption(profile.state);
-
-  // Fill SAT
-  const satInput = page.locator('input[name="sat"], input[placeholder*="SAT" i]').first();
-  await satInput.fill(profile.sat);
-
-  // Fill Major (if text input)
-  const majorInput = page.locator('input[name="major"], input[placeholder*="major" i]').first();
-  if (await majorInput.count() > 0) {
-    await majorInput.fill(profile.major);
-  }
-
-  // Fill Budget
-  const budgetInput = page.locator('input[name="budget"], input[placeholder*="budget" i]').first();
-  await budgetInput.fill(profile.budget);
-
-  // Fill Activities
-  const activitiesInput = page.locator('input[name="activities"], input[placeholder*="activities" i]').first();
-  if (await activitiesInput.count() > 0) {
-    await activitiesInput.fill(profile.activities);
-  }
-
-  // Submit form
-  await page.click('button[type="submit"], button:has-text("Find My Matches")');
-
-  // Wait for results page
-  await page.waitForURL('**/results*', { timeout: 15000 });
 }
 
 /**
