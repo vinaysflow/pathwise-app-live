@@ -227,7 +227,7 @@ export async function generateCrossReferencedRecommendations(
     // CRITICAL FIX: Use correct tuition based on in-state vs out-of-state
     let tuition: number;
     const studentState = (student as any).homeState || (student as any).state;
-    const schoolState = (school as any).stateCode || (school as any).state;
+    // schoolState already declared at line 171, reusing it here
     const isInState = studentState && schoolState && studentState.toLowerCase() === schoolState.toLowerCase();
 
     if (isInState && (school as any).tuitionInState !== undefined) {
