@@ -65,29 +65,29 @@ describe('School Enrichment', () => {
   });
 
   describe('Time Estimation Logic', () => {
-    it('should estimate 15 minutes for Common App with no supplement', () => {
+    it('should estimate 20 minutes for Common App with no supplement', () => {
       const time = estimateTimeToAdd(true, 0, 0);
-      expect(time).toBe(15);
+      expect(time).toBe(20); // Realistic base time (was 15 optimistic)
     });
 
-    it('should estimate 45 minutes for Common App with one 250-word supplement', () => {
+    it('should estimate 80 minutes for Common App with one 250-word supplement', () => {
       const time = estimateTimeToAdd(true, 1, 250);
-      expect(time).toBe(45); // 15 base + 30 for supplement
+      expect(time).toBe(80); // 20 base + 60 for medium supplement (realistic)
     });
 
-    it('should estimate 60 minutes for Common App with one 500-word supplement', () => {
+    it('should estimate 110 minutes for Common App with one 500-word supplement', () => {
       const time = estimateTimeToAdd(true, 1, 500);
-      expect(time).toBe(60); // 15 base + 45 for long supplement
+      expect(time).toBe(110); // 20 base + 90 for long supplement (realistic)
     });
 
-    it('should estimate 60 minutes for non-Common App school', () => {
+    it('should estimate 90 minutes for non-Common App school', () => {
       const time = estimateTimeToAdd(false, 0, 0);
-      expect(time).toBe(60);
+      expect(time).toBe(90); // Realistic non-Common App time (was 60 optimistic)
     });
 
-    it('should estimate 105 minutes for Common App with two 500-word supplements', () => {
+    it('should estimate 200 minutes for Common App with two 500-word supplements', () => {
       const time = estimateTimeToAdd(true, 2, 500);
-      expect(time).toBe(105); // 15 base + 45 + 45
+      expect(time).toBe(200); // 20 base + 90 + 90 (realistic)
     });
   });
 
@@ -108,7 +108,7 @@ describe('School Enrichment', () => {
       // Should assume 1 supplement (conservative)
       expect(result.supplementCount).toBe(1);
       expect(result.supplementWordCount).toBe(250);
-      expect(result.timeToAdd).toBe(45); // 15 + 30
+      expect(result.timeToAdd).toBe(80); // 20 + 60 (realistic)
     });
 
     it('should assume Common App for all schools (95% use it)', () => {
