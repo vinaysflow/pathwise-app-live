@@ -92,7 +92,7 @@ const AgeVerificationModal = ({ onVerified }) => {
             // NORMAL VERIFICATION SCREEN
             <>
               <div className="text-6xl mb-4">🔒</div>
-              <h2 className="text-2xl font-bold text-white mb-4">Age Verification</h2>
+              <h2 className="text-2xl font-bold text-white mb-4">FERPA Compliance - Age Verification</h2>
               <p className="mb-4 text-white/70">
                 This application collects educational data and requires age verification per FERPA regulations.
               </p>
