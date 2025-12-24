@@ -301,6 +301,8 @@ export class SchoolService {
    * ```
    */
   static async getByState(stateCode: string): Promise<School[]> {
+    if (!stateCode) return [];
+
     const { data, error } = await supabase
       .from('schools')
       .select('*')
@@ -313,6 +315,61 @@ export class SchoolService {
     }
 
     return (data || []).map(transformToSchool);
+  }
+
+  /**
+   * Get all schools EXCEPT those in the specified state
+   *
+   * @param stateCode - Two-letter state code to exclude (e.g., 'CA', 'NY')
+   * @returns Promise<School[]> - All schools NOT in that state
+   *
+   * @example
+   * ```typescript
+   * const outOfStateSchools = await SchoolService.getAllExcept('CA');
+   * ```
+   */
+  static async getAllExcept(stateCode: string): Promise<School[]> {
+    if (!stateCode) return this.getAll();
+
+    const { data, error } = await supabase
+      .from('schools')
+      .select('*')
+      .neq('state', stateCode.toUpperCase())
+      .order('name', { ascending: true });
+
+    if (error) {
+      console.error('Error fetching schools excluding state:', error);
+      throw new Error(`Failed to fetch schools: ${error.message}`);
+    }
+
+    return (data || []).map(transformToSchool);
+  }
+
+  /**
+   * Get schools with state priority (home state first, then optionally out-of-state)
+   *
+   * @param stateCode - Two-letter state code for home state
+   * @param options - Optional configuration
+   * @param options.includeOutOfState - Whether to include out-of-state schools (default: false)
+   * @returns Promise<{homeState: School[], outOfState: School[]}> - Schools grouped by state priority
+   *
+   * @example
+   * ```typescript
+   * const { homeState, outOfState } = await SchoolService.getWithStatePriority('CA', {
+   *   includeOutOfState: true
+   * });
+   * ```
+   */
+  static async getWithStatePriority(
+    stateCode: string,
+    options?: { includeOutOfState?: boolean }
+  ): Promise<{ homeState: School[]; outOfState: School[] }> {
+    const includeOOS = options?.includeOutOfState ?? false;
+
+    const homeState = await this.getByState(stateCode);
+    const outOfState = includeOOS ? await this.getAllExcept(stateCode) : [];
+
+    return { homeState, outOfState };
   }
 
   /**
