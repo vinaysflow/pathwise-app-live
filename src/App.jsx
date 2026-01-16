@@ -32,6 +32,9 @@ import TestScoreBreakdown from './pages/TestScoreBreakdown';
 import TestE2EFlow from './pages/TestE2EFlow';
 import TestSchoolData from './pages/TestSchoolData';
 import UpdateSchoolStrengths from './pages/UpdateSchoolStrengths';
+import { MarketConfig } from './config/market';
+import ParentDashboardPage from './pages/ParentDashboardPage';
+import UnderclassmenExplorePage from './pages/UnderclassmenExplorePage';
 
 /**
  * Main App Component
@@ -41,6 +44,10 @@ import UpdateSchoolStrengths from './pages/UpdateSchoolStrengths';
  */
 
 function App() {
+  // Helpful debug in staging builds (does not affect UI/behavior).
+  // eslint-disable-next-line no-console
+  console.log('🌍 MarketConfig:', { market: MarketConfig.market });
+
   return (
     <BrowserRouter>
       <AuthProvider>
@@ -114,6 +121,8 @@ function App() {
             }
           >
             <Route path="dashboard" element={<DashboardPage />} />
+            <Route path="parent" element={<ParentDashboardPage />} />
+            <Route path="explore" element={<UnderclassmenExplorePage />} />
             <Route path="results" element={<ResultsPage />} />
             <Route path="schools" element={<SchoolSearchPage />} />
             <Route path="applications" element={<ApplicationsPage />} />

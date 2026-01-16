@@ -9,6 +9,10 @@ import GuestModeBanner from '../components/ui/GuestModeBanner';
 import PortfolioBalanceCard from '../components/portfolio/PortfolioBalanceCard';
 import { calculatePortfolioBalance } from '../services/classification/classifyPortfolio';
 import { SkeletonGrid } from '../components/loading/SkeletonCard';
+import { MarketConfig } from '../config/market';
+import { TimelineManager } from '../services/timeline/core/TimelineManager';
+import { IndiaTestTimelineService } from '../services/india/IndiaTestTimelineService';
+import { IndiaAlertsService } from '../services/india/IndiaAlertsService';
 
 /**
  * Dashboard Page - Real Supabase Data
@@ -27,6 +31,8 @@ const DashboardPage = () => {
   const [schools, setSchools] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [indiaTestEvents, setIndiaTestEvents] = useState([]);
+  const [indiaAlerts, setIndiaAlerts] = useState([]);
 
   /**
    * Handle adding a school from portfolio recommendations
@@ -132,6 +138,36 @@ const DashboardPage = () => {
 
     loadDashboardData();
   }, [user]);
+
+  // India test timeline (SAT/TOEFL) - additive, localStorage-backed
+  useEffect(() => {
+    try {
+      if (!MarketConfig.isIndia) return;
+      const profile = StorageHelper.load('profile') || {};
+      if ((profile.residency_country || 'US') !== 'India') return;
+
+      IndiaTestTimelineService.syncFromProfile(profile);
+      const manager = new TimelineManager();
+      const upcoming = manager
+        .getUpcomingMilestones(120)
+        .filter(e => e.milestone.type === 'test')
+        .slice(0, 6);
+
+      setIndiaTestEvents(upcoming);
+
+      const isGuest = StorageHelper.isGuest(user);
+      IndiaAlertsService.buildAlerts({
+        userId: user?.id,
+        isGuest,
+        applications,
+      }).then(setIndiaAlerts);
+    } catch (e) {
+      // Non-fatal: keep dashboard functional
+      console.warn('Failed to build India test timeline', e);
+      setIndiaTestEvents([]);
+      setIndiaAlerts([]);
+    }
+  }, [user, applications]);
 
   // Calculate real stats from loaded data
   const totalApplications = applications.length;
@@ -344,11 +380,22 @@ const DashboardPage = () => {
       )}
 
       {/* Page Title */}
-      <div>
-        <h1 className="text-2xl md:text-3xl font-bold text-white mb-2">Dashboard</h1>
-        <p className="text-sm md:text-base text-white/70">
-          Your college planning overview as {userRole}
-        </p>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl md:text-3xl font-bold text-white mb-2">Dashboard</h1>
+          <p className="text-sm md:text-base text-white/70">
+            Your college planning overview as {userRole}
+          </p>
+        </div>
+
+        {MarketConfig.isIndia && (
+          <button
+            onClick={() => navigate('/parent')}
+            className="px-4 py-2 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-colors font-medium"
+          >
+            Parent View
+          </button>
+        )}
       </div>
 
       {/* Stats Grid with Real Data */}
@@ -392,6 +439,100 @@ const DashboardPage = () => {
         allSchools={schools}
         onAddSchool={handleAddSchool}
       />
+
+      {/* India: SAT/TOEFL timeline (additive) */}
+      {MarketConfig.isIndia && (
+        <div className="glass rounded-xl p-5 md:p-6">
+          <h2 className="text-lg md:text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <span>🧪</span>
+            <span>SAT + TOEFL Timeline</span>
+          </h2>
+
+          {indiaTestEvents.length === 0 ? (
+            <div className="bg-white/5 rounded-lg p-4 text-white/70 text-sm">
+              Add your <span className="text-white">SAT test date</span> and/or <span className="text-white">TOEFL test date</span> in your profile to see a registration → test → score timeline here.
+              <div className="mt-3">
+                <button
+                  onClick={() => navigate('/profile-enhance')}
+                  className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-medium"
+                >
+                  Update Profile
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {indiaTestEvents.map(event => (
+                <div
+                  key={event.id}
+                  className="bg-white/5 rounded-lg p-3 md:p-4 hover:bg-white/10 transition-colors"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="text-white font-medium text-sm md:text-base truncate">
+                        {event.milestone.title}
+                      </div>
+                      <div className="text-white/60 text-xs md:text-sm mt-1">
+                        {event.milestone.date.toLocaleDateString()} • {event.urgencyMessage}
+                      </div>
+                    </div>
+                    <span
+                      className={`px-2 md:px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap ${
+                        event.urgencyLevel === 'critical'
+                          ? 'bg-red-500/20 text-red-200'
+                          : event.urgencyLevel === 'high'
+                          ? 'bg-yellow-500/20 text-yellow-200'
+                          : event.urgencyLevel === 'medium'
+                          ? 'bg-blue-500/20 text-blue-200'
+                          : 'bg-white/10 text-white/70'
+                      }`}
+                    >
+                      {event.urgencyLevel}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* India: Alerts (deadlines + tests) */}
+      {MarketConfig.isIndia && indiaAlerts.length > 0 && (
+        <div className="glass rounded-xl p-5 md:p-6">
+          <h2 className="text-lg md:text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <span>🔔</span>
+            <span>Alerts</span>
+          </h2>
+          <div className="space-y-3">
+            {indiaAlerts.slice(0, 8).map(a => (
+              <div key={a.key} className="bg-white/5 rounded-lg p-3 md:p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-white font-medium text-sm md:text-base truncate">
+                      {a.title}
+                    </div>
+                    <div className="text-white/60 text-xs md:text-sm mt-1">
+                      {a.message}
+                    </div>
+                  </div>
+                  <span
+                    className={`px-2 md:px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap ${
+                      a.priority === 'urgent'
+                        ? 'bg-red-500/20 text-red-200'
+                        : a.priority === 'high'
+                        ? 'bg-yellow-500/20 text-yellow-200'
+                        : 'bg-white/10 text-white/70'
+                    }`}
+                  >
+                    {a.priority}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Upcoming Deadlines */}
       {upcomingDeadlines.length > 0 && (

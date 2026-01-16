@@ -7,7 +7,7 @@
  * Component #46: College Lists System
  */
 
-import { supabase } from '../../lib/supabaseClient';
+import { supabase } from '../../lib/supabase';
 import {
   CollegeList,
   ListSchool,
