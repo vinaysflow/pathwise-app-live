@@ -38,7 +38,7 @@ import {
   getSchoolsByState,
   getSchoolsByType,
 } from '../../state/slices/schoolsSlice';
-import type { School } from '../../services/matching/types';
+import type { School } from '../../types/School.types';
 
 export interface UseSchoolsReturn {
   /** All schools from database */

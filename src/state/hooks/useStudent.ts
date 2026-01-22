@@ -6,7 +6,7 @@
 
 import { useCallback, useMemo } from 'react';
 import { useStateContext } from '../store';
-import type { StudentProfile } from '../types/State.types';
+import type { StudentProfile } from '../../types/StudentProfile.types';
 import type { StudentAction } from '../types/Actions.types';
 
 /**

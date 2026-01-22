@@ -8,7 +8,9 @@
  */
 
 import { describe, test, expect, beforeEach } from 'vitest';
-import type { StudentProfile, School, PortfolioBalance } from '../../classification/types/Classification.types';
+import type { StudentProfile } from '../../../../types/StudentProfile.types';
+import type { School } from '../../../../types/School.types';
+import type { PortfolioBalance } from '../../classification/types/Classification.types';
 import type { Scholarship } from '../../scholarships/types';
 import {
   generateCrossReferencedRecommendations,

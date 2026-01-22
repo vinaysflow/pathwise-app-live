@@ -7,7 +7,8 @@
 
 import { describe, test, expect } from 'vitest';
 import { generateCrossReferencedRecommendations } from '../crossReferencedRecommendationEngine';
-import type { StudentProfile, School } from '../../classification/types/Classification.types';
+import type { StudentProfile } from '../../../../types/StudentProfile.types';
+import type { School } from '../../../../types/School.types';
 import type { Scholarship } from '../../scholarships/types';
 
 describe('🔥 COMPREHENSIVE PERMUTATION TESTS', () => {

@@ -19,7 +19,8 @@ import {
   uiReducer,
   initialUIState,
 } from '../slices';
-import type { StudentProfile, ScholarshipMatch, ApplicationResult } from '../types/State.types';
+import type { StudentProfile } from '../../types/StudentProfile.types';
+import type { ScholarshipMatch, ApplicationResult } from '../types/State.types';
 
 describe('Student Slice', () => {
   it('should return initial state', () => {

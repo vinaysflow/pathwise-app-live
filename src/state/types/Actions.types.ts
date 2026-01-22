@@ -6,7 +6,6 @@
  */
 
 import type {
-  StudentProfile,
   School,
   MatchScores,
   ClassificationCategory,
@@ -18,6 +17,7 @@ import type {
   ApplicationResult,
   ToastNotification,
 } from './State.types';
+import type { StudentProfile } from '../../types/StudentProfile.types';
 
 // ===== STUDENT ACTIONS =====
 
