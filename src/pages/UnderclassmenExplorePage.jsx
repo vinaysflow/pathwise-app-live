@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import React, { useMemo, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { StorageHelper } from '../utils/storage';
