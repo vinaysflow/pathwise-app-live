@@ -71,12 +71,44 @@ export function calculateAcademicFit(student: StudentProfile, school: School): n
   try {
     let score = 0;
     let hasTestScore = false;
+    const isInternationalStudent = (student as any).residency_country && 
+                                   (student as any).residency_country !== 'US' && 
+                                   (student as any).residency_country !== student.homeState;
 
     console.log('🔍 AcademicFit Debug for', school.name);
     console.log('  Student SAT:', student.satScore, 'Student GPA:', student.gpa);
     console.log('  School SAT25:', school.sat25, 'SAT75:', school.sat75);
     console.log('  School GPA25:', school.gpa25, 'GPA75:', school.gpa75);
     console.log('  School acceptance rate:', school.ar || school.acceptanceRate);
+    console.log('  International student:', isInternationalStudent);
+    
+    // For international students, check TOEFL/IELTS requirements
+    if (isInternationalStudent) {
+      const toeflRequired = (school as any).toefl_required !== false; // Default true unless explicitly false
+      const toeflMinScore = (school as any).toefl_min_score || 80; // Default 80
+      const ieltsRequired = (school as any).ielts_required !== false;
+      const ieltsMinScore = (school as any).ielts_min_score || 6.5; // Default 6.5
+      
+      const studentToefl = (student as any).toefl_score;
+      const studentIelts = (student as any).ielts_score;
+      
+      // If TOEFL/IELTS is required but student hasn't provided scores, reduce score slightly
+      // (Don't penalize too heavily - they may be planning to take it)
+      if (toeflRequired && !studentToefl && !studentIelts) {
+        console.log('  ⚠️  TOEFL/IELTS required but not provided - minor penalty');
+        score -= 2; // Small penalty (2 points out of 30)
+      } else if (toeflRequired && studentToefl && studentToefl < toeflMinScore) {
+        console.log(`  ⚠️  TOEFL score ${studentToefl} below required ${toeflMinScore} - penalty`);
+        score -= 3; // Larger penalty for below minimum
+      } else if (ieltsRequired && studentIelts && studentIelts < ieltsMinScore) {
+        console.log(`  ⚠️  IELTS score ${studentIelts} below required ${ieltsMinScore} - penalty`);
+        score -= 3;
+      } else if ((toeflRequired && studentToefl && studentToefl >= toeflMinScore) ||
+                 (ieltsRequired && studentIelts && studentIelts >= ieltsMinScore)) {
+        console.log('  ✅ TOEFL/IELTS requirement met');
+        // No penalty, continue with normal scoring
+      }
+    }
 
     // SAT/ACT score matching (15 points)
     if (student.satScore && school.sat25 && school.sat75) {

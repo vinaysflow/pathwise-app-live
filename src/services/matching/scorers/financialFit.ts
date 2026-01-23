@@ -164,9 +164,17 @@ export function calculateFinancialFit(student: StudentProfile, school: School): 
     }
 
     // In-state/out-of-state logic (5 points)
-    if (student.homeState === school.stateCode) {
+    // Note: International students don't get in-state bonus
+    const isInternationalStudent = (student as any).residency_country && 
+                                   (student as any).residency_country !== 'US' && 
+                                   (student as any).residency_country !== student.homeState;
+    
+    if (student.homeState === school.stateCode && !isInternationalStudent) {
       console.log('  In-state bonus! +5 points');
       score += FINANCIAL_FIT_CONFIG.IN_STATE_BONUS_POINTS;
+    } else if (isInternationalStudent) {
+      console.log('  International student - no in-state bonus');
+      // International students are always out-of-state, so no bonus
     }
 
     console.log('  Final FinancialFit score:', score);

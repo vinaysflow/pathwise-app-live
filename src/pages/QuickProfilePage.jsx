@@ -32,6 +32,8 @@ export default function QuickProfilePage() {
   const ENABLE_START_FRESH = false;
 
   const [formData, setFormData] = useState({
+    residency_country: 'US',
+    residency_region: '',
     grade: '',
     state: '',
     gpa_range: '',
@@ -50,6 +52,7 @@ export default function QuickProfilePage() {
 
   // GPA Range (NOT exact)
   const gpaRanges = [
+    { value: 'none', label: "I don't have a GPA yet", emoji: '📝', gpa: null },
     { value: '4.0+', label: '4.0+', emoji: '🌟', gpa: 4.0 },
     { value: '3.5-3.9', label: '3.5-3.9', emoji: '⭐', gpa: 3.7 },
     { value: '3.0-3.4', label: '3.0-3.4', emoji: '✨', gpa: 3.2 },
@@ -113,9 +116,31 @@ export default function QuickProfilePage() {
     setError(null);
 
     // Validate required fields
-    if (!formData.grade || !formData.state || !formData.gpa_range ||
-        !formData.test_score_range || !formData.budget || formData.major_interests.length === 0) {
-      setError('Please fill in all fields');
+    const isUnderclassman = formData.grade === '9th' || formData.grade === '10th';
+    const gpaRequired = !isUnderclassman; // Only require GPA for 11th/12th graders
+
+    if (!formData.grade || 
+        (gpaRequired && !formData.gpa_range) ||
+        !formData.test_score_range || 
+        !formData.budget || 
+        formData.major_interests.length === 0) {
+      setError(gpaRequired 
+        ? 'Please fill in all required fields' 
+        : 'Please fill in all required fields (GPA is optional for 9th/10th graders)');
+      setLoading(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // State is required for US, residency_region for India
+    if (formData.residency_country === 'US' && !formData.state) {
+      setError('Please select your state');
+      setLoading(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (formData.residency_country === 'India' && !formData.residency_region) {
+      setError('Please enter your state/region in India');
       setLoading(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -123,6 +148,9 @@ export default function QuickProfilePage() {
 
     // Parse range boundaries for matching (cast wider net!)
     const parseGPARange = (rangeStr) => {
+      if (!rangeStr || rangeStr === 'none') {
+        return { min: null, max: null, display: 'No GPA yet' };
+      }
       if (rangeStr === '4.0+') return { min: 4.0, max: 4.0, display: '4.0+' };
       if (rangeStr === '<2.5') return { min: 2.0, max: 2.5, display: 'Below 2.5' };
       const [min, max] = rangeStr.split('-').map(n => parseFloat(n));
@@ -138,13 +166,14 @@ export default function QuickProfilePage() {
       return { min: null, max: null, display: rangeStr };
     };
 
-    const gpaRange = parseGPARange(formData.gpa_range);
     const testRange = parseTestRange(formData.test_score_range);
 
     const profileData = {
       grade: formData.grade,
       state: formData.state,
-      gpa_range: gpaRange, // Save full range for broader matching
+      residency_country: formData.residency_country,
+      residency_region: formData.residency_region || null,
+      gpa_range: formData.gpa_range ? parseGPARange(formData.gpa_range) : null, // Allow null
       test_score_range: testRange, // Save full range
       budget: formData.budget,
       interests: formData.major_interests,
@@ -157,7 +186,6 @@ export default function QuickProfilePage() {
 
       if (isGuest) {
         StorageHelper.save('profile', profileData);
-        console.log('✅ Quick profile saved to localStorage');
       } else {
         // Save to Supabase if logged in
         // TODO: implement Supabase save
@@ -169,11 +197,26 @@ export default function QuickProfilePage() {
 
       // Check if email already provided (use sessionStorage for auto-reset)
       const savedEmail = sessionStorage.getItem('beta_email');
+      const isUnderclassman = 
+        profileData.grade === '9th' || 
+        profileData.grade === '10th' || 
+        profileData.grade === '11th';
+      
       if (savedEmail || sessionStorage.getItem('guest_mode') === 'true') {
-        // Email already provided or guest mode, go directly to results
-        navigate('/results');
+        // Email already provided or guest mode
+        // For underclassmen, offer optional goal setting
+        if (isUnderclassman) {
+          // Check if user already has goals
+          const hasGoals = profileData.goalSettingComplete;
+          if (!hasGoals) {
+            navigate('/goals');
+            return; // Don't navigate to explore yet
+          }
+        }
+        const nextPath = isUnderclassman ? '/explore' : '/results';
+        navigate(nextPath);
       } else {
-        // Show email modal
+        // Show email modal first
         setShowEmailModal(true);
       }
     } catch (err) {
@@ -204,8 +247,13 @@ export default function QuickProfilePage() {
     if (result.success) {
       // Also save to sessionStorage (auto-clears on tab close for guest mode)
       sessionStorage.setItem('beta_email', email);
-      console.log('✅ Email saved to Supabase:', email);
-      navigate('/results');
+      // Determine redirect path based on grade
+      const isUnderclassman = 
+        savedProfileData?.grade === '9th' || 
+        savedProfileData?.grade === '10th' || 
+        savedProfileData?.grade === '11th';
+      const nextPath = isUnderclassman ? '/explore' : '/results';
+      navigate(nextPath);
     } else {
       setEmailError(result.error || 'Failed to save email. Please try again.');
     }
@@ -213,17 +261,30 @@ export default function QuickProfilePage() {
 
   const handleSkipEmail = () => {
     sessionStorage.setItem('guest_mode', 'true');
-    console.log('✅ Guest mode enabled');
 
     // Track skip event in Google Analytics
     EmailService.trackEmailSkip();
 
-    navigate('/results');
+    // Determine redirect path based on grade
+    const isUnderclassman = 
+      savedProfileData?.grade === '9th' || 
+      savedProfileData?.grade === '10th' || 
+      savedProfileData?.grade === '11th';
+    
+      // For underclassmen, offer optional goal setting
+      if (isUnderclassman && !savedProfileData?.goalSettingComplete) {
+        setShowEmailModal(false);
+        navigate('/goals');
+        return;
+      } else {
+      const nextPath = isUnderclassman ? '/explore' : '/results';
+      navigate(nextPath);
+    }
   };
+
 
   const handleStartFresh = async () => {
     if (!ENABLE_START_FRESH) {
-      console.log('⚠️ Start Fresh is disabled');
       return;
     }
 
@@ -240,18 +301,15 @@ export default function QuickProfilePage() {
     );
 
     if (!confirmed) {
-      console.log('User cancelled Start Fresh');
       return;
     }
 
     try {
       setStartingFresh(true);
-      console.log('🧹 Starting fresh...');
 
       // Call the safe cleanup service
       const result = await StartFreshService.startFresh(user.id);
 
-      console.log('✅ Start Fresh completed:', result);
 
       // Reload to Quick Profile (consent flags preserved, skip onboarding)
       // User goes directly to profile without re-consenting
@@ -259,7 +317,7 @@ export default function QuickProfilePage() {
 
     } catch (error) {
       console.error('❌ Start Fresh failed:', error);
-      alert('Something went wrong. Please try refreshing the page manually.');
+      setError('Something went wrong. Please try refreshing the page manually.');
       setStartingFresh(false);
     }
   };
@@ -299,6 +357,69 @@ export default function QuickProfilePage() {
             </div>
           )}
 
+          {/* 0. Country Selection */}
+          <div>
+            <label className="block text-white/90 mb-3 font-medium text-sm md:text-base">
+              🌍 Where do you currently attend school?
+            </label>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => handleChange('residency_country', 'US')}
+                className={`
+                  relative p-4 md:p-5 rounded-xl transition-all duration-200 text-left
+                  ${formData.residency_country === 'US'
+                    ? 'bg-gradient-to-br from-blue-500/30 to-purple-500/30 border-2 border-blue-400 shadow-lg'
+                    : 'bg-white/10 border-2 border-white/20 hover:bg-white/15 hover:border-white/30'
+                  }
+                `}
+              >
+                <div className="text-2xl md:text-3xl mb-2">🇺🇸</div>
+                <div className="text-white font-medium text-sm md:text-base">United States</div>
+                <div className="text-white/60 text-xs mt-1">US resident student flow</div>
+                {formData.residency_country === 'US' && (
+                  <div className="absolute top-2 right-2 text-xl">✓</div>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleChange('residency_country', 'India')}
+                className={`
+                  relative p-4 md:p-5 rounded-xl transition-all duration-200 text-left
+                  ${formData.residency_country === 'India'
+                    ? 'bg-gradient-to-br from-blue-500/30 to-purple-500/30 border-2 border-blue-400 shadow-lg'
+                    : 'bg-white/10 border-2 border-white/20 hover:bg-white/15 hover:border-white/30'
+                  }
+                `}
+              >
+                <div className="text-2xl md:text-3xl mb-2">🇮🇳</div>
+                <div className="text-white font-medium text-sm md:text-base">India</div>
+                <div className="text-white/60 text-xs mt-1">SAT + TOEFL timeline support</div>
+                {formData.residency_country === 'India' && (
+                  <div className="absolute top-2 right-2 text-xl">✓</div>
+                )}
+              </button>
+            </div>
+
+            {/* India state/region (required when India) */}
+            {formData.residency_country === 'India' && (
+              <div className="mt-4">
+                <label className="block text-white/90 mb-2 text-sm">
+                  📍 State (India)
+                </label>
+                <input
+                  type="text"
+                  name="residency_region"
+                  value={formData.residency_region}
+                  onChange={(e) => handleChange('residency_region', e.target.value)}
+                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="e.g., Rajasthan"
+                />
+              </div>
+            )}
+          </div>
+
           {/* 1. Grade */}
           <div>
             <label className="block text-white font-medium mb-3 text-sm md:text-base">
@@ -325,28 +446,35 @@ export default function QuickProfilePage() {
             </div>
           </div>
 
-          {/* 2. State */}
-          <div>
-            <label className="block text-white font-medium mb-3 text-sm md:text-base">
-              📍 What state do you live in?
-            </label>
-            <select
-              value={formData.state}
-              onChange={(e) => handleChange('state', e.target.value)}
-              required
-              className="w-full px-4 py-3 md:py-4 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 text-base md:text-lg"
-            >
-              <option value="">Select your state</option>
-              {states.map(state => (
-                <option key={state} value={state}>{state}</option>
-              ))}
-            </select>
-          </div>
+          {/* 2. State (US only) */}
+          {formData.residency_country === 'US' && (
+            <div>
+              <label className="block text-white font-medium mb-3 text-sm md:text-base">
+                📍 What state do you live in?
+              </label>
+              <select
+                value={formData.state}
+                onChange={(e) => handleChange('state', e.target.value)}
+                required
+                className="w-full px-4 py-3 md:py-4 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 text-base md:text-lg"
+              >
+                <option value="">Select your state</option>
+                {states.map(state => (
+                  <option key={state} value={state}>{state}</option>
+                ))}
+              </select>
+            </div>
+          )}
 
           {/* 3. GPA Range */}
           <div>
             <label className="block text-white font-medium mb-3 text-sm md:text-base">
               📊 What's your GPA range?
+              {(formData.grade === '9th' || formData.grade === '10th') && (
+                <span className="block text-white/60 text-xs mt-1 font-normal">
+                  Don't have a GPA yet? Select "I don't have a GPA yet" - that's totally normal for {formData.grade} graders!
+                </span>
+              )}
             </label>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
               {gpaRanges.map(range => (

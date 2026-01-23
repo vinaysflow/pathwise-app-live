@@ -4,6 +4,7 @@ import { FinancialAidService } from '../services/financial/FinancialAidService';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { useEmailGate } from '../hooks/useEmailGate';
 import EmailGateModal from '../components/auth/EmailGateModal';
+import EmptyState from '../components/ui/EmptyState';
 
 /**
  * Financial Aid Page - EFC calculator and net price estimator
@@ -421,12 +422,13 @@ const FinancialAidPage = () => {
                 </div>
               </>
             ) : (
-              <div className="text-center py-12">
-                <div className="text-6xl mb-4">🧮</div>
-                <p className="text-white/70 text-sm">
-                  Enter your financial information and click "Calculate EFC" to see your estimated family contribution.
-                </p>
-              </div>
+              <EmptyState
+                type="financial-aid"
+                title="Calculate Your EFC"
+                description="Enter your financial information to see your estimated family contribution and net costs"
+                actionText="Start Calculator"
+                onAction={() => document.getElementById('efc-calculator')?.scrollIntoView({ behavior: 'smooth' })}
+              />
             )}
           </div>
         </div>

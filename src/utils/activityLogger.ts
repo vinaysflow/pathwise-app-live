@@ -1,205 +1,148 @@
 /**
- * Activity Logger - ML Data Foundation
- *
- * Logs user interactions to user_activities table for future ML training.
- * This is Phase 0 of ML Architecture Evolution.
- *
- * PRIVACY: All logging respects user consent and FERPA compliance.
- * No PII is logged in metadata beyond what's already in the database.
+ * Activity Logger Utility
+ * Phase 1, Task 1.3: ML Foundation - Activity Logging
+ * 
+ * Logs user activities to user_activities table for ML training data collection.
+ * This is the foundation for building ML models that learn from user behavior.
  */
 
 import { supabase } from '../lib/supabase';
+import { StorageHelper } from './storage';
 
 /**
- * Activity types we track for ML training
- */
-export type ActivityType =
-  // School interactions
-  | 'school_added_to_applications'
-  | 'school_removed_from_applications'
-  | 'school_detail_viewed'
-  | 'school_list_impression'
-
-  // Search & discovery
-  | 'school_search'
-  | 'filter_applied'
-  | 'results_sorted'
-
-  // Essays
-  | 'essay_created'
-  | 'essay_started'
-  | 'essay_completed'
-  | 'essay_deleted'
-
-  // Applications
-  | 'application_status_updated'
-  | 'application_submitted'
-  | 'decision_result_updated'
-
-  // Scholarships
-  | 'scholarship_saved'
-  | 'scholarship_applied'
-
-  // Engagement
-  | 'email_gate_conversion'
-  | 'profile_completed'
-  | 'dashboard_visited'
-  | 'feature_used';
-
-export type ActivityCategory =
-  | 'schools'
-  | 'applications'
-  | 'essays'
-  | 'scholarships'
-  | 'discovery'
-  | 'engagement'
-  | 'profile';
-
-/**
- * Log user activity for ML training
- *
- * @param userId - User ID (required for authenticated users)
- * @param activityType - Type of activity
- * @param category - Category for grouping
- * @param relatedId - Related entity ID (school_id, essay_id, etc.)
- * @param metadata - Additional context (flexible JSONB)
+ * Log a user activity to the database
+ * 
+ * For authenticated users: Logs to Supabase user_activities table
+ * For guest users: Logs to localStorage for later sync (if they sign up)
+ * 
+ * @param userId - User ID (null for guest users)
+ * @param activityType - Type of activity (e.g., 'school_added_to_applications', 'school_detail_viewed')
+ * @param category - Category of activity ('applications', 'schools', 'essays', 'deadlines', 'discovery')
+ * @param relatedId - Related entity ID (school ID, application ID, etc.)
+ * @param metadata - Additional metadata about the activity
+ * 
+ * @example
+ * ```typescript
+ * await logActivity(
+ *   userId,
+ *   'school_added_to_applications',
+ *   'applications',
+ *   schoolId,
+ *   {
+ *     school_name: schoolName,
+ *     match_score: matchScore,
+ *     classification: category,
+ *     admission_probability: admissionProbability,
+ *     source_page: 'results'
+ *   }
+ * );
+ * ```
  */
 export async function logActivity(
-  userId: string | undefined,
-  activityType: ActivityType,
-  category: ActivityCategory,
-  relatedId?: string,
+  userId: string | null | undefined,
+  activityType: string,
+  category: string,
+  relatedId?: string | null,
   metadata?: Record<string, any>
 ): Promise<void> {
-  // Don't log for guest users (respect privacy)
-  if (!userId) {
-    // For guest users, we could log to localStorage for session analytics
-    // but NOT send to database until they sign up
-    return;
-  }
-
+  // Don't break user experience if logging fails
   try {
-    const { error } = await supabase
-      .from('user_activities')
-      .insert({
-        user_id: userId,
+    // For authenticated users: log to database
+    if (userId) {
+      const { error } = await supabase
+        .from('user_activities')
+        .insert({
+          user_id: userId,
+          activity_type: activityType,
+          activity_category: category,
+          related_id: relatedId || null,
+          metadata: metadata || {},
+          created_at: new Date().toISOString()
+        });
+
+      if (error) {
+        // Log error but don't throw (non-critical)
+        console.warn('Activity logging failed:', error.message);
+      }
+    } else {
+      // For guest users: log to localStorage for potential future sync
+      const guestActivities = StorageHelper.load('guest_activities') || [];
+      guestActivities.push({
         activity_type: activityType,
         activity_category: category,
         related_id: relatedId || null,
-        description: generateDescription(activityType, metadata),
-        metadata: metadata || {}
+        metadata: metadata || {},
+        timestamp: new Date().toISOString()
       });
 
-    if (error) {
-      // Don't break user experience if logging fails
-      console.error('[ActivityLogger] Failed to log activity:', error);
+      // Keep only last 100 activities (prevent localStorage bloat)
+      const trimmed = guestActivities.slice(-100);
+      StorageHelper.save('guest_activities', trimmed);
     }
-  } catch (err) {
-    // Silently fail - logging is non-critical
-    console.error('[ActivityLogger] Unexpected error:', err);
+  } catch (error) {
+    // Silently fail - logging should never break user experience
+    console.warn('Activity logging error:', error);
   }
 }
 
 /**
- * Generate human-readable description from activity
+ * Log when a school is added to applications
  */
-function generateDescription(
-  activityType: ActivityType,
-  metadata?: Record<string, any>
-): string | null {
-  if (!metadata) return null;
-
-  switch (activityType) {
-    case 'school_added_to_applications':
-      return `Added ${metadata.school_name} to applications`;
-    case 'school_removed_from_applications':
-      return `Removed ${metadata.school_name} from applications`;
-    case 'school_detail_viewed':
-      return `Viewed details for ${metadata.school_name}`;
-    case 'essay_created':
-      return `Created essay: ${metadata.essay_title}`;
-    case 'application_status_updated':
-      return `Updated ${metadata.school_name} status to ${metadata.new_status}`;
-    case 'decision_result_updated':
-      return `Updated decision for ${metadata.school_name}: ${metadata.decision_result}`;
-    default:
-      return null;
-  }
-}
-
-/**
- * Batch log multiple activities (for performance)
- * Useful when logging many impressions at once
- */
-export async function logActivitiesBatch(
-  activities: Array<{
-    userId: string;
-    activityType: ActivityType;
-    category: ActivityCategory;
-    relatedId?: string;
-    metadata?: Record<string, any>;
-  }>
-): Promise<void> {
-  if (activities.length === 0) return;
-
-  try {
-    const records = activities.map(activity => ({
-      user_id: activity.userId,
-      activity_type: activity.activityType,
-      activity_category: activity.category,
-      related_id: activity.relatedId || null,
-      description: generateDescription(activity.activityType, activity.metadata),
-      metadata: activity.metadata || {}
-    }));
-
-    const { error } = await supabase
-      .from('user_activities')
-      .insert(records);
-
-    if (error) {
-      console.error('[ActivityLogger] Batch insert failed:', error);
-    }
-  } catch (err) {
-    console.error('[ActivityLogger] Batch error:', err);
-  }
-}
-
-/**
- * Helper: Log school impression (view without interaction)
- */
-export async function logSchoolImpression(
-  userId: string | undefined,
+export async function logSchoolAdded(
+  userId: string | null | undefined,
   schoolId: string,
   schoolName: string,
-  context: {
-    matchScore?: number;
-    classification?: string;
-    admissionProbability?: number;
-    sourcePage?: string;
-    position?: number;
-  }
+  matchScore: number,
+  classification: string,
+  admissionProbability?: number,
+  sourcePage: string = 'results'
 ): Promise<void> {
   await logActivity(
     userId,
-    'school_list_impression',
-    'schools',
+    'school_added_to_applications',
+    'applications',
     schoolId,
     {
       school_name: schoolName,
-      match_score: context.matchScore,
-      classification: context.classification,
-      admission_probability: context.admissionProbability,
-      source_page: context.sourcePage || 'unknown',
-      position: context.position
+      match_score: matchScore,
+      classification: classification,
+      admission_probability: admissionProbability,
+      source_page: sourcePage
     }
   );
 }
 
 /**
- * Helper: Log search event
+ * Log when a school detail is viewed
  */
-export async function logSearch(
-  userId: string | undefined,
+export async function logSchoolDetailViewed(
+  userId: string | null | undefined,
+  schoolId: string,
+  schoolName: string,
+  matchScore: number,
+  classification: string,
+  dwellTimeSeconds?: number
+): Promise<void> {
+  await logActivity(
+    userId,
+    'school_detail_viewed',
+    'schools',
+    schoolId,
+    {
+      school_name: schoolName,
+      match_score: matchScore,
+      classification: classification,
+      dwell_time_seconds: dwellTimeSeconds,
+      source: 'results_page'
+    }
+  );
+}
+
+/**
+ * Log when a search is performed
+ */
+export async function logSchoolSearch(
+  userId: string | null | undefined,
   query: string,
   filters: Record<string, any>,
   resultsCount: number
@@ -208,75 +151,96 @@ export async function logSearch(
     userId,
     'school_search',
     'discovery',
-    undefined,
+    null,
     {
-      query,
-      filters,
+      query: query,
+      filters: filters,
       results_count: resultsCount
     }
   );
 }
 
 /**
- * Helper: Log filter change
+ * Log when an essay action occurs
  */
-export async function logFilterApplied(
-  userId: string | undefined,
-  filterName: string,
-  filterValue: any,
-  resultsCount: number
+export async function logEssayAction(
+  userId: string | null | undefined,
+  action: 'started' | 'completed' | 'saved' | 'deleted',
+  essayId?: string,
+  schoolId?: string,
+  wordCount?: number
 ): Promise<void> {
   await logActivity(
     userId,
-    'filter_applied',
-    'discovery',
-    undefined,
+    `essay_${action}`,
+    'essays',
+    essayId || schoolId || null,
     {
-      filter_name: filterName,
-      filter_value: filterValue,
-      results_count: resultsCount
+      word_count: wordCount,
+      action: action
     }
   );
 }
 
 /**
- * Analytics helper: Get user behavior summary
- * (Useful for debugging, also will be used by ML training pipeline)
+ * Log when a deadline-related action occurs
  */
-export async function getUserActivitySummary(
-  userId: string,
-  days: number = 30
-): Promise<{
-  schoolsViewed: number;
-  schoolsAdded: number;
-  searchesPerformed: number;
-  essaysCreated: number;
-  totalActivities: number;
-}> {
-  const since = new Date();
-  since.setDate(since.getDate() - days);
+export async function logDeadlineAction(
+  userId: string | null | undefined,
+  action: 'viewed' | 'reminder_set' | 'missed' | 'completed',
+  milestoneId?: string,
+  deadlineDate?: string
+): Promise<void> {
+  await logActivity(
+    userId,
+    `deadline_${action}`,
+    'deadlines',
+    milestoneId || null,
+    {
+      deadline_date: deadlineDate,
+      action: action
+    }
+  );
+}
 
-  const { data, error } = await supabase
-    .from('user_activities')
-    .select('activity_type')
-    .eq('user_id', userId)
-    .gte('created_at', since.toISOString());
+/**
+ * Sync guest activities to database when user signs up
+ * Call this after user authentication
+ */
+export async function syncGuestActivities(userId: string): Promise<void> {
+  try {
+    const guestActivities = StorageHelper.load('guest_activities') || [];
+    
+    if (guestActivities.length === 0) {
+      return;
+    }
 
-  if (error || !data) {
-    return {
-      schoolsViewed: 0,
-      schoolsAdded: 0,
-      searchesPerformed: 0,
-      essaysCreated: 0,
-      totalActivities: 0
-    };
+    // Convert guest activities to database format
+    const activities = guestActivities.map((activity: any) => ({
+      user_id: userId,
+      activity_type: activity.activity_type,
+      activity_category: activity.activity_category,
+      related_id: activity.related_id,
+      metadata: activity.metadata,
+      created_at: activity.timestamp
+    }));
+
+    // Insert in batches (Supabase has limits)
+    const batchSize = 50;
+    for (let i = 0; i < activities.length; i += batchSize) {
+      const batch = activities.slice(i, i + batchSize);
+      const { error } = await supabase
+        .from('user_activities')
+        .insert(batch);
+
+      if (error) {
+        console.warn('Failed to sync guest activities batch:', error.message);
+      }
+    }
+
+    // Clear guest activities after sync
+    StorageHelper.remove('guest_activities');
+  } catch (error) {
+    console.warn('Failed to sync guest activities:', error);
   }
-
-  return {
-    schoolsViewed: data.filter(a => a.activity_type === 'school_detail_viewed').length,
-    schoolsAdded: data.filter(a => a.activity_type === 'school_added_to_applications').length,
-    searchesPerformed: data.filter(a => a.activity_type === 'school_search').length,
-    essaysCreated: data.filter(a => a.activity_type === 'essay_created').length,
-    totalActivities: data.length
-  };
 }

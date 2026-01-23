@@ -154,14 +154,23 @@ export function getDiversityPercentage(
 /**
  * Map user-friendly major name to database JSONB key
  *
- * @param major - User-friendly major name
+ * @param major - User-friendly major name (string or array)
  * @returns Database key for programs JSONB field
  *
  * @example
  * getMajorKey('Computer Science') // 'computer'
  * getMajorKey('Business') // 'business_marketing'
+ * getMajorKey(['tech', 'business']) // 'tech' (uses first element)
  */
-export function getMajorKey(major: string): string {
+export function getMajorKey(major: string | string[]): string {
+  // Handle array: use first element
+  const majorStr = Array.isArray(major) ? (major[0] || '') : major;
+  
+  // Guard: must be a string
+  if (!majorStr || typeof majorStr !== 'string') {
+    return '';
+  }
+
   const mapping: Record<string, string> = {
     'Computer Science': 'computer',
     'Engineering': 'engineering',
@@ -186,7 +195,12 @@ export function getMajorKey(major: string): string {
     'Visual Arts': 'visual_performing',
     'Performing Arts': 'visual_performing',
     'Architecture': 'architecture',
+    // Handle common lowercase/abbreviated forms
+    'tech': 'computer',
+    'technology': 'computer',
+    'business': 'business_marketing',
+    'engineering': 'engineering',
   };
 
-  return mapping[major] || major.toLowerCase().replace(/\s+/g, '_');
+  return mapping[majorStr] || majorStr.toLowerCase().replace(/\s+/g, '_');
 }

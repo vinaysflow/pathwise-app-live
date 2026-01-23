@@ -35,9 +35,9 @@ function detectSchoolCategory(schoolName: string): SchoolCategory {
   const nameLower = schoolName.toLowerCase();
 
   // Seminary/Religious schools
-  // Includes: seminaries, Bible schools, Baptist universities, Christian colleges, etc.
+  // Includes: seminaries, Bible schools, Baptist universities, Christian colleges, Jewish schools, etc.
   if (
-    /seminary|theological|divinity|bible (college|institute)|baptist|rabbinical|yeshiva|talmudic|christian (college|university)|catholic university|seventh-day adventist|biola|azusa pacific|wheaton college|gordon college|calvin (college|university)|pepperdine|oral roberts/i.test(nameLower)
+    /seminary|theological|divinity|bible (college|institute)|baptist|rabbinical|yeshiva|yeshivah|yeshivath|talmudic|talmudical|jewish theological|hebrew|christian (college|university)|catholic university|seventh-day adventist|biola|azusa pacific|wheaton college|gordon college|calvin (college|university)|pepperdine|oral roberts|messianic|messiah college|liberty university|bob jones|brigham young|byu/i.test(nameLower)
   ) {
     return 'seminary';
   }
@@ -126,7 +126,11 @@ function isCategoryRelevantForMajor(
 
   // Seminary/Religious schools - ONLY for religious studies majors
   if (category === 'seminary') {
-    return /theolog|relig|ministry|divinity|bible|pastoral|sacred/i.test(majorText);
+    // Must match religious/theology keywords
+    const isReligiousMajor = /theolog|relig|ministry|divinity|bible|pastoral|sacred|rabbinical|jewish studies|hebrew|biblical|seminary/i.test(majorText);
+    // Explicitly exclude STEM majors
+    const isSTEM = /tech|computer|engineering|science|math|physics|chemistry|biology|medicine|nursing|data|software|programming|cyber|information technology|it|cs|stem/i.test(majorText);
+    return isReligiousMajor && !isSTEM;
   }
 
   // Art/Design schools - ONLY for art/design/architecture majors

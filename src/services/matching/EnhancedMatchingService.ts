@@ -71,20 +71,22 @@ export class EnhancedMatchingService {
   /**
    * Calculate all 4 enhanced scores for a student-school pair
    *
+   * NOW INCLUDES: Program-level ROI from Full ROI Dataset
+   *
    * @param student - Student profile
    * @param school - School data
    * @returns Enhanced score result with breakdown
    *
    * @example
-   * const scores = EnhancedMatchingService.calculateEnhancedScores(student, school);
+   * const scores = await EnhancedMatchingService.calculateEnhancedScores(student, school);
    * console.log(`Total: ${scores.totalScore}/60 (${scores.letterGrade})`);
    */
-  static calculateEnhancedScores(
+  static async calculateEnhancedScores(
     student: StudentProfile,
     school: School
-  ): EnhancedScoreResult {
-    // Calculate all 4 dimensions
-    let programFit = calculateEnhancedProgramFit(student, school);
+  ): Promise<EnhancedScoreResult> {
+    // Calculate all 4 dimensions (programFit is now async for ROI)
+    let programFit = await calculateEnhancedProgramFit(student, school);
     let financialFit = calculateEnhancedFinancialFit(student, school);
     let outcomesFit = calculateEnhancedOutcomesFit(student, school);
     let diversityFit = calculateDiversityFit(student, school);

@@ -4,9 +4,13 @@
  * Core types for the PathWise matching algorithm suite.
  * These types define the inputs, outputs, and internal structures
  * for calculating student-school fit scores.
+ * 
+ * NOTE: StudentProfile and School types are now imported from shared types
+ * to ensure consistency across all services.
  */
 
-import type { School } from '../../../components/school/types/School.types';
+import type { School } from '../../../types/School.types';
+import type { StudentProfile } from '../../../types/StudentProfile.types';
 
 /**
  * Income bracket ranges used for financial aid calculations
@@ -26,82 +30,10 @@ export type ClassSize = 'small' | 'medium' | 'large';
 /**
  * Student profile for matching algorithm
  *
- * Contains all student data needed to calculate fit scores
- * across all five dimensions (academic, financial, program, campus, outcomes)
+ * Re-exported from shared types to ensure consistency.
+ * All services should use the shared StudentProfile type.
  */
-export interface StudentProfile {
-  // Academic Information
-  /** SAT score (400-1600) */
-  satScore?: number;
-
-  /** ACT score (1-36) */
-  actScore?: number;
-
-  /** GPA on 4.0 scale */
-  gpa?: number;
-
-  // Financial Information
-  /** Annual budget for college (can be string like "75k-110k" or number) */
-  budget?: string | number;
-
-  /** Family income (can be string like "75k-110k" or number) */
-  familyIncome?: string | number;
-
-  /** Home state for in-state tuition calculations */
-  homeState?: string;
-
-  // Program/Major Information
-  /** Intended major(s) - can be array or single string */
-  major?: string | string[];
-
-  /** Career earnings goal (annual salary target after graduation) */
-  careerEarningsGoal?: number;
-
-  // Campus Preferences
-  /** Preferred campus size */
-  preferredSize?: CampusSize;
-
-  /** Preferred class size */
-  preferredClassSize?: ClassSize;
-
-  /** First generation college student */
-  firstGeneration?: boolean;
-
-  // Demographics
-  /** Demographic information */
-  demographics?: string;
-
-  /** Extracurricular activities with depth */
-  ecDepth?: Array<{ name: string; [key: string]: any }>;
-
-  /** Extracurricular activities for holistic matching */
-  extracurriculars?: Array<{
-    name: string;
-    category?: string;
-    hasLeadershipRole?: boolean;
-    leadershipTitle?: string;
-    yearsOfParticipation?: number;
-    hoursPerWeek?: number;
-    weeksPerYear?: number;
-    awardsReceived?: string[];
-    description?: string;
-  }>;
-
-  // Application Status (NEW - for scholarship cross-referencing)
-  /** Schools the student is applying to or has applied to */
-  selectedSchools?: Array<{
-    id: string;
-    name: string;
-    state?: string;
-  }>;
-
-  /** Applications in progress */
-  applications?: Array<{
-    school_id: string;
-    school_name: string;
-    status: string;
-  }>;
-}
+// StudentProfile is now imported from shared types above
 
 /**
  * Individual dimension scores from matching algorithm
@@ -316,6 +248,7 @@ export interface ScoringConfig {
 }
 
 /**
- * Re-export School type for convenience
+ * Re-export types for convenience
+ * School and StudentProfile are now from shared types
  */
-export type { School };
+export type { School, StudentProfile };

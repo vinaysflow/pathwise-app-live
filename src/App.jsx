@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { Toaster } from 'react-hot-toast';
@@ -9,32 +9,40 @@ import MainLayout from './components/layout/MainLayout';
 // Auth Components
 import ProtectedRoute from './components/auth/ProtectedRoute';
 
-// Pages
-import LandingPage from './pages/LandingPage';
-import MarketingPreview from './pages/MarketingPreview'; // NEW: Complete marketing landing page
-import AuthPage from './pages/AuthPage';
-import ProfileSetupPage from './pages/QuickProfilePage'; // Lightweight 6-field quick profile
-import ProfileEnhancementPage from './pages/ProfileSetupPageEnhanced'; // Optional enhanced profile with ECAs
-import DashboardPage from './pages/DashboardPage';
-import SchoolSearchPage from './pages/SchoolSearchPage';
-import ApplicationsPage from './pages/ApplicationsPage';
-import EssaysPage from './pages/EssaysPage';
-import FinancialAidPage from './pages/FinancialAidPage';
-import ScholarshipsPage from './pages/ScholarshipsPage';
-import RecommendationsPage from './pages/RecommendationsPage';
-import SettingsPage from './pages/SettingsPage';
-import MorePage from './pages/MorePage';
-import TestModal from './pages/TestModal';
-import ResultsPage from './pages/ResultsPage';
-import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
-import TestProfileForm from './pages/TestProfileForm';
-import TestScoreBreakdown from './pages/TestScoreBreakdown';
-import TestE2EFlow from './pages/TestE2EFlow';
-import TestSchoolData from './pages/TestSchoolData';
-import UpdateSchoolStrengths from './pages/UpdateSchoolStrengths';
+// Error Boundary
+import ErrorBoundary from './components/error/ErrorBoundary';
+
+// Pages (lazy loaded for code splitting)
+const LandingPage = lazy(() => import('./pages/LandingPage'));
+const MarketingPreview = lazy(() => import('./pages/MarketingPreview')); // NEW: Complete marketing landing page
+const AuthPage = lazy(() => import('./pages/AuthPage'));
+const ProfileSetupPage = lazy(() => import('./pages/QuickProfilePage')); // Lightweight 6-field quick profile
+const ProfileEnhancementPage = lazy(() => import('./pages/ProfileSetupPageEnhanced')); // Optional enhanced profile with ECAs
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const SchoolSearchPage = lazy(() => import('./pages/SchoolSearchPage'));
+const ApplicationsPage = lazy(() => import('./pages/ApplicationsPage'));
+const EssaysPage = lazy(() => import('./pages/EssaysPage'));
+const FinancialAidPage = lazy(() => import('./pages/FinancialAidPage'));
+const ScholarshipsPage = lazy(() => import('./pages/ScholarshipsPage'));
+const RecommendationsPage = lazy(() => import('./pages/RecommendationsPage'));
+const SettingsPage = lazy(() => import('./pages/SettingsPage'));
+const MorePage = lazy(() => import('./pages/MorePage'));
+const TestModal = lazy(() => import('./pages/TestModal'));
+const ResultsPage = lazy(() => import('./pages/ResultsPage'));
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
+const TestProfileForm = lazy(() => import('./pages/TestProfileForm'));
+const TestScoreBreakdown = lazy(() => import('./pages/TestScoreBreakdown'));
+const TestE2EFlow = lazy(() => import('./pages/TestE2EFlow'));
+const TestSchoolData = lazy(() => import('./pages/TestSchoolData'));
+const UpdateSchoolStrengths = lazy(() => import('./pages/UpdateSchoolStrengths'));
 import { MarketConfig } from './config/market';
-import ParentDashboardPage from './pages/ParentDashboardPage';
-import UnderclassmenExplorePage from './pages/UnderclassmenExplorePage';
+const ParentDashboardPage = lazy(() => import('./pages/ParentDashboardPage'));
+const UnderclassmenExplorePage = lazy(() => import('./pages/UnderclassmenExplorePage'));
+const IndiaStudentDashboard = lazy(() => import('./pages/IndiaStudentDashboard'));
+const GoalSettingPage = lazy(() => import('./pages/GoalSettingPage'));
+const GoalProgressPage = lazy(() => import('./pages/GoalProgressPage'));
+const GoalDetailPage = lazy(() => import('./pages/GoalDetailPage'));
+const SchoolComparisonPage = lazy(() => import('./pages/SchoolComparisonPage'));
 
 /**
  * Main App Component
@@ -78,7 +86,15 @@ function App() {
             },
           }}
         />
-        <Routes>
+        <Suspense fallback={
+          <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-black text-white flex items-center justify-center">
+            <div className="text-center">
+              <div className="animate-spin text-4xl mb-4">⏳</div>
+              <p className="text-white/70">Loading...</p>
+            </div>
+          </div>
+        }>
+          <Routes>
           {/* Public Routes */}
           <Route path="/" element={<MarketingPreview />} /> {/* INVESTOR-READY: Marketing page is now home */}
           <Route path="/splash" element={<LandingPage />} /> {/* Splash screen moved to /splash */}
@@ -122,14 +138,20 @@ function App() {
           >
             <Route path="dashboard" element={<DashboardPage />} />
             <Route path="parent" element={<ParentDashboardPage />} />
-            <Route path="explore" element={<UnderclassmenExplorePage />} />
-            <Route path="results" element={<ResultsPage />} />
+            <Route path="explore" element={<ErrorBoundary><UnderclassmenExplorePage /></ErrorBoundary>} />
+            <Route path="goals" element={<ErrorBoundary><GoalProgressPage /></ErrorBoundary>} />
+            <Route path="goals/new" element={<ErrorBoundary><GoalSettingPage /></ErrorBoundary>} />
+            <Route path="goals/:id" element={<ErrorBoundary><GoalDetailPage /></ErrorBoundary>} />
+            <Route path="goals/progress" element={<ErrorBoundary><GoalProgressPage /></ErrorBoundary>} />
+            <Route path="india-dashboard" element={<ErrorBoundary><IndiaStudentDashboard /></ErrorBoundary>} />
+            <Route path="results" element={<ErrorBoundary><ResultsPage /></ErrorBoundary>} />
             <Route path="schools" element={<SchoolSearchPage />} />
+            <Route path="schools/compare" element={<SchoolComparisonPage />} />
             <Route path="applications" element={<ApplicationsPage />} />
             <Route path="more" element={<MorePage />} />
-            <Route path="essays" element={<EssaysPage />} />
+            <Route path="essays" element={<ErrorBoundary><EssaysPage /></ErrorBoundary>} />
             <Route path="financial-aid" element={<FinancialAidPage />} />
-            <Route path="scholarships" element={<ScholarshipsPage />} />
+            <Route path="scholarships" element={<ErrorBoundary><ScholarshipsPage /></ErrorBoundary>} />
             <Route path="recommendations" element={<RecommendationsPage />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="test-modal" element={<TestModal />} />
@@ -137,7 +159,8 @@ function App() {
             {/* Redirect any unmatched routes to dashboard */}
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Route>
-        </Routes>
+          </Routes>
+        </Suspense>
       </AuthProvider>
     </BrowserRouter>
   );

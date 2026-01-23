@@ -1,4 +1,5 @@
 import React from 'react';
+import { logError } from '../../utils/monitoring';
 
 /**
  * Error Boundary Component
@@ -29,18 +30,22 @@ class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    // Log the error to console (in production, send to error tracking service)
-    console.error('🚨 ErrorBoundary caught an error:', error, errorInfo);
+    // Log the error to production monitoring
+    logError(error, {
+      component: 'ErrorBoundary',
+      page: window.location.pathname,
+      metadata: {
+        componentStack: errorInfo.componentStack,
+        errorInfo: errorInfo.toString(),
+      }
+    });
 
     // Update state with error details
-    this.state = {
+    this.setState({
       hasError: true,
       error,
       errorInfo
-    };
-
-    // In production, you would send this to an error tracking service like Sentry
-    // Example: Sentry.captureException(error, { extra: errorInfo });
+    });
   }
 
   handleReset = () => {

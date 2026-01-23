@@ -2,6 +2,7 @@
  * Program Fit Scorer
  *
  * Calculates program fit score based on major availability and career outcomes.
+ * Now includes program-level ROI from Full ROI Dataset.
  * Maximum score: 20 points
  */
 
@@ -39,11 +40,12 @@ const PROGRAM_FIT_CONFIG = {
 /**
  * Calculates program fit score between student interests and school offerings
  *
- * Evaluates two factors:
+ * Evaluates three factors:
  * 1. Major availability (10 points max) - Checks if school offers student's major(s)
  *    - Exact matches get full credit (5 pts per major)
  *    - Related fields get partial credit (2.5 pts per major)
- * 2. Salary expectations (10 points max) - Compares median starting salary to career goal
+ * 2. Salary expectations (5 points max) - Compares median starting salary to career goal
+ * 3. Program-level ROI (5 points max) - Uses Full ROI Dataset for major-specific ROI
  *
  * @param student - Student academic interests and career goals
  * @param school - School program offerings and outcomes
@@ -52,9 +54,10 @@ const PROGRAM_FIT_CONFIG = {
  * @example
  * calculateProgramFit(
  *   { major: ["Computer Science"], careerEarningsGoal: 70000 },
- *   { strengths: ["Computer Science", "Engineering"], careerOutcomes: { medianStartingSalary: 85000 } }
- * ) // Returns ~17-20 points
+ *   { strengths: ["Computer Science", "Engineering"], careerOutcomes: { medianStartingSalary: 85000 }, id: "123456" }
+ * ) // Returns ~17-20 points (now includes program-level ROI)
  */
+// Sync version for backward compatibility - program ROI will be added in enhanced version
 export function calculateProgramFit(student: StudentProfile, school: School): number {
   try {
     let score = 0;

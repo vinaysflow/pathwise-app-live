@@ -102,7 +102,11 @@ export class ApplicationsService {
    * @param application - Application data to create
    * @returns Promise<ApplicationRecord> - Created application
    */
-  static async create(application: Partial<ApplicationRecord>): Promise<ApplicationRecord> {
+  static async create(application: Partial<ApplicationRecord> & {
+    match_score_at_add?: number;
+    classification_at_add?: string;
+    algorithm_version?: string;
+  }): Promise<ApplicationRecord> {
     console.log('➕ Creating application:', application);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
@@ -110,6 +114,12 @@ export class ApplicationsService {
 
     try {
       const url = `${SUPABASE_URL}/rest/v1/user_applications`;
+
+      // Ensure ML fields are included
+      const applicationWithML = {
+        ...application,
+        algorithm_version: application.algorithm_version || 'v1.0'
+      };
 
       const response = await fetch(url, {
         method: 'POST',
@@ -119,7 +129,7 @@ export class ApplicationsService {
           'Content-Type': 'application/json',
           'Prefer': 'return=representation'
         },
-        body: JSON.stringify(application)
+        body: JSON.stringify(applicationWithML)
       });
 
       if (!response.ok) {

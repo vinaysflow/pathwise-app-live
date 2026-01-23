@@ -2,6 +2,12 @@ import { EssayAnalysis, EssayIssue, ESSAY_LIMITS } from '../types';
 import { detectCliches } from '../data/cliches';
 import { showVsTellAnalyzer } from '../analyzers/ShowVsTellAnalyzer';
 import { sentenceComplexityAnalyzer } from '../analyzers/SentenceComplexityAnalyzer';
+import { logError } from '../../../utils/monitoring';
+import { EssayAnalysisCache } from '../cache/EssayAnalysisCache';
+
+// Maximum content length to prevent memory issues
+const MAX_CONTENT_LENGTH = 100000; // 100k characters
+const MAX_WORD_LIMIT = 10000; // 10k words
 
 /**
  * Analysis options for enhanced features
@@ -11,6 +17,7 @@ export interface AnalysisOptions {
   enableShowVsTell?: boolean;
   enableSentenceComplexity?: boolean;
   enableExpandedWordLists?: boolean;
+  forceRefresh?: boolean; // Force refresh, bypass cache
 }
 
 /**
@@ -32,96 +39,256 @@ export interface ExtendedEssayAnalysis extends EssayAnalysis {
  * - Sentence complexity analysis
  */
 export class EssayAnalyzer {
+  private cache: EssayAnalysisCache;
+
+  constructor() {
+    this.cache = new EssayAnalysisCache();
+  }
 
   /**
    * Analyze essay content with optional enhanced features
+   * 
+   * Production-ready with error handling, input validation, caching, and graceful degradation
    */
   analyze(content: string, wordLimit?: number, options?: AnalysisOptions): ExtendedEssayAnalysis {
-    const wordCount = this.countWords(content);
-    const characterCount = content.length;
-    const sentences = this.getSentences(content);
-    const paragraphs = this.getParagraphs(content);
+    try {
+      // Input validation
+      if (content === null || content === undefined) {
+        return this.getDefaultAnalysis('Content is required');
+      }
 
-    const readabilityScore = this.calculateReadability(content, wordCount, sentences.length);
-    const issues = this.detectIssues(content, wordCount, sentences.length, wordLimit);
-    const suggestions = this.generateSuggestions(content, wordCount, issues);
-    const strengths = this.identifyStrengths(content, wordCount, sentences.length);
+      if (typeof content !== 'string') {
+        logError(new Error('Invalid content type'), {
+          component: 'EssayAnalyzer',
+          action: 'analyze',
+          metadata: { contentType: typeof content }
+        });
+        return this.getDefaultAnalysis('Content must be a string');
+      }
 
-    // Initialize extended analysis result
-    const result: ExtendedEssayAnalysis = {
+      // Validate content length
+      if (content.length > MAX_CONTENT_LENGTH) {
+        logError(new Error('Content exceeds maximum length'), {
+          component: 'EssayAnalyzer',
+          action: 'analyze',
+          metadata: { length: content.length, maxLength: MAX_CONTENT_LENGTH }
+        });
+        // Truncate for analysis but warn user
+        content = content.substring(0, MAX_CONTENT_LENGTH);
+      }
+
+      // Validate word limit
+      if (wordLimit !== undefined && (wordLimit < 0 || wordLimit > MAX_WORD_LIMIT)) {
+        logError(new Error('Invalid word limit'), {
+          component: 'EssayAnalyzer',
+          action: 'analyze',
+          metadata: { wordLimit }
+        });
+        wordLimit = undefined; // Ignore invalid limit
+      }
+
+      // Check cache first (unless force refresh is requested)
+      if (!options?.forceRefresh) {
+        const contentHash = EssayAnalysisCache.hashContent(content);
+        const cached = this.cache.get(contentHash);
+        if (cached) {
+          return cached;
+        }
+      }
+
+      const wordCount = this.countWords(content);
+      const characterCount = content.length;
+      const sentences = this.getSentences(content);
+      const paragraphs = this.getParagraphs(content);
+
+      const readabilityScore = this.calculateReadability(content, wordCount, sentences.length);
+      const issues = this.detectIssues(content, wordCount, sentences.length, wordLimit);
+      const suggestions = this.generateSuggestions(content, wordCount, issues);
+      const strengths = this.identifyStrengths(content, wordCount, sentences.length);
+
+      // Initialize extended analysis result
+      const result: ExtendedEssayAnalysis = {
+        essayId: '',
+        wordCount,
+        characterCount,
+        sentenceCount: sentences.length,
+        paragraphCount: paragraphs.length,
+        averageWordsPerSentence: sentences.length > 0 ? wordCount / sentences.length : 0,
+        readabilityScore,
+        readabilityGrade: this.getReadabilityGrade(readabilityScore),
+        issues,
+        suggestions,
+        strengths
+      };
+
+      // Enhanced Feature 1: Cliché Detection (with error handling)
+      if (options?.enableClicheDetection) {
+        try {
+          const cliches = detectCliches(content);
+          result.clicheCount = cliches.length;
+
+          cliches.forEach(cliche => {
+            result.issues.push({
+              type: 'other',
+              severity: cliche.severity === 'high' ? 'critical' : 'warning',
+              message: `Cliché detected: "${cliche.phrase}"`,
+              suggestion: cliche.alternatives[0]
+            });
+          });
+        } catch (error) {
+          logError(error as Error, {
+            component: 'EssayAnalyzer',
+            action: 'clicheDetection',
+            metadata: { contentLength: content.length }
+          });
+          // Continue without cliché detection
+        }
+      }
+
+      // Enhanced Feature 2: Show vs Tell Analysis (with error handling)
+      if (options?.enableShowVsTell) {
+        try {
+          const showVsTellIssues = showVsTellAnalyzer.analyze(content);
+          result.showVsTellScore = showVsTellAnalyzer.getShowVsTellScore(content);
+
+          showVsTellIssues.forEach(issue => {
+            result.issues.push({
+              type: 'other',
+              severity: issue.severity === 'high' ? 'critical' : 'warning',
+              message: issue.reason,
+              suggestion: issue.showingExample
+            });
+          });
+
+          const showVsTellSuggestions = showVsTellAnalyzer.getSuggestions(showVsTellIssues);
+          result.suggestions.push(...showVsTellSuggestions);
+        } catch (error) {
+          logError(error as Error, {
+            component: 'EssayAnalyzer',
+            action: 'showVsTellAnalysis',
+            metadata: { contentLength: content.length }
+          });
+          // Continue without show vs tell analysis
+        }
+      }
+
+      // Enhanced Feature 3: Sentence Complexity Analysis (with error handling)
+      if (options?.enableSentenceComplexity) {
+        try {
+          const complexityIssues = sentenceComplexityAnalyzer.analyze(content);
+          result.sentenceComplexityScore = sentenceComplexityAnalyzer.getComplexityScore(content);
+
+          complexityIssues.forEach(issue => {
+            result.issues.push({
+              type: 'structure',
+              severity: issue.severity === 'high' ? 'critical' : 'warning',
+              message: issue.reason,
+              suggestion: issue.reason // Using reason as suggestion for now
+            });
+          });
+
+          const complexitySuggestions = sentenceComplexityAnalyzer.getSuggestions(complexityIssues);
+          result.suggestions.push(...complexitySuggestions);
+        } catch (error) {
+          logError(error as Error, {
+            component: 'EssayAnalyzer',
+            action: 'sentenceComplexityAnalysis',
+            metadata: { contentLength: content.length }
+          });
+          // Continue without complexity analysis
+        }
+      }
+
+      // Cache result
+      const contentHash = EssayAnalysisCache.hashContent(content);
+      this.cache.set(contentHash, result);
+
+      return result;
+    } catch (error) {
+      // Graceful degradation: return safe default analysis
+      logError(error as Error, {
+        component: 'EssayAnalyzer',
+        action: 'analyze',
+        metadata: {
+          contentLength: content?.length || 0,
+          hasWordLimit: wordLimit !== undefined,
+          hasOptions: options !== undefined
+        }
+      });
+      return this.getDefaultAnalysis('Analysis failed. Please try again.');
+    }
+  }
+
+  /**
+   * Invalidate cache for specific content
+   */
+  invalidateCache(content: string): void {
+    try {
+      const contentHash = EssayAnalysisCache.hashContent(content);
+      this.cache.invalidate(contentHash);
+    } catch (error) {
+      logError(error as Error, {
+        component: 'EssayAnalyzer',
+        action: 'invalidateCache'
+      });
+    }
+  }
+
+  /**
+   * Clear all cache
+   */
+  clearCache(): void {
+    try {
+      this.cache.clear();
+    } catch (error) {
+      logError(error as Error, {
+        component: 'EssayAnalyzer',
+        action: 'clearCache'
+      });
+    }
+  }
+
+  /**
+   * Get default analysis result for error cases
+   */
+  private getDefaultAnalysis(errorMessage?: string): ExtendedEssayAnalysis {
+    const defaultResult: ExtendedEssayAnalysis = {
       essayId: '',
-      wordCount,
-      characterCount,
-      sentenceCount: sentences.length,
-      paragraphCount: paragraphs.length,
-      averageWordsPerSentence: sentences.length > 0 ? wordCount / sentences.length : 0,
-      readabilityScore,
-      readabilityGrade: this.getReadabilityGrade(readabilityScore),
-      issues,
-      suggestions,
-      strengths
+      wordCount: 0,
+      characterCount: 0,
+      sentenceCount: 0,
+      paragraphCount: 0,
+      averageWordsPerSentence: 0,
+      readabilityScore: 0,
+      readabilityGrade: 'Unable to calculate',
+      issues: errorMessage ? [{
+        type: 'other',
+        severity: 'critical',
+        message: errorMessage,
+        suggestion: 'Please check your essay content and try again'
+      }] : [],
+      suggestions: ['Please ensure your essay content is valid'],
+      strengths: []
     };
-
-    // Enhanced Feature 1: Cliché Detection
-    if (options?.enableClicheDetection) {
-      const cliches = detectCliches(content);
-      result.clicheCount = cliches.length;
-
-      cliches.forEach(cliche => {
-        result.issues.push({
-          type: 'other',
-          severity: cliche.severity === 'high' ? 'critical' : 'warning',
-          message: `Cliché detected: "${cliche.phrase}"`,
-          suggestion: cliche.alternatives[0]
-        });
-      });
-    }
-
-    // Enhanced Feature 2: Show vs Tell Analysis
-    if (options?.enableShowVsTell) {
-      const showVsTellIssues = showVsTellAnalyzer.analyze(content);
-      result.showVsTellScore = showVsTellAnalyzer.getShowVsTellScore(content);
-
-      showVsTellIssues.forEach(issue => {
-        result.issues.push({
-          type: 'other',
-          severity: issue.severity === 'high' ? 'critical' : 'warning',
-          message: issue.reason,
-          suggestion: issue.showingExample
-        });
-      });
-
-      const showVsTellSuggestions = showVsTellAnalyzer.getSuggestions(showVsTellIssues);
-      result.suggestions.push(...showVsTellSuggestions);
-    }
-
-    // Enhanced Feature 3: Sentence Complexity Analysis
-    if (options?.enableSentenceComplexity) {
-      const complexityIssues = sentenceComplexityAnalyzer.analyze(content);
-      result.sentenceComplexityScore = sentenceComplexityAnalyzer.getComplexityScore(content);
-
-      complexityIssues.forEach(issue => {
-        result.issues.push({
-          type: 'structure',
-          severity: issue.severity === 'high' ? 'critical' : 'warning',
-          message: issue.reason,
-          suggestion: issue.reason // Using reason as suggestion for now
-        });
-      });
-
-      const complexitySuggestions = sentenceComplexityAnalyzer.getSuggestions(complexityIssues);
-      result.suggestions.push(...complexitySuggestions);
-    }
-
-    return result;
+    return defaultResult;
   }
 
   /**
    * Count words in text
+   * Production-ready with error handling
    */
   countWords(text: string): number {
-    if (!text || text.trim().length === 0) return 0;
-    return text.trim().split(/\s+/).filter(word => word.length > 0).length;
+    try {
+      if (!text || typeof text !== 'string' || text.trim().length === 0) return 0;
+      return text.trim().split(/\s+/).filter(word => word.length > 0).length;
+    } catch (error) {
+      logError(error as Error, {
+        component: 'EssayAnalyzer',
+        action: 'countWords',
+        metadata: { textType: typeof text, textLength: text?.length || 0 }
+      });
+      return 0; // Safe default
+    }
   }
 
   /**

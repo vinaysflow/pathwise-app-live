@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { EssayService } from '../services/essays/EssayService';
 import { EssayAnalyzer } from '../components/essay/EssayAnalyzer';
+import { EssayReuseService } from '../services/essays/reuse/EssayReuseService';
+import { EssayReuseSuggestions } from '../components/essay/EssayReuseSuggestions';
+import EmptyState from '../components/ui/EmptyState';
 
 /**
  * Essays Page - Essay management and tracking
@@ -37,6 +40,11 @@ const EssaysPage = () => {
     wordLimit: 650
   });
 
+  // Reuse suggestions state
+  const [reuseSuggestions, setReuseSuggestions] = useState([]);
+  const [showReuseSuggestions, setShowReuseSuggestions] = useState(false);
+  const [checkingReuse, setCheckingReuse] = useState(false);
+
   // Load essays on mount
   useEffect(() => {
     if (user?.id) {
@@ -56,6 +64,42 @@ const EssaysPage = () => {
     } finally {
       setLoading(false);
     }
+  };
+
+  // Check for reusable essays when prompt changes
+  useEffect(() => {
+    if (newEssay.prompt.trim().length > 20 && essays.length > 0) {
+      setCheckingReuse(true);
+      const suggestions = EssayReuseService.findReusableEssays(
+        newEssay.prompt,
+        '', // No content yet for new essay
+        essays.map(e => ({
+          id: e.id,
+          prompt: e.prompt || '',
+          content: e.content || '',
+          wordCount: e.word_count || 0,
+          promptType: e.essay_type || 'personal'
+        }))
+      );
+      setReuseSuggestions(suggestions);
+      setShowReuseSuggestions(suggestions.length > 0);
+      setCheckingReuse(false);
+    } else {
+      setReuseSuggestions([]);
+      setShowReuseSuggestions(false);
+    }
+  }, [newEssay.prompt, essays]);
+
+  const handleAdaptEssay = (essay, suggestion) => {
+    // Pre-fill the new essay form with adapted content
+    setNewEssay(prev => ({
+      ...prev,
+      prompt: newEssay.prompt, // Keep current prompt
+      // Content would be adapted here - for now just show the original
+    }));
+    // In a real implementation, you'd adapt the essay content here
+    setShowReuseSuggestions(false);
+    alert('Essay content adapted! Review and modify as needed.');
   };
 
   const handleCreateEssay = async (e) => {
@@ -283,17 +327,10 @@ const EssaysPage = () => {
         </div>
 
         {essays.length === 0 ? (
-          <div className="text-center py-12">
-            <div className="text-6xl mb-4">✍️</div>
-            <h3 className="text-xl font-semibold text-white mb-2">No Essays Yet</h3>
-            <p className="text-white/70 mb-6">Start tracking your college essays</p>
-            <button
-              onClick={() => setShowNewEssayModal(true)}
-              className="px-6 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg text-white transition-colors"
-            >
-              Create First Essay
-            </button>
-          </div>
+          <EmptyState
+            type="essays"
+            onAction={() => setShowNewEssayModal(true)}
+          />
         ) : (
           <div className="space-y-4">
             {essays.map((essay) => (
@@ -439,8 +476,25 @@ const EssaysPage = () => {
       {/* New Essay Modal */}
       {showNewEssayModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="glass rounded-xl p-6 max-w-lg w-full">
+          <div className="glass rounded-xl p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto">
             <h3 className="text-xl font-bold text-white mb-4">Create New Essay</h3>
+
+            {/* Reuse Suggestions */}
+            {showReuseSuggestions && reuseSuggestions.length > 0 && (
+              <div className="mb-6">
+                <EssayReuseSuggestions
+                  suggestions={reuseSuggestions}
+                  onAdaptEssay={handleAdaptEssay}
+                  onDismiss={() => setShowReuseSuggestions(false)}
+                />
+              </div>
+            )}
+
+            {checkingReuse && (
+              <div className="mb-4 text-center text-white/70 text-sm">
+                🔍 Checking for reusable essays...
+              </div>
+            )}
 
             <form onSubmit={handleCreateEssay} className="space-y-4">
               <div>

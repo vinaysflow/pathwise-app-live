@@ -90,7 +90,19 @@ export function calculateEnhancedFinancialFit(
   if (budget === 0) return 0;
 
   // Step 2: Get real net price for student's income bracket
-  const netPrice = getNetPriceForIncome(school, familyIncome);
+  let netPrice = getNetPriceForIncome(school, familyIncome);
+  
+  // Step 2.5: Add international fees for international students
+  const isInternationalStudent = (student as any).residency_country && 
+                                 (student as any).residency_country !== 'US' && 
+                                 (student as any).residency_country !== student.homeState;
+  
+  if (isInternationalStudent && netPrice > 0) {
+    const internationalFee = (school as any).international_fee || 
+                            (school.type?.toLowerCase() === 'public' ? 10000 : 5000);
+    netPrice += internationalFee;
+    console.log('  International student - added international fee:', internationalFee);
+  }
 
   // Step 3: Score affordability (0-20 points)
   const affordabilityScore = scoreAffordability(netPrice, budget);

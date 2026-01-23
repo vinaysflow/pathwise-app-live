@@ -13,6 +13,8 @@ import { MarketConfig } from '../config/market';
 import { TimelineManager } from '../services/timeline/core/TimelineManager';
 import { IndiaTestTimelineService } from '../services/india/IndiaTestTimelineService';
 import { IndiaAlertsService } from '../services/india/IndiaAlertsService';
+import { GoalService } from '../services/goals/GoalService';
+import GoalProgressCard from '../components/goals/GoalProgressCard';
 
 /**
  * Dashboard Page - Real Supabase Data
@@ -33,13 +35,14 @@ const DashboardPage = () => {
   const [error, setError] = useState(null);
   const [indiaTestEvents, setIndiaTestEvents] = useState([]);
   const [indiaAlerts, setIndiaAlerts] = useState([]);
+  const [goals, setGoals] = useState([]);
+  const [goalsLoading, setGoalsLoading] = useState(true);
 
   /**
    * Handle adding a school from portfolio recommendations
    */
   const handleAddSchool = async (school) => {
     try {
-      console.log('➕ Adding school from portfolio:', school.name);
 
       const isGuest = StorageHelper.isGuest(user);
 
@@ -57,17 +60,15 @@ const DashboardPage = () => {
         const updatedApps = [...currentApps, { ...newApplication, id: `guest-${Date.now()}` }];
         StorageHelper.save('applications', updatedApps);
         setApplications(updatedApps);
-        console.log('✅ Added to localStorage');
       } else {
         // Authenticated: Save to database
         const created = await ApplicationsService.create(newApplication);
         setApplications([...applications, created]);
-        console.log('✅ Added to database:', created);
       }
     } catch (err) {
       console.error('Failed to add school:', err);
       // Show error to user (you could use toast notification here)
-      alert(`Failed to add ${school.name}. Please try again.`);
+      setError(`Failed to add ${school.name}. Please try again.`);
     }
   };
 
@@ -80,21 +81,13 @@ const DashboardPage = () => {
       try {
         // Check if guest mode
         const isGuest = StorageHelper.isGuest(user);
-        console.log(`🔍 DashboardPage: Guest mode: ${isGuest}`);
 
         if (isGuest) {
           // GUEST MODE: Load from localStorage
-          console.log('💾 Guest mode - loading from localStorage');
 
           const appsData = StorageHelper.load('applications') || [];
           const essaysData = StorageHelper.load('essays') || [];
           const schoolsData = await SchoolService.getAll(); // Schools still from API
-
-          console.log('✅ DashboardPage: Loaded from localStorage:', {
-            applications: appsData.length,
-            essays: essaysData.length,
-            schools: schoolsData.length
-          });
 
           setApplications(appsData);
           setEssays(essaysData);
@@ -102,7 +95,6 @@ const DashboardPage = () => {
         } else {
           // AUTHENTICATED MODE: Load from database
           if (!user?.id) {
-            console.log('⚠️ DashboardPage: No user.id, setting empty data');
             setApplications([]);
             setEssays([]);
             setSchools([]);
@@ -110,19 +102,12 @@ const DashboardPage = () => {
             return;
           }
 
-          console.log('🔐 Authenticated mode - loading from database');
 
           const [appsData, essaysData, schoolsData] = await Promise.all([
             ApplicationsService.getAll(user.id),
             EssayService.getAll(user.id),
             SchoolService.getAll()
           ]);
-
-          console.log('✅ DashboardPage: Loaded from database:', {
-            applications: appsData?.length || 0,
-            essays: essaysData?.length || 0,
-            schools: schoolsData?.length || 0
-          });
 
           setApplications(appsData || []);
           setEssays(essaysData || []);
@@ -147,6 +132,35 @@ const DashboardPage = () => {
       if ((profile.residency_country || 'US') !== 'India') return;
 
       IndiaTestTimelineService.syncFromProfile(profile);
+    } catch (e) {
+      console.error('Error syncing India test timeline:', e);
+    }
+  }, [user]);
+
+  // Load goals
+  useEffect(() => {
+    const loadGoals = async () => {
+      if (!user?.id) {
+        setGoalsLoading(false);
+        return;
+      }
+
+      try {
+        const userGoals = await GoalService.getGoals(user.id);
+        setGoals(userGoals);
+      } catch (err) {
+        console.error('Failed to load goals:', err);
+      } finally {
+        setGoalsLoading(false);
+      }
+    };
+
+    loadGoals();
+  }, [user]);
+
+  // India test events
+  useEffect(() => {
+    try {
       const manager = new TimelineManager();
       const upcoming = manager
         .getUpcomingMilestones(120)
@@ -212,7 +226,6 @@ const DashboardPage = () => {
         chance: app.admission_probability || 50
       } : null;
 
-      console.log(`📊 App: ${app.school_name}, Category: ${app.category}, Classification:`, manualClassification);
 
       return {
         ...app,
@@ -222,7 +235,6 @@ const DashboardPage = () => {
       };
     });
 
-    console.log('📊 Portfolio Balance: Calling with', applicationsWithSchoolData.length, 'applications');
     // Pass false for reclassify to respect user's manual categories
     return calculatePortfolioBalance(applicationsWithSchoolData, student, false);
   }, [applications, schools]);
@@ -440,6 +452,64 @@ const DashboardPage = () => {
         onAddSchool={handleAddSchool}
       />
 
+      {/* My Goals Section */}
+      {!goalsLoading && (
+        <div className="glass rounded-xl p-5 md:p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg md:text-xl font-bold text-white flex items-center gap-2">
+              <span>🎯</span>
+              <span>My Goals</span>
+            </h2>
+            <Link
+              to="/goals"
+              className="text-sm text-purple-400 hover:text-purple-300 transition-colors"
+            >
+              View All →
+            </Link>
+          </div>
+
+          {goals.length === 0 ? (
+            <div className="bg-white/5 rounded-lg p-6 text-center">
+              <div className="text-4xl mb-3">🎯</div>
+              <p className="text-white/70 text-sm mb-4">
+                Set your first goal to track your progress toward your target schools
+              </p>
+              <button
+                onClick={() => navigate('/goals/new')}
+                className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-medium"
+              >
+                Set Your First Goal
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {goals
+                .filter(g => g.isPrimary)
+                .slice(0, 1)
+                .map(goal => (
+                  <GoalProgressCard
+                    key={goal.id}
+                    goal={goal}
+                    currentProfile={StorageHelper.load('profile') || {}}
+                    onUpdateProgress={() => navigate('/goals')}
+                    onViewDetails={() => navigate('/goals')}
+                    isPrimary={true}
+                  />
+                ))}
+              {goals.filter(g => g.isPrimary).length === 0 && goals.length > 0 && (
+                <GoalProgressCard
+                  key={goals[0].id}
+                  goal={goals[0]}
+                  currentProfile={StorageHelper.load('profile') || {}}
+                  onUpdateProgress={() => navigate('/goals')}
+                  onViewDetails={() => navigate('/goals')}
+                />
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
       {/* India: SAT/TOEFL timeline (additive) */}
       {MarketConfig.isIndia && (
         <div className="glass rounded-xl p-5 md:p-6">
@@ -594,6 +664,106 @@ const DashboardPage = () => {
             >
               Browse Schools
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* Application Progress Overview */}
+      {applications.length > 0 && (
+        <div className="glass rounded-xl p-5 md:p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg md:text-xl font-bold text-white flex items-center gap-2">
+              <span>📊</span>
+              <span>Application Progress</span>
+            </h2>
+            <Link
+              to="/applications"
+              className="text-sm text-purple-400 hover:text-purple-300 transition-colors"
+            >
+              View Details →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* Overall Progress */}
+            <div className="bg-white/5 rounded-lg p-4">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-white/70 text-sm">Overall Progress</span>
+                <span className="text-white font-bold text-lg">
+                  {applications.length > 0
+                    ? Math.round(applications.reduce((sum, app) => sum + (app.progress_percentage || 0), 0) / applications.length)
+                    : 0}%
+                </span>
+              </div>
+              <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-blue-500 transition-all duration-500"
+                  style={{
+                    width: `${applications.length > 0
+                      ? Math.round(applications.reduce((sum, app) => sum + (app.progress_percentage || 0), 0) / applications.length)
+                      : 0}%`
+                  }}
+                ></div>
+              </div>
+            </div>
+
+            {/* Status Breakdown */}
+            <div className="bg-white/5 rounded-lg p-4">
+              <h4 className="text-white font-medium mb-3">Status Breakdown</h4>
+              <div className="space-y-2">
+                {[
+                  { status: 'submitted', label: 'Submitted', color: 'text-green-400' },
+                  { status: 'in_progress', label: 'In Progress', color: 'text-blue-400' },
+                  { status: 'ready_to_submit', label: 'Ready', color: 'text-purple-400' },
+                  { status: 'not_started', label: 'Not Started', color: 'text-gray-400' }
+                ].map(({ status, label, color }) => {
+                  const count = applications.filter(app =>
+                    (app.status || 'not_started') === status ||
+                    (app.status === 'ready_to_submit' && status === 'ready_to_submit')
+                  ).length;
+
+                  return count > 0 ? (
+                    <div key={status} className="flex items-center justify-between text-sm">
+                      <span className={color}>{label}</span>
+                      <span className="text-white/60">{count}</span>
+                    </div>
+                  ) : null;
+                })}
+              </div>
+            </div>
+
+            {/* Upcoming Deadlines */}
+            <div className="bg-white/5 rounded-lg p-4">
+              <h4 className="text-white font-medium mb-3">Upcoming Deadlines</h4>
+              <div className="space-y-2">
+                {applications
+                  .filter(app => app.deadline)
+                  .sort((a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime())
+                  .slice(0, 3)
+                  .map(app => {
+                    const deadline = new Date(app.deadline);
+                    const today = new Date();
+                    const daysUntil = Math.ceil((deadline.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+
+                    let urgencyColor = 'text-gray-400';
+                    if (daysUntil <= 7) urgencyColor = 'text-red-400';
+                    else if (daysUntil <= 30) urgencyColor = 'text-yellow-400';
+                    else if (daysUntil <= 60) urgencyColor = 'text-blue-400';
+
+                    return (
+                      <div key={app.id} className="text-sm">
+                        <div className="text-white/90 truncate">{app.school_name}</div>
+                        <div className={urgencyColor}>
+                          {daysUntil <= 0 ? 'Overdue' : `${daysUntil} days`}
+                        </div>
+                      </div>
+                    );
+                  })}
+                {applications.filter(app => app.deadline).length === 0 && (
+                  <div className="text-white/60 text-sm">No deadlines set</div>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       )}

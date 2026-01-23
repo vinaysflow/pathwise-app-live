@@ -16,7 +16,7 @@ import {
   useData,
   useUI,
 } from '../hooks';
-import type { StudentProfile } from '../types/State.types';
+import type { StudentProfile } from '../../types/StudentProfile.types';
 
 // Wrapper component for testing hooks
 const wrapper = ({ children }: { children: React.ReactNode }) => (

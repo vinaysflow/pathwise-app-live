@@ -1,10 +1,15 @@
-import PropTypes from 'prop-types';
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { StorageHelper } from '../utils/storage';
 import { MarketConfig } from '../config/market';
+import { logError } from '../utils/monitoring';
+import Grade9Assessment from '../components/assessments/Grade9Assessment';
+import Grade10Assessment from '../components/assessments/Grade10Assessment';
+import Grade11Assessment from '../components/assessments/Grade11Assessment';
+import AssessmentResults from '../components/assessments/AssessmentResults';
 
 const STORAGE_KEY = 'underclassmen_assessment_v1';
+const ASSESSMENT_RESULTS_KEY = 'underclassmen_assessment_results';
 
 const UnderclassmenExplorePage = () => {
   const navigate = useNavigate();
@@ -12,38 +17,114 @@ const UnderclassmenExplorePage = () => {
 
   const grade = String(profile.grade || '').toLowerCase();
   const isUnderclassman = grade === '9th' || grade === '10th' || grade === '11th';
-  const isIndia = MarketConfig.isIndia && (profile.residency_country || 'US') === 'India';
+  const country = (profile.residency_country || profile.residencyCountry || 'US');
 
-  const existing = useMemo(() => StorageHelper.load(STORAGE_KEY) || {}, []);
-  const [focusArea, setFocusArea] = useState(existing.focusArea || '');
-  const [applyAbroad, setApplyAbroad] = useState(existing.applyAbroad || '');
-  const [notes, setNotes] = useState(existing.notes || '');
-  const [saved, setSaved] = useState(false);
+  // Check for existing assessment results
+  const existingResults = useMemo(() => StorageHelper.load(ASSESSMENT_RESULTS_KEY) || null, []);
+  
+  const [showAssessment, setShowAssessment] = useState(!existingResults);
+  const [assessmentResult, setAssessmentResult] = useState(existingResults);
+  const [showResults, setShowResults] = useState(!!existingResults);
+  const [error, setError] = useState<string | null>(null);
 
-  if (!MarketConfig.isIndia) return <Navigate to="/dashboard" replace />;
-  if (!isIndia) return <Navigate to="/dashboard" replace />;
+  useEffect(() => {
+    try {
+      // Validate profile data
+      if (!profile || typeof profile !== 'object') {
+        logError(new Error('Invalid profile data'), {
+          component: 'UnderclassmenExplorePage',
+          action: 'useEffect',
+          metadata: { profileType: typeof profile }
+        });
+        setError('Invalid profile data. Please complete your profile setup.');
+        return;
+      }
+
+      // Validate grade
+      if (!isUnderclassman) {
+        // This is expected for non-underclassmen, no error needed
+        return;
+      }
+    } catch (err) {
+      logError(err instanceof Error ? err : new Error(String(err)), {
+        component: 'UnderclassmenExplorePage',
+        action: 'useEffect'
+      });
+      setError('An error occurred while loading the assessment page.');
+    }
+  }, [profile, isUnderclassman]);
+
   if (!isUnderclassman) return <Navigate to="/results" replace />;
 
-  const handleSave = () => {
-    StorageHelper.save(STORAGE_KEY, {
-      focusArea,
-      applyAbroad,
-      notes,
-      savedAt: new Date().toISOString(),
-    });
-    setSaved(true);
+  const handleAssessmentComplete = (result) => {
+    try {
+      if (!result || typeof result !== 'object') {
+        throw new Error('Invalid assessment result');
+      }
+      // Save results to localStorage
+      StorageHelper.save(ASSESSMENT_RESULTS_KEY, result);
+      setAssessmentResult(result);
+      setShowAssessment(false);
+      setShowResults(true);
+      setError(null);
+    } catch (err) {
+      logError(err instanceof Error ? err : new Error(String(err)), {
+        component: 'UnderclassmenExplorePage',
+        action: 'handleAssessmentComplete'
+      });
+      setError('Failed to save assessment results. Please try again.');
+    }
   };
 
+  const handleStartNewAssessment = () => {
+    setShowAssessment(true);
+    setShowResults(false);
+    setAssessmentResult(null);
+    StorageHelper.remove(ASSESSMENT_RESULTS_KEY);
+  };
+
+  const handleViewActionPlan = () => {
+    // Navigate to a dedicated action plan page or show detailed view
+    // For now, we'll just show a more detailed results view
+    console.log('View full action plan');
+  };
+
+  // Determine which grade assessment to show
+  const getGradeNumber = () => {
+    if (grade === '9th') return 9;
+    if (grade === '10th') return 10;
+    if (grade === '11th') return 11;
+    return 9; // Default
+  };
+
+  if (error) {
+    return (
+      <div className="fade-in">
+        <div className="glass rounded-xl p-5 md:p-6 border border-red-500/30 mb-6">
+          <div className="text-red-400 font-medium mb-2">Error</div>
+          <div className="text-white/70 text-sm">{error}</div>
+          <button
+            onClick={() => navigate('/dashboard')}
+            className="mt-4 px-4 py-2 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-colors font-medium"
+          >
+            Back to Dashboard
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="fade-in space-y-4 md:space-y-6">
-      <div className="glass rounded-xl p-5 md:p-6 border border-white/10">
+    <div className="fade-in">
+      {/* Header */}
+      <div className="glass rounded-xl p-5 md:p-6 border border-white/10 mb-6">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h1 className="text-2xl md:text-3xl font-bold text-white mb-2">
               Exploration (Grades 9–11)
             </h1>
             <p className="text-sm md:text-base text-white/70">
-              A quick baseline check so we can guide the next 3–6 months.
+              Comprehensive assessment to guide your college preparation journey.
             </p>
           </div>
           <button
@@ -55,118 +136,71 @@ const UnderclassmenExplorePage = () => {
         </div>
       </div>
 
-      <div className="glass rounded-xl p-5 md:p-6">
-        <h2 className="text-lg md:text-xl font-bold text-white mb-4 flex items-center gap-2">
-          <span>🧭</span>
-          <span>Micro-assessment (v1)</span>
-        </h2>
-
-        <div className="space-y-5">
-          <div>
-            <label className="block text-white/90 mb-3 font-medium">
-              What do you want help with right now?
-            </label>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {[
-                { value: 'academics', label: 'Academics & course planning', emoji: '📚' },
-                { value: 'activities', label: 'Activities & profile building', emoji: '🏆' },
-                { value: 'tests', label: 'SAT/TOEFL test prep plan', emoji: '🧪' },
-                { value: 'explore', label: 'Explore colleges & careers', emoji: '🏫' },
-              ].map(opt => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  onClick={() => setFocusArea(opt.value)}
-                  className={`
-                    relative p-4 rounded-xl transition-all duration-200 text-left
-                    ${focusArea === opt.value
-                      ? 'bg-gradient-to-br from-purple-500/30 to-pink-500/30 border-2 border-purple-400 shadow-lg'
-                      : 'bg-white/10 border-2 border-white/20 hover:bg-white/15 hover:border-white/30'
-                    }
-                  `}
-                >
-                  <div className="text-2xl mb-1">{opt.emoji}</div>
-                  <div className="text-white font-medium text-sm">{opt.label}</div>
-                  {focusArea === opt.value && (
-                    <div className="absolute top-2 right-2 text-lg">✓</div>
-                  )}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-white/90 mb-3 font-medium">
-              Are you considering studying abroad?
-            </label>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              {[
-                { value: 'yes', label: 'Yes', emoji: '🌍' },
-                { value: 'no', label: 'No (India)', emoji: '🇮🇳' },
-                { value: 'unsure', label: 'Not sure yet', emoji: '🤔' },
-              ].map(opt => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  onClick={() => setApplyAbroad(opt.value)}
-                  className={`
-                    relative p-4 rounded-xl transition-all duration-200 text-left
-                    ${applyAbroad === opt.value
-                      ? 'bg-gradient-to-br from-blue-500/30 to-purple-500/30 border-2 border-blue-400 shadow-lg'
-                      : 'bg-white/10 border-2 border-white/20 hover:bg-white/15 hover:border-white/30'
-                    }
-                  `}
-                >
-                  <div className="text-2xl mb-1">{opt.emoji}</div>
-                  <div className="text-white font-medium text-sm">{opt.label}</div>
-                  {applyAbroad === opt.value && (
-                    <div className="absolute top-2 right-2 text-lg">✓</div>
-                  )}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-white/90 mb-2 font-medium">
-              Anything else you want your counselor/parent to know? <span className="text-white/60">(Optional)</span>
-            </label>
-            <textarea
-              value={notes}
-              onChange={e => setNotes(e.target.value)}
-              rows={3}
-              className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-purple-500"
-              placeholder="e.g., I’m unsure between CS and business…"
+      {/* Show Assessment or Results */}
+      {showAssessment && !showResults && (
+        <>
+          {getGradeNumber() === 9 && (
+            <Grade9Assessment
+              studentProfile={profile}
+              country={country}
+              onComplete={handleAssessmentComplete}
+              onCancel={() => navigate('/dashboard')}
             />
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-3">
-            <button
-              onClick={handleSave}
-              disabled={!focusArea || !applyAbroad}
-              className={`px-6 py-3 rounded-lg font-medium transition-colors ${
-                !focusArea || !applyAbroad
-                  ? 'bg-white/10 text-white/40 cursor-not-allowed'
-                  : 'bg-purple-600 text-white hover:bg-purple-700'
-              }`}
-            >
-              Save
-            </button>
-            <button
-              onClick={() => navigate('/results')}
-              className="px-6 py-3 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-colors font-medium"
-            >
-              Continue to Results
-            </button>
-          </div>
-
-          {saved && (
-            <div className="text-green-300 text-sm">
-              Saved. We’ll use this to personalize your next steps.
-            </div>
           )}
+          {getGradeNumber() === 10 && (
+            <Grade10Assessment
+              studentProfile={profile}
+              country={country}
+              onComplete={handleAssessmentComplete}
+              onCancel={() => navigate('/dashboard')}
+            />
+          )}
+          {getGradeNumber() === 11 && (
+            <Grade11Assessment
+              studentProfile={profile}
+              country={country}
+              onComplete={handleAssessmentComplete}
+              onCancel={() => navigate('/dashboard')}
+            />
+          )}
+        </>
+      )}
+
+      {showResults && assessmentResult && (
+        <div className="space-y-6">
+          <div className="flex justify-end">
+            <button
+              onClick={handleStartNewAssessment}
+              className="px-4 py-2 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-colors font-medium"
+            >
+              Retake Assessment
+            </button>
+          </div>
+          <AssessmentResults
+            result={assessmentResult}
+            onClose={() => navigate('/dashboard')}
+            onViewActionPlan={handleViewActionPlan}
+          />
         </div>
-      </div>
+      )}
+
+      {/* If no assessment started and no results, show welcome message */}
+      {!showAssessment && !showResults && (
+        <div className="glass rounded-xl p-8 border border-white/10 text-center">
+          <h2 className="text-2xl font-bold text-white mb-4">
+            Ready to Start Your Assessment?
+          </h2>
+          <p className="text-white/70 mb-6">
+            Take our comprehensive assessment to get personalized recommendations for your college journey.
+          </p>
+          <button
+            onClick={handleStartNewAssessment}
+            className="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:from-purple-600 hover:to-pink-600 transition-colors font-medium"
+          >
+            Start Assessment
+          </button>
+        </div>
+      )}
     </div>
   );
 };

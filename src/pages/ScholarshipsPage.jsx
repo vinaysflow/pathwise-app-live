@@ -4,6 +4,7 @@ import { ScholarshipMatchingService } from '../services/scholarships/Scholarship
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { SchoolService } from '../services/schools/SchoolService';
 import { useAuth } from '../contexts/AuthContext';
+import EmptyState from '../components/ui/EmptyState';
 
 /**
  * Scholarships Page - Find and track scholarship opportunities
@@ -394,13 +395,25 @@ const ScholarshipsPage = () => {
         </h2>
 
         {displayScholarships.length === 0 ? (
-          <div className="text-center py-12">
-            <div className="text-6xl mb-4">🔍</div>
-            <p className="text-white text-lg mb-2">No scholarships found</p>
-            <p className="text-white/60">
-              {searchQuery ? 'Try adjusting your search' : 'Complete your profile to see personalized matches'}
-            </p>
-          </div>
+          searchQuery ? (
+            <EmptyState
+              type="scholarships"
+              title="No Scholarships Found"
+              description="Try adjusting your search criteria or browse all scholarships"
+              actionText="Clear Search"
+              onAction={() => setSearchQuery('')}
+              tips={[
+                'Use broader search terms',
+                'Check different categories',
+                'Remove filters to see more results'
+              ]}
+            />
+          ) : (
+            <EmptyState
+              type="scholarships"
+              onAction={() => window.location.href = '/profile-enhance'}
+            />
+          )
         ) : (
           <div className="space-y-4">
             {displayScholarships.slice(0, 50).map((scholarship, idx) => {
