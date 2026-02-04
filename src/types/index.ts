@@ -28,3 +28,7 @@ export type {
 } from './School.types';
 
 export { normalizeSchool } from './School.types';
+
+// Goal Validation + Exploration Types
+export * from './ValidationResult.types';
+export * from './ExplorationProfile.types';

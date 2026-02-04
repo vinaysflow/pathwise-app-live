@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { SchoolService } from '../services/schools/SchoolService';
@@ -18,6 +18,37 @@ import EnhancementEngagementCard from '../components/engagement/EnhancementEngag
 import toast from 'react-hot-toast';
 import { useStatePersistence } from '../hooks/useStatePersistence';
 import { normalizeStudentProfile } from '../types/StudentProfile.types';
+import { useBatchSchoolEarnings, useSchoolEarnings } from '../hooks/useSchoolEarnings';
+import { useProfile } from '../hooks/useProfile';
+import { useFeatureGate } from '../hooks/useFeatureGate';
+import { UpgradeModal } from '../components/UpgradeModal';
+
+/**
+ * Convert profile with range data to specific values for matching algorithm
+ * @param {Object} rangeProfile - Profile with gpa_range and test_score_range
+ * @returns {Object|null} Profile with converted gpa and sat values
+ */
+function convertProfileForMatching(rangeProfile) {
+  if (!rangeProfile) return null;
+  
+  // Convert ranges to midpoint values for matching algorithm
+  const gpa = rangeProfile.gpa_range 
+    ? (rangeProfile.gpa_range.min + rangeProfile.gpa_range.max) / 2
+    : rangeProfile.gpa || null;
+    
+  const sat = rangeProfile.test_score_range
+    ? (rangeProfile.test_score_range.min + rangeProfile.test_score_range.max) / 2
+    : rangeProfile.satScore || null;
+  
+  return {
+    ...rangeProfile,
+    gpa: gpa,
+    satScore: sat,
+    // Keep original ranges for display purposes
+    gpa_range: rangeProfile.gpa_range,
+    test_score_range: rangeProfile.test_score_range
+  };
+}
 
 /**
  * Results Page - Matched Schools Display
@@ -48,6 +79,7 @@ const ResultsPage = () => {
   const [applications, setApplications] = useState([]);
   const [scholarships, setScholarships] = useState([]);
   const [matchedScholarships, setMatchedScholarships] = useState([]);
+  const [showUpgrade, setShowUpgrade] = useState(false);
   const [matchedSchools, setMatchedSchools] = useState({
     reach: [],
     match: [],
@@ -72,6 +104,10 @@ const ResultsPage = () => {
 
   // State filter: 'all' | 'home' | 'out-of-state'
   const [stateFilter, setStateFilter] = useState('all');
+
+  // Use unified profile hook for consistent field access
+  const { profile: normalizedProfile } = useProfile();
+  const { checkSchoolLimit, limits } = useFeatureGate();
 
   // Persist UI state when app is backgrounded
   useStatePersistence(
@@ -171,38 +207,36 @@ const ResultsPage = () => {
     const isGuest = StorageHelper.isGuest(user);
 
     if (isGuest) {
-      // GUEST MODE: Load from localStorage
+      // GUEST MODE: Load from localStorage using correct key
       console.log('💾 Loading profile from localStorage');
-      const storedProfile = StorageHelper.load('profile');
+      // Load profile from correct key 'pathwise-profile' (StorageHelper.load('profile') uses this internally)
+      const rangeProfile = StorageHelper.load('profile');
 
-      if (!storedProfile) {
+      if (!rangeProfile) {
         console.error('❌ No profile found in localStorage');
         return null;
       }
 
-      console.log('✅ Profile loaded from localStorage:', storedProfile);
+      // Convert range data to specific values for matching algorithm
+      const matchingProfile = convertProfileForMatching(rangeProfile);
 
-      // P1.10: Use actual profile fields from quick profile
-      // Stored profile now has: full_name, grade, graduation_year, state, interests, budget, high_school
-      // Map budget string to number
+      console.log('✅ Profile loaded:', matchingProfile);
+      console.log('GPA for matching:', matchingProfile?.gpa);
+      console.log('SAT for matching:', matchingProfile?.satScore);
+
+      // Map budget string to number if needed
       const budgetMap = {
         'low': 20000,
         'medium': 35000,
         'high': 60000
       };
 
-      // Estimate GPA from grade (temporary until we collect actual GPA)
-      const gradeGPAMap = {
-        '9th': 3.3,
-        '10th': 3.4,
-        '11th': 3.5,
-        '12th': 3.6
-      };
+      if (matchingProfile.budget && typeof matchingProfile.budget === 'string') {
+        matchingProfile.budget = budgetMap[matchingProfile.budget] || matchingProfile.budget;
+      }
 
-      // ✅ PRESERVE RANGE DATA from QuickProfilePage
-      // QuickProfilePage saves: gpa_range, test_score_range as objects with min/max/display
-      // DON'T overwrite these with single values!
-      return storedProfile;
+      // Return profile with converted values for matching
+      return matchingProfile;
     }
 
     // AUTHENTICATED MODE: Get from user object
@@ -233,14 +267,53 @@ const ResultsPage = () => {
   };
 
   const runMatching = async (profile, allSchools, existingApps) => {
+    console.log('🔴 [STEP 1] RAW PROFILE INPUT:', {
+      gpa: profile?.gpa,
+      gpa_range: profile?.gpa_range,
+      satScore: profile?.satScore,
+      test_score_range: profile?.test_score_range,
+      profileType: typeof profile
+    });
+    
     console.log('🎯 RUNNING REAL MATCHING ALGORITHMS FROM ALPHA');
     console.log('📊 Total schools received:', allSchools.length);
     console.log('👤 Original Profile:', profile);
+
+    console.log('🔴 PROFILE LOADED:', JSON.stringify({
+      gpa: profile?.gpa,
+      gpa_range: profile?.gpa_range,
+      satScore: profile?.satScore,
+      test_score_range: profile?.test_score_range
+    }, null, 2));
 
     // Transform profile if it has ranges (from quick profile)
     // Use normalization function to ensure consistent field names
     // This fixes the 35% match accuracy loss from field name mismatches
     let matchingProfile = normalizeStudentProfile(profile);
+
+    console.log('🟡 [STEP 2] AFTER NORMALIZE:', {
+      gpa: matchingProfile?.gpa,
+      satScore: matchingProfile?.satScore,
+      gpa_min: matchingProfile?.gpa_min,
+      sat_min: matchingProfile?.sat_min
+    });
+
+    console.log('🟡 NORMALIZED PROFILE:', JSON.stringify({
+      gpa: matchingProfile?.gpa,
+      satScore: matchingProfile?.satScore,
+      gpa_min: matchingProfile?.gpa_min,
+      gpa_max: matchingProfile?.gpa_max
+    }, null, 2));
+
+    // Verification logging to confirm profile data is being passed correctly
+    console.log('🎯 MATCHING PROFILE VERIFICATION:', {
+      gpa: matchingProfile.gpa,
+      satScore: matchingProfile.satScore,
+      gpa_range: matchingProfile.gpa_range,
+      test_score_range: matchingProfile.test_score_range,
+      major: matchingProfile.major || matchingProfile.interests,
+      homeState: matchingProfile.homeState || matchingProfile.state
+    });
 
     if (profile.gpa_range) {
       // Convert range to midpoint for matching algorithm
@@ -262,6 +335,12 @@ const ResultsPage = () => {
         matchingProfile.satScore = null;
       }
     }
+
+    console.log('🟢 [STEP 3] FINAL MATCHING PROFILE:', {
+      gpa: matchingProfile.gpa,
+      satScore: matchingProfile.satScore,
+      CRITICAL: 'These values must be DIFFERENT for different user inputs!'
+    });
 
     console.log('👤 Transformed Profile for Matching:', matchingProfile);
 
@@ -329,7 +408,53 @@ const ResultsPage = () => {
         const threeDimMatch = await ThreeDimensionMatchService.calculateMatch(matchingProfile, school);
         
         // Use ORIGINAL classifySchool for bucketing (safety/match/reach based on admission probability)
+        if (school.name?.includes('UCLA') || school.name?.includes('Harvard')) {
+          console.log(`🟢 CLASSIFYING ${school.name} with profile:`, {
+            studentGpa: matchingProfile?.gpa,
+            studentSat: matchingProfile?.satScore,
+            schoolAcceptance: school.acceptanceRate,
+            schoolSat25: school.sat25,
+            schoolGpa25: school.gpa25
+          });
+        }
+        
         const classification = classifySchool(matchingProfile, school, true);
+        
+        if (school.name?.includes('UCLA') || school.name?.includes('Harvard')) {
+          console.log(`🔵 CLASSIFICATION RESULT for ${school.name}:`, {
+            category: classification?.category,
+            admissionProbability: classification?.admissionProbability
+          });
+        }
+        
+        // Debug logging for key schools to diagnose matching issues
+        const schoolNameLower = (school.name || '').toLowerCase();
+        if (schoolNameLower.includes('stanford') || schoolNameLower.includes('ucla') || 
+            schoolNameLower.includes('berkeley') || schoolNameLower.includes('rice')) {
+          const studentData = {
+            gpa: matchingProfile?.gpa ?? 'MISSING',
+            satScore: matchingProfile?.satScore ?? matchingProfile?.sat ?? 'MISSING'
+          };
+          
+          const schoolData = {
+            acceptanceRate: school?.acceptanceRate ?? school?.ar ?? school?.acceptance_rate ?? 'MISSING',
+            gpa25: school?.gpa25 ?? school?.gpa_25th ?? school?.gpa_25 ?? 'MISSING',
+            gpa75: school?.gpa75 ?? school?.gpa_75th ?? school?.gpa_75 ?? 'MISSING',
+            sat25: school?.sat25 ?? school?.sat_25th ?? school?.sat_lower ?? 'MISSING',
+            sat75: school?.sat75 ?? school?.sat_75th ?? school?.sat_upper ?? 'MISSING'
+          };
+          
+          const result = {
+            category: classification.category,
+            chance: classification.chance
+          };
+          
+          console.log(`🔍 CLASSIFICATION for ${school.name}:`, {
+            student: studentData,
+            school: schoolData,
+            result: result
+          });
+        }
         
         // Generate bucket reason based on admission probability classification
         let bucketReason = '';
@@ -379,6 +504,36 @@ const ResultsPage = () => {
 
     console.log('✅ Calculated match scores for all schools');
 
+    // 📊 DATA QUALITY SUMMARY
+    const withRealSAT = scoredSchools.filter(s => s.sat25 && s.sat75).length;
+    const withRealGPA = scoredSchools.filter(s => s.gpa25 && s.gpa75).length;
+    console.log('📊 MATCHING DATA SUMMARY:', {
+      totalSchools: scoredSchools.length,
+      schoolsWithRealSATData: withRealSAT,
+      schoolsWithRealGPAData: withRealGPA,
+      schoolsUsingEstimates: scoredSchools.length - withRealSAT,
+      studentProfile: { gpa: matchingProfile.gpa, sat: matchingProfile.satScore }
+    });
+
+    // Sample 5 schools across different selectivity tiers
+    const sampleSchools = [
+      scoredSchools.find(s => s.name?.includes('Harvard')),
+      scoredSchools.find(s => s.name?.includes('UCLA')),
+      scoredSchools.find(s => s.name?.includes('Berkeley')),
+      scoredSchools.find(s => (s.acceptanceRate || 0) > 50),
+      scoredSchools.find(s => (s.acceptanceRate || 0) > 70)
+    ].filter(Boolean);
+
+    sampleSchools.forEach(s => {
+      console.log(`🎯 ${s.name}:`, {
+        acceptanceRate: s.acceptanceRate,
+        category: s.category,
+        admissionProb: s.admissionProbability,
+        sat: `${s.sat25}-${s.sat75}`,
+        gpa: `${s.gpa25}-${s.gpa75}`
+      });
+    });
+
     // ============================================
     // STEP 1.5: FILTER DEAL-BREAKERS
     // CRITICAL: Filter out schools where program is not offered
@@ -396,12 +551,10 @@ const ResultsPage = () => {
 
     // ============================================
     // STEP 1.6: PROGRAM FIT FILTER
-    // Filter out schools that don't offer student's major (additional check)
-    // Fixed: SchoolService now reads strengths from database
+    // RELAXED: More lenient filtering to prevent over-filtering schools
+    // CRITICAL FIX: Schools without strengths data are always shown
     // ============================================
-    const BASE_THRESHOLD = 2;  // Base minimum (major match only)
-    const FULL_THRESHOLD = 5;  // Full threshold (major + salary match)
-
+    // RELAX PROGRAM FIT FILTER - Make it more lenient
     const relevantSchools = schoolsWithoutDealBreakers.filter(school => {
       // Skip filter if student hasn't selected a major
       if (!matchingProfile.major) {
@@ -409,59 +562,27 @@ const ResultsPage = () => {
       }
 
       // ELITE SCHOOL BYPASS: Always show highly selective schools (< 15% acceptance)
-      // Elite schools (Stanford, MIT, Harvard, etc.) offer almost every major
-      // Don't filter them out due to missing strengths data
-      const acceptanceRate = school.acceptance_rate || school.acceptanceRate;
-
-      // Normalize acceptance rate - database may store as percentage (80) or decimal (0.8)
-      // If > 1, it's stored as percentage; if < 1, it's stored as decimal
-      const normalizedRate = acceptanceRate > 1 ? acceptanceRate / 100 : acceptanceRate;
-      const isEliteSchool = normalizedRate && normalizedRate < 0.15;
+      const acceptanceRate = school.acceptance_rate ?? school.acceptanceRate;
+      const isEliteSchool =
+        typeof acceptanceRate === 'number' && acceptanceRate > 0 && acceptanceRate < 15;
 
       if (isEliteSchool) {
-        console.log(`✅ Elite school bypass: ${school.name} (${(normalizedRate * 100).toFixed(1)}% acceptance)`);
         return true;
       }
 
       const programFit = calculateProgramFit(matchingProfile, school);
-
-      // Adaptive threshold: If school has no salary data, only require major matching (2 pts)
-      // If school has salary data, require higher threshold (5 pts) for better fit
-      const hasCareerData = school.careerOutcomes?.medianStartingSalary;
       const hasStrengthsData = school.strengths && Array.isArray(school.strengths) && school.strengths.length > 0;
 
-      // If school has no strengths data, be more lenient (don't filter out)
-      // Many schools in database lack strengths data, so we shouldn't penalize them
-      let adaptiveThreshold = hasCareerData ? FULL_THRESHOLD : BASE_THRESHOLD;
-      let isRelevant = programFit >= adaptiveThreshold;
-
-      // FALLBACK: If school has no strengths data but has good acceptance rate (<30%),
-      // assume it offers most majors and give it a passing score
-      if (!isRelevant && !hasStrengthsData) {
-        const acceptanceRate = school.acceptance_rate || school.acceptanceRate;
-        const normalizedRate = acceptanceRate > 1 ? acceptanceRate / 100 : acceptanceRate;
-
-        // Selective schools (<30% acceptance) likely offer the major
-        if (normalizedRate && normalizedRate < 0.30) {
-          console.log(`✅ Strengths fallback: ${school.name} (${(normalizedRate * 100).toFixed(1)}% acceptance) - assuming major available`);
-          isRelevant = true;
-        } else {
-          // For less selective schools without strengths data, still show them but with lower priority
-          // Reduce threshold to BASE_THRESHOLD if it wasn't already
-          adaptiveThreshold = BASE_THRESHOLD;
-          isRelevant = programFit >= BASE_THRESHOLD;
-
-          if (isRelevant) {
-            console.log(`✅ Strengths fallback: ${school.name} - reduced threshold to ${BASE_THRESHOLD} (no strengths data)`);
-          }
-        }
+      // CRITICAL FIX: If school has no strengths data, ALWAYS show it (don't filter)
+      // Many schools in database lack strengths data - we shouldn't penalize them
+      if (!hasStrengthsData) {
+        console.log(`✅ No strengths data - showing ${school.name} anyway (lenient filter)`);
+        return true;
       }
 
-      if (!isRelevant) {
-        console.log(`🚫 Filtered out ${school.name} - program fit too low (${programFit}/20, threshold: ${adaptiveThreshold}, hasStrengths: ${hasStrengthsData})`);
-      }
-
-      return isRelevant;
+      // Only filter if we have data AND fit is truly poor
+      const MIN_THRESHOLD = 1; // Lowered from 2
+      return programFit >= MIN_THRESHOLD;
     });
 
     console.log(`✅ Program fit filter: ${scoredSchools.length} → ${relevantSchools.length} schools (removed ${scoredSchools.length - relevantSchools.length} irrelevant schools)`);
@@ -555,6 +676,12 @@ const ResultsPage = () => {
 
   const handleAddToApplications = async (school) => {
     try {
+      const gate = checkSchoolLimit(applications.length);
+      if (!gate.allowed) {
+        setShowUpgrade(true);
+        return;
+      }
+
       // Check if guest mode
       const isGuest = StorageHelper.isGuest(user);
 
@@ -718,7 +845,7 @@ const ResultsPage = () => {
           <h1 className="text-3xl font-bold text-white mb-2">Your College Matches</h1>
           <p className="text-white/70">Analyzing your profile and matching schools...</p>
         </div>
-        <div className="glass rounded-xl p-12 text-center">
+        <div className="glass rounded-xl p-12 text-center" data-testid="loading-state">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white/70 mx-auto mb-4"></div>
           <p className="text-white/70">Running matching algorithm...</p>
         </div>
@@ -734,16 +861,25 @@ const ResultsPage = () => {
           <h1 className="text-3xl font-bold text-white mb-2">Your College Matches</h1>
           <p className="text-white/70">Something went wrong</p>
         </div>
-        <div className="glass rounded-xl p-12 text-center">
+        <div className="glass rounded-xl p-12 text-center" data-testid="error-state">
           <div className="text-red-400 text-5xl mb-4">⚠️</div>
           <h3 className="text-xl font-semibold text-white mb-2">Error</h3>
           <p className="text-white/70 mb-4">{error}</p>
-          <button
-            onClick={() => navigate('/profile-setup')}
-            className="px-6 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg text-white transition-colors"
-          >
-            Complete Profile
-          </button>
+          <div className="flex flex-col md:flex-row gap-3 justify-center">
+            <button
+              onClick={() => loadDataAndMatch()}
+              data-testid="error-retry"
+              className="px-6 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-white transition-colors"
+            >
+              Try Again
+            </button>
+            <button
+              onClick={() => navigate('/profile-setup')}
+              className="px-6 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg text-white transition-colors"
+            >
+              Complete Profile
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -830,6 +966,13 @@ const ResultsPage = () => {
   return (
     <div className="fade-in space-y-6">
       <GuestModeBanner />
+      <UpgradeModal
+        isOpen={showUpgrade}
+        onClose={() => setShowUpgrade(false)}
+        feature="schools"
+        currentCount={applications.length}
+        limit={limits.schools}
+      />
 
       {/* Refine Profile Banner - P1.11 */}
       <div className="glass rounded-xl p-4 md:p-6 border-2 border-purple-500/30 bg-gradient-to-r from-purple-500/10 to-pink-500/10">
@@ -871,6 +1014,7 @@ const ResultsPage = () => {
           <div className="glass rounded-lg p-1 inline-flex gap-1">
             <button
               onClick={() => setStateFilter('all')}
+              data-testid="state-filter-all"
               className={`px-4 md:px-6 py-2 rounded-md text-sm md:text-base font-medium transition-all ${
                 stateFilter === 'all'
                   ? 'bg-purple-500 text-white shadow-lg'
@@ -881,6 +1025,7 @@ const ResultsPage = () => {
             </button>
             <button
               onClick={() => setStateFilter('home')}
+              data-testid="state-filter-home"
               className={`px-4 md:px-6 py-2 rounded-md text-sm md:text-base font-medium transition-all ${
                 stateFilter === 'home'
                   ? 'bg-purple-500 text-white shadow-lg'
@@ -891,6 +1036,7 @@ const ResultsPage = () => {
             </button>
             <button
               onClick={() => setStateFilter('out-of-state')}
+              data-testid="state-filter-out"
               className={`px-4 md:px-6 py-2 rounded-md text-sm md:text-base font-medium transition-all ${
                 stateFilter === 'out-of-state'
                   ? 'bg-purple-500 text-white shadow-lg'
@@ -905,7 +1051,7 @@ const ResultsPage = () => {
 
       {/* No matches */}
       {totalMatches === 0 && (
-        <div className="glass rounded-xl p-12 text-center">
+        <div className="glass rounded-xl p-12 text-center" data-testid="empty-results">
           <div className="text-6xl mb-4">🔍</div>
           <h3 className="text-xl font-semibold text-white mb-2">No Matches Found</h3>
           <p className="text-white/70 mb-6">
@@ -949,6 +1095,7 @@ const ResultsPage = () => {
           onViewDetails={handleViewDetails}
           onCompare={handleCompareSchool}
           userProfile={userProfile}
+          normalizedProfile={normalizedProfile}
           color="yellow"
         />
       )}
@@ -965,6 +1112,7 @@ const ResultsPage = () => {
           onViewDetails={handleViewDetails}
           onCompare={handleCompareSchool}
           userProfile={userProfile}
+          normalizedProfile={normalizedProfile}
           color="red"
         />
       )}
@@ -981,6 +1129,7 @@ const ResultsPage = () => {
           onViewDetails={handleViewDetails}
           onCompare={handleCompareSchool}
           userProfile={userProfile}
+          normalizedProfile={normalizedProfile}
           color="green"
         />
       )}
@@ -1031,10 +1180,34 @@ const SchoolSection = ({
   onViewDetails,
   onCompare,
   userProfile,
+  normalizedProfile,
   color
 }) => {
+  // Use normalized profile for consistent major access
+  const studentMajor = normalizedProfile?.major;
+
   const displayCount = showMore ? schools.length : Math.min(3, schools.length);
   const displayedSchools = schools.slice(0, displayCount);
+  const earningsRequests = useMemo(() => {
+    if (!studentMajor) return [];
+    return displayedSchools
+      .map((school) => {
+        const rawScorecardId =
+          school.college_scorecard_id ||
+          school.scorecard_id ||
+          (typeof school.id === 'string' && school.id.startsWith('school-')
+            ? school.id.replace('school-', '')
+            : '');
+        return {
+          schoolId: String(school.id || school.name),
+          scorecardId: rawScorecardId || '',
+          majorName: studentMajor,
+        };
+      })
+      .filter((request) => request.scorecardId);
+  }, [displayedSchools, studentMajor]);
+
+  const { earningsMap, isLoading: earningsLoading } = useBatchSchoolEarnings(earningsRequests);
 
   const colorClasses = {
     red: 'border-red-500/30 bg-red-500/5',
@@ -1052,16 +1225,31 @@ const SchoolSection = ({
 
       {/* Mobile: 1 column, Tablet: 2 columns, Desktop: 3 columns */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-        {displayedSchools.map((school) => (
-          <SchoolCard
-            key={school.id}
-            school={school}
-            userProfile={userProfile}
-            onAddToApplications={onAddToApplications}
-            onViewDetails={onViewDetails}
-            onCompare={onCompare}
-          />
-        ))}
+        {displayedSchools.map((school) => {
+          const schoolId = String(school.id || school.name);
+          const cached = earningsMap.get(schoolId);
+          return (
+            <SchoolCard
+              key={schoolId}
+              school={school}
+              userProfile={userProfile}
+              onAddToApplications={onAddToApplications}
+              onViewDetails={onViewDetails}
+              onCompare={onCompare}
+              studentMajor={studentMajor}
+              prefetchedEarnings={
+                cached
+                  ? {
+                      medianEarnings5yr: cached.earnings?.medianEarnings5yr,
+                      medianEarnings4yr: cached.earnings?.medianEarnings4yr,
+                      medianEarnings1yr: cached.earnings?.medianEarnings1yr,
+                      isLoading: earningsLoading,
+                    }
+                  : undefined
+              }
+            />
+          );
+        })}
       </div>
 
       {schools.length > 3 && (
@@ -1082,7 +1270,15 @@ const SchoolSection = ({
  * School Card Component - P1.11 Enhanced
  * Individual school display with scholarship info and mobile-responsive design
  */
-const SchoolCard = ({ school, userProfile, onAddToApplications, onViewDetails, onCompare }) => {
+const SchoolCard = ({
+  school,
+  userProfile,
+  onAddToApplications,
+  onViewDetails,
+  onCompare,
+  studentMajor,
+  prefetchedEarnings
+}) => {
   const [adding, setAdding] = useState(false);
 
   const handleAdd = async () => {
@@ -1183,8 +1379,54 @@ const SchoolCard = ({ school, userProfile, onAddToApplications, onViewDetails, o
 
   const scholarshipEstimate = estimateScholarship();
 
+  const resolvedMajor =
+    studentMajor ||
+    (Array.isArray(userProfile?.major) ? userProfile.major[0] : userProfile?.major) ||
+    (Array.isArray(userProfile?.intendedMajors) ? userProfile.intendedMajors[0] : userProfile?.intendedMajors) ||
+    (Array.isArray(userProfile?.intended_majors) ? userProfile.intended_majors[0] : userProfile?.intended_majors);
+
+  const rawScorecardId =
+    school.college_scorecard_id ||
+    school.scorecard_id ||
+    (typeof school.id === 'string' && school.id.startsWith('school-')
+      ? school.id.replace('school-', '')
+      : '');
+
+  const shouldFetchEarnings = !prefetchedEarnings && !!resolvedMajor && !!rawScorecardId;
+  const schoolId = String(school.id || school.name);
+
+  const { earnings, isLoading: earningsLoading } = useSchoolEarnings(
+    shouldFetchEarnings ? schoolId : undefined,
+    shouldFetchEarnings ? rawScorecardId : undefined,
+    shouldFetchEarnings ? resolvedMajor : undefined
+  );
+
+  const displayEarnings =
+    prefetchedEarnings ||
+    (earnings
+      ? {
+          medianEarnings1yr: earnings.medianEarnings1yr,
+          medianEarnings4yr: earnings.medianEarnings4yr,
+          medianEarnings5yr: earnings.medianEarnings5yr,
+          isLoading: earningsLoading,
+        }
+      : null);
+
+  const earningsValue =
+    displayEarnings?.medianEarnings5yr ||
+    displayEarnings?.medianEarnings4yr ||
+    displayEarnings?.medianEarnings1yr;
+  const earningsIsLoading = displayEarnings?.isLoading ?? earningsLoading;
+
+  const acceptanceRate =
+    school.acceptance_rate ?? school.acceptanceRate ?? school.ar ?? null;
+  const admissionChance = Math.round(school.admissionProbability || 0);
+
   return (
-    <div className="bg-white/5 rounded-xl p-4 md:p-5 hover:bg-white/10 transition-all hover:scale-105 duration-200 border border-white/10">
+    <div
+      data-testid="school-card"
+      className="bg-white/5 rounded-xl p-4 md:p-5 hover:bg-white/10 transition-all hover:scale-105 duration-200 border border-white/10"
+    >
       {/* School Name & Location */}
       <div className="mb-3">
         <div className="flex items-start justify-between gap-2 mb-1">
@@ -1218,6 +1460,39 @@ const SchoolCard = ({ school, userProfile, onAddToApplications, onViewDetails, o
         </div>
       )}
 
+      {/* Earnings Badge */}
+      {resolvedMajor ? (
+        <div className="mb-3">
+          {earningsIsLoading ? (
+            <div className="inline-flex items-center gap-2 px-3 md:px-4 py-2 md:py-2.5 bg-white/20 rounded-lg animate-pulse">
+              <div className="h-4 w-16 bg-white/30 rounded"></div>
+            </div>
+          ) : earningsValue ? (
+            <div className="inline-flex items-center gap-2 px-3 md:px-4 py-2 md:py-2.5 bg-gradient-to-br from-green-500 to-emerald-600 text-white rounded-lg font-semibold text-sm md:text-base shadow-lg">
+              <span>💰</span>
+              <span>${Math.round(earningsValue / 1000)}K {resolvedMajor}</span>
+            </div>
+          ) : (
+            <div
+              title="Program earnings data not available for this school"
+              className="inline-flex items-center gap-2 px-3 md:px-4 py-2 md:py-2.5 bg-white/10 text-white/60 rounded-lg text-sm font-medium border border-white/20"
+            >
+              Earnings data unavailable
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="mb-3">
+          <button
+            type="button"
+            onClick={() => window.location.href = '/profile-enhance'}
+            className="inline-flex items-center gap-2 px-3 md:px-4 py-2 md:py-2.5 bg-white/10 text-white/60 rounded-lg text-sm font-medium border border-white/20 hover:text-white/80 hover:border-white/40 transition-colors"
+          >
+            Set major for earnings
+          </button>
+        </div>
+      )}
+
       {/* Category Badge - Enhanced (from alpha) */}
       <div className="mb-3">
         <span className={`inline-flex items-center gap-1.5 px-3 md:px-4 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-bold border-2 ${getCategoryColor()}`}>
@@ -1228,10 +1503,10 @@ const SchoolCard = ({ school, userProfile, onAddToApplications, onViewDetails, o
 
       {/* Key Stats */}
       <div className="mb-3 space-y-2 text-xs md:text-sm">
-        {school.acceptance_rate && (
+        {school.acceptance_rate !== null && school.acceptance_rate !== undefined && (
           <div className="flex justify-between text-white/60">
             <span>Acceptance:</span>
-            <span className="font-medium text-white/90">{(school.acceptance_rate * 100).toFixed(1)}%</span>
+            <span className="font-medium text-white/90">{school.acceptance_rate.toFixed(1)}%</span>
           </div>
         )}
         {getTuitionDisplay()}
@@ -1246,6 +1521,26 @@ const SchoolCard = ({ school, userProfile, onAddToApplications, onViewDetails, o
             <span className="font-bold text-green-300">${(scholarshipEstimate / 1000).toFixed(0)}K</span>
           </div>
         )}
+      </div>
+
+      {/* Metrics Line */}
+      <div className="mt-2 text-[11px] sm:text-xs text-white/70 flex items-center gap-2 flex-wrap">
+        <span>📈</span>
+        <span>
+          AR {acceptanceRate ?? '?'}% · GPA pct ? · SAT pct ? · Chance {admissionChance}%
+          {resolvedMajor && earningsIsLoading && (
+            <>
+              {' '}
+              · <span className="animate-pulse">Loading earnings...</span>
+            </>
+          )}
+          {resolvedMajor && !earningsIsLoading && earningsValue && (
+            <>
+              {' '}
+              · <span className="text-green-400">{resolvedMajor}: ${Math.round(earningsValue / 1000)}K</span>
+            </>
+          )}
+        </span>
       </div>
 
       {/* Enhanced 3-Dimension Match Score with Explainability */}
@@ -1498,6 +1793,7 @@ const SchoolCard = ({ school, userProfile, onAddToApplications, onViewDetails, o
         <button
           onClick={handleAdd}
           disabled={adding}
+          data-testid="add-to-applications"
           className="w-full py-2.5 md:py-2 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-lg text-xs md:text-sm font-medium transition-all disabled:opacity-50 shadow-lg"
         >
           {adding ? '⏳ Adding...' : '+ Add to Apps'}
@@ -1505,6 +1801,7 @@ const SchoolCard = ({ school, userProfile, onAddToApplications, onViewDetails, o
         <div className="flex gap-2">
           <button
             onClick={() => onViewDetails(school)}
+            data-testid="view-details"
             className="flex-1 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg text-xs md:text-sm transition-colors"
           >
             Details

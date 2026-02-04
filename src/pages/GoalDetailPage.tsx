@@ -18,7 +18,6 @@ export default function GoalDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const profile = StorageHelper.load('profile') || {};
 
   const [goal, setGoal] = useState<StudentGoal | null>(null);
   const [loading, setLoading] = useState(true);

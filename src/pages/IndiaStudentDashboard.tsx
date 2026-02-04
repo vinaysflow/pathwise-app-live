@@ -17,7 +17,7 @@ import { FinancialDocumentationService, type InternationalCostBreakdown } from '
 import { IndiaApplicationService } from '../services/india/IndiaApplicationService';
 import { IndiaScholarshipService } from '../services/india/IndiaScholarshipService';
 import { IndiaTestTimelineService } from '../services/india/IndiaTestTimelineService';
-import { StorageHelper } from '../utils/storage';
+import { useProfile } from '../hooks/useProfile';
 import { logError } from '../utils/monitoring';
 
 const IndiaStudentDashboard: React.FC = () => {
@@ -491,7 +491,8 @@ const FinancialTab: React.FC = () => {
 
 // Test Prep Tab
 const TestTab: React.FC = () => {
-  const profile = StorageHelper.load('profile') || {};
+  const { profile } = useProfile();
+  const rawProfile = profile?._raw || {};
   
   return (
     <div>
@@ -503,25 +504,25 @@ const TestTab: React.FC = () => {
           SAT and TOEFL test dates in your profile settings.
         </p>
         
-        {profile.sat_test_date && (
+        {rawProfile.sat_test_date && (
           <div className="mb-4 p-4 bg-white/5 rounded-lg">
             <p className="text-white font-semibold mb-1">SAT Test Date</p>
             <p className="text-white/70">
-              {new Date(profile.sat_test_date).toLocaleDateString()}
+              {new Date(rawProfile.sat_test_date).toLocaleDateString()}
             </p>
           </div>
         )}
         
-        {profile.toefl_test_date && (
+        {rawProfile.toefl_test_date && (
           <div className="p-4 bg-white/5 rounded-lg">
             <p className="text-white font-semibold mb-1">TOEFL Test Date</p>
             <p className="text-white/70">
-              {new Date(profile.toefl_test_date).toLocaleDateString()}
+              {new Date(rawProfile.toefl_test_date).toLocaleDateString()}
             </p>
           </div>
         )}
         
-        {!profile.sat_test_date && !profile.toefl_test_date && (
+        {!rawProfile.sat_test_date && !rawProfile.toefl_test_date && (
           <p className="text-white/50 text-sm">
             No test dates set. Update your profile to see your test timeline.
           </p>

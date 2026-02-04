@@ -1,17 +1,57 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { MicroAssessmentResult } from '../../services/assessments/MicroAssessmentService';
+import { generateProjectedMatches } from '../../services/assessments/ProjectedMatchingService';
+import { SchoolService } from '../../services/schools/SchoolService';
+import type { StudentProfile } from '../../types/StudentProfile.types';
+import type { School } from '../../types/School.types';
 
 interface AssessmentResultsProps {
   result: MicroAssessmentResult;
+  currentProfile?: StudentProfile;
   onClose?: () => void;
   onViewActionPlan?: () => void;
 }
 
 const AssessmentResults: React.FC<AssessmentResultsProps> = ({
   result,
+  currentProfile,
   onClose,
   onViewActionPlan
 }) => {
+  const [projectedMatches, setProjectedMatches] = useState<any>(null);
+  const [loadingProjected, setLoadingProjected] = useState(false);
+
+  // Load projected matches for Grade 9-11 students
+  useEffect(() => {
+    if (result.grade >= 9 && result.grade <= 11 && currentProfile) {
+      setLoadingProjected(true);
+      // Combine all recommendations
+      const allRecommendations = [
+        ...result.academicReadiness.recommendations,
+        ...result.testPrep.prepStrategy,
+        ...result.activities.recommendations,
+        ...result.careerMajor.recommendations,
+        ...result.collegeReadiness.recommendations,
+      ];
+
+      // Load schools and generate projected matches
+      SchoolService.getAllSchools()
+        .then(schools => {
+          const projected = generateProjectedMatches(
+            currentProfile,
+            schools.slice(0, 100), // Limit to first 100 for performance
+            allRecommendations
+          );
+          setProjectedMatches(projected);
+        })
+        .catch(error => {
+          console.error('Error loading projected matches:', error);
+        })
+        .finally(() => {
+          setLoadingProjected(false);
+        });
+    }
+  }, [result, currentProfile]);
   const getScoreColor = (score: number) => {
     if (score >= 80) return 'text-green-400';
     if (score >= 60) return 'text-yellow-400';
@@ -335,6 +375,42 @@ const AssessmentResults: React.FC<AssessmentResultsProps> = ({
               + {result.timeline.length - 6} more months
             </p>
           )}
+        </div>
+      )}
+
+      {/* College Exploration Section (Grade 9-11 only) */}
+      {result.grade >= 9 && result.grade <= 11 && (
+        <div className="glass rounded-xl p-6 border border-white/10">
+          <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
+            <span>🎓</span>
+            <span>College Exploration</span>
+          </h2>
+          {loadingProjected ? (
+            <div className="text-white/70">Loading projected matches...</div>
+          ) : projectedMatches && projectedMatches.improvedSchools.length > 0 ? (
+            <div className="space-y-4">
+              <p className="text-white/90 text-lg">{projectedMatches.message}</p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {projectedMatches.improvedSchools.slice(0, 6).map((item: any, idx: number) => (
+                  <div key={idx} className="bg-white/5 rounded-lg p-4 border border-white/10">
+                    <h3 className="text-white font-semibold mb-2">{item.school.name}</h3>
+                    <div className="text-white/70 text-sm space-y-1">
+                      <div>
+                        Current: <span className="text-orange-400">{item.currentCategory}</span> ({item.currentProbability}%)
+                      </div>
+                      <div>
+                        Projected: <span className="text-green-400">{item.projectedCategory}</span> ({item.projectedProbability}%)
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : projectedMatches ? (
+            <p className="text-white/70">
+              Keep working on your goals! With your target GPA of {projectedMatches.targetGPA.toFixed(1)} and SAT of {projectedMatches.targetSAT || 'target score'}, you're on the right track.
+            </p>
+          ) : null}
         </div>
       )}
 

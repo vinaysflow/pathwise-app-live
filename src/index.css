@@ -82,6 +82,16 @@ button, input[type="button"], input[type="submit"], input[type="range"] {
         }
     }
 
+    @keyframes loading-bar {
+        0% { width: 0%; }
+        50% { width: 80%; }
+        100% { width: 100%; }
+    }
+
+    .animate-loading-bar {
+        animation: loading-bar 2s ease-in-out infinite;
+    }
+
     /* Card hover effects */
     .value-card {
         transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;

@@ -31,6 +31,41 @@ export {
   getAdmissionProbability,
 } from './utils/classificationHelpers';
 
+// Activity boost
+export {
+  calculateActivityBoost,
+  ACTIVITY_BOOST_TIERS,
+  MAX_ACTIVITY_BOOST,
+  type ActivityBoostResult,
+} from './utils/activityBoost';
+
+// Rigor boost
+export {
+  calculateRigorBoost,
+  RIGOR_BOOSTS,
+  MAX_RIGOR_BOOST,
+  type RigorBoostResult,
+} from './utils/rigorBoost';
+
+// Essay boost
+export {
+  calculateEssayBoost,
+  ESSAY_BOOST_TIERS,
+  MAX_ESSAY_BOOST,
+  type EssayBoostResult,
+  type EssayAnalysisData,
+} from './utils/essayBoost';
+
+// Demographic boost
+export {
+  calculateDemographicBoost,
+  DEMOGRAPHIC_BOOSTS,
+  MAX_DEMOGRAPHIC_BOOST,
+  UNDERREPRESENTED_STATES,
+  OVERREPRESENTED_STATES,
+  type DemographicBoostResult,
+} from './utils/demographicBoost';
+
 // Display utilities
 export {
   getClassificationColor,

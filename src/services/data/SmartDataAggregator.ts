@@ -40,6 +40,14 @@ import { getNetPriceForIncome } from '../matching/utils/dataExtractors';
  */
 export class SmartDataAggregator {
   /**
+   * Normalize acceptance rate to percentage (0-100)
+   */
+  private static normalizeAcceptanceRate(rate: number | null): number | null {
+    if (rate == null || !Number.isFinite(rate) || rate <= 0) return null;
+    return rate <= 1 ? rate * 100 : rate;
+  }
+
+  /**
    * Get field value trying multiple name variants
    *
    * @private
@@ -125,6 +133,7 @@ export class SmartDataAggregator {
       'acceptanceRate',
       'ar'
     ]);
+    const acceptanceRate = this.normalizeAcceptanceRate(acceptanceRateReal);
 
     // If we have ANY real academic data, use it
     if (sat25Real || gpa25Real) {
@@ -133,7 +142,7 @@ export class SmartDataAggregator {
         sat75: sat75Real,
         gpa25: gpa25Real,
         gpa75: gpa75Real,
-        acceptanceRate: acceptanceRateReal,
+        acceptanceRate,
         confidence: 95,
         source: 'real',
         sourceDetails: 'Official admission statistics from college'
@@ -153,7 +162,7 @@ export class SmartDataAggregator {
         sat75: sat75Inferred ?? null,
         gpa25: gpa25Inferred ?? null,
         gpa75: gpa75Inferred ?? null,
-        acceptanceRate: acceptanceRateReal, // Keep real acceptance rate if available
+        acceptanceRate, // Keep real acceptance rate if available
         confidence: inferenceConfidence ?? 70,
         source: 'inferred',
         sourceDetails: 'Estimated from similar schools'
@@ -169,7 +178,7 @@ export class SmartDataAggregator {
       sat75: benchmark.sat75,
       gpa25: benchmark.gpa25,
       gpa75: benchmark.gpa75,
-      acceptanceRate: acceptanceRateReal, // Keep real acceptance rate if available
+      acceptanceRate, // Keep real acceptance rate if available
       confidence: benchmark.confidence * 100, // Convert 0.35 → 35
       source: 'benchmark',
       sourceDetails: benchmark.note

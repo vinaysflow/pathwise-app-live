@@ -428,7 +428,7 @@ const ApplicationsPage = () => {
       <div className="glass rounded-xl p-6">
         <h2 className="text-xl font-bold text-white mb-6">All Applications</h2>
         {applications.length === 0 ? (
-          <div className="text-center py-12">
+          <div className="text-center py-12" data-testid="empty-applications">
             <div className="text-6xl mb-4">📚</div>
             <h3 className="text-xl font-semibold text-white mb-2">No Applications Yet</h3>
             <p className="text-white/70 mb-6">Start adding schools to track your college applications</p>

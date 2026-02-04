@@ -14,6 +14,27 @@ type IndiaTestProfile = {
   target_ielts_score?: number | null; // Target IELTS score
 };
 
+type RecommendedTestDatesParams = {
+  grade: '9th' | '10th' | '11th' | '12th';
+  applicationDeadline?: string | null;
+  today?: Date;
+};
+
+type RecommendedTestDates = {
+  toeflBy: string;
+  satWindow: { start: string; end: string };
+  retakeWindow: { start: string; end: string };
+  notes: string[];
+};
+
+type SATTestCenter = {
+  city: string;
+  name: string;
+  capacity: number;
+  registrationDeadline: string;
+  nextTestDate: string;
+};
+
 function parseDate(value: string | null | undefined): Date | null {
   if (!value) return null;
   const d = new Date(value);
@@ -26,6 +47,11 @@ function addDays(date: Date, days: number): Date {
   return d;
 }
 
+function academicYearEnd(reference: Date): Date {
+  const year = reference.getMonth() <= 4 ? reference.getFullYear() : reference.getFullYear() + 1;
+  return new Date(year, 4, 31); // May 31
+}
+
 function addMilestone(
   manager: TimelineManager,
   milestone: Omit<Milestone, 'id'>
@@ -34,6 +60,90 @@ function addMilestone(
 }
 
 export class IndiaTestTimelineService {
+  /**
+   * Get recommended test dates for India-based students
+   */
+  static getRecommendedTestDates(params: RecommendedTestDatesParams): RecommendedTestDates {
+    const today = params.today ?? new Date();
+    const yearEnd = academicYearEnd(today);
+    const notes: string[] = [];
+
+    // TOEFL: by end of Class 11
+    const toeflBy = new Date(yearEnd);
+
+    // SAT: summer between Class 11 and 12
+    const summerStart = new Date(yearEnd.getFullYear(), 5, 1); // Jun 1
+    const summerEnd = new Date(yearEnd.getFullYear(), 7, 31); // Aug 31
+
+    // Retake window: early fall (Sep-Oct) for one more attempt
+    const retakeStart = addDays(summerEnd, 30);
+    const retakeEnd = addDays(summerEnd, 90);
+
+    const deadline = parseDate(params.applicationDeadline || null);
+    if (deadline && deadline < summerEnd) {
+      notes.push('Application deadline is earlier than the SAT summer window. Aim for an earlier test date.');
+    }
+
+    if (params.grade !== '11th') {
+      notes.push('Recommendations are optimized for a typical India Grade 11-12 timeline.');
+    }
+
+    return {
+      toeflBy: toeflBy.toISOString(),
+      satWindow: { start: summerStart.toISOString(), end: summerEnd.toISOString() },
+      retakeWindow: { start: retakeStart.toISOString(), end: retakeEnd.toISOString() },
+      notes,
+    };
+  }
+
+  /**
+   * Calculate TOEFL gap to target score
+   */
+  static calculateTOEFLGap(currentScore: number | null | undefined, targetScore: number = 100): number {
+    if (!currentScore) return targetScore;
+    return Math.max(0, targetScore - currentScore);
+  }
+
+  /**
+   * Get SAT test centers in India
+   */
+  static getSATTestCentersIndia(city?: string): SATTestCenter[] {
+    const centers: SATTestCenter[] = [
+      {
+        city: 'Delhi',
+        name: 'Prometric Testing Center - New Delhi',
+        capacity: 120,
+        registrationDeadline: '2026-06-15',
+        nextTestDate: '2026-08-24',
+      },
+      {
+        city: 'Mumbai',
+        name: 'Prometric Testing Center - Mumbai',
+        capacity: 100,
+        registrationDeadline: '2026-06-15',
+        nextTestDate: '2026-08-24',
+      },
+      {
+        city: 'Bengaluru',
+        name: 'Prometric Testing Center - Bengaluru',
+        capacity: 90,
+        registrationDeadline: '2026-06-15',
+        nextTestDate: '2026-08-24',
+      },
+      {
+        city: 'Hyderabad',
+        name: 'Prometric Testing Center - Hyderabad',
+        capacity: 80,
+        registrationDeadline: '2026-06-15',
+        nextTestDate: '2026-08-24',
+      },
+    ];
+
+    if (!city) return centers;
+    const normalized = city.trim().toLowerCase();
+    return centers.filter(center => center.city.toLowerCase() === normalized);
+  }
+
   /**
    * Idempotently syncs India test milestones (SAT/TOEFL) into TimelineManager.
    * Stored in localStorage via TimelineManager.

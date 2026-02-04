@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
 import { StorageHelper } from '../utils/storage';
+import { useProfile } from '../hooks/useProfile';
 import { MarketConfig } from '../config/market';
 import { TimelineManager } from '../services/timeline/core/TimelineManager';
 
@@ -16,7 +17,7 @@ const ParentDashboardPage = () => {
   const navigate = useNavigate();
   const [testEvents, setTestEvents] = useState([]);
 
-  const profile = useMemo(() => StorageHelper.load('profile') || {}, []);
+  const { profile } = useProfile();
   const applications = useMemo(() => StorageHelper.load('applications') || [], []);
 
   // Guard: only meaningful for India demo market
@@ -65,7 +66,7 @@ const ParentDashboardPage = () => {
             Parent Dashboard
           </h1>
           <p className="text-sm md:text-base text-white/70">
-            Viewing {profile.full_name || 'student'} • Grade {profile.grade || '—'} • India
+            Viewing {profile.fullName || profile._raw?.full_name || 'student'} • Grade {profile.grade || '—'} • India
           </p>
         </div>
         <button
@@ -98,7 +99,7 @@ const ParentDashboardPage = () => {
           <div className="text-3xl mb-2">🧪</div>
           <div className="text-white font-semibold text-base md:text-lg">Tests</div>
           <div className="text-white/70 text-sm mt-1">
-            SAT: {profile.sat_score ? profile.sat_score : '—'} • TOEFL: {profile.toefl_score ? profile.toefl_score : '—'}
+            SAT: {profile.satScore ?? profile._raw?.sat_score ?? '—'} • TOEFL: {profile._raw?.toefl_score ?? '—'}
           </div>
         </div>
       </div>

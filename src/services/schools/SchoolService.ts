@@ -9,10 +9,22 @@
  */
 
 import { supabase } from '../../lib/supabase';
+import { SCHOOL_DATABASE } from '../../data/schools';
 import type { School } from '../../components/school/types/School.types';
 
+export function normalizeAcceptanceRate(rawRate: number | null | undefined): number | null {
+  if (rawRate == null) return null;
+  if (!Number.isFinite(rawRate) || rawRate < 0) return null;
+
+  // Treat zero as missing data (some rows use 0 as a placeholder)
+  if (rawRate === 0) return null;
+
+  // DB stores decimals (0.50 = 50%), app expects percent (50)
+  return rawRate <= 1 ? rawRate * 100 : rawRate;
+}
+
 /**
- * Transform Supabase row to School type
+ * Normalize Supabase row to School type
  *
  * Maps actual database columns to School type.
  * ACTUAL database columns (from load_1000_schools.sql):
@@ -20,7 +32,7 @@ import type { School } from '../../components/school/types/School.types';
  * - city, state (separate columns, not location)
  * - acceptance_rate, ranking, tuition, room_and_board, total_cost, total_students, website
  */
-function transformToSchool(row: any): School {
+function normalizeSchoolData(row: any): School {
   // Calculate combined SAT scores for V2 scorers
   // FIXED: Use correct database field names (sat_25th_reading not sat_ebrw_25th)
   const sat25Combined = row.sat_25th_reading && row.sat_25th_math
@@ -29,6 +41,14 @@ function transformToSchool(row: any): School {
   const sat75Combined = row.sat_75th_reading && row.sat_75th_math
     ? row.sat_75th_reading + row.sat_75th_math
     : row.sat_upper ?? row.sat_75th ?? null;
+  const normalizedAcceptanceRate = normalizeAcceptanceRate(
+    row.acceptance_rate ?? row.acceptanceRate ?? row.ar
+  );
+
+  // Debug logging to verify SAT score combination (only for schools with reading data)
+  if (row.sat_25th_reading) {
+    console.log(`SAT mapping for ${row.name}: ${row.sat_25th_reading} + ${row.sat_25th_math ?? 'MISSING'} = ${sat25Combined} (75th: ${row.sat_75th_reading ?? 'MISSING'} + ${row.sat_75th_math ?? 'MISSING'} = ${sat75Combined})`);
+  }
 
   return {
     // ID (CRITICAL for tracking applications)
@@ -52,9 +72,9 @@ function transformToSchool(row: any): School {
     tour: null, // Not in actual schema
 
     // Admission Stats - HYBRID NAMING (camelCase + snake_case)
-    acceptanceRate: row.acceptance_rate ? row.acceptance_rate * 100 : null, // Traditional scorers (percentage)
-    acceptance_rate: row.acceptance_rate, // ✅ V2 scorers (decimal)
-    ar: row.acceptance_rate ? row.acceptance_rate * 100 : null, // ✅ Alternative field name
+    acceptanceRate: normalizedAcceptanceRate, // ✅ Percentage format (0-100)
+    acceptance_rate: normalizedAcceptanceRate, // ✅ Percentage format for legacy consumers
+    ar: normalizedAcceptanceRate, // ✅ Alternative field name (percentage)
     admissionProbability: undefined, // Calculated elsewhere
     gpa25: row.gpa_25 ?? null,
     gpa75: row.gpa_75 ?? null,
@@ -180,11 +200,20 @@ export class SchoolService {
 
       console.log(`✅ SUCCESS! Got ${allSchools.length} total schools`);
 
+      if (allSchools.length === 0 && (import.meta.env.VITE_USE_LOCAL_SCHOOLS === 'true' || import.meta.env.DEV)) {
+        console.log('🧪 Using local school dataset fallback (empty remote)');
+        return SCHOOL_DATABASE;
+      }
+
       // Transform using existing function
-      return allSchools.map((row: any) => transformToSchool(row));
+      return allSchools.map((row: any) => normalizeSchoolData(row));
 
     } catch (err) {
       console.error('❌ FETCH FAILED:', err);
+      if (import.meta.env.VITE_USE_LOCAL_SCHOOLS === 'true') {
+        console.log('🧪 Using local school dataset fallback');
+        return SCHOOL_DATABASE;
+      }
       throw err;
     }
   }
@@ -219,7 +248,7 @@ export class SchoolService {
       throw new Error(`Failed to fetch school: ${error.message}`);
     }
 
-    return data ? transformToSchool(data) : null;
+    return data ? normalizeSchoolData(data) : null;
   }
 
   /**
@@ -251,10 +280,27 @@ export class SchoolService {
 
     if (error) {
       console.error('Error searching schools:', error);
+      if (import.meta.env.VITE_USE_LOCAL_SCHOOLS === 'true') {
+        const lowered = query.toLowerCase();
+        return SCHOOL_DATABASE.filter((school) =>
+          school.name?.toLowerCase().includes(lowered) ||
+          school.location?.toLowerCase().includes(lowered) ||
+          school.stateCode?.toLowerCase().includes(lowered)
+        );
+      }
       throw new Error(`Failed to search schools: ${error.message}`);
     }
 
-    return (data || []).map(transformToSchool);
+    if ((!data || data.length === 0) && (import.meta.env.VITE_USE_LOCAL_SCHOOLS === 'true' || import.meta.env.DEV)) {
+      const lowered = query.toLowerCase();
+      return SCHOOL_DATABASE.filter((school) =>
+        school.name?.toLowerCase().includes(lowered) ||
+        school.location?.toLowerCase().includes(lowered) ||
+        school.stateCode?.toLowerCase().includes(lowered)
+      );
+    }
+
+    return (data || []).map(normalizeSchoolData);
   }
 
   /**
@@ -280,7 +326,7 @@ export class SchoolService {
       throw new Error(`Failed to fetch schools by state: ${error.message}`);
     }
 
-    return (data || []).map(transformToSchool);
+    return (data || []).map(normalizeSchoolData);
   }
 
   /**
@@ -306,7 +352,7 @@ export class SchoolService {
       throw new Error(`Failed to fetch schools by type: ${error.message}`);
     }
 
-    return (data || []).map(transformToSchool);
+    return (data || []).map(normalizeSchoolData);
   }
 
   /**
@@ -323,11 +369,14 @@ export class SchoolService {
    * ```
    */
   static async getByAcceptanceRate(minRate: number, maxRate: number): Promise<School[]> {
+    const minDecimal = minRate / 100;
+    const maxDecimal = maxRate / 100;
+
     const { data, error } = await supabase
       .from('schools')
       .select('*')
-      .gte('acceptance_rate', minRate)
-      .lte('acceptance_rate', maxRate)
+      .gte('acceptance_rate', minDecimal)
+      .lte('acceptance_rate', maxDecimal)
       .order('acceptance_rate', { ascending: true });
 
     if (error) {
@@ -335,7 +384,7 @@ export class SchoolService {
       throw new Error(`Failed to fetch schools by acceptance rate: ${error.message}`);
     }
 
-    return (data || []).map(transformToSchool);
+    return (data || []).map(normalizeSchoolData);
   }
 
   /**
@@ -386,7 +435,7 @@ export class SchoolService {
     const { data, error } = await supabase
       .from('schools')
       .select('*')
-      .gt('acceptance_rate', 50)
+      .gt('acceptance_rate', 0.5)
       .order('acceptance_rate', { ascending: true });
 
     if (error) {
@@ -394,7 +443,7 @@ export class SchoolService {
       throw new Error(`Failed to fetch safety schools: ${error.message}`);
     }
 
-    return (data || []).map(transformToSchool);
+    return (data || []).map(normalizeSchoolData);
   }
 
   /**
@@ -423,7 +472,7 @@ export class SchoolService {
       throw new Error(`Failed to fetch schools by ranking: ${error.message}`);
     }
 
-    return (data || []).map(transformToSchool);
+    return (data || []).map(normalizeSchoolData);
   }
 
   /**
@@ -449,7 +498,7 @@ export class SchoolService {
       throw new Error(`Failed to fetch schools by region: ${error.message}`);
     }
 
-    return (data || []).map(transformToSchool);
+    return (data || []).map(normalizeSchoolData);
   }
 
   /**

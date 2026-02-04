@@ -5,7 +5,6 @@
  * Leverages existing ActionPlanItem structure from MicroAssessmentService
  */
 
-import type { School } from './School.types';
 import type { StudentProfile } from './StudentProfile.types';
 
 /**
@@ -140,3 +139,4 @@ export interface ProgressTracking {
   lastUpdated: string;
   completionPercentage: number; // 0-100
 }
+

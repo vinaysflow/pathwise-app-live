@@ -147,11 +147,12 @@ const EmptyState: React.FC<EmptyStateProps> = ({
   const config = getConfig();
 
   return (
-    <div className="text-center py-12 px-4">
-      {/* Icon */}
-      <div className="text-6xl mb-6">
-        {icon || config.icon}
-      </div>
+    <div className="text-center py-12 px-4" data-testid="empty-state">
+      <div data-testid={`empty-state-${type}`}>
+        {/* Icon */}
+        <div className="text-6xl mb-6">
+          {icon || config.icon}
+        </div>
 
       {/* Title */}
       <h3 className="text-2xl font-bold text-white mb-3">
@@ -198,20 +199,21 @@ const EmptyState: React.FC<EmptyStateProps> = ({
         </button>
       </div>
 
-      {/* Tips */}
-      {tips.length > 0 || config.tips.length > 0 && (
-        <div className="max-w-lg mx-auto">
-          <h4 className="text-white/90 font-medium mb-3">💡 Tips to get started:</h4>
-          <ul className="text-left space-y-2">
-            {(tips.length > 0 ? tips : config.tips).map((tip, index) => (
-              <li key={index} className="flex items-start gap-2 text-white/60 text-sm">
-                <span className="text-blue-400 mt-1">•</span>
-                <span>{tip}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+        {/* Tips */}
+        {tips.length > 0 || config.tips.length > 0 && (
+          <div className="max-w-lg mx-auto">
+            <h4 className="text-white/90 font-medium mb-3">💡 Tips to get started:</h4>
+            <ul className="text-left space-y-2">
+              {(tips.length > 0 ? tips : config.tips).map((tip, index) => (
+                <li key={index} className="flex items-start gap-2 text-white/60 text-sm">
+                  <span className="text-blue-400 mt-1">•</span>
+                  <span>{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
     </div>
   );
 };

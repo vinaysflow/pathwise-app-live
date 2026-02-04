@@ -4,7 +4,10 @@ import { ScholarshipMatchingService } from '../services/scholarships/Scholarship
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { SchoolService } from '../services/schools/SchoolService';
 import { useAuth } from '../contexts/AuthContext';
+import { useProfile } from '../hooks/useProfile';
 import EmptyState from '../components/ui/EmptyState';
+import { useFeatureGate } from '../hooks/useFeatureGate';
+import { UpgradeModal } from '../components/UpgradeModal';
 
 /**
  * Scholarships Page - Find and track scholarship opportunities
@@ -14,12 +17,15 @@ import EmptyState from '../components/ui/EmptyState';
 
 const ScholarshipsPage = () => {
   const { user, profile } = useAuth();
+  const { profile: normalizedProfile } = useProfile();
   const [matchedBundle, setMatchedBundle] = useState(null);
   const [allScholarships, setAllScholarships] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
+  const [showUpgrade, setShowUpgrade] = useState(false);
+  const { limits, isPremium } = useFeatureGate();
 
   // Fetch scholarships and run matching algorithm on mount
   useEffect(() => {
@@ -33,31 +39,25 @@ const ScholarshipsPage = () => {
         console.log('✅ Got', scholarships.length, 'scholarships');
         setAllScholarships(scholarships);
 
-        // 2. Get student profile (from AuthContext or localStorage)
-        let studentProfile = profile;
-        if (!studentProfile) {
-          // Fallback to localStorage for guest users
-          // Check with pathwise- prefix (used by storage utility)
-          const storedProfile = localStorage.getItem('pathwise-profile') ||
-                                localStorage.getItem('profile') ||
-                                localStorage.getItem('userProfile');
+        // 2. Get student profile (from AuthContext or useProfile)
+        const hasNormalizedProfile = !!normalizedProfile?._raw;
+        const fallbackProfile = profile || {};
+        const rawProfile = hasNormalizedProfile ? normalizedProfile._raw || {} : fallbackProfile;
+        const { _raw: _rawProfile, ...normalizedFields } = hasNormalizedProfile ? normalizedProfile : fallbackProfile;
+        const resolvedMajor = hasNormalizedProfile
+          ? normalizedFields.major
+          : fallbackProfile.specific_major || fallbackProfile.major;
+        const resolvedHomeState = hasNormalizedProfile
+          ? normalizedFields.homeState
+          : fallbackProfile.state || fallbackProfile.homeState;
 
-          if (storedProfile) {
-            try {
-              studentProfile = JSON.parse(storedProfile);
-              console.log('✅ Loaded profile from localStorage:', {
-                hasGPA: !!studentProfile.gpa,
-                hasMajor: !!(studentProfile.major || studentProfile.specific_major),
-                hasState: !!(studentProfile.homeState || studentProfile.state)
-              });
-            } catch (err) {
-              console.error('❌ Failed to parse profile:', err);
-              studentProfile = null;
-            }
-          }
-        }
+        console.log('✅ Loaded profile for matching:', {
+          hasGPA: !!normalizedFields?.gpa,
+          hasMajor: !!resolvedMajor,
+          hasState: !!resolvedHomeState
+        });
 
-        if (!studentProfile) {
+        if (!hasNormalizedProfile && !profile) {
           console.log('⚠️ No profile found - showing all scholarships');
           setMatchedBundle({
             likelyAid: { total: 0, items: [] },
@@ -95,19 +95,23 @@ const ScholarshipsPage = () => {
 
         // 5. Build complete profile for matching
         // Adapt profile fields to match ScholarshipMatchingService expectations
+        const budgetSource = rawProfile.budget ?? normalizedFields.budget;
+        const incomeSource = rawProfile.family_income ?? rawProfile.familyIncome ?? normalizedFields.familyIncome;
+
         const completeProfile = {
-          ...studentProfile,
+          ...rawProfile,
+          ...normalizedFields,
           // Add field aliases for compatibility
-          major: studentProfile.specific_major || studentProfile.major,
-          homeState: studentProfile.state || studentProfile.homeState,
+          major: resolvedMajor,
+          homeState: resolvedHomeState,
           // Convert string budget to number (rough estimates)
-          budgetAmount: studentProfile.budget === 'low' ? 10000 :
-                       studentProfile.budget === 'medium' ? 25000 :
-                       studentProfile.budget === 'high' ? 50000 :
-                       (typeof studentProfile.budget === 'number' ? studentProfile.budget : 25000),
+          budgetAmount: budgetSource === 'low' ? 10000 :
+                       budgetSource === 'medium' ? 25000 :
+                       budgetSource === 'high' ? 50000 :
+                       (typeof budgetSource === 'number' ? budgetSource : 25000),
           // Parse family income string to number (use midpoint)
           familyIncomeAmount: (() => {
-            const income = studentProfile.family_income;
+            const income = incomeSource;
             if (typeof income === 'number') return income;
             if (typeof income === 'string') {
               if (income.includes('-')) {
@@ -212,6 +216,10 @@ const ScholarshipsPage = () => {
   };
 
   const displayScholarships = getDisplayScholarships();
+  const isLimited = !isPremium && displayScholarships.length > limits.scholarships;
+  const visibleScholarships = isPremium
+    ? displayScholarships
+    : displayScholarships.slice(0, limits.scholarships);
 
   // Format amount for display
   const formatAmount = (scholarship) => {
@@ -268,6 +276,13 @@ const ScholarshipsPage = () => {
 
   return (
     <div className="fade-in">
+      <UpgradeModal
+        isOpen={showUpgrade}
+        onClose={() => setShowUpgrade(false)}
+        feature="scholarships"
+        currentCount={displayScholarships.length}
+        limit={limits.scholarships}
+      />
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-white mb-2">Scholarships</h1>
         <p className="text-white/70">
@@ -394,7 +409,22 @@ const ScholarshipsPage = () => {
           {' '}({displayScholarships.length})
         </h2>
 
-        {displayScholarships.length === 0 ? (
+        {isLimited && (
+          <div className="mb-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/5 p-4">
+            <div className="text-sm text-white/70">
+              Free plan shows the first {limits.scholarships} scholarships. Upgrade to unlock all matches.
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowUpgrade(true)}
+              className="px-4 py-2 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 text-white text-sm font-semibold hover:from-purple-600 hover:to-pink-600 transition-all"
+            >
+              Upgrade to Premium
+            </button>
+          </div>
+        )}
+
+        {visibleScholarships.length === 0 ? (
           searchQuery ? (
             <EmptyState
               type="scholarships"
@@ -416,7 +446,7 @@ const ScholarshipsPage = () => {
           )
         ) : (
           <div className="space-y-4">
-            {displayScholarships.slice(0, 50).map((scholarship, idx) => {
+            {visibleScholarships.slice(0, 50).map((scholarship, idx) => {
               const matchInfo = matchedBundle?.allMatches.find(m => m.scholarship.id === scholarship.id);
               const tags = matchInfo?.tags || [];
 
@@ -487,10 +517,10 @@ const ScholarshipsPage = () => {
                 </div>
               );
             })}
-            {displayScholarships.length > 50 && (
+            {visibleScholarships.length > 50 && (
               <div className="bg-white/5 rounded-lg p-4 text-center">
                 <p className="text-white/70">
-                  Showing first 50 of {displayScholarships.length} results. Use search to narrow down.
+                  Showing first 50 of {visibleScholarships.length} results. Use search to narrow down.
                 </p>
               </div>
             )}

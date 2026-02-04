@@ -8,6 +8,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { StorageHelper } from '../utils/storage';
+import { useProfile } from '../hooks/useProfile';
 import { GoalService } from '../services/goals/GoalService';
 import { GoalReengineeringService } from '../services/goals/GoalReengineeringService';
 import { logError } from '../utils/monitoring';
@@ -26,7 +27,7 @@ type ViewType = 'progress' | 'recommendations' | 'compare';
 export default function GoalProgressPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const profile = StorageHelper.load('profile') || {};
+  const { profile } = useProfile();
 
   const [goals, setGoals] = useState<StudentGoal[]>([]);
   const [loading, setLoading] = useState(true);

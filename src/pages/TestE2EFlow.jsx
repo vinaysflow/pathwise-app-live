@@ -101,7 +101,7 @@ const TestE2EFlow = () => {
         id: 'elite-tech-1',
         name: 'Elite Tech University',
         state: 'CA',
-        acceptance_rate: 0.05,
+        acceptance_rate: 5,
         sat_math_25th: 750,
         sat_math_75th: 800,
         sat_ebrw_25th: 720,
@@ -144,7 +144,7 @@ const TestE2EFlow = () => {
         id: 'state-u-2',
         name: 'State University',
         state: 'TX',
-        acceptance_rate: 0.45,
+        acceptance_rate: 45,
         sat_math_25th: 550,
         sat_math_75th: 670,
         sat_ebrw_25th: 540,
@@ -187,7 +187,7 @@ const TestE2EFlow = () => {
         id: 'liberal-arts-3',
         name: 'Liberal Arts College',
         state: 'NY',
-        acceptance_rate: 0.22,
+        acceptance_rate: 22,
         sat_math_25th: 650,
         sat_math_75th: 750,
         sat_ebrw_25th: 680,
@@ -371,7 +371,7 @@ const TestE2EFlow = () => {
                   </p>
                   {selectedSchool === key && (
                     <div className="ml-6 mt-2 text-xs text-white/70 space-y-1">
-                      <div>Acceptance: {(school.data.acceptance_rate * 100).toFixed(0)}% | State: {school.data.state}</div>
+                      <div>Acceptance: {school.data.acceptance_rate.toFixed(0)}% | State: {school.data.state}</div>
                       <div>Tuition (In-State): ${(school.data.tuition_in_state || 0).toLocaleString()}</div>
                       <div>Median Earnings: ${(school.data.median_earnings_10_yrs || 0).toLocaleString()}</div>
                     </div>

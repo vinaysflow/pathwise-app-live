@@ -14,6 +14,7 @@ export interface GradeConversion {
   usGpa: number;
   usGrade: 'A+' | 'A' | 'A-' | 'B+' | 'B' | 'B-' | 'C+' | 'C' | 'C-' | 'D' | 'F';
   confidence: 'high' | 'medium' | 'low';
+  stateContext?: string;
 }
 
 export interface CredentialEvaluation {
@@ -46,7 +47,8 @@ export class CredentialEvaluationService {
    */
   static convertGradeToGPA(
     indianGrade: string | number,
-    system: 'CBSE' | 'ICSE' | 'State Board' | 'IB' | 'IGCSE'
+    system: 'CBSE' | 'ICSE' | 'State Board' | 'IB' | 'IGCSE',
+    stateContext?: string
   ): GradeConversion {
     try {
       let numericGrade: number;
@@ -68,9 +70,21 @@ export class CredentialEvaluationService {
       }
 
       // Convert based on system
+      const isFailing = numericGrade < 35;
+      if (isFailing) {
+        return {
+          indianGrade: indianGrade.toString(),
+          indianSystem: system,
+          usGpa: 0,
+          usGrade: 'F',
+          confidence: 'low',
+          stateContext,
+        };
+      }
+
       switch (system) {
         case 'CBSE':
-          // CBSE: 90-100 = A1 (4.0), 80-89 = A2 (3.7), 70-79 = B1 (3.3), etc.
+          // CBSE: 90-100 = 4.0, 80-89 = 3.7, 70-79 = 3.3, 60-69 = 2.7
           if (numericGrade >= 90) {
             usGpa = 4.0;
             usGrade = 'A+';
@@ -81,88 +95,117 @@ export class CredentialEvaluationService {
             usGpa = 3.3;
             usGrade = 'A-';
           } else if (numericGrade >= 60) {
-            usGpa = 3.0;
-            usGrade = 'B+';
-          } else if (numericGrade >= 50) {
             usGpa = 2.7;
             usGrade = 'B';
-          } else if (numericGrade >= 40) {
+          } else if (numericGrade >= 50) {
             usGpa = 2.3;
-            usGrade = 'B-';
-          } else {
+            usGrade = 'C+';
+          } else if (numericGrade >= 40) {
             usGpa = 2.0;
             usGrade = 'C';
+          } else {
+            usGpa = 1.0;
+            usGrade = 'D';
           }
           break;
 
         case 'ICSE':
-          // ICSE: Similar to CBSE but slightly different scale
+          // ICSE: Slightly higher scale than CBSE
           if (numericGrade >= 90) {
             usGpa = 4.0;
             usGrade = 'A+';
           } else if (numericGrade >= 80) {
-            usGpa = 3.7;
+            usGpa = 3.8;
             usGrade = 'A';
           } else if (numericGrade >= 70) {
-            usGpa = 3.3;
+            usGpa = 3.4;
             usGrade = 'A-';
           } else if (numericGrade >= 60) {
-            usGpa = 3.0;
+            usGpa = 2.9;
             usGrade = 'B+';
           } else if (numericGrade >= 50) {
-            usGpa = 2.7;
+            usGpa = 2.5;
             usGrade = 'B';
+          } else if (numericGrade >= 40) {
+            usGpa = 2.1;
+            usGrade = 'C+';
           } else {
-            usGpa = 2.3;
-            usGrade = 'B-';
+            usGpa = 1.0;
+            usGrade = 'D';
           }
           break;
 
         case 'State Board':
-          // State boards vary, use general conversion
+          // State boards vary, use general conversion with lower confidence
           if (numericGrade >= 90) {
             usGpa = 4.0;
             usGrade = 'A+';
           } else if (numericGrade >= 80) {
-            usGpa = 3.7;
+            usGpa = 3.6;
             usGrade = 'A';
           } else if (numericGrade >= 70) {
-            usGpa = 3.3;
+            usGpa = 3.1;
             usGrade = 'A-';
           } else if (numericGrade >= 60) {
-            usGpa = 3.0;
-            usGrade = 'B+';
-          } else if (numericGrade >= 50) {
-            usGpa = 2.7;
+            usGpa = 2.6;
             usGrade = 'B';
+          } else if (numericGrade >= 50) {
+            usGpa = 2.2;
+            usGrade = 'C+';
           } else {
-            usGpa = 2.3;
-            usGrade = 'B-';
+            usGpa = 1.8;
+            usGrade = 'C';
           }
-          confidence = 'medium'; // State boards vary
+          confidence = 'low';
           break;
 
         case 'IB':
-          // IB: 7 = 4.0, 6 = 3.7, 5 = 3.3, 4 = 3.0, etc.
-          if (numericGrade >= 7) {
-            usGpa = 4.0;
-            usGrade = 'A+';
-          } else if (numericGrade >= 6) {
-            usGpa = 3.7;
-            usGrade = 'A';
-          } else if (numericGrade >= 5) {
-            usGpa = 3.3;
-            usGrade = 'A-';
-          } else if (numericGrade >= 4) {
-            usGpa = 3.0;
-            usGrade = 'B+';
-          } else if (numericGrade >= 3) {
-            usGpa = 2.7;
-            usGrade = 'B';
+          // IB: support 45-point scale or 1-7 per subject
+          if (numericGrade > 7) {
+            if (numericGrade >= 42) {
+              usGpa = 4.0;
+              usGrade = 'A+';
+            } else if (numericGrade >= 38) {
+              usGpa = 3.7;
+              usGrade = 'A';
+            } else if (numericGrade >= 34) {
+              usGpa = 3.3;
+              usGrade = 'A-';
+            } else if (numericGrade >= 30) {
+              usGpa = 3.0;
+              usGrade = 'B+';
+            } else if (numericGrade >= 26) {
+              usGpa = 2.7;
+              usGrade = 'B';
+            } else if (numericGrade >= 22) {
+              usGpa = 2.3;
+              usGrade = 'B-';
+            } else {
+              usGpa = 2.0;
+              usGrade = 'C';
+            }
           } else {
-            usGpa = 2.3;
-            usGrade = 'B-';
+            if (numericGrade >= 7) {
+              usGpa = 4.0;
+              usGrade = 'A+';
+            } else if (numericGrade >= 6) {
+              usGpa = 3.7;
+              usGrade = 'A';
+            } else if (numericGrade >= 5) {
+              usGpa = 3.3;
+              usGrade = 'A-';
+            } else if (numericGrade >= 4) {
+              usGpa = 3.0;
+              usGrade = 'B+';
+            } else if (numericGrade >= 3) {
+              usGpa = 2.7;
+              usGrade = 'B';
+            } else {
+              usGpa = 2.3;
+              usGrade = 'B-';
+            }
           }
+          confidence = 'high';
           break;
 
         case 'IGCSE':
@@ -197,6 +240,7 @@ export class CredentialEvaluationService {
         usGpa: Math.round(usGpa * 100) / 100, // Round to 2 decimals
         usGrade,
         confidence,
+        stateContext,
       };
     } catch (error) {
       logError(error as Error, {
@@ -212,6 +256,7 @@ export class CredentialEvaluationService {
         usGpa: 3.0,
         usGrade: 'B+',
         confidence: 'low',
+        stateContext,
       };
     }
   }
@@ -347,17 +392,61 @@ export class CredentialEvaluationService {
       'CBSE_A1': { indianRange: '90-100%', usGpa: 4.0, usGrade: 'A+' },
       'CBSE_A2': { indianRange: '80-89%', usGpa: 3.7, usGrade: 'A' },
       'CBSE_B1': { indianRange: '70-79%', usGpa: 3.3, usGrade: 'A-' },
-      'CBSE_B2': { indianRange: '60-69%', usGpa: 3.0, usGrade: 'B+' },
-      'CBSE_C1': { indianRange: '50-59%', usGpa: 2.7, usGrade: 'B' },
-      'CBSE_C2': { indianRange: '40-49%', usGpa: 2.3, usGrade: 'B-' },
+      'CBSE_B2': { indianRange: '60-69%', usGpa: 2.7, usGrade: 'B' },
+      'CBSE_C1': { indianRange: '50-59%', usGpa: 2.3, usGrade: 'C+' },
+      'CBSE_C2': { indianRange: '35-49%', usGpa: 2.0, usGrade: 'C' },
       'ICSE_A1': { indianRange: '90-100%', usGpa: 4.0, usGrade: 'A+' },
-      'ICSE_A2': { indianRange: '80-89%', usGpa: 3.7, usGrade: 'A' },
-      'ICSE_B1': { indianRange: '70-79%', usGpa: 3.3, usGrade: 'A-' },
-      'ICSE_B2': { indianRange: '60-69%', usGpa: 3.0, usGrade: 'B+' },
+      'ICSE_A2': { indianRange: '80-89%', usGpa: 3.8, usGrade: 'A' },
+      'ICSE_B1': { indianRange: '70-79%', usGpa: 3.4, usGrade: 'A-' },
+      'ICSE_B2': { indianRange: '60-69%', usGpa: 2.9, usGrade: 'B+' },
       'IB_7': { indianRange: '7', usGpa: 4.0, usGrade: 'A+' },
       'IB_6': { indianRange: '6', usGpa: 3.7, usGrade: 'A' },
       'IB_5': { indianRange: '5', usGpa: 3.3, usGrade: 'A-' },
       'IB_4': { indianRange: '4', usGpa: 3.0, usGrade: 'B+' },
+    };
+  }
+
+  /**
+   * Recommend credential evaluation service
+   */
+  static getCredentialServiceRecommendation(): {
+    primary: 'WES' | 'ECE';
+    alternative: 'WES' | 'ECE';
+    processingTime: string;
+    notes: string[];
+  } {
+    return {
+      primary: 'WES',
+      alternative: 'ECE',
+      processingTime: '4-6 weeks',
+      notes: [
+        'WES is accepted by most universities as the default evaluator.',
+        'ECE is a common alternative if WES is not accepted.',
+      ],
+    };
+  }
+
+  /**
+   * Estimate evaluation timeline in days
+   */
+  static estimateEvaluationTimeline(params?: {
+    documentCollectionDays?: number;
+    processingDays?: number;
+    bufferDays?: number;
+  }): {
+    documentCollectionDays: number;
+    processingDays: number;
+    bufferDays: number;
+    totalDays: number;
+  } {
+    const documentCollectionDays = params?.documentCollectionDays ?? 14;
+    const processingDays = params?.processingDays ?? 28;
+    const bufferDays = params?.bufferDays ?? 7;
+    return {
+      documentCollectionDays,
+      processingDays,
+      bufferDays,
+      totalDays: documentCollectionDays + processingDays + bufferDays,
     };
   }
 }

@@ -26,6 +26,9 @@ export class GoalService {
     try {
       // Input validation
       if (!userId) {
+        // #region agent log
+        fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalService.ts:createGoal',message:'Missing userId',data:{userId},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H6'})}).catch(()=>{});
+        // #endregion
         logError(new Error('User ID is required'), {
           component: 'GoalService',
           action: 'createGoal'
@@ -34,6 +37,9 @@ export class GoalService {
       }
 
       if (!goalData.targetSchoolName) {
+        // #region agent log
+        fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalService.ts:createGoal',message:'Missing targetSchoolName',data:{hasTargetSchoolId:!!goalData.targetSchoolId,major:goalData.targetMajor},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H7'})}).catch(()=>{});
+        // #endregion
         logError(new Error('Target school name is required'), {
           component: 'GoalService',
           action: 'createGoal'
@@ -45,35 +51,10 @@ export class GoalService {
       const isGuest = userId === 'guest' || !userId || userId.includes('guest');
       
       if (isGuest) {
-        // Guest mode: Save to localStorage
-        const guestGoal: StudentGoal = {
-          id: `guest-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-          userId: userId,
-          targetSchoolId: goalData.targetSchoolId,
-          targetSchoolName: goalData.targetSchoolName,
-          targetMajor: goalData.targetMajor,
-          priority: goalData.priority,
-          applicationDeadline: goalData.applicationDeadline,
-          gradeWhenSet: goalData.gradeWhenSet,
-          country: goalData.country,
-          isLocked: goalData.isLocked || false,
-          isPrimary: goalData.isPrimary || false,
-          requirements: goalData.requirements,
-          gaps: goalData.gaps,
-          actionPlan: goalData.actionPlan,
-          progress: goalData.progress,
-          version: 1,
-          previousGoalId: goalData.previousGoalId,
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-        };
-
-        // Load existing guest goals
-        const existingGoals = StorageHelper.load('goals') || [];
-        existingGoals.push(guestGoal);
-        StorageHelper.save('goals', existingGoals);
-
-        return guestGoal;
+        // #region agent log
+        fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalService.ts:createGoal',message:'Guest goal save',data:{userId,schoolName:goalData.targetSchoolName},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H8'})}).catch(()=>{});
+        // #endregion
+        return this.saveGoalLocally(userId, goalData);
       }
 
       // Authenticated user: Save to Supabase
@@ -102,11 +83,20 @@ export class GoalService {
         .single();
 
       if (error) {
+        // #region agent log
+        fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalService.ts:createGoal',message:'Supabase insert error',data:{userId,schoolName:goalData.targetSchoolName,errorMessage:error.message},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H9'})}).catch(()=>{});
+        // #endregion
         logError(error, {
           component: 'GoalService',
           action: 'createGoal',
           metadata: { userId, schoolName: goalData.targetSchoolName }
         });
+        if (error.message && error.message.includes('user_goals')) {
+          // #region agent log
+          fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalService.ts:createGoal',message:'Fallback to local storage after Supabase error',data:{userId,schoolName:goalData.targetSchoolName},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H10'})}).catch(()=>{});
+          // #endregion
+          return this.saveGoalLocally(userId, goalData);
+        }
         return null;
       }
 
@@ -120,6 +110,38 @@ export class GoalService {
       });
       return null;
     }
+  }
+
+  private static saveGoalLocally(
+    userId: string,
+    goalData: Omit<StudentGoal, 'id' | 'userId' | 'createdAt' | 'updatedAt' | 'version'>
+  ): StudentGoal {
+    const localGoal: StudentGoal = {
+      id: `guest-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+      userId: userId,
+      targetSchoolId: goalData.targetSchoolId,
+      targetSchoolName: goalData.targetSchoolName,
+      targetMajor: goalData.targetMajor,
+      priority: goalData.priority,
+      applicationDeadline: goalData.applicationDeadline,
+      gradeWhenSet: goalData.gradeWhenSet,
+      country: goalData.country,
+      isLocked: goalData.isLocked || false,
+      isPrimary: goalData.isPrimary || false,
+      requirements: goalData.requirements,
+      gaps: goalData.gaps,
+      actionPlan: goalData.actionPlan,
+      progress: goalData.progress,
+      version: 1,
+      previousGoalId: goalData.previousGoalId,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+
+    const existingGoals = StorageHelper.load('goals') || [];
+    existingGoals.push(localGoal);
+    StorageHelper.save('goals', existingGoals);
+    return localGoal;
   }
 
   /**

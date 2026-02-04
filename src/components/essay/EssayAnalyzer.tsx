@@ -27,6 +27,8 @@ import { EssayAIService } from '../../services/essays/ai/EssayAIService';
 import { CriticalReasoningService } from '../../services/essays/reasoning/CriticalReasoningService';
 import { CriticalReasoningPanel } from './CriticalReasoningPanel';
 import type { Essay } from '../../services/essays/types/Essay.types';
+import { useFeatureGate } from '../../hooks/useFeatureGate';
+import { UpgradeModal } from '../UpgradeModal';
 
 /**
  * Get color class for score
@@ -70,6 +72,8 @@ export const EssayAnalyzer: React.FC<EssayAnalyzerProps> = ({
   const [aiAnalysis, setAiAnalysis] = useState<any>(null);
   const [activeTab, setActiveTab] = useState<'analysis' | 'reasoning'>('analysis');
   const [reasoningAnswers, setReasoningAnswers] = useState<Record<string, string>>({});
+  const [showUpgrade, setShowUpgrade] = useState(false);
+  const { canAccessFeature } = useFeatureGate();
   
   const analyzerService = new EssayAnalyzerService();
 
@@ -128,6 +132,11 @@ export const EssayAnalyzer: React.FC<EssayAnalyzerProps> = ({
 
   return (
     <div className="bg-white/5 rounded-lg p-4">
+      <UpgradeModal
+        isOpen={showUpgrade}
+        onClose={() => setShowUpgrade(false)}
+        feature="essays"
+      />
       <div className="flex justify-between items-center mb-4">
         <h4 className="font-semibold text-white">✍️ Essay Analysis</h4>
         <div className="flex items-center gap-3">
@@ -135,7 +144,16 @@ export const EssayAnalyzer: React.FC<EssayAnalyzerProps> = ({
             <input
               type="checkbox"
               checked={useAI}
-              onChange={(e) => setUseAI(e.target.checked)}
+              onChange={(e) => {
+                if (e.target.checked) {
+                  const gate = canAccessFeature('essays');
+                  if (!gate.allowed) {
+                    setShowUpgrade(true);
+                    return;
+                  }
+                }
+                setUseAI(e.target.checked);
+              }}
               className="w-4 h-4 rounded border-white/20 bg-white/10 text-purple-500 focus:ring-purple-400"
             />
             <span>Use AI Analysis</span>

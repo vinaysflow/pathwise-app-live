@@ -5,6 +5,8 @@ import { EssayAnalyzer } from '../components/essay/EssayAnalyzer';
 import { EssayReuseService } from '../services/essays/reuse/EssayReuseService';
 import { EssayReuseSuggestions } from '../components/essay/EssayReuseSuggestions';
 import EmptyState from '../components/ui/EmptyState';
+import { useFeatureGate } from '../hooks/useFeatureGate';
+import { UpgradeModal } from '../components/UpgradeModal';
 
 /**
  * Essays Page - Essay management and tracking
@@ -32,6 +34,8 @@ const EssaysPage = () => {
   // Inline editing state
   const [editingEssayId, setEditingEssayId] = useState(null);
   const [editingContent, setEditingContent] = useState('');
+  const [showUpgrade, setShowUpgrade] = useState(false);
+  const { canAccessFeature } = useFeatureGate();
 
   // New essay form
   const [newEssay, setNewEssay] = useState({
@@ -104,6 +108,12 @@ const EssaysPage = () => {
 
   const handleCreateEssay = async (e) => {
     e.preventDefault();
+
+    const gate = canAccessFeature('essays');
+    if (!gate.allowed) {
+      setShowUpgrade(true);
+      return;
+    }
 
     if (!newEssay.prompt.trim()) {
       alert('Please enter an essay prompt');
@@ -180,6 +190,11 @@ const EssaysPage = () => {
   };
 
   const handleStartEditing = (essay) => {
+    const gate = canAccessFeature('essays');
+    if (!gate.allowed) {
+      setShowUpgrade(true);
+      return;
+    }
     setEditingEssayId(essay.id);
     setEditingContent(essay.content || '');
   };
@@ -191,6 +206,12 @@ const EssaysPage = () => {
 
   const handleSaveEssay = async (essayId) => {
     try {
+      const gate = canAccessFeature('essays');
+      if (!gate.allowed) {
+        setShowUpgrade(true);
+        return;
+      }
+
       setUpdating(essayId);
 
       await EssayService.update(essayId, {
@@ -290,6 +311,11 @@ const EssaysPage = () => {
 
   return (
     <div className="fade-in">
+      <UpgradeModal
+        isOpen={showUpgrade}
+        onClose={() => setShowUpgrade(false)}
+        feature="essays"
+      />
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-white mb-2">Essays</h1>
         <p className="text-white/70">Manage your college essays</p>

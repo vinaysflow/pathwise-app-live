@@ -3,6 +3,8 @@ import { useAuth } from '../contexts/AuthContext';
 import { FinancialAidService } from '../services/financial/FinancialAidService';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { useEmailGate } from '../hooks/useEmailGate';
+import { useProfile } from '../hooks/useProfile';
+import { StorageHelper } from '../utils/storage';
 import EmailGateModal from '../components/auth/EmailGateModal';
 import EmptyState from '../components/ui/EmptyState';
 
@@ -15,6 +17,7 @@ import EmptyState from '../components/ui/EmptyState';
 
 const FinancialAidPage = () => {
   const { user } = useAuth();
+  const { profile } = useProfile();
 
   // Form state
   const [formData, setFormData] = useState({
@@ -41,7 +44,7 @@ const FinancialAidPage = () => {
     if (user) {
       loadExistingData();
     }
-  }, [user]);
+  }, [user, profile]);
 
   const loadExistingData = async () => {
     try {
@@ -49,16 +52,7 @@ const FinancialAidPage = () => {
       console.log(`💰 FinancialAidPage: Loading data (Guest mode: ${isGuest})`);
 
       // Load user profile to get home state (for in-state tuition calculation)
-      let userProfile = null;
-      if (isGuest) {
-        userProfile = StorageHelper.load('profile');
-      } else if (user?.id) {
-        // For authenticated users, load from database (would need ProfileService)
-        // For now, check localStorage as fallback
-        userProfile = StorageHelper.load('profile');
-      }
-
-      const userHomeState = userProfile?.homeState || null;
+      const userHomeState = profile?.homeState || null;
       console.log(`🏠 User home state: ${userHomeState || 'Not set'}`);
 
       // Load existing financial profile (only for authenticated users)

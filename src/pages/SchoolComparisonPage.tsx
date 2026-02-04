@@ -16,6 +16,8 @@ import type { School } from '../components/school/types/School.types';
 import type { SchoolComparison } from '../types/college-lists/CollegeLists.types';
 import SchoolComparisonTable from '../components/schools/SchoolComparisonTable';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
+import { useFeatureGate } from '../hooks/useFeatureGate';
+import { UpgradeModal } from '../components/UpgradeModal';
 
 const MAX_SCHOOLS = 3;
 
@@ -26,6 +28,8 @@ export default function SchoolComparisonPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { canAccessFeature } = useFeatureGate();
+  const [showUpgrade, setShowUpgrade] = useState(false);
 
   // State
   const [schools, setSchools] = useState<School[]>([]);
@@ -37,6 +41,7 @@ export default function SchoolComparisonPage() {
   const [saving, setSaving] = useState(false);
   const [savedComparisons, setSavedComparisons] = useState<SchoolComparison[]>([]);
   const [showSavedComparisons, setShowSavedComparisons] = useState(false);
+  const comparisonGate = canAccessFeature('comparison');
 
   // Get school IDs from URL params or location state
   const urlParams = new URLSearchParams(location.search);
@@ -51,6 +56,12 @@ export default function SchoolComparisonPage() {
     // Load saved comparisons for authenticated users
     loadSavedComparisons();
   }, [schoolIds]);
+
+  useEffect(() => {
+    if (!comparisonGate.allowed) {
+      setShowUpgrade(true);
+    }
+  }, [comparisonGate.allowed]);
 
   /**
    * Load schools by their IDs
@@ -228,6 +239,31 @@ export default function SchoolComparisonPage() {
     setSchools([]);
     setComparisonName('');
   };
+
+  if (!comparisonGate.allowed) {
+    return (
+      <div className="fade-in space-y-6">
+        <UpgradeModal
+          isOpen={showUpgrade}
+          onClose={() => setShowUpgrade(false)}
+          feature="comparison"
+        />
+        <div className="glass rounded-xl p-6 text-center">
+          <h2 className="text-xl font-semibold text-white mb-2">Comparison is a Premium feature</h2>
+          <p className="text-white/70 mb-4">
+            Upgrade to compare schools side-by-side with detailed insights.
+          </p>
+          <button
+            type="button"
+            onClick={() => setShowUpgrade(true)}
+            className="px-5 py-2 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold hover:from-purple-600 hover:to-pink-600 transition-all"
+          >
+            Upgrade to Premium
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-black text-white p-6">

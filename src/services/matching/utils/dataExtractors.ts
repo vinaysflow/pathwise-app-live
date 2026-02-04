@@ -8,6 +8,7 @@
  */
 
 import type { School } from '../types/MatchingAlgorithm.types';
+import { getCIPFromMajor } from '../../../utils/cipLookup';
 
 /**
  * Extract major percentage from programs JSONB field
@@ -169,6 +170,11 @@ export function getMajorKey(major: string | string[]): string {
   // Guard: must be a string
   if (!majorStr || typeof majorStr !== 'string') {
     return '';
+  }
+
+  const cipMatch = getCIPFromMajor(majorStr);
+  if (cipMatch?.scorecardKey) {
+    return cipMatch.scorecardKey;
   }
 
   const mapping: Record<string, string> = {

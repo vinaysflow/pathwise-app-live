@@ -61,6 +61,7 @@ export default function GoalProgressCard({
 
   return (
     <div
+      data-testid="goal-progress-card"
       className={`
         p-6 rounded-xl border-2 transition-all duration-200
         ${isPrimary

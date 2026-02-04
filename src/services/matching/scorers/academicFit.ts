@@ -38,10 +38,10 @@ const ACADEMIC_FIT_CONFIG = {
   GPA_FAIR_POINTS: 5,
   GPA_POOR_POINTS: 2,
 
-  // Admission rate thresholds (as decimal)
-  ADMISSION_HIGH_THRESHOLD: 0.8,
-  ADMISSION_MEDIUM_THRESHOLD: 0.6,
-  ADMISSION_LOW_THRESHOLD: 0.4,
+  // Admission rate thresholds (as percentage)
+  ADMISSION_HIGH_THRESHOLD: 80,
+  ADMISSION_MEDIUM_THRESHOLD: 60,
+  ADMISSION_LOW_THRESHOLD: 40,
 
   // Admission rate scoring tiers
   ADMISSION_HIGH_POINTS: 5,
@@ -169,10 +169,14 @@ export function calculateAcademicFit(student: StudentProfile, school: School): n
     }
 
     // Admission probability (5 points)
-    const acceptanceRate = (school as any).ar || school.acceptanceRate;
-    if (acceptanceRate) {
-      const admissionRate = acceptanceRate / 100;
-      console.log('  Admission rate (decimal):', admissionRate);
+    const acceptanceRate = (school as any).ar ?? school.acceptanceRate ?? (school as any).acceptance_rate;
+    const normalizedAcceptanceRate =
+      typeof acceptanceRate === 'number' && Number.isFinite(acceptanceRate)
+        ? (acceptanceRate <= 1 ? acceptanceRate * 100 : acceptanceRate)
+        : null;
+    if (typeof normalizedAcceptanceRate === 'number' && normalizedAcceptanceRate > 0) {
+      const admissionRate = normalizedAcceptanceRate;
+      console.log('  Admission rate (percent):', admissionRate);
 
       if (admissionRate >= ACADEMIC_FIT_CONFIG.ADMISSION_HIGH_THRESHOLD) {
         score += ACADEMIC_FIT_CONFIG.ADMISSION_HIGH_POINTS;

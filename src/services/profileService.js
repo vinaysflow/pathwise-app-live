@@ -17,9 +17,13 @@ export const getUserProfile = async (userId) => {
       .from('users')
       .select('*')
       .eq('id', userId)
-      .single();
+      .maybeSingle();
 
     if (error) throw error;
+
+    if (!data) {
+      return { data: null, error: null };
+    }
 
     return { data, error: null };
   } catch (error) {
@@ -50,9 +54,13 @@ export const createUserProfile = async (userId, profileData = {}) => {
         },
       ])
       .select()
-      .single();
+      .maybeSingle();
 
     if (error) throw error;
+
+    if (!data) {
+      return { data: null, error: null };
+    }
 
     return { data, error: null };
   } catch (error) {
@@ -77,9 +85,13 @@ export const updateUserProfile = async (userId, updates) => {
       })
       .eq('id', userId)
       .select()
-      .single();
+      .maybeSingle();
 
     if (error) throw error;
+
+    if (!data) {
+      return { data: null, error: null };
+    }
 
     return { data, error: null };
   } catch (error) {

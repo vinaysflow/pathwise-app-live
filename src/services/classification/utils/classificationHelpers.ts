@@ -13,6 +13,10 @@ import {
   CHANCE_GUARDRAILS,
   PERCENTILE_BANDS,
 } from '../constants/classificationConstants';
+import { calculateActivityBoost } from './activityBoost';
+import { calculateRigorBoost } from './rigorBoost';
+import { calculateEssayBoost, type EssayAnalysisData } from './essayBoost';
+import { calculateDemographicBoost } from './demographicBoost';
 
 /**
  * Normalizes school data to use consistent property names
@@ -31,13 +35,19 @@ export function normalizeSchool(school: School): School {
   }
 
   // Get acceptance rate from either format
-  const acceptanceRate = school.ar ?? school.acceptanceRate;
+  const acceptanceRate = school.ar ?? school.acceptanceRate ?? (school as any).acceptance_rate;
+  const normalizedAcceptanceRate =
+    typeof acceptanceRate === 'number' && Number.isFinite(acceptanceRate)
+      ? (acceptanceRate <= 1 ? acceptanceRate * 100 : acceptanceRate)
+      : null;
 
   return {
     ...school,
     // Ensure consistent, human-readable keys while preserving originals
     acceptanceRate:
-      typeof acceptanceRate === 'number' ? acceptanceRate : DEFAULT_ACCEPTANCE_RATE,
+      typeof normalizedAcceptanceRate === 'number' && normalizedAcceptanceRate > 0
+        ? normalizedAcceptanceRate
+        : DEFAULT_ACCEPTANCE_RATE,
     gpa25: school.g25 ?? school.gpa25,
     gpa75: school.g75 ?? school.gpa75,
     sat25: school.sat25,
@@ -179,35 +189,92 @@ export function computePercentiles(student: StudentProfile, school: School): Per
     sat = convertActToSat(parseInt(String(student.actScore)));
   }
 
-  // ✅ NEW FIX: Estimate ranges from acceptance rate when data is missing
-  // This prevents all schools from using identical default ranges
+  // ✅ TIER-BASED ESTIMATION: Estimate ranges from acceptance rate when data is missing
+  // This creates better differentiation between student profiles
   const acceptanceRate = school?.acceptanceRate || school?.ar || DEFAULT_ACCEPTANCE_RATE;
 
-  // Extract school ranges - estimate from acceptance rate if missing
-  let schoolGpa25 = school?.gpa25;
-  let schoolGpa75 = school?.gpa75;
-  let schoolSat25 = school?.sat25;
-  let schoolSat75 = school?.sat75;
+  // Extract school ranges - check multiple field name formats
+  // NOTE: 0% of schools have GPA data (ALL NULL), so we always use tier-based estimation for GPA
+  // SAT: Check sat25 (combined from SchoolService), sat_25th, sat_lower
+  let schoolGpa25 = school?.gpa25 ?? school?.gpa_25th ?? school?.gpa_25 ?? null;
+  let schoolGpa75 = school?.gpa75 ?? school?.gpa_75th ?? school?.gpa_75 ?? null;
+  let schoolSat25 = school?.sat25 ?? school?.sat_25th ?? school?.sat_lower ?? null;
+  let schoolSat75 = school?.sat75 ?? school?.sat_75th ?? school?.sat_upper ?? null;
 
-  // Estimate SAT ranges from acceptance rate if missing
+  // Estimate SAT ranges from acceptance rate using tier-based system
   if (!schoolSat25 || !schoolSat75) {
-    // More selective = higher SAT ranges
-    // Acceptance rate 5% → SAT 1450-1580
-    // Acceptance rate 20% → SAT 1300-1480
-    // Acceptance rate 50% → SAT 1100-1300
-    // Acceptance rate 80% → SAT 900-1100
-    const selectivityFactor = 1 - (acceptanceRate / 100);
-    schoolSat25 = Math.round(800 + (selectivityFactor * 650));
-    schoolSat75 = Math.round(1000 + (selectivityFactor * 580));
+    let estimatedSat25: number;
+    let estimatedSat75: number;
+    let tier: string;
+
+    if (acceptanceRate < 10) {
+      // Elite: Harvard, MIT
+      estimatedSat25 = 1480;
+      estimatedSat75 = 1570;
+      tier = 'Elite (<10%)';
+    } else if (acceptanceRate < 20) {
+      // Highly selective: Vanderbilt
+      estimatedSat25 = 1400;
+      estimatedSat75 = 1530;
+      tier = 'Highly Selective (10-20%)';
+    } else if (acceptanceRate < 35) {
+      // Selective: UC campuses
+      estimatedSat25 = 1300;
+      estimatedSat75 = 1480;
+      tier = 'Selective (20-35%)';
+    } else if (acceptanceRate < 50) {
+      // Moderately selective
+      estimatedSat25 = 1150;
+      estimatedSat75 = 1350;
+      tier = 'Moderately Selective (35-50%)';
+    } else if (acceptanceRate < 70) {
+      // Less selective
+      estimatedSat25 = 1000;
+      estimatedSat75 = 1200;
+      tier = 'Less Selective (50-70%)';
+    } else {
+      // Open admission
+      estimatedSat25 = 850;
+      estimatedSat75 = 1050;
+      tier = 'Open Admission (>70%)';
+    }
+
+    schoolSat25 = estimatedSat25;
+    schoolSat75 = estimatedSat75;
+
+    // Always log when using estimated SAT for debugging
+    console.log(`📊 [SAT Estimation] ${school?.name || 'Unknown School'}: ${tier} → SAT ${estimatedSat25}-${estimatedSat75} (acceptance: ${acceptanceRate.toFixed(1)}%)`);
   }
 
-  // ✅ FIX: Estimate GPA ranges from SAT ranges
+  // CRITICAL FIX: Always use tier-based GPA estimation since 0% of schools have GPA data
+  // This ensures proper differentiation: 3.2 GPA student gets different results than 4.0 GPA student
+  // ALL schools need this since gpa_25/gpa_75 are always NULL
   if (!schoolGpa25 || !schoolGpa75) {
-    // Better correlation based on actual college data:
-    // SAT 1000 ≈ GPA 2.8, SAT 1200 ≈ GPA 3.3, SAT 1400 ≈ GPA 3.7, SAT 1600 ≈ GPA 4.0
-    // Formula: GPA ≈ 2.3 + (SAT - 1000) * 0.00283
-    schoolGpa25 = Math.max(2.0, Math.min(4.0, 2.3 + (schoolSat25 - 1000) * 0.00283));
-    schoolGpa75 = Math.max(2.0, Math.min(4.0, 2.3 + (schoolSat75 - 1000) * 0.00283));
+    const ar = acceptanceRate;
+    if (ar < 10) {
+      schoolGpa25 = 3.9;
+      schoolGpa75 = 4.0;
+    } else if (ar < 20) {
+      schoolGpa25 = 3.7;
+      schoolGpa75 = 4.0;
+    } else if (ar < 35) {
+      schoolGpa25 = 3.5;
+      schoolGpa75 = 3.9;
+    } else if (ar < 50) {
+      schoolGpa25 = 3.2;
+      schoolGpa75 = 3.7;
+    } else if (ar < 70) {
+      schoolGpa25 = 2.8;
+      schoolGpa75 = 3.4;
+    } else {
+      schoolGpa25 = 2.3;
+      schoolGpa75 = 3.0;
+    }
+
+    // Debug logging when using estimated GPA (sample 5% of schools in DEV mode)
+    if (import.meta.env.DEV && Math.random() < 0.05) {
+      console.log(`📊 Using estimated GPA for ${school?.name}: ${schoolGpa25}-${schoolGpa75} (${acceptanceRate}% acceptance)`);
+    }
   }
 
   // Calculate percentiles
@@ -313,6 +380,87 @@ export function getAdmissionProbability(student: StudentProfile, school: School)
     } else {
       adjusted = baseRate * PERCENTILE_MULTIPLIERS.low.multiplier;
     }
+
+    // Extract activities from student profile
+    const activities = student?.extracurriculars || student?.ecDepth || [];
+    const activityResult = calculateActivityBoost(activities);
+    const activityBoost = activityResult.boost;
+
+    // Debug logging (development only)
+    if (import.meta.env.DEV && Math.random() < 0.1) {
+      console.log('🎯 Activity Boost:', {
+        school: normalized.name || 'Unknown',
+        tier: activityResult.tier,
+        averageScore: activityResult.averageImpactScore.toFixed(1),
+        activitiesAnalyzed: activityResult.activitiesAnalyzed,
+        boost: (activityBoost * 100).toFixed(1) + '%',
+        explanation: activityResult.explanation,
+      });
+    }
+
+    // Apply activity boost (additive)
+    adjusted = adjusted + activityBoost;
+
+    // Calculate rigor boost (AP/IB courses, course rigor)
+    const rigorResult = calculateRigorBoost(student);
+    const rigorBoost = rigorResult.boost;
+
+    // Debug logging (development only)
+    if (import.meta.env.DEV && Math.random() < 0.1) {
+      console.log('📚 Rigor Boost:', {
+        school: normalized.name || 'Unknown',
+        apIBCount: rigorResult.apIBCount,
+        courseRigor: rigorResult.courseRigor,
+        hasIBDiploma: rigorResult.hasIBDiploma,
+        boost: (rigorBoost * 100).toFixed(1) + '%',
+        explanation: rigorResult.explanation,
+      });
+    }
+
+    // Apply rigor boost (additive)
+    adjusted = adjusted + rigorBoost;
+
+    // Calculate essay boost (only for holistic schools, optional if essay analysis available)
+    // Check if essay analysis data is available in profile
+    const essayAnalysis: EssayAnalysisData | undefined = (student as any)?.essayAnalysis || 
+      (student as any)?.bestEssayAnalysis || 
+      (student as any)?.averageEssayAnalysis;
+    
+    const essayResult = calculateEssayBoost(essayAnalysis, normalized);
+    const essayBoost = essayResult.boost;
+
+    // Debug logging (development only)
+    if (import.meta.env.DEV && Math.random() < 0.1 && essayResult.applies) {
+      console.log('✍️ Essay Boost:', {
+        school: normalized.name || 'Unknown',
+        tier: essayResult.tier,
+        compositeScore: essayResult.compositeScore.toFixed(1),
+        boost: (essayBoost * 100).toFixed(1) + '%',
+        explanation: essayResult.explanation,
+      });
+    }
+
+    // Apply essay boost (additive, can be negative)
+    adjusted = adjusted + essayBoost;
+
+    // Calculate demographic boost (first-gen, geographic, in-state)
+    const demographicResult = calculateDemographicBoost(student, normalized);
+    const demographicBoost = demographicResult.boost;
+
+    // Debug logging (development only)
+    if (import.meta.env.DEV && Math.random() < 0.1) {
+      console.log('👥 Demographic Boost:', {
+        school: normalized.name || 'Unknown',
+        firstGen: demographicResult.breakdown.firstGen > 0,
+        geographic: demographicResult.breakdown.geographic,
+        inState: demographicResult.breakdown.inState > 0,
+        boost: (demographicBoost * 100).toFixed(1) + '%',
+        explanation: demographicResult.explanation,
+      });
+    }
+
+    // Apply demographic boost (additive)
+    adjusted = adjusted + demographicBoost;
 
     // Apply guardrails
     adjusted = Math.max(

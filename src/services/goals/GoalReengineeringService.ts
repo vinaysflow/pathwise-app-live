@@ -344,8 +344,9 @@ export class GoalReengineeringService {
       confidence -= 40;
     }
     
-    const acceptanceRate = (school as any).acceptance_rate || (school as any).ar || school.acceptanceRate;
-    if (!acceptanceRate) {
+    const acceptanceRate = (school as any).acceptance_rate ?? (school as any).ar ?? school.acceptanceRate;
+    const hasAcceptanceRate = typeof acceptanceRate === 'number' && acceptanceRate > 0;
+    if (!hasAcceptanceRate) {
       warnings.push('Acceptance rate missing - using 50% default');
       confidence -= 20;
     }
@@ -354,7 +355,7 @@ export class GoalReengineeringService {
     const hasMinimalData = 
       (school.gpa25 || school.gpa75 || (school as any).gpa_25 || (school as any).gpa_75 ||
        school.sat25 || school.sat75 || (school as any).sat_25th || (school as any).sat_75th) ||
-      acceptanceRate;
+      hasAcceptanceRate;
     
     return {
       isValid: !!hasMinimalData,

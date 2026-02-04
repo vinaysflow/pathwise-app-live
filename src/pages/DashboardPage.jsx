@@ -5,6 +5,7 @@ import { ApplicationsService } from '../services/applications/ApplicationsServic
 import { EssayService } from '../services/essays/EssayService';
 import { SchoolService } from '../services/schools/SchoolService';
 import { StorageHelper } from '../utils/storage';
+import { useProfile } from '../hooks/useProfile';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
 import PortfolioBalanceCard from '../components/portfolio/PortfolioBalanceCard';
 import { calculatePortfolioBalance } from '../services/classification/classifyPortfolio';
@@ -26,6 +27,8 @@ import GoalProgressCard from '../components/goals/GoalProgressCard';
 const DashboardPage = () => {
   const { user, userRole } = useAuth();
   const navigate = useNavigate();
+  const { profile: normalizedProfile } = useProfile();
+  const rawProfile = normalizedProfile?._raw;
 
   // State for real data
   const [applications, setApplications] = useState([]);
@@ -128,14 +131,13 @@ const DashboardPage = () => {
   useEffect(() => {
     try {
       if (!MarketConfig.isIndia) return;
-      const profile = StorageHelper.load('profile') || {};
-      if ((profile.residency_country || 'US') !== 'India') return;
+      if ((normalizedProfile.residencyCountry || 'US') !== 'India') return;
 
-      IndiaTestTimelineService.syncFromProfile(profile);
+      IndiaTestTimelineService.syncFromProfile(rawProfile || {});
     } catch (e) {
       console.error('Error syncing India test timeline:', e);
     }
-  }, [user]);
+  }, [user, normalizedProfile.residencyCountry, normalizedProfile._raw]);
 
   // Load goals
   useEffect(() => {
@@ -207,12 +209,11 @@ const DashboardPage = () => {
     if (applications.length === 0 || schools.length === 0) return null;
 
     // Get user profile for classification
-    const profile = StorageHelper.load('profile') || {};
     const student = {
-      gpa: profile.gpa || profile.gpa_range?.max || 3.5,
-      satScore: profile.test_score_range?.max || profile.satScore,
-      actScore: profile.actScore,
-      homeState: profile.state
+      gpa: normalizedProfile.gpa || normalizedProfile.gpaRangeData?.max || 3.5,
+      satScore: normalizedProfile.testScoreRangeData?.max || normalizedProfile.satScore,
+      actScore: normalizedProfile.actScore,
+      homeState: normalizedProfile.homeState
     };
 
     // Attach full school data to each application for proper classification
@@ -442,11 +443,15 @@ const DashboardPage = () => {
       {/* Portfolio Balance Widget - New Lego Brick Component */}
       <PortfolioBalanceCard
         portfolioBalance={portfolioBalance}
-        student={portfolioBalance ? {
-          gpa: (StorageHelper.load('profile') || {}).gpa || 3.5,
-          satScore: (StorageHelper.load('profile') || {}).test_score_range?.max,
-          actScore: (StorageHelper.load('profile') || {}).actScore,
-        } : null}
+        student={
+          portfolioBalance
+            ? {
+                gpa: normalizedProfile.gpa || normalizedProfile.gpaRangeData?.max || 3.5,
+                satScore: normalizedProfile.testScoreRangeData?.max || normalizedProfile.satScore,
+                actScore: normalizedProfile.actScore,
+              }
+            : null
+        }
         applications={applications}
         allSchools={schools}
         onAddSchool={handleAddSchool}
@@ -490,7 +495,7 @@ const DashboardPage = () => {
                   <GoalProgressCard
                     key={goal.id}
                     goal={goal}
-                    currentProfile={StorageHelper.load('profile') || {}}
+                    currentProfile={normalizedProfile}
                     onUpdateProgress={() => navigate('/goals')}
                     onViewDetails={() => navigate('/goals')}
                     isPrimary={true}
@@ -500,7 +505,7 @@ const DashboardPage = () => {
                 <GoalProgressCard
                   key={goals[0].id}
                   goal={goals[0]}
-                  currentProfile={StorageHelper.load('profile') || {}}
+                  currentProfile={normalizedProfile}
                   onUpdateProgress={() => navigate('/goals')}
                   onViewDetails={() => navigate('/goals')}
                 />

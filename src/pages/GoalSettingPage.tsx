@@ -7,28 +7,50 @@
  * 3. Requirements Roadmap (requirements, gaps, action plan)
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { StorageHelper } from '../utils/storage';
+import { useProfile } from '../hooks/useProfile';
 import { GoalService } from '../services/goals/GoalService';
+import { GoalValidationOrchestrator } from '../services/goals/GoalValidationOrchestrator';
 import { GoalReengineeringService } from '../services/goals/GoalReengineeringService';
 import { logError } from '../utils/monitoring';
+import ChoicePointStep from '../components/goals/ChoicePointStep';
 import GoalSelectionStep from '../components/goals/GoalSelectionStep';
+import ValidationStep from '../components/goals/ValidationStep';
+import InterestExplorationStep from '../components/goals/InterestExplorationStep';
 import CurrentStateStep from '../components/goals/CurrentStateStep';
-import RequirementsRoadmap from '../components/goals/RequirementsRoadmap';
-import type { StudentGoal, RequirementsWithConfidence, GapAnalysisWithConfidence, ActionPlanWithConfidence } from '../types/GoalTypes';
+import GradeAppropriateRoadmap from '../components/goals/GradeAppropriateRoadmap';
+import GradeAwareRoadmap from '../components/goals/GradeAwareRoadmap';
+import { getGradeMessaging } from '../utils/gradeMessaging';
+import type {
+  StudentGoal,
+  RequirementsWithConfidence,
+  GapAnalysisWithConfidence,
+  ActionPlanWithConfidence,
+} from '../types/GoalTypes';
 import type { StudentProfile } from '../types/StudentProfile.types';
 import type { School } from '../types/School.types';
+import type { ExplorationProfile } from '../types/ExplorationProfile.types';
+import type { ValidationResult } from '../types/ValidationResult.types';
 
-type Step = 'selection' | 'current-state' | 'roadmap';
+type FlowMode = 'choice' | 'goal-driven' | 'exploration';
+type GoalDrivenStep = 'input' | 'validation' | 'roadmap';
+type ExplorationStep = 'interest-exploration' | 'current-state' | 'roadmap';
 
 export default function GoalSettingPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const profile = StorageHelper.load('profile') || {};
+  const { profile: normalizedProfile } = useProfile();
+  const rawProfile = normalizedProfile?._raw || {};
+  const profileForGoals: StudentProfile = {
+    ...normalizedProfile,
+    major: normalizedProfile?.major || undefined,
+    gpa_range: normalizedProfile?.gpaRangeData ?? undefined,
+    test_score_range: normalizedProfile?.testScoreRangeData ?? undefined,
+  };
   
-  const [currentStep, setCurrentStep] = useState<Step>('selection');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   
@@ -42,6 +64,7 @@ export default function GoalSettingPage() {
   const [requirements, setRequirements] = useState<RequirementsWithConfidence[]>([]);
   const [gaps, setGaps] = useState<GapAnalysisWithConfidence[]>([]);
   const [actionPlans, setActionPlans] = useState<ActionPlanWithConfidence[]>([]);
+  const [validationResults, setValidationResults] = useState<ValidationResult[]>([]);
   
   // Current state data
   const [currentStateData, setCurrentStateData] = useState<{
@@ -56,110 +79,158 @@ export default function GoalSettingPage() {
     hasProxyData: false
   });
 
-  // Detect country
-  const country = (profile.residency_country || profile.residencyCountry || 'US') as 'US' | 'India';
-  const grade = profile.grade || '12th';
+  // Detect country and grade
+  const country = (normalizedProfile.residencyCountry || 'US') as 'US' | 'India';
+  const grade = normalizedProfile.grade || '12th';
+  const messaging = getGradeMessaging(grade, country);
+  
+  const isUnderclassman = grade === '9th' || grade === '10th' || grade === '11th';
+  
+  const [flowMode, setFlowMode] = useState<FlowMode>(
+    isUnderclassman ? 'choice' : 'goal-driven'
+  );
+  const [goalDrivenStep, setGoalDrivenStep] = useState<GoalDrivenStep>('input');
+  const [explorationStep, setExplorationStep] = useState<ExplorationStep>('interest-exploration');
 
-  // Step 1: Goal Selection Complete
-  const handleGoalSelectionComplete = (
+  // Exploration data for 9th grade
+  const [explorationData, setExplorationData] = useState<ExplorationProfile | null>(null);
+
+  // Step 1a: Interest Exploration Complete (exploration path)
+  const handleInterestExplorationComplete = (data: ExplorationProfile) => {
+    setExplorationData(data);
+    setExplorationStep('current-state');
+  };
+
+  const handleChooseGoalDriven = () => {
+    setFlowMode('goal-driven');
+    setGoalDrivenStep('input');
+  };
+
+  const handleChooseExploration = () => {
+    setFlowMode('exploration');
+    setExplorationStep('interest-exploration');
+  };
+
+  // Goal Input Complete (goal-driven path)
+  const handleGoalInputComplete = async (
     schools: School[],
-    major: string | string[],
-    selectedPriority: 'dream' | 'target' | 'safety',
-    deadline?: string
+    major: string | string[]
   ) => {
     setSelectedSchools(schools);
     setSelectedMajor(major);
-    setPriority(selectedPriority);
-    if (deadline) setApplicationDeadline(deadline);
-    setCurrentStep('current-state');
-  };
-
-  // Step 2: Current State Complete
-  const handleCurrentStateComplete = (stateData: typeof currentStateData) => {
-    setCurrentStateData(stateData);
-    setCurrentStep('roadmap');
-    
-    // Calculate requirements, gaps, and action plan
-    calculateGoalData(stateData);
-  };
-
-  // Calculate requirements, gaps, and action plan for all schools
-  const calculateGoalData = async (stateData: typeof currentStateData) => {
-    setLoading(true);
     setError(null);
 
+    if (schools.length === 0) {
+      setFlowMode('exploration');
+      setExplorationStep('interest-exploration');
+      return;
+    }
+
+    setLoading(true);
     try {
-      if (selectedSchools.length === 0 || !selectedMajor) {
-        throw new Error('At least one school and major are required');
-      }
-
-      const major = Array.isArray(selectedMajor) ? selectedMajor[0] : selectedMajor;
-      const profileForGaps: StudentProfile = {
-        ...profile,
-        gpa: stateData.gpa,
-        satScore: stateData.sat,
-        middleSchoolGrades: stateData.middleSchoolGrades,
-        practiceTestScore: stateData.practiceTestScore,
-      };
-
-      // Calculate for ALL selected schools in parallel
-      const allReqs = await Promise.all(
-        selectedSchools.map(school => 
-          GoalReengineeringService.calculateRequirements(school, major, country)
+      const requirementsData = await Promise.all(
+        schools.map((school) =>
+          GoalReengineeringService.calculateRequirements(
+            school,
+            Array.isArray(major) ? major[0] : major,
+            country
+          )
         )
       );
-      setRequirements(allReqs);
-
-      // Analyze gaps for all schools
-      const allGaps = selectedSchools.map((school, index) => 
+      const gapsData = requirementsData.map((requirement) =>
         GoalReengineeringService.analyzeGaps(
-          profileForGaps,
-          allReqs[index],
-          stateData.hasRealData
+          profileForGoals,
+          requirement,
+          !!profileForGoals.gpa
         )
       );
-      setGaps(allGaps);
-
-      // Generate action plans for all schools
-      const allPlans = selectedSchools.map((school, index) =>
+      const actionPlanData = gapsData.map((gap, index) =>
         GoalReengineeringService.generateActionPlan(
-          allGaps[index],
-          allReqs[index],
-          profileForGaps,
-          stateData.hasRealData || stateData.hasProxyData
+          gap,
+          requirementsData[index],
+          profileForGoals,
+          true
         )
       );
-      setActionPlans(allPlans);
 
+      const results = await GoalValidationOrchestrator.validateMultipleGoals(
+        schools,
+        major,
+        profileForGoals,
+        { grade, country }
+      );
+
+      setValidationResults(results);
+      setRequirements(requirementsData as RequirementsWithConfidence[]);
+      setGaps(gapsData as GapAnalysisWithConfidence[]);
+      setActionPlans(actionPlanData as ActionPlanWithConfidence[]);
+      setGoalDrivenStep('validation');
     } catch (err) {
       logError(err instanceof Error ? err : new Error(String(err)), {
         component: 'GoalSettingPage',
-        action: 'calculateGoalData'
+        action: 'handleGoalInputComplete'
       });
-      setError('Failed to calculate goal requirements. Please try again.');
+      setError('Failed to validate goals. Please try again.');
     } finally {
       setLoading(false);
     }
   };
 
-  // Save goals (one per school)
+  // Step 2: Current State Complete (exploration path)
+  const handleCurrentStateComplete = (stateData: typeof currentStateData) => {
+    setCurrentStateData(stateData);
+    setExplorationStep('roadmap');
+  };
+
+  const handleValidationContinue = () => {
+    setGoalDrivenStep('roadmap');
+  };
+
+  const handleValidationChangeGoal = () => {
+    setGoalDrivenStep('input');
+  };
+
+  // Save goals (goal-driven) or exploration profile (exploration)
   const handleSaveGoal = async () => {
-    if (selectedSchools.length === 0 || requirements.length === 0 || gaps.length === 0 || actionPlans.length === 0) {
-      setError('Please complete all steps before saving.');
-      return;
-    }
-
-    if (selectedSchools.length !== requirements.length || 
-        selectedSchools.length !== gaps.length || 
-        selectedSchools.length !== actionPlans.length) {
-      setError('Data mismatch. Please try again.');
-      return;
-    }
-
+    // #region agent log
+    fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalSettingPage.tsx:handleSaveGoal',message:'Save goal entry',data:{flowMode,goalDrivenStep,explorationStep,selectedSchoolsCount:selectedSchools.length,requirementsCount:requirements.length,gapsCount:gaps.length,actionPlansCount:actionPlans.length,grade},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H1'})}).catch(()=>{});
+    // #endregion
     setLoading(true);
     setError(null);
 
     try {
+      if (flowMode === 'exploration' && explorationData) {
+        // #region agent log
+        fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalSettingPage.tsx:handleSaveGoal',message:'Exploration save branch',data:{hasExplorationData:true},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H2'})}).catch(()=>{});
+        // #endregion
+        const updatedProfile = {
+          ...rawProfile,
+          explorationProfile: explorationData,
+          goalSettingComplete: true
+        };
+        StorageHelper.save('profile', updatedProfile);
+        navigate('/explore');
+        return;
+      }
+
+      // Goal-driven: Require schools and full data
+      if (selectedSchools.length === 0 || requirements.length === 0 || gaps.length === 0 || actionPlans.length === 0) {
+        // #region agent log
+        fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalSettingPage.tsx:handleSaveGoal',message:'Missing data before save',data:{selectedSchoolsCount:selectedSchools.length,requirementsCount:requirements.length,gapsCount:gaps.length,actionPlansCount:actionPlans.length},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H3'})}).catch(()=>{});
+        // #endregion
+        setError('Please complete all steps before saving.');
+        setLoading(false);
+        return;
+      }
+
+      if (selectedSchools.length !== requirements.length || 
+          selectedSchools.length !== gaps.length || 
+          selectedSchools.length !== actionPlans.length) {
+        setError('Data mismatch. Please try again.');
+        setLoading(false);
+        return;
+      }
+
       const userId = user?.id || 'guest';
       
       // Create one goal per school
@@ -185,6 +256,9 @@ export default function GoalSettingPage() {
       }));
 
       // Create all goals in parallel
+      // #region agent log
+      fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalSettingPage.tsx:handleSaveGoal',message:'Attempting to create goals',data:{goalsCount:goalsData.length,firstSchoolName:goalsData[0]?.targetSchoolName},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H4'})}).catch(()=>{});
+      // #endregion
       const savedGoals = await Promise.all(
         goalsData.map(data => GoalService.createGoal(userId, data))
       );
@@ -192,17 +266,21 @@ export default function GoalSettingPage() {
       // Filter out any failed creations
       const successfulGoals = savedGoals.filter((goal): goal is StudentGoal => goal !== null);
       
+      // #region agent log
+      fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalSettingPage.tsx:handleSaveGoal',message:'Goals created result',data:{successfulGoalsCount:successfulGoals.length},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H5'})}).catch(()=>{});
+      // #endregion
       if (successfulGoals.length > 0) {
         // Update profile with primary goal info
         const updatedProfile = {
-          ...profile,
+          ...rawProfile,
           primaryGoalId: successfulGoals[0].id,
           goalSettingComplete: true
         };
         StorageHelper.save('profile', updatedProfile);
         
-        // Navigate to explore page
-        navigate('/explore');
+        // Navigate based on grade
+        const nextPath = isUnderclassman ? '/explore' : '/results';
+        navigate(nextPath);
       } else {
         setError('Failed to save goals. Please try again.');
       }
@@ -223,44 +301,57 @@ export default function GoalSettingPage() {
     navigate('/explore');
   };
 
+  const showProgress = flowMode !== 'choice';
+  const progressSteps = flowMode === 'goal-driven'
+    ? ['Input', 'Validation', 'Roadmap']
+    : ['Explore', 'Current State', 'Roadmap'];
+  const activeIndex = flowMode === 'goal-driven'
+    ? (goalDrivenStep === 'input' ? 0 : goalDrivenStep === 'validation' ? 1 : 2)
+    : (explorationStep === 'interest-exploration' ? 0 : explorationStep === 'current-state' ? 1 : 2);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-black text-white p-6">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold mb-2">Set Your Academic Goals</h1>
+          <h1 className="text-4xl font-bold mb-2">
+            {flowMode === 'choice'
+              ? messaging.choiceHeadline
+              : flowMode === 'exploration'
+                ? 'Explore Your Path'
+                : 'Set Your Academic Goals'}
+          </h1>
           <p className="text-white/70">
-            {currentStep === 'selection' && 'Choose your target school and major'}
-            {currentStep === 'current-state' && 'Tell us about your current academic standing'}
-            {currentStep === 'roadmap' && 'Your personalized roadmap to success'}
+            {flowMode === 'choice'
+              ? messaging.choiceSubtext
+              : flowMode === 'goal-driven' && goalDrivenStep === 'validation'
+                ? 'Here is how your goals stack up right now.'
+                : flowMode === 'goal-driven' && goalDrivenStep === 'roadmap'
+                  ? 'Your personalized roadmap to success.'
+                  : messaging.goalDrivenDesc}
           </p>
         </div>
 
         {/* Progress Indicator */}
-        <div className="flex justify-center mb-8">
-          <div className="flex items-center space-x-4">
-            <div className={`flex items-center ${currentStep === 'selection' ? 'text-blue-400' : 'text-white/50'}`}>
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${currentStep === 'selection' ? 'bg-blue-500' : 'bg-white/20'}`}>
-                1
-              </div>
-              <span className="ml-2">Goal</span>
-            </div>
-            <div className="w-16 h-1 bg-white/20"></div>
-            <div className={`flex items-center ${currentStep === 'current-state' ? 'text-blue-400' : currentStep === 'roadmap' ? 'text-white' : 'text-white/50'}`}>
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${currentStep === 'current-state' ? 'bg-blue-500' : currentStep === 'roadmap' ? 'bg-white/40' : 'bg-white/20'}`}>
-                2
-              </div>
-              <span className="ml-2">Current State</span>
-            </div>
-            <div className="w-16 h-1 bg-white/20"></div>
-            <div className={`flex items-center ${currentStep === 'roadmap' ? 'text-blue-400' : 'text-white/50'}`}>
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${currentStep === 'roadmap' ? 'bg-blue-500' : 'bg-white/20'}`}>
-                3
-              </div>
-              <span className="ml-2">Roadmap</span>
+        {showProgress && (
+          <div className="flex justify-center mb-8">
+            <div className="flex items-center space-x-4">
+              {progressSteps.map((label, index) => (
+                <React.Fragment key={label}>
+                  <div className={`flex items-center ${activeIndex === index ? 'text-blue-400' : 'text-white/50'}`}>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center ${activeIndex === index ? 'bg-blue-500' : 'bg-white/20'}`}>
+                      {index + 1}
+                    </div>
+                    <span className="ml-2">{label}</span>
+                  </div>
+                  {index < progressSteps.length - 1 && (
+                    <div className="w-16 h-1 bg-white/20"></div>
+                  )}
+                </React.Fragment>
+              ))}
             </div>
           </div>
-        </div>
+        )}
 
         {/* Error Display */}
         {error && (
@@ -271,32 +362,89 @@ export default function GoalSettingPage() {
 
         {/* Step Content */}
         <div className="glass p-6 rounded-lg border border-blue-700/30">
-          {currentStep === 'selection' && (
+          {flowMode === 'choice' && (
+            <ChoicePointStep
+              grade={grade}
+              country={country}
+              messaging={messaging}
+              onChooseGoalDriven={handleChooseGoalDriven}
+              onChooseExploration={handleChooseExploration}
+            />
+          )}
+
+          {flowMode === 'goal-driven' && goalDrivenStep === 'input' && (
             <GoalSelectionStep
-              onComplete={handleGoalSelectionComplete}
+              onComplete={handleGoalInputComplete}
+              onBack={() => (isUnderclassman ? setFlowMode('choice') : navigate('/results'))}
+              country={country}
+              grade={grade}
+              messaging={messaging}
+            />
+          )}
+
+          {flowMode === 'goal-driven' && goalDrivenStep === 'validation' && (
+            <ValidationStep
+              results={validationResults}
+              grade={grade}
+              country={country}
+              loading={loading}
+              onContinue={handleValidationContinue}
+              onChangeGoal={handleValidationChangeGoal}
+            />
+          )}
+
+          {flowMode === 'goal-driven' && goalDrivenStep === 'roadmap' && (
+            grade === '9th' || grade === '10th' || grade === '11th' ? (
+              <GradeAwareRoadmap
+                results={validationResults}
+                grade={grade}
+                country={country}
+                onSave={handleSaveGoal}
+                onBack={() => setGoalDrivenStep('validation')}
+              />
+            ) : (
+              <GradeAppropriateRoadmap
+                grade={grade}
+                country={country}
+                requirements={requirements}
+                gaps={gaps}
+                actionPlans={actionPlans}
+                schools={selectedSchools}
+                major={selectedMajor}
+                indiaFactors={validationResults[0]?.india}
+                loading={loading}
+                onSave={handleSaveGoal}
+                onBack={() => setGoalDrivenStep('validation')}
+              />
+            )
+          )}
+
+          {flowMode === 'exploration' && explorationStep === 'interest-exploration' && (
+            <InterestExplorationStep
+              onComplete={handleInterestExplorationComplete}
               onSkip={handleSkip}
+              profile={profileForGoals}
               country={country}
             />
           )}
 
-          {currentStep === 'current-state' && (
+          {flowMode === 'exploration' && explorationStep === 'current-state' && (
             <CurrentStateStep
-              profile={profile}
+              profile={profileForGoals}
               onComplete={handleCurrentStateComplete}
-              onBack={() => setCurrentStep('selection')}
+              onBack={() => setExplorationStep('interest-exploration')}
+              grade={grade}
             />
           )}
 
-          {currentStep === 'roadmap' && (
-            <RequirementsRoadmap
-              requirements={requirements}
-              gaps={gaps}
-              actionPlans={actionPlans}
-              schools={selectedSchools}
-              major={selectedMajor}
+          {flowMode === 'exploration' && explorationStep === 'roadmap' && (
+            <GradeAppropriateRoadmap
+              grade={grade}
+              country={country}
+              explorationData={explorationData || undefined}
               loading={loading}
               onSave={handleSaveGoal}
-              onBack={() => setCurrentStep('current-state')}
+              onBack={() => setExplorationStep('current-state')}
             />
           )}
         </div>
