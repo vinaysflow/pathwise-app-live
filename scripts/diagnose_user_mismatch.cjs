@@ -79,21 +79,21 @@ async function diagnose() {
   console.log('This will tell us which user_id your browser is using,');
   console.log('and we can check if it matches the database records.\n');
 
-  // Also check if there are profiles
-  const { data: profiles, error: profilesError } = await supabase
-    .from('profiles')
+  // Also check if there are users
+  const { data: users, error: usersError } = await supabase
+    .from('users')
     .select('id, gpa, sat_total, state, created_at')
     .order('created_at', { ascending: false })
     .limit(10);
 
-  if (profilesError) {
-    console.log('ℹ️  No profiles table found (expected - might be using localStorage)\n');
+  if (usersError) {
+    console.log('ℹ️  No users table found (expected - might be using localStorage)\n');
   } else {
-    console.log('\n📊 User Profiles in Database:\n');
-    profiles.forEach(p => {
-      console.log(`Profile: ${p.id}`);
-      console.log(`  GPA: ${p.gpa || 'N/A'}, SAT: ${p.sat_total || 'N/A'}, State: ${p.state || 'N/A'}`);
-      console.log(`  Created: ${new Date(p.created_at).toLocaleString()}\n`);
+    console.log('\n📊 Users in Database:\n');
+    users.forEach(u => {
+      console.log(`User: ${u.id}`);
+      console.log(`  GPA: ${u.gpa || 'N/A'}, SAT: ${u.sat_total || 'N/A'}, State: ${u.state || 'N/A'}`);
+      console.log(`  Created: ${new Date(u.created_at).toLocaleString()}\n`);
     });
   }
 }
