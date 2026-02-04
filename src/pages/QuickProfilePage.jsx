@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { supabase } from '../lib/supabase';
 import { StorageHelper } from '../utils/storage';
-import { EmailService } from '../services/emailService';
 import { StartFreshService } from '../services/data/StartFreshService';
 
 /**
@@ -22,10 +22,6 @@ export default function QuickProfilePage() {
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [showEmailModal, setShowEmailModal] = useState(false);
-  const [email, setEmail] = useState('');
-  const [emailError, setEmailError] = useState('');
-  const [savedProfileData, setSavedProfileData] = useState(null);
   const [startingFresh, setStartingFresh] = useState(false);
 
   // Feature flag for Start Fresh button (DISABLED - routing issue in production)
@@ -110,6 +106,11 @@ export default function QuickProfilePage() {
     }));
   };
 
+  const toTestId = (value) => String(value)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -176,52 +177,46 @@ export default function QuickProfilePage() {
       gpa_range: formData.gpa_range ? parseGPARange(formData.gpa_range) : null, // Allow null
       test_score_range: testRange, // Save full range
       budget: formData.budget,
-      interests: formData.major_interests,
+      major: formData.major_interests,
       profile_complete: true,
       quick_profile: true // Flag to show "enhance" CTA
     };
 
     try {
-      const isGuest = StorageHelper.isGuest(user);
-
-      if (isGuest) {
-        StorageHelper.save('profile', profileData);
-      } else {
-        // Save to Supabase if logged in
-        // TODO: implement Supabase save
-        StorageHelper.save('profile', profileData);
+      // User is guaranteed to be authenticated (ProtectedRoute ensures this)
+      if (!user?.id) {
+        setError('Please sign in to save your profile');
+        setLoading(false);
+        return;
       }
 
-      // Save profile data for later
-      setSavedProfileData(profileData);
+      // Save to Supabase
+      const { error: saveError } = await supabase
+        .from('users')
+        .upsert({
+          id: user.id,
+          email: user.email,
+          ...profileData
+        }, { onConflict: 'id' });
 
-      // Check if email already provided (use sessionStorage for auto-reset)
-      const savedEmail = sessionStorage.getItem('beta_email');
-      const isUnderclassman = 
-        profileData.grade === '9th' || 
-        profileData.grade === '10th' || 
-        profileData.grade === '11th';
-      
-      if (savedEmail || sessionStorage.getItem('guest_mode') === 'true') {
-        // Email already provided or guest mode
-        // For underclassmen, offer optional goal setting
-        if (isUnderclassman) {
-          // Check if user already has goals
-          const hasGoals = profileData.goalSettingComplete;
-          if (!hasGoals) {
-            navigate('/goals');
-            return; // Don't navigate to explore yet
-          }
-        }
-        const nextPath = isUnderclassman ? '/explore' : '/results';
-        navigate(nextPath);
-      } else {
-        // Show email modal first
-        setShowEmailModal(true);
+      if (saveError) {
+        console.error('Profile save error:', saveError);
+        setError('Failed to save profile. Please try again.');
+        setLoading(false);
+        return;
       }
+
+      // Also save to localStorage as backup
+      StorageHelper.save('profile', profileData);
+
+      console.log('✅ Profile saved successfully');
+
+      // Navigate directly to results
+      navigate('/results');
     } catch (err) {
-      console.error('Failed to save profile:', err);
-      setError('Failed to save profile. Please try again.');
+      console.error('Profile submission error:', err);
+      setError('Something went wrong. Please try again.');
+      setLoading(false);
     } finally {
       setLoading(false);
     }
@@ -232,55 +227,7 @@ export default function QuickProfilePage() {
     return re.test(email);
   };
 
-  const handleEmailSubmit = async () => {
-    if (!email || !validateEmail(email)) {
-      setEmailError('Please enter a valid email address');
-      return;
-    }
-
-    // Save to Supabase + Google Analytics
-    const result = await EmailService.saveEmail(email, {
-      role: 'student',
-      source: 'quick_profile'
-    });
-
-    if (result.success) {
-      // Also save to sessionStorage (auto-clears on tab close for guest mode)
-      sessionStorage.setItem('beta_email', email);
-      // Determine redirect path based on grade
-      const isUnderclassman = 
-        savedProfileData?.grade === '9th' || 
-        savedProfileData?.grade === '10th' || 
-        savedProfileData?.grade === '11th';
-      const nextPath = isUnderclassman ? '/explore' : '/results';
-      navigate(nextPath);
-    } else {
-      setEmailError(result.error || 'Failed to save email. Please try again.');
-    }
-  };
-
-  const handleSkipEmail = () => {
-    sessionStorage.setItem('guest_mode', 'true');
-
-    // Track skip event in Google Analytics
-    EmailService.trackEmailSkip();
-
-    // Determine redirect path based on grade
-    const isUnderclassman = 
-      savedProfileData?.grade === '9th' || 
-      savedProfileData?.grade === '10th' || 
-      savedProfileData?.grade === '11th';
-    
-      // For underclassmen, offer optional goal setting
-      if (isUnderclassman && !savedProfileData?.goalSettingComplete) {
-        setShowEmailModal(false);
-        navigate('/goals');
-        return;
-      } else {
-      const nextPath = isUnderclassman ? '/explore' : '/results';
-      navigate(nextPath);
-    }
-  };
+  // Email capture modal removed (auth required)
 
 
   const handleStartFresh = async () => {
@@ -357,68 +304,53 @@ export default function QuickProfilePage() {
             </div>
           )}
 
-          {/* 0. Country Selection */}
+          {/* 0. Country of Residence */}
           <div>
-            <label className="block text-white/90 mb-3 font-medium text-sm md:text-base">
-              🌍 Where do you currently attend school?
+            <label className="block text-white font-medium mb-3 text-sm md:text-base">
+              🌍 Country of Residence
             </label>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => handleChange('residency_country', 'US')}
-                className={`
-                  relative p-4 md:p-5 rounded-xl transition-all duration-200 text-left
-                  ${formData.residency_country === 'US'
-                    ? 'bg-gradient-to-br from-blue-500/30 to-purple-500/30 border-2 border-blue-400 shadow-lg'
-                    : 'bg-white/10 border-2 border-white/20 hover:bg-white/15 hover:border-white/30'
-                  }
-                `}
-              >
-                <div className="text-2xl md:text-3xl mb-2">🇺🇸</div>
-                <div className="text-white font-medium text-sm md:text-base">United States</div>
-                <div className="text-white/60 text-xs mt-1">US resident student flow</div>
-                {formData.residency_country === 'US' && (
-                  <div className="absolute top-2 right-2 text-xl">✓</div>
-                )}
-              </button>
+            <select
+              value={formData.residency_country}
+              onChange={(e) => handleChange('residency_country', e.target.value)}
+              data-testid="country-select"
+              className="w-full px-4 py-3 md:py-4 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 text-base md:text-lg"
+            >
+              <option value="US">United States 🇺🇸</option>
+              <option value="India">India 🇮🇳</option>
+            </select>
+            <p className="text-white/60 text-xs mt-2">
+              This determines your application pathway and available features
+            </p>
+          </div>
 
-              <button
-                type="button"
-                onClick={() => handleChange('residency_country', 'India')}
-                className={`
-                  relative p-4 md:p-5 rounded-xl transition-all duration-200 text-left
-                  ${formData.residency_country === 'India'
-                    ? 'bg-gradient-to-br from-blue-500/30 to-purple-500/30 border-2 border-blue-400 shadow-lg'
-                    : 'bg-white/10 border-2 border-white/20 hover:bg-white/15 hover:border-white/30'
-                  }
-                `}
-              >
-                <div className="text-2xl md:text-3xl mb-2">🇮🇳</div>
-                <div className="text-white font-medium text-sm md:text-base">India</div>
-                <div className="text-white/60 text-xs mt-1">SAT + TOEFL timeline support</div>
-                {formData.residency_country === 'India' && (
-                  <div className="absolute top-2 right-2 text-xl">✓</div>
-                )}
-              </button>
-            </div>
-
-            {/* India state/region (required when India) */}
-            {formData.residency_country === 'India' && (
-              <div className="mt-4">
+          {/* India-specific fields (expandable section) */}
+          {formData.residency_country === 'India' && (
+            <div className="mt-4 transition-all duration-200">
+              {/* Info Card */}
+              <div className="bg-blue-500/20 border border-blue-400/30 rounded-xl p-4 mb-4">
+                <p className="text-white/90 text-sm">
+                  <strong>🇮🇳 Indian students get:</strong> SAT + TOEFL timeline support, visa tracking, and credential evaluation features
+                </p>
+              </div>
+              
+              {/* State/Region Input */}
+              <div>
                 <label className="block text-white/90 mb-2 text-sm">
-                  📍 State (India)
+                  📍 State (India) <span className="text-red-400">*</span>
                 </label>
                 <input
                   type="text"
                   name="residency_region"
                   value={formData.residency_region}
                   onChange={(e) => handleChange('residency_region', e.target.value)}
+                  required={formData.residency_country === 'India'}
+                  data-testid="india-region-input"
                   className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   placeholder="e.g., Rajasthan"
                 />
               </div>
-            )}
-          </div>
+            </div>
+          )}
 
           {/* 1. Grade */}
           <div>
@@ -431,6 +363,7 @@ export default function QuickProfilePage() {
                   key={option.value}
                   type="button"
                   onClick={() => handleChange('grade', option.value)}
+                  data-testid={`grade-option-${toTestId(option.value)}`}
                   className={`
                     p-4 rounded-xl transition-all duration-200 text-left
                     ${formData.grade === option.value
@@ -456,6 +389,7 @@ export default function QuickProfilePage() {
                 value={formData.state}
                 onChange={(e) => handleChange('state', e.target.value)}
                 required
+                data-testid="state-select"
                 className="w-full px-4 py-3 md:py-4 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 text-base md:text-lg"
               >
                 <option value="">Select your state</option>
@@ -482,6 +416,7 @@ export default function QuickProfilePage() {
                   key={range.value}
                   type="button"
                   onClick={() => handleChange('gpa_range', range.value)}
+                  data-testid={`gpa-range-${toTestId(range.value)}`}
                   className={`
                     p-4 rounded-xl transition-all duration-200 text-center
                     ${formData.gpa_range === range.value
@@ -508,6 +443,7 @@ export default function QuickProfilePage() {
                   key={range.value}
                   type="button"
                   onClick={() => handleChange('test_score_range', range.value)}
+                  data-testid={`test-score-${toTestId(range.value)}`}
                   className={`
                     p-4 rounded-xl transition-all duration-200 text-left
                     ${formData.test_score_range === range.value
@@ -534,6 +470,7 @@ export default function QuickProfilePage() {
                   key={option.value}
                   type="button"
                   onClick={() => handleChange('budget', option.value)}
+                  data-testid={`budget-option-${toTestId(option.value)}`}
                   className={`
                     p-5 rounded-xl transition-all duration-200 text-left
                     ${formData.budget === option.value
@@ -561,6 +498,7 @@ export default function QuickProfilePage() {
                   key={interest.value}
                   type="button"
                   onClick={() => handleInterestToggle(interest.value)}
+                  data-testid={`major-interest-${toTestId(interest.value)}`}
                   className={`
                     p-4 rounded-xl transition-all duration-200 text-left relative
                     ${formData.major_interests.includes(interest.value)
@@ -583,6 +521,7 @@ export default function QuickProfilePage() {
           <button
             type="submit"
             disabled={loading}
+            data-testid="quick-profile-submit"
             className={`
               w-full py-4 md:py-5 rounded-xl font-semibold text-lg md:text-xl transition-all duration-200
               ${loading
@@ -597,61 +536,7 @@ export default function QuickProfilePage() {
         </form>
       </div>
 
-      {/* Email Capture Modal - Shows AFTER profile submission */}
-      {showEmailModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="glass rounded-2xl p-6 md:p-8 max-w-md w-full fade-in">
-            <div className="text-center mb-6">
-              <div className="text-5xl mb-3">📧</div>
-              <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
-                Get Your Matches!
-              </h2>
-              <p className="text-white/70 text-sm">
-                We'll email your college matches and save your progress
-              </p>
-            </div>
-
-            {emailError && (
-              <div className="bg-red-500/20 border border-red-500 rounded-lg p-3 mb-4 text-white text-sm">
-                {emailError}
-              </div>
-            )}
-
-            <div className="space-y-4">
-              <input
-                type="email"
-                placeholder="your.email@example.com"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  setEmailError('');
-                }}
-                onKeyPress={(e) => e.key === 'Enter' && handleEmailSubmit()}
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-purple-500"
-                autoFocus
-              />
-
-              <button
-                onClick={handleEmailSubmit}
-                className="w-full py-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl text-white font-semibold hover:from-purple-600 hover:to-pink-600 transition-all"
-              >
-                See My Matches →
-              </button>
-
-              <button
-                onClick={handleSkipEmail}
-                className="w-full py-3 bg-white/10 border border-white/20 rounded-xl text-white/70 font-medium hover:bg-white/15 transition-all text-sm"
-              >
-                Skip for now
-              </button>
-            </div>
-
-            <p className="text-white/50 text-xs text-center mt-4">
-              We respect your privacy. You can add your email anytime.
-            </p>
-          </div>
-        </div>
-      )}
+      {/* Email capture modal removed (auth required) */}
     </div>
   );
 }

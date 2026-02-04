@@ -7,7 +7,7 @@ import { Toaster } from 'react-hot-toast';
 import MainLayout from './components/layout/MainLayout';
 
 // Auth Components
-import ProtectedRoute from './components/auth/ProtectedRoute';
+import ProtectedRoute, { PublicOnlyRoute } from './components/auth/ProtectedRoute';
 
 // Error Boundary
 import ErrorBoundary from './components/error/ErrorBoundary';
@@ -30,6 +30,7 @@ const MorePage = lazy(() => import('./pages/MorePage'));
 const TestModal = lazy(() => import('./pages/TestModal'));
 const ResultsPage = lazy(() => import('./pages/ResultsPage'));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
+const PricingPage = lazy(() => import('./pages/PricingPage'));
 const TestProfileForm = lazy(() => import('./pages/TestProfileForm'));
 const TestScoreBreakdown = lazy(() => import('./pages/TestScoreBreakdown'));
 const TestE2EFlow = lazy(() => import('./pages/TestE2EFlow'));
@@ -98,9 +99,17 @@ function App() {
           {/* Public Routes */}
           <Route path="/" element={<MarketingPreview />} /> {/* INVESTOR-READY: Marketing page is now home */}
           <Route path="/splash" element={<LandingPage />} /> {/* Splash screen moved to /splash */}
-          <Route path="/auth" element={<AuthPage />} />
+          <Route
+            path="/auth"
+            element={
+              <PublicOnlyRoute redirectTo="/dashboard">
+                <AuthPage />
+              </PublicOnlyRoute>
+            }
+          />
           <Route path="/privacy" element={<PrivacyPolicyPage />} /> {/* Privacy Policy */}
           <Route path="/terms" element={<PrivacyPolicyPage />} /> {/* Terms (reuse privacy for now) */}
+          <Route path="/pricing" element={<PricingPage />} />
           <Route path="/test-profile" element={<TestProfileForm />} />
           <Route path="/test-scores" element={<TestScoreBreakdown />} />
           <Route path="/test-e2e" element={<TestE2EFlow />} />

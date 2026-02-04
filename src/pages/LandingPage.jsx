@@ -25,7 +25,6 @@ import MarketingFooter from '../components/marketing/MarketingFooter';
 
 const LandingPage = () => {
   const navigate = useNavigate();
-  const { signInAsGuest } = useAuth();
   const [showSplash, setShowSplash] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -102,10 +101,9 @@ const LandingPage = () => {
   };
 
   const handleOnboardingComplete = () => {
-    // Consent completed → Sign in as guest and go to profile setup
+    // Consent completed → go to auth, then profile setup
     setShowOnboarding(false);
-    signInAsGuest('student');
-    navigate('/profile-setup');
+    navigate('/auth?from=onboarding');
   };
 
   const handleSignIn = () => {

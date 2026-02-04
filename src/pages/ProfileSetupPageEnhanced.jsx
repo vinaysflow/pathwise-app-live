@@ -3,6 +3,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { updateUserProfile, markProfileComplete } from '../services/profileService';
 import { StorageHelper } from '../utils/storage';
+import { useProfile } from '../hooks/useProfile';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
 import ActivitiesInput from '../components/profile/ActivitiesInput';
 import AwardsInput from '../components/profile/AwardsInput';
@@ -24,34 +25,37 @@ export default function ProfileSetupPageEnhanced() {
   const [error, setError] = useState(null);
 
   // Load existing profile from localStorage for pre-filling
-  const existingProfile = StorageHelper.load('profile');
+  const { profile: normalizedProfile } = useProfile();
+  const existingProfile = normalizedProfile?._raw || {};
+  const normalizedTestType =
+    normalizedProfile?.testType === 'none' ? 'neither' : normalizedProfile?.testType || '';
 
   const [formData, setFormData] = useState({
-    full_name: profile?.full_name || existingProfile?.full_name || '',
-    grade: existingProfile?.grade || '',
-    graduation_year: existingProfile?.graduation_year || new Date().getFullYear() + 4,
+    full_name: profile?.full_name || normalizedProfile?.fullName || existingProfile?.full_name || '',
+    grade: normalizedProfile?.grade || existingProfile?.grade || '',
+    graduation_year: normalizedProfile?.graduationYear || existingProfile?.graduation_year || new Date().getFullYear() + 4,
     // Residency / market context (NEW - India pilot)
-    residency_country: existingProfile?.residency_country || 'US', // 'US' | 'India'
-    residency_region: existingProfile?.residency_region || '', // State (India) / region text
-    state: existingProfile?.state || '',
+    residency_country: normalizedProfile?.residencyCountry || existingProfile?.residency_country || 'US', // 'US' | 'India'
+    residency_region: existingProfile?.residency_region || normalizedProfile?.residencyRegion || '', // State (India) / region text
+    state: normalizedProfile?.homeState || existingProfile?.state || '',
     // Academic (NEW - like alpha)
-    gpa: existingProfile?.gpa || '',
-    test_type: existingProfile?.test_type || '', // 'sat', 'act', 'neither'
-    sat_score: existingProfile?.sat_score || '',
-    act_score: existingProfile?.act_score || '',
+    gpa: normalizedProfile?.gpa || existingProfile?.gpa || '',
+    test_type: existingProfile?.test_type || normalizedTestType, // 'sat', 'act', 'neither'
+    sat_score: normalizedProfile?.satScore || existingProfile?.sat_score || '',
+    act_score: normalizedProfile?.actScore || existingProfile?.act_score || '',
     sat_test_date: existingProfile?.sat_test_date || '',
     // India test management (NEW)
     toefl_score: existingProfile?.toefl_score || '',
     toefl_test_date: existingProfile?.toefl_test_date || '',
     // Interests
-    interests: existingProfile?.interests || [],
+    interests: normalizedProfile?.interests || existingProfile?.interests || [],
     specific_major: existingProfile?.specific_major || '', // NEW: Detailed major
-    budget: existingProfile?.budget || '',
+    budget: existingProfile?.budget || normalizedProfile?.budget || '',
     // NEW: Enhanced matching fields
-    family_income: existingProfile?.family_income || '', // Income bracket for net pricing
+    family_income: existingProfile?.family_income || normalizedProfile?.familyIncome || '', // Income bracket for net pricing
     demographics: existingProfile?.demographics || '', // Race/ethnicity (optional)
-    first_generation: existingProfile?.first_generation || false, // First-gen student (optional)
-    high_school: existingProfile?.high_school || '',
+    first_generation: existingProfile?.first_generation ?? normalizedProfile?.firstGeneration ?? false, // First-gen student (optional)
+    high_school: existingProfile?.high_school || normalizedProfile?.highSchool || '',
   });
 
   // Extracurricular activities (NEW - Phase 2 requirement)
@@ -265,6 +269,38 @@ export default function ProfileSetupPageEnhanced() {
     setLoading(true);
     setError(null);
 
+    const gpaValue = formData.gpa !== '' ? Number(formData.gpa) : null;
+    if (gpaValue !== null && (Number.isNaN(gpaValue) || gpaValue < 0 || gpaValue > 4)) {
+      setError('GPA must be between 0.0 and 4.0');
+      setLoading(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const satValue = formData.sat_score !== '' ? Number(formData.sat_score) : null;
+    if (satValue !== null && (Number.isNaN(satValue) || satValue < 400 || satValue > 1600)) {
+      setError('SAT score must be between 400 and 1600');
+      setLoading(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const actValue = formData.act_score !== '' ? Number(formData.act_score) : null;
+    if (actValue !== null && (Number.isNaN(actValue) || actValue < 1 || actValue > 36)) {
+      setError('ACT score must be between 1 and 36');
+      setLoading(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const toeflValue = formData.toefl_score !== '' ? Number(formData.toefl_score) : null;
+    if (toeflValue !== null && (Number.isNaN(toeflValue) || toeflValue < 0 || toeflValue > 120)) {
+      setError('TOEFL score must be between 0 and 120');
+      setLoading(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     // Validate required fields
     const residency = formData.residency_country || 'US';
     const needsUSState = residency === 'US';
@@ -308,7 +344,7 @@ export default function ProfileSetupPageEnhanced() {
       toefl_test_date: formData.toefl_test_date || null,
       // Interests
       interests: formData.interests,
-      specific_major: formData.specific_major || null, // NEW
+      major: formData.specific_major ? [formData.specific_major] : [],
       budget: formData.budget,
       // Enhanced matching fields (NEW)
       family_income: formData.family_income || null,
@@ -367,7 +403,7 @@ export default function ProfileSetupPageEnhanced() {
             toefl_score: profileData.toefl_score,
             toefl_test_date: profileData.toefl_test_date,
             interests: profileData.interests,
-            specific_major: profileData.specific_major,
+            major: profileData.major,
             budget: profileData.budget,
             family_income: profileData.family_income,
             demographics: profileData.demographics,
@@ -454,7 +490,7 @@ export default function ProfileSetupPageEnhanced() {
 
           <form onSubmit={handleSubmit} className="space-y-6 md:space-y-8">
             {error && (
-              <div className="bg-red-500/20 border border-red-500 rounded-xl p-4 text-white text-sm">
+              <div className="bg-red-500/20 border border-red-500 rounded-xl p-4 text-white text-sm" data-testid="form-error">
                 {error}
               </div>
             )}
@@ -588,6 +624,7 @@ export default function ProfileSetupPageEnhanced() {
                     min="0"
                     max="4.0"
                     step="0.1"
+                    data-testid="gpa-input"
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     placeholder="3.5"
                   />
@@ -602,6 +639,7 @@ export default function ProfileSetupPageEnhanced() {
                     name="test_type"
                     value={formData.test_type}
                     onChange={handleChange}
+                    data-testid="test-type-select"
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
                     <option value="">Select test type</option>
@@ -624,6 +662,7 @@ export default function ProfileSetupPageEnhanced() {
                       onChange={handleChange}
                       min="400"
                       max="1600"
+                      data-testid="sat-input"
                       className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500"
                       placeholder="1200"
                     />
@@ -918,6 +957,7 @@ export default function ProfileSetupPageEnhanced() {
             <button
               type="submit"
               disabled={loading}
+              data-testid="profile-enhance-submit"
               className={`
                 w-full py-4 md:py-5 rounded-xl font-semibold text-lg md:text-xl transition-all duration-200
                 ${loading

@@ -43,6 +43,7 @@ export default function FinalCTA({ onGetStarted }) {
         {/* CTA Button */}
         <button
           onClick={onGetStarted}
+          data-testid="marketing-cta-final"
           className="group relative px-12 py-6 text-xl font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 rounded-full hover:scale-105 transition-all duration-300 shadow-2xl hover:shadow-purple-500/50"
         >
           <span className="relative z-10 flex items-center gap-3">
