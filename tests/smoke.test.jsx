@@ -37,7 +37,7 @@ describe('Smoke Test: Test Infrastructure', () => {
     it('should render with custom auth values', () => {
       const mockUser = createMockUser({ email: 'test@example.com' });
       renderWithProviders(<TestComponent />, {
-        authValue: { user: mockUser, isGuest: false },
+        authValue: { user: mockUser },
       });
       expect(screen.getByTestId('test-component')).toBeInTheDocument();
     });

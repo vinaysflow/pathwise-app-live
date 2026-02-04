@@ -61,7 +61,7 @@ describe('MarketingNavbar', () => {
     it('should have transparent background initially', () => {
       renderWithProviders(<MarketingNavbar />);
       const navbar = screen.getByTestId('marketing-navbar');
-      expect(navbar).toHaveClass('bg-transparent');
+      expect(navbar).toHaveClass('bg-white/10');
     });
 
     it('should be positioned fixed at top', () => {

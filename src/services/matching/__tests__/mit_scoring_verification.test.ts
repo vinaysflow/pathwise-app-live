@@ -49,7 +49,7 @@ describe('MIT Scoring with Enriched Data', () => {
     tuition: 63255, // Fallback
 
     // Admission stats (BOTH formats)
-    acceptance_rate: 0.04, // V2 scorers (snake_case, decimal)
+    acceptance_rate: 4, // V2 scorers (snake_case, percentage)
     acceptanceRate: 4, // Traditional scorers (camelCase, percentage)
     ar: 4, // Alternative field name
     sat25: 1505, // Combined SAT (730 + 775)

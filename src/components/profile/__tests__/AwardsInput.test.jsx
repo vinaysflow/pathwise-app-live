@@ -187,7 +187,7 @@ describe('AwardsInput - TDD Holistic Admissions Tests', () => {
     render(<AwardsInput awards={awards} onChange={mockOnChange} />);
 
     // Should show prestige indicator (International > School)
-    expect(screen.getByText(/🏆/)).toBeInTheDocument(); // Gold badge for international
+    expect(screen.getAllByText(/🏆/).length).toBeGreaterThan(0);
   });
 
   it('should have year/date field for each award', () => {

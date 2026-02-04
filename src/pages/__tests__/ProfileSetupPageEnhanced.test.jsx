@@ -16,7 +16,6 @@ vi.mock('../../utils/storage', () => ({
   StorageHelper: {
     load: vi.fn(),
     save: vi.fn(),
-    isGuest: vi.fn()
   }
 }));
 
@@ -52,7 +51,6 @@ describe('ProfileSetupPageEnhanced - Pre-fill Functionality', () => {
     };
 
     StorageHelper.load.mockReturnValue(existingProfile);
-    StorageHelper.isGuest.mockReturnValue(true);
 
     // Act: Render the component
     renderWithProviders(<ProfileSetupPageEnhanced />);
@@ -66,7 +64,6 @@ describe('ProfileSetupPageEnhanced - Pre-fill Functionality', () => {
   it('should show empty form when no existing profile data', () => {
     // Arrange: No existing profile
     StorageHelper.load.mockReturnValue(null);
-    StorageHelper.isGuest.mockReturnValue(true);
 
     // Act: Render the component
     renderWithProviders(<ProfileSetupPageEnhanced />);
@@ -84,7 +81,6 @@ describe('ProfileSetupPageEnhanced - Pre-fill Functionality', () => {
     };
 
     StorageHelper.load.mockReturnValue(existingProfile);
-    StorageHelper.isGuest.mockReturnValue(true);
 
     // Act: Render the component
     renderWithProviders(<ProfileSetupPageEnhanced />);
@@ -102,7 +98,6 @@ describe('ProfileSetupPageEnhanced - Pre-fill Functionality', () => {
     };
 
     StorageHelper.load.mockReturnValue(existingProfile);
-    StorageHelper.isGuest.mockReturnValue(true);
 
     // Act: Render the component
     renderWithProviders(<ProfileSetupPageEnhanced />);
@@ -118,7 +113,6 @@ describe('ProfileSetupPageEnhanced - Pre-fill Functionality', () => {
     };
 
     StorageHelper.load.mockReturnValue(existingProfile);
-    StorageHelper.isGuest.mockReturnValue(true);
 
     // Act: Render the component
     renderWithProviders(<ProfileSetupPageEnhanced />);
@@ -135,7 +129,6 @@ describe('ProfileSetupPageEnhanced - Pre-fill Functionality', () => {
     };
 
     StorageHelper.load.mockReturnValue(existingProfile);
-    StorageHelper.isGuest.mockReturnValue(true);
 
     // Act: Render the component
     renderWithProviders(<ProfileSetupPageEnhanced />);

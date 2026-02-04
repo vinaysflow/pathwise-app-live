@@ -25,7 +25,7 @@ const { mockGetProgramROI, mockCalculateProgramROIScore } = vi.hoisted(() => {
   return { mockGetProgramROI, mockCalculateProgramROIScore };
 });
 
-// Mock the ProgramROIService BEFORE importing
+// Mock the ProgramROIService BEFORE importing (Vitest uses vi.mock)
 // The actual import path is '../../roi/ProgramROIService' from enhancedProgramFit.ts
 // From test file location: src/services/matching/scorers/__tests__/
 // To ROI service: src/services/roi/ProgramROIService.ts

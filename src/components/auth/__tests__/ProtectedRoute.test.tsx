@@ -1,200 +1,280 @@
 /**
- * Tests for ProtectedRoute component
+ * ProtectedRoute Tests - Real Authentication Only
+ *
+ * Tests verify real auth requirements.
  * @vitest-environment jsdom
  */
 
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import ProtectedRoute from '../ProtectedRoute';
-import { AuthProvider } from '../../../contexts/AuthContext';
-import { StorageHelper } from '../../../utils/storage';
+import { MemoryRouter, Routes, Route } from 'react-router-dom';
+import ProtectedRoute, { PublicOnlyRoute } from '../ProtectedRoute';
 
-// Mock the AuthContext
-vi.mock('../../../contexts/AuthContext', async () => {
-  const actual = await vi.importActual('../../../contexts/AuthContext');
-  return {
-    ...actual,
-    useAuth: vi.fn(),
-  };
-});
-
-// Mock StorageHelper
-vi.mock('../../../utils/storage', () => ({
-  StorageHelper: {
-    load: vi.fn(),
-    save: vi.fn(),
-    isGuest: vi.fn(),
-  },
+// Mock useAuth
+vi.mock('../../../contexts/AuthContext', () => ({
+  useAuth: vi.fn(),
 }));
 
-describe('ProtectedRoute - Guest User Profile Completion Check', () => {
+import { useAuth } from '../../../contexts/AuthContext';
+const mockUseAuth = useAuth as ReturnType<typeof vi.fn>;
+
+describe('ProtectedRoute - Real Authentication Required', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    localStorage.clear();
   });
 
-  afterEach(() => {
-    localStorage.clear();
-  });
-
-  describe('Guest User Flow - localStorage Integration', () => {
-    it('should allow navigation when guest profile_complete is true using StorageHelper', async () => {
-      // ARRANGE: Set up guest user with completed profile saved via StorageHelper
-      const completedProfile = {
-        full_name: 'Test Student',
-        grade: '11th',
-        state: 'CA',
-        interests: ['business'],
-        budget: 'medium',
-        profile_complete: true, // KEY: profile is complete
-      };
-
-      // Save profile using StorageHelper (which adds 'pathwise-' prefix)
-      StorageHelper.save('profile', completedProfile);
-
-      // Mock useAuth to return guest user
-      const { useAuth } = await import('../../../contexts/AuthContext');
-      vi.mocked(useAuth).mockReturnValue({
-        user: { id: 'guest-id', email: 'guest@test.com' },
-        profile: null,
-        loading: false,
-        profileCompleted: false, // Guest uses localStorage, not AuthContext
-        isGuest: true,
-      } as any);
-
-      // Mock StorageHelper.load to return the profile
-      vi.mocked(StorageHelper.load).mockReturnValue(completedProfile);
-      vi.mocked(StorageHelper.isGuest).mockReturnValue(true);
-
-      // ACT: Render ProtectedRoute wrapping a protected page
-      render(
-        <BrowserRouter>
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <ProtectedRoute requireProfileComplete={true}>
-                  <div data-testid="protected-content">Results Page</div>
-                </ProtectedRoute>
-              }
-            />
-          </Routes>
-        </BrowserRouter>
-      );
-
-      // ASSERT: Protected content should render (not redirect to /profile-setup)
-      expect(screen.getByTestId('protected-content')).toBeInTheDocument();
-      expect(screen.getByText('Results Page')).toBeInTheDocument();
-
-      // VERIFY: StorageHelper.load was called with correct key
-      expect(StorageHelper.load).toHaveBeenCalledWith('profile');
-    });
-
-    it('should redirect to profile-setup when guest profile_complete is false', async () => {
-      // ARRANGE: Set up guest user with incomplete profile
-      const incompleteProfile = {
-        full_name: 'Test Student',
-        grade: '11th',
-        profile_complete: false, // KEY: profile is NOT complete
-      };
-
-      // Mock useAuth to return guest user
-      const { useAuth } = await import('../../../contexts/AuthContext');
-      vi.mocked(useAuth).mockReturnValue({
-        user: { id: 'guest-id', email: 'guest@test.com' },
-        profile: null,
-        loading: false,
+  describe('Loading State', () => {
+    it('should show loading spinner when auth is loading', () => {
+      mockUseAuth.mockReturnValue({
+        user: null,
+        loading: true,
+        isAuthenticated: false,
         profileCompleted: false,
-        isGuest: true,
-      } as any);
+      });
 
-      // Mock StorageHelper
-      vi.mocked(StorageHelper.load).mockReturnValue(incompleteProfile);
-      vi.mocked(StorageHelper.isGuest).mockReturnValue(true);
-
-      // ACT: Render ProtectedRoute
-      const { container } = render(
-        <BrowserRouter>
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <ProtectedRoute requireProfileComplete={true}>
-                  <div data-testid="protected-content">Results Page</div>
-                </ProtectedRoute>
-              }
-            />
-            <Route path="/profile-setup" element={<div>Profile Setup</div>} />
-          </Routes>
-        </BrowserRouter>
-      );
-
-      // ASSERT: Should NOT render protected content (should redirect)
-      expect(screen.queryByTestId('protected-content')).not.toBeInTheDocument();
-    });
-
-    it('should redirect to profile-setup when guest has no profile in localStorage', async () => {
-      // ARRANGE: No profile in localStorage
-      const { useAuth } = await import('../../../contexts/AuthContext');
-      vi.mocked(useAuth).mockReturnValue({
-        user: { id: 'guest-id', email: 'guest@test.com' },
-        profile: null,
-        loading: false,
-        profileCompleted: false,
-        isGuest: true,
-      } as any);
-
-      // Mock StorageHelper to return null (no profile)
-      vi.mocked(StorageHelper.load).mockReturnValue(null);
-      vi.mocked(StorageHelper.isGuest).mockReturnValue(true);
-
-      // ACT: Render ProtectedRoute
       render(
-        <BrowserRouter>
+        <MemoryRouter initialEntries={['/dashboard']}>
           <Routes>
             <Route
-              path="/"
+              path="/dashboard"
               element={
-                <ProtectedRoute requireProfileComplete={true}>
-                  <div data-testid="protected-content">Results Page</div>
+                <ProtectedRoute>
+                  <div>Dashboard</div>
                 </ProtectedRoute>
               }
             />
-            <Route path="/profile-setup" element={<div>Profile Setup</div>} />
           </Routes>
-        </BrowserRouter>
+        </MemoryRouter>
       );
 
-      // ASSERT: Should NOT render protected content
-      expect(screen.queryByTestId('protected-content')).not.toBeInTheDocument();
+      expect(screen.getByText('Loading...')).toBeInTheDocument();
     });
   });
 
-  describe('Bug Reproduction - Wrong localStorage Key', () => {
-    it('SHOULD FAIL BEFORE FIX: demonstrates the bug where ProtectedRoute uses wrong localStorage key', () => {
-      // This test documents the bug we're fixing:
-      // - ProfileSetupPage saves to: StorageHelper.save('profile', data)
-      //   which stores as: localStorage.setItem('pathwise-profile', ...)
-      // - ProtectedRoute reads from: localStorage.getItem('profile')
-      //   which is WRONG (missing 'pathwise-' prefix)
+  describe('Unauthenticated User', () => {
+    it('should redirect to /auth when not authenticated', () => {
+      mockUseAuth.mockReturnValue({
+        user: null,
+        loading: false,
+        isAuthenticated: false,
+        profileCompleted: false,
+      });
 
-      // BEFORE FIX: ProtectedRoute would use localStorage.getItem('profile')
-      // AFTER FIX: ProtectedRoute should use StorageHelper.load('profile')
+      render(
+        <MemoryRouter initialEntries={['/dashboard']}>
+          <Routes>
+            <Route path="/auth" element={<div>Auth Page</div>} />
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <div>Dashboard</div>
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+        </MemoryRouter>
+      );
 
-      const profile = { profile_complete: true };
-
-      // Simulate what ProfileSetupPage does
-      StorageHelper.save('profile', profile);
-
-      // What ProtectedRoute INCORRECTLY did before fix
-      const wrongRead = localStorage.getItem('profile'); // undefined!
-      expect(wrongRead).toBeNull(); // Proves the bug
-
-      // What ProtectedRoute SHOULD do (after fix)
-      vi.mocked(StorageHelper.load).mockReturnValue(profile);
-      const correctRead = StorageHelper.load('profile');
-      expect(correctRead).toEqual(profile); // This is correct
+      expect(screen.getByText('Auth Page')).toBeInTheDocument();
+      expect(screen.queryByText('Dashboard')).not.toBeInTheDocument();
     });
+
+  });
+
+  describe('Authenticated User', () => {
+    it('should render children when authenticated with complete profile', () => {
+      mockUseAuth.mockReturnValue({
+        user: { id: 'user-123', email: 'test@example.com' },
+        loading: false,
+        isAuthenticated: true,
+        profileCompleted: true,
+      });
+
+      render(
+        <MemoryRouter initialEntries={['/dashboard']}>
+          <Routes>
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <div>Dashboard Content</div>
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+        </MemoryRouter>
+      );
+
+      expect(screen.getByText('Dashboard Content')).toBeInTheDocument();
+    });
+
+    it('should redirect to /profile-setup when profile incomplete', () => {
+      mockUseAuth.mockReturnValue({
+        user: { id: 'user-123', email: 'test@example.com' },
+        loading: false,
+        isAuthenticated: true,
+        profileCompleted: false,
+      });
+
+      render(
+        <MemoryRouter initialEntries={['/dashboard']}>
+          <Routes>
+            <Route path="/profile-setup" element={<div>Profile Setup</div>} />
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute requireProfileComplete={true}>
+                  <div>Dashboard</div>
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+        </MemoryRouter>
+      );
+
+      expect(screen.getByText('Profile Setup')).toBeInTheDocument();
+      expect(screen.queryByText('Dashboard')).not.toBeInTheDocument();
+    });
+
+    it('should allow access with requireProfileComplete=false', () => {
+      mockUseAuth.mockReturnValue({
+        user: { id: 'user-123', email: 'test@example.com' },
+        loading: false,
+        isAuthenticated: true,
+        profileCompleted: false,
+      });
+
+      render(
+        <MemoryRouter initialEntries={['/profile-setup']}>
+          <Routes>
+            <Route
+              path="/profile-setup"
+              element={
+                <ProtectedRoute requireProfileComplete={false}>
+                  <div>Profile Setup Form</div>
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+        </MemoryRouter>
+      );
+
+      expect(screen.getByText('Profile Setup Form')).toBeInTheDocument();
+    });
+  });
+});
+
+describe('PublicOnlyRoute', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('should render children when not authenticated', () => {
+    mockUseAuth.mockReturnValue({
+      user: null,
+      loading: false,
+      isAuthenticated: false,
+      profileCompleted: false,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/auth']}>
+        <Routes>
+          <Route
+            path="/auth"
+            element={
+              <PublicOnlyRoute>
+                <div>Login Form</div>
+              </PublicOnlyRoute>
+            }
+          />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('Login Form')).toBeInTheDocument();
+  });
+
+  it('should redirect authenticated user to dashboard', () => {
+    mockUseAuth.mockReturnValue({
+      user: { id: 'user-123', email: 'test@example.com' },
+      loading: false,
+      isAuthenticated: true,
+      profileCompleted: true,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/auth']}>
+        <Routes>
+          <Route path="/dashboard" element={<div>Dashboard</div>} />
+          <Route
+            path="/auth"
+            element={
+              <PublicOnlyRoute redirectTo="/dashboard">
+                <div>Login Form</div>
+              </PublicOnlyRoute>
+            }
+          />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('Dashboard')).toBeInTheDocument();
+    expect(screen.queryByText('Login Form')).not.toBeInTheDocument();
+  });
+
+  it('should redirect to profile-setup if profile incomplete', () => {
+    mockUseAuth.mockReturnValue({
+      user: { id: 'user-123', email: 'test@example.com' },
+      loading: false,
+      isAuthenticated: true,
+      profileCompleted: false,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/auth']}>
+        <Routes>
+          <Route path="/profile-setup" element={<div>Complete Profile</div>} />
+          <Route path="/dashboard" element={<div>Dashboard</div>} />
+          <Route
+            path="/auth"
+            element={
+              <PublicOnlyRoute redirectTo="/dashboard">
+                <div>Login Form</div>
+              </PublicOnlyRoute>
+            }
+          />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('Complete Profile')).toBeInTheDocument();
+  });
+
+  it('should show loading state', () => {
+    mockUseAuth.mockReturnValue({
+      user: null,
+      loading: true,
+      isAuthenticated: false,
+      profileCompleted: false,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/auth']}>
+        <Routes>
+          <Route
+            path="/auth"
+            element={
+              <PublicOnlyRoute>
+                <div>Login Form</div>
+              </PublicOnlyRoute>
+            }
+          />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('Loading...')).toBeInTheDocument();
   });
 });

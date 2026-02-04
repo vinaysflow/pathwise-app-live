@@ -15,19 +15,24 @@
  */
 
 import { test, expect } from '@playwright/test';
+import {
+  clearStorage,
+  completeQuickProfile,
+  chooseGoalFlow,
+  completeInterestExploration,
+  completeGoalDrivenFlow,
+  seedProfile,
+  waitForSchoolCards,
+} from './helpers/flowHelpers';
 
-const BASE_URL = 'http://localhost:3000';
+const BASE_URL = '';
 
 test.describe('Comprehensive User Flow Testing', () => {
   // Increase timeout for comprehensive tests (they take longer)
   test.setTimeout(60000); // 60 seconds per test
   
   test.beforeEach(async ({ page }) => {
-    await page.goto(BASE_URL);
-    await page.evaluate(() => {
-      localStorage.clear();
-      sessionStorage.clear();
-    });
+    await clearStorage(page);
   });
 
   // ============================================
@@ -61,92 +66,16 @@ test.describe('Comprehensive User Flow Testing', () => {
     budget?: string;
     majorInterest?: string;
   }) {
-    // Wait for profile page to load
-    await page.waitForURL(/\/profile-setup/, { timeout: 10000 });
-    await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(2000);
+    await completeQuickProfile(page, BASE_URL, {
+      grade: options.grade,
+      country: options.country,
+      state: options.state,
+      gpaRangeLabel: options.gpaRange,
+      testScoreLabel: options.testScoreRange,
+      budgetLabel: options.budget,
+      majorInterestLabel: options.majorInterest,
+    });
 
-    // 0. Country Selection (if not US, select India)
-    if (options.country === 'India') {
-      const indiaButton = page.locator('button:has-text("India")').first();
-      if (await indiaButton.isVisible({ timeout: 5000 }).catch(() => false)) {
-        await indiaButton.click();
-        await page.waitForTimeout(500);
-      }
-    } else {
-      // Default to US (usually pre-selected)
-      const usButton = page.locator('button:has-text("United States")').first();
-      if (await usButton.isVisible({ timeout: 5000 }).catch(() => false)) {
-        await usButton.click();
-        await page.waitForTimeout(500);
-      }
-    }
-
-    // 1. Select Grade
-    const gradeButton = page.locator(`button:has-text("${options.grade}")`).first();
-    await expect(gradeButton).toBeVisible({ timeout: 10000 });
-    await gradeButton.click();
-    await page.waitForTimeout(500);
-
-    // 2. Select State (US only)
-    if (options.country !== 'India' && options.state) {
-      const stateSelect = page.locator('select').first();
-      if (await stateSelect.isVisible({ timeout: 5000 }).catch(() => false)) {
-        await stateSelect.selectOption(options.state);
-        await page.waitForTimeout(500);
-      }
-    }
-
-    // 3. Select GPA Range (if provided and not 9th/10th grader)
-    if (options.gpaRange && !options.grade.includes('9th') && !options.grade.includes('10th')) {
-      const gpaButton = page.locator(`button:has-text("${options.gpaRange}")`).first();
-      if (await gpaButton.isVisible({ timeout: 5000 }).catch(() => false)) {
-        await gpaButton.click();
-        await page.waitForTimeout(500);
-      }
-    } else if (options.grade.includes('9th') || options.grade.includes('10th')) {
-      // For 9th/10th graders, select "I don't have a GPA yet"
-      const noGpaButton = page.locator('button:has-text("don\'t have"), button:has-text("No GPA")').first();
-      if (await noGpaButton.isVisible({ timeout: 5000 }).catch(() => false)) {
-        await noGpaButton.click();
-        await page.waitForTimeout(500);
-      }
-    }
-
-    // 4. Select Test Score Range
-    if (options.testScoreRange) {
-      const testButton = page.locator(`button:has-text("${options.testScoreRange}")`).first();
-      if (await testButton.isVisible({ timeout: 5000 }).catch(() => false)) {
-        await testButton.click();
-        await page.waitForTimeout(500);
-      }
-    }
-
-    // 5. Select Budget
-    if (options.budget) {
-      const budgetButton = page.locator(`button:has-text("${options.budget}")`).first();
-      if (await budgetButton.isVisible({ timeout: 5000 }).catch(() => false)) {
-        await budgetButton.click();
-        await page.waitForTimeout(500);
-      }
-    }
-
-    // 6. Select Major Interest
-    if (options.majorInterest) {
-      const interestButton = page.locator(`button:has-text("${options.majorInterest}")`).first();
-      if (await interestButton.isVisible({ timeout: 5000 }).catch(() => false)) {
-        await interestButton.click();
-        await page.waitForTimeout(500);
-      }
-    }
-
-    // Submit form
-    const submitButton = page.locator('button[type="submit"]').first();
-    await expect(submitButton).toBeVisible({ timeout: 5000 });
-    await submitButton.click();
-    await page.waitForTimeout(2000);
-
-    // Handle email modal (skip)
     const skipButton = page.locator('button:has-text("Skip"), button:has-text("skip")').first();
     if (await skipButton.isVisible({ timeout: 5000 }).catch(() => false)) {
       await skipButton.click();
@@ -158,7 +87,7 @@ test.describe('Comprehensive User Flow Testing', () => {
     
     test('HAPPY PATH: Complete 12th Grader Journey', async ({ page }) => {
       // STEP 1: Navigate and handle onboarding
-      await page.goto(BASE_URL);
+      await page.goto('/');
       await page.waitForLoadState('networkidle');
       await page.waitForTimeout(2000);
 
@@ -175,7 +104,7 @@ test.describe('Comprehensive User Flow Testing', () => {
 
       // Fill QuickProfilePage (NO full_name field!)
       await fillQuickProfile(page, {
-        grade: '12th Grade',
+        grade: '12th',
         country: 'US',
         state: 'CA',
         gpaRange: '3.5-3.9',
@@ -190,7 +119,7 @@ test.describe('Comprehensive User Flow Testing', () => {
 
       // STEP 2: Matching + Bucketing
       await page.waitForLoadState('networkidle');
-      await page.waitForTimeout(8000); // Give matching more time
+      await waitForSchoolCards(page);
       
       // Wait for matching to complete - look for any school-related content
       // Try multiple selectors to find school content
@@ -384,7 +313,7 @@ test.describe('Comprehensive User Flow Testing', () => {
 
     test('UNHAPPY PATH: Missing profile data', async ({ page }) => {
       // Clear all storage
-      await page.goto(BASE_URL);
+      await page.goto('/');
       await page.evaluate(() => {
         localStorage.clear();
         sessionStorage.clear();
@@ -403,7 +332,7 @@ test.describe('Comprehensive User Flow Testing', () => {
     });
 
     test('EDGE CASE: 12th grader with no GPA', async ({ page }) => {
-      await page.goto(BASE_URL);
+      await page.goto('/');
       await page.waitForLoadState('networkidle');
       await handleOnboardingModals(page);
       
@@ -416,7 +345,7 @@ test.describe('Comprehensive User Flow Testing', () => {
 
       // Fill profile - 12th grader (GPA is actually required, so use a range)
       await fillQuickProfile(page, {
-        grade: '12th Grade',
+        grade: '12th',
         country: 'US',
         state: 'CA',
         gpaRange: '3.5-3.9', // GPA is required for 12th graders
@@ -439,7 +368,7 @@ test.describe('Comprehensive User Flow Testing', () => {
     
     test('HAPPY PATH: 11th Grader with Goals', async ({ page }) => {
       // STEP 1: Navigate and handle onboarding
-      await page.goto(BASE_URL);
+      await page.goto('/');
       await page.waitForLoadState('networkidle');
       await handleOnboardingModals(page);
       
@@ -452,7 +381,7 @@ test.describe('Comprehensive User Flow Testing', () => {
 
       // Fill QuickProfilePage
       await fillQuickProfile(page, {
-        grade: '11th Grade',
+        grade: '11th',
         country: 'US',
         state: 'CA',
         gpaRange: '3.5-3.9',
@@ -464,48 +393,25 @@ test.describe('Comprehensive User Flow Testing', () => {
       await page.waitForTimeout(2000);
 
       // ✅ VERIFY: Should go to /goals (NOT /results)
+      await page.waitForURL(/\/goals|\/explore/, { timeout: 20000 });
+
       if (page.url().includes('/goals')) {
-        // STEP 2: Goal Setting
-        const schoolSearch = page.locator('input[placeholder*="school" i]').first();
-        if (await schoolSearch.isVisible()) {
-          await schoolSearch.fill('MIT');
-          await page.waitForTimeout(1000);
-        }
+        await page.goto(`${BASE_URL}/goals/new`);
+        await chooseGoalFlow(page, 'goal-driven');
+        await completeGoalDrivenFlow(page, 'Stanford', 'goal-major-computer-science');
+        await page.waitForTimeout(2000);
 
-        const saveButton = page.getByRole('button', { name: /save|continue/i });
-        if (await saveButton.isVisible()) {
-          await saveButton.click();
-          await page.waitForTimeout(2000);
-        }
-
-        // STEP 3: Verify Goal Saved
         await page.goto(`${BASE_URL}/goals`);
         await page.waitForTimeout(2000);
         const goalsPage = page.locator('text=/my goals|goals/i');
         await expect(goalsPage.first()).toBeVisible({ timeout: 5000 });
-
-        // STEP 4: Goal Progress
-        const progressCard = page.locator('[class*="GoalProgressCard"]').first();
-        if (await progressCard.isVisible()) {
-          await expect(progressCard).toBeVisible();
-        }
-
-        // STEP 5: Goal Recommendations
-        const recTab = page.getByRole('button', { name: /recommendations/i });
-        if (await recTab.isVisible()) {
-          await recTab.click();
-          await page.waitForTimeout(3000);
-          const recommendations = page.locator('text=/recommended|action/i');
-          await expect(recommendations.first()).toBeVisible({ timeout: 10000 });
-        }
       } else {
-        // May go to /explore instead
         expect(page.url()).toMatch(/\/goals|\/explore/);
       }
     });
 
     test('EDGE CASE: 9th Grader with no GPA', async ({ page }) => {
-      await page.goto(BASE_URL);
+      await page.goto('/');
       await page.waitForLoadState('networkidle');
       await handleOnboardingModals(page);
       
@@ -519,7 +425,7 @@ test.describe('Comprehensive User Flow Testing', () => {
       // Fill profile - 9th grader, no GPA required
       // Note: test_score_range is required, so use a valid range
       await fillQuickProfile(page, {
-        grade: '9th Grade',
+        grade: '9th',
         country: 'US',
         state: 'CA',
         gpaRange: undefined, // No GPA for 9th grader (optional)
@@ -534,6 +440,27 @@ test.describe('Comprehensive User Flow Testing', () => {
       const url = page.url();
       // More lenient - could go to goals, explore, or even stay on profile if validation fails
       expect(url).toMatch(/\/goals|\/explore|\/results/);
+
+      if (page.url().includes('/goals')) {
+        await page.goto(`${BASE_URL}/goals/new`);
+        await chooseGoalFlow(page, 'explore');
+        await completeInterestExploration(page, 'US');
+
+        const middleSchoolSelect = page.locator('select').first();
+        if (await middleSchoolSelect.isVisible({ timeout: 5000 }).catch(() => false)) {
+          await middleSchoolSelect.selectOption('mostly-as');
+        }
+
+        const continueButton = page.getByRole('button', { name: /continue|next/i }).first();
+        if (await continueButton.isVisible({ timeout: 5000 }).catch(() => false)) {
+          await continueButton.click();
+        }
+
+        const saveButton = page.getByTestId('roadmap-save');
+        if (await saveButton.isVisible({ timeout: 5000 }).catch(() => false)) {
+          await saveButton.click();
+        }
+      }
     });
   });
 
@@ -544,7 +471,7 @@ test.describe('Comprehensive User Flow Testing', () => {
   test.describe('🇮🇳 India User: International Student Flow', () => {
     
     test('HAPPY PATH: India 11th Grader Flow', async ({ page }) => {
-      await page.goto(BASE_URL);
+      await page.goto('/');
       await page.waitForLoadState('networkidle');
       await handleOnboardingModals(page);
       
@@ -557,7 +484,7 @@ test.describe('Comprehensive User Flow Testing', () => {
 
       // Fill profile as India user
       await fillQuickProfile(page, {
-        grade: '11th Grade',
+        grade: '11th',
         country: 'India',
         state: undefined, // India uses residency_region instead
         gpaRange: '3.5-3.9',
@@ -565,21 +492,14 @@ test.describe('Comprehensive User Flow Testing', () => {
         budget: 'Moderate',
         majorInterest: 'Technology'
       });
-
-      // Fill India region if needed
-      const regionInput = page.locator('input[name="residency_region"]').first();
-      if (await regionInput.isVisible({ timeout: 5000 }).catch(() => false)) {
-        await regionInput.fill('Rajasthan');
-        await page.waitForTimeout(500);
-      }
       
       await page.waitForTimeout(2000);
 
       // Verify India-specific features
       if (page.url().includes('/goals')) {
-        const indiaContext = page.locator('text=/india|toefl|sat/i');
-        const hasIndiaContext = await indiaContext.isVisible().catch(() => false);
-        expect(hasIndiaContext || true).toBe(true);
+        await page.goto(`${BASE_URL}/goals/new`);
+        await chooseGoalFlow(page, 'goal-driven');
+        await completeGoalDrivenFlow(page, 'Stanford', 'goal-major-computer-science');
       }
 
       // India Dashboard
@@ -598,46 +518,24 @@ test.describe('Comprehensive User Flow Testing', () => {
     
     test('should still match schools without goals', async ({ page }) => {
       // Setup: Create profile in storage
-      await page.goto(BASE_URL);
+      await page.goto('/');
+      await seedProfile(page, {
+        grade: '12th',
+        state: 'CA',
+        budget: 'medium',
+        interests: ['tech']
+      });
       await page.evaluate(() => {
         localStorage.removeItem('pathwise-goals');
-        const profile = {
-          grade: '12th',
-          gpa_range: '3.5-3.9',
-          test_score_range: '1200-1390',
-          state: 'CA',
-          budget: 'medium',
-          major_interests: ['tech'],
-          profile_complete: true
-        };
-        localStorage.setItem('pathwise-profile', JSON.stringify(profile));
         sessionStorage.setItem('age_verified', 'true');
         sessionStorage.setItem('consent_given', 'true');
       });
 
       await page.goto(`${BASE_URL}/results`);
       await page.waitForLoadState('networkidle');
-      await page.waitForTimeout(8000); // Give matching time
+      await waitForSchoolCards(page);
       
-      // Look for school-related content (more flexible selector)
-      const schoolSelectors = [
-        'text=/university|college|school/i',
-        '[class*="card"]',
-        '[class*="School"]',
-        'h2, h3, h4',
-      ];
-      
-      let schoolFound = false;
-      for (const selector of schoolSelectors) {
-        const element = page.locator(selector).first();
-        if (await element.isVisible({ timeout: 5000 }).catch(() => false)) {
-          schoolFound = true;
-          break;
-        }
-      }
-      
-      // More lenient - just verify page loaded (may show empty state or error)
-      expect(schoolFound || page.url().includes('/results')).toBe(true);
+      await waitForSchoolCards(page);
     });
 
     test('should still allow adding schools to applications', async ({ page }) => {

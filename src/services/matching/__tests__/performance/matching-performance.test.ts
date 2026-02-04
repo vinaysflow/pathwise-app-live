@@ -57,7 +57,7 @@ describe('Performance: Matching Algorithm', () => {
       sat75: 1400 + (i % 100),
       gpa25: 3.5,
       gpa75: 4.0,
-      acceptanceRate: 0.5,
+      acceptanceRate: 50,
       avg_net_price: 20000 + (i % 100) * 100,
       median_earnings_10_yrs: 60000 + (i % 100) * 500,
     }));

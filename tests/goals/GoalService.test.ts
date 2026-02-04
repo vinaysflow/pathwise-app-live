@@ -1,6 +1,6 @@
 /**
  * Unit Tests for GoalService
- * Tests CRUD operations, guest mode, and error handling
+ * Tests CRUD operations and error handling
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
@@ -8,32 +8,34 @@ import { GoalService } from '../../src/services/goals/GoalService';
 import { StorageHelper } from '../../src/utils/storage';
 import type { StudentGoal } from '../../src/types/GoalTypes';
 
+const supabaseMocks = vi.hoisted(() => {
+  const single = vi.fn();
+  const order = vi.fn();
+  const eq = vi.fn(() => ({ order, single }));
+  const select = vi.fn(() => ({ eq, single }));
+  const insert = vi.fn(() => ({ select }));
+  const update = vi.fn(() => ({ eq: vi.fn(() => ({ select, single })) }));
+  const deleteFn = vi.fn(() => ({ eq: vi.fn().mockResolvedValue({ error: null, data: null }) }));
+
+  return {
+    single,
+    order,
+    eq,
+    select,
+    insert,
+    update,
+    deleteFn,
+  };
+});
+
 // Mock Supabase
 vi.mock('../../src/lib/supabase', () => ({
   supabase: {
     from: vi.fn(() => ({
-      insert: vi.fn(() => ({
-        select: vi.fn(() => ({
-          single: vi.fn()
-        }))
-      })),
-      select: vi.fn(() => ({
-        eq: vi.fn(() => ({
-          order: vi.fn(() => ({
-            ascending: vi.fn()
-          }))
-        }))
-      })),
-      update: vi.fn(() => ({
-        eq: vi.fn(() => ({
-          select: vi.fn(() => ({
-            single: vi.fn()
-          }))
-        }))
-      })),
-      delete: vi.fn(() => ({
-        eq: vi.fn()
-      }))
+      insert: supabaseMocks.insert,
+      select: supabaseMocks.select,
+      update: supabaseMocks.update,
+      delete: supabaseMocks.deleteFn,
     }))
   }
 }));
@@ -47,15 +49,40 @@ vi.mock('../../src/utils/storage', () => ({
 }));
 
 describe('GoalService', () => {
+  const testUserId = 'test-user-id';
+  const mockGoalRow = {
+    id: 'goal-1',
+    user_id: testUserId,
+    target_school_id: 'school-1',
+    target_school_name: 'MIT',
+    target_major: 'Computer Science',
+    priority: 'dream',
+    application_deadline: null,
+    grade_when_set: '11th',
+    country: 'US',
+    is_locked: false,
+    is_primary: true,
+    requirements: null,
+    gaps: null,
+    action_plan: null,
+    progress: null,
+    previous_goal_id: null,
+    version: 1,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  };
+
   beforeEach(() => {
     vi.clearAllMocks();
     // Clear localStorage mock
     (StorageHelper.load as any).mockReturnValue(null);
     (StorageHelper.save as any).mockReturnValue(true);
+    supabaseMocks.single.mockResolvedValue({ data: mockGoalRow, error: null });
+    supabaseMocks.order.mockResolvedValue({ data: [mockGoalRow], error: null });
   });
 
   describe('createGoal', () => {
-    it('should create goal for guest user in localStorage', async () => {
+    it('should create goal for authenticated user', async () => {
       const goalData = {
         targetSchoolName: 'MIT',
         targetMajor: 'Computer Science',
@@ -66,12 +93,10 @@ describe('GoalService', () => {
         isLocked: false
       };
 
-      const result = await GoalService.createGoal('guest', goalData);
+      const result = await GoalService.createGoal(testUserId, goalData);
 
       expect(result).toBeTruthy();
-      expect(result?.id).toContain('guest-');
       expect(result?.targetSchoolName).toBe('MIT');
-      expect(StorageHelper.save).toHaveBeenCalledWith('goals', expect.any(Array));
     });
 
     it('should return null if userId is missing', async () => {
@@ -97,123 +122,69 @@ describe('GoalService', () => {
         country: 'US' as const
       };
 
-      const result = await GoalService.createGoal('guest', goalData);
+      const result = await GoalService.createGoal(testUserId, goalData);
 
       expect(result).toBeNull();
     });
   });
 
   describe('getGoals', () => {
-    it('should load goals from localStorage for guest user', async () => {
-      const mockGoals = [
-        {
-          id: 'guest-1',
-          userId: 'guest',
-          targetSchoolName: 'MIT',
-          priority: 'dream',
-          gradeWhenSet: '11th',
-          country: 'US',
-          isPrimary: true,
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-          version: 1
-        }
-      ];
-
-      (StorageHelper.load as any).mockReturnValue(mockGoals);
-
-      const result = await GoalService.getGoals('guest');
+    it('should load goals from Supabase', async () => {
+      supabaseMocks.order.mockResolvedValueOnce({ data: [mockGoalRow], error: null });
+      const result = await GoalService.getGoals(testUserId);
 
       expect(result).toHaveLength(1);
       expect(result[0].targetSchoolName).toBe('MIT');
-      expect(StorageHelper.load).toHaveBeenCalledWith('goals');
     });
 
     it('should return empty array if no goals found', async () => {
-      (StorageHelper.load as any).mockReturnValue(null);
-
-      const result = await GoalService.getGoals('guest');
+      supabaseMocks.order.mockResolvedValueOnce({ data: [], error: null });
+      const result = await GoalService.getGoals(testUserId);
 
       expect(result).toHaveLength(0);
     });
   });
 
   describe('getGoalById', () => {
-    it('should load guest goal from localStorage', async () => {
-      const mockGoal = {
-        id: 'guest-123',
-        userId: 'guest',
-        targetSchoolName: 'MIT',
-        priority: 'dream',
-        gradeWhenSet: '11th',
-        country: 'US',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        version: 1
-      };
-
-      (StorageHelper.load as any).mockReturnValue([mockGoal]);
-
-      const result = await GoalService.getGoalById('guest-123');
+    it('should load goal by ID', async () => {
+      supabaseMocks.single.mockResolvedValueOnce({ data: mockGoalRow, error: null });
+      const result = await GoalService.getGoalById('goal-1');
 
       expect(result).toBeTruthy();
-      expect(result?.id).toBe('guest-123');
+      expect(result?.id).toBe('goal-1');
       expect(result?.targetSchoolName).toBe('MIT');
     });
 
     it('should return null if goal not found', async () => {
-      (StorageHelper.load as any).mockReturnValue([]);
-
-      const result = await GoalService.getGoalById('guest-999');
+      supabaseMocks.single.mockResolvedValueOnce({ data: null, error: null });
+      const result = await GoalService.getGoalById('goal-999');
 
       expect(result).toBeNull();
     });
   });
 
   describe('updateGoal', () => {
-    it('should update guest goal in localStorage', async () => {
-      const existingGoal = {
-        id: 'guest-123',
-        userId: 'guest',
-        targetSchoolName: 'MIT',
-        priority: 'dream',
-        gradeWhenSet: '11th',
-        country: 'US',
-        progress: { completionPercentage: 50 },
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        version: 1
-      };
+    it('should update goal', async () => {
+      supabaseMocks.single
+        .mockResolvedValueOnce({ data: mockGoalRow, error: null })
+        .mockResolvedValueOnce({
+          data: { ...mockGoalRow, progress: JSON.stringify({ completionPercentage: 75 }) },
+          error: null,
+        });
 
-      (StorageHelper.load as any).mockReturnValue([existingGoal]);
-
-      const updates = {
-        progress: { completionPercentage: 75 }
-      };
-
-      const result = await GoalService.updateGoal('guest-123', updates);
+      const updates = { progress: { completionPercentage: 75 } };
+      const result = await GoalService.updateGoal('goal-1', updates);
 
       expect(result).toBeTruthy();
       expect(result?.progress?.completionPercentage).toBe(75);
-      expect(StorageHelper.save).toHaveBeenCalled();
     });
 
     it('should return null if goal is locked', async () => {
-      const lockedGoal = {
-        id: 'guest-123',
-        userId: 'guest',
-        targetSchoolName: 'MIT',
-        isLocked: true,
-        gradeWhenSet: '11th',
-        country: 'India',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        version: 1
-      };
-
-      (StorageHelper.load as any).mockReturnValue([lockedGoal]);
-
-      const result = await GoalService.updateGoal('guest-123', { priority: 'target' });
+      supabaseMocks.single.mockResolvedValueOnce({
+        data: { ...mockGoalRow, is_locked: true },
+        error: null,
+      });
+      const result = await GoalService.updateGoal('goal-1', { priority: 'target' });
 
       expect(result).toBeNull();
     });

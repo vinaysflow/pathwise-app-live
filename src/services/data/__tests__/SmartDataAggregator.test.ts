@@ -35,7 +35,7 @@ const REAL_DATA_SCHOOL: School = createMockSchool({
   sat_75th: 1400,
   gpa_25: 3.5,
   gpa_75: 3.9,
-  acceptance_rate: 0.30,
+  acceptance_rate: 30,
   strengths: ['Engineering', 'Computer Science'],
   tuition_in_state: 15000,
   tuition_out_of_state: 35000,
@@ -49,7 +49,7 @@ const INFERRED_DATA_SCHOOL: School = createMockSchool({
   gpa_25_inferred: 3.3,
   gpa_75_inferred: 3.7,
   inference_confidence: 68,
-  acceptance_rate: 0.45
+  acceptance_rate: 45
 });
 
 const NO_DATA_SCHOOL: School = createMockSchool({
@@ -68,7 +68,7 @@ const MIT_SCHOOL: School = createMockSchool({
   sat_75th: 1570,
   gpa_25: 3.9,
   gpa_75: 4.0,
-  acceptance_rate: 0.04,
+  acceptance_rate: 4,
   strengths: ['Engineering', 'Computer Science', 'Physics']
 });
 
@@ -86,7 +86,7 @@ describe('SmartDataAggregator.getAcademicData', () => {
       expect(result.sat75).toBe(1400);
       expect(result.gpa25).toBe(3.5);
       expect(result.gpa75).toBe(3.9);
-      expect(result.acceptanceRate).toBe(0.30);
+      expect(result.acceptanceRate).toBe(30);
       expect(result.confidence).toBe(95);
       expect(result.source).toBe('real');
       expect(result.sourceDetails).toContain('Official');
@@ -116,15 +116,15 @@ describe('SmartDataAggregator.getAcademicData', () => {
       expect(SmartDataAggregator.getAcademicData(school2).gpa25).toBe(3.6);
     });
 
-    it('should handle acceptanceRate percentage vs decimal', () => {
+    it('should normalize acceptanceRate values to percentages', () => {
       const schoolDecimal = createMockSchool({ acceptance_rate: 0.30 });
       const schoolPercent = createMockSchool({ acceptanceRate: 30 });
 
       const result1 = SmartDataAggregator.getAcademicData(schoolDecimal);
       const result2 = SmartDataAggregator.getAcademicData(schoolPercent);
 
-      expect(result1.acceptanceRate).toBeDefined();
-      expect(result2.acceptanceRate).toBeDefined();
+      expect(result1.acceptanceRate).toBe(30);
+      expect(result2.acceptanceRate).toBe(30);
     });
   });
 

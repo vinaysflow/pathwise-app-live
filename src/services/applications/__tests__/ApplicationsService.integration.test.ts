@@ -1,8 +1,8 @@
 /**
  * Integration Tests for ApplicationsService with Supabase
  *
- * Tests the actual Supabase integration with guest users
- * This test suite ensures that guest users can manage their applications
+ * Tests the actual Supabase integration with users
+ * This test suite ensures that users can manage their applications
  */
 
 import { ApplicationsService, ApplicationRecord } from '../ApplicationsService';
@@ -10,16 +10,16 @@ import { v4 as uuidv4 } from 'uuid';
 
 describe('ApplicationsService Integration Tests', () => {
   // Test data
-  let testGuestUserId: string;
+  let testUserId: string;
   let testSchoolId: string;
   let createdApplicationId: string;
 
   beforeEach(() => {
-    // Generate valid UUIDs for guest user and school
-    testGuestUserId = uuidv4();
+    // Generate valid UUIDs for user and school
+    testUserId = uuidv4();
     // Use a real school ID from the database (MIT)
     testSchoolId = '3bbf5a14-c9f7-4b5b-8e3a-1c5f8d9e6a7b'; // This should be a valid school ID
-    console.log('🧪 Test guest user ID:', testGuestUserId);
+    console.log('🧪 Test user ID:', testUserId);
     console.log('🧪 Test school ID:', testSchoolId);
   });
 
@@ -36,11 +36,11 @@ describe('ApplicationsService Integration Tests', () => {
     }
   });
 
-  describe('CREATE - Guest User Application Creation', () => {
-    it('should create application with guest user UUID', async () => {
+  describe('CREATE - User Application Creation', () => {
+    it('should create application with user UUID', async () => {
       // ARRANGE
       const applicationData: Partial<ApplicationRecord> = {
-        user_id: testGuestUserId,
+        user_id: testUserId,
         school_id: testSchoolId,
         application_type: 'Regular Decision',
         status: 'not_started',
@@ -53,7 +53,7 @@ describe('ApplicationsService Integration Tests', () => {
       // ASSERT
       expect(result).toBeDefined();
       expect(result.id).toBeDefined();
-      expect(result.user_id).toBe(testGuestUserId);
+      expect(result.user_id).toBe(testUserId);
       expect(result.school_id).toBe(testSchoolId);
       expect(result.status).toBe('not_started');
 
@@ -64,7 +64,7 @@ describe('ApplicationsService Integration Tests', () => {
     it('should create application with default values', async () => {
       // ARRANGE
       const applicationData: Partial<ApplicationRecord> = {
-        user_id: testGuestUserId,
+        user_id: testUserId,
         school_id: testSchoolId
       };
 
@@ -81,11 +81,11 @@ describe('ApplicationsService Integration Tests', () => {
     });
   });
 
-  describe('READ - Get Applications for Guest User', () => {
+  describe('READ - Get Applications for User', () => {
     beforeEach(async () => {
       // Create a test application first
       const applicationData: Partial<ApplicationRecord> = {
-        user_id: testGuestUserId,
+        user_id: testUserId,
         school_id: testSchoolId,
         status: 'in_progress',
         progress_percentage: 25
@@ -94,15 +94,15 @@ describe('ApplicationsService Integration Tests', () => {
       createdApplicationId = created.id;
     });
 
-    it('should retrieve all applications for guest user', async () => {
+    it('should retrieve all applications for user', async () => {
       // ACT
-      const applications = await ApplicationsService.getAll(testGuestUserId);
+      const applications = await ApplicationsService.getAll(testUserId);
 
       // ASSERT
       expect(applications).toBeDefined();
       expect(Array.isArray(applications)).toBe(true);
       expect(applications.length).toBeGreaterThan(0);
-      expect(applications[0].user_id).toBe(testGuestUserId);
+      expect(applications[0].user_id).toBe(testUserId);
     });
 
     it('should retrieve application by ID', async () => {
@@ -112,7 +112,7 @@ describe('ApplicationsService Integration Tests', () => {
       // ASSERT
       expect(application).toBeDefined();
       expect(application?.id).toBe(createdApplicationId);
-      expect(application?.user_id).toBe(testGuestUserId);
+      expect(application?.user_id).toBe(testUserId);
       expect(application?.progress_percentage).toBe(25);
     });
 
@@ -128,11 +128,11 @@ describe('ApplicationsService Integration Tests', () => {
     });
   });
 
-  describe('UPDATE - Update Guest User Application', () => {
+  describe('UPDATE - Update User Application', () => {
     beforeEach(async () => {
       // Create a test application first
       const applicationData: Partial<ApplicationRecord> = {
-        user_id: testGuestUserId,
+        user_id: testUserId,
         school_id: testSchoolId,
         status: 'not_started',
         progress_percentage: 0
@@ -188,11 +188,11 @@ describe('ApplicationsService Integration Tests', () => {
     });
   });
 
-  describe('DELETE - Delete Guest User Application', () => {
+  describe('DELETE - Delete User Application', () => {
     beforeEach(async () => {
       // Create a test application first
       const applicationData: Partial<ApplicationRecord> = {
-        user_id: testGuestUserId,
+        user_id: testUserId,
         school_id: testSchoolId,
         status: 'not_started'
       };
@@ -217,7 +217,7 @@ describe('ApplicationsService Integration Tests', () => {
     it('should handle duplicate school applications', async () => {
       // ARRANGE - Create first application
       const applicationData: Partial<ApplicationRecord> = {
-        user_id: testGuestUserId,
+        user_id: testUserId,
         school_id: testSchoolId,
         status: 'not_started'
       };
@@ -241,7 +241,7 @@ describe('ApplicationsService Integration Tests', () => {
     it('should handle financial aid data', async () => {
       // ARRANGE
       const applicationData: Partial<ApplicationRecord> = {
-        user_id: testGuestUserId,
+        user_id: testUserId,
         school_id: testSchoolId,
         status: 'submitted',
         css_profile_complete: true,

@@ -22,7 +22,9 @@ import ResultsPage from '../ResultsPage';
 // Mock modules
 vi.mock('../../contexts/AuthContext', () => ({
   useAuth: () => ({
-    user: { id: 'test-user-id', email: 'test@example.com' }
+    user: { id: 'test-user-123', email: 'test@example.com' },
+    isAuthenticated: true,
+    profileCompleted: true,
   })
 }));
 

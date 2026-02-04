@@ -44,7 +44,7 @@ describe('ResultsPage - SchoolCard Integration (TDD)', () => {
     name: 'Stanford University',
     city: 'Stanford',
     state: 'CA',
-    acceptance_rate: 0.04,
+    acceptance_rate: 4,
     tuition_in_state: 56000,
     category: 'reach',
     admissionProbability: 15,
@@ -81,8 +81,9 @@ describe('ResultsPage - SchoolCard Integration (TDD)', () => {
     // Mock AuthContext
     const { useAuth } = require('../../contexts/AuthContext');
     useAuth.mockReturnValue({
-      user: null,
-      userRole: 'guest'
+      user: { id: 'test-user-123', email: 'test@example.com' },
+      isAuthenticated: true,
+      profileCompleted: true
     });
   });
 

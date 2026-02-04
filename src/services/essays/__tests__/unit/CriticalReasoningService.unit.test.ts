@@ -51,10 +51,13 @@ describe('CriticalReasoningService Unit Tests', () => {
       const analysis = CriticalReasoningService.analyzeArgumentStructure(content);
 
       expect(analysis).toBeDefined();
-      expect(analysis.thesis).toBeDefined();
-      expect(analysis.evidence).toBeDefined();
-      expect(analysis.reasoning).toBeDefined();
-      expect(analysis.conclusion).toBeDefined();
+      expect(analysis.hasThesis).toBeTypeOf('boolean');
+      if (analysis.hasThesis) {
+        expect(analysis.thesisStatement).toBeDefined();
+      }
+      expect(analysis.hasEvidence).toBeTypeOf('boolean');
+      expect(analysis.hasReasoning).toBeTypeOf('boolean');
+      expect(analysis.hasConclusion).toBeTypeOf('boolean');
     });
 
     it('should evaluate evidence quality', () => {
@@ -63,8 +66,8 @@ describe('CriticalReasoningService Unit Tests', () => {
       const evaluation = CriticalReasoningService.evaluateEvidence(content);
 
       expect(evaluation).toBeDefined();
-      expect(evaluation.hasSpecificExamples).toBeDefined();
-      expect(evaluation.claimsSupported).toBeDefined();
+      expect(evaluation.hasSpecificExamples).toBeTypeOf('boolean');
+      expect(evaluation.evidenceQuality).toBeDefined();
     });
 
     it('should generate reflection prompts', () => {

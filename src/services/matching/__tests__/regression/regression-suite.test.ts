@@ -51,7 +51,7 @@ describe('Regression: Existing Functionality', () => {
     sat75: 1500,
     gpa25: 3.7,
     gpa75: 4.0,
-    acceptanceRate: 0.3,
+    acceptanceRate: 30,
     avg_net_price: 25000,
     median_earnings_10_yrs: 80000,
   };

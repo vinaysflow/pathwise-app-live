@@ -31,8 +31,8 @@ describe('EssayAIService Unit Tests', () => {
       
       const result = await EssayAIService.analyzeWithAI(content, prompt);
       
-      expect(result.styleSuggestions).toBeDefined();
-      expect(Array.isArray(result.styleSuggestions)).toBe(true);
+      expect(result.suggestions).toBeDefined();
+      expect(Array.isArray(result.suggestions)).toBe(true);
     });
 
     it('should analyze tone', async () => {
@@ -41,7 +41,7 @@ describe('EssayAIService Unit Tests', () => {
       
       const result = await EssayAIService.analyzeWithAI(content, prompt);
       
-      expect(result.toneAnalysis).toBeDefined();
+      expect(result.tone).toBeDefined();
     });
   });
 

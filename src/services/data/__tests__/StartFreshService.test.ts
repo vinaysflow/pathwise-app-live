@@ -71,7 +71,6 @@ describe('StartFreshService', () => {
 
       // Storage should still be cleared
       expect(result.storageCleared).toBe(true);
-      expect(sessionStorage.removeItem).toHaveBeenCalledWith('pathwise_guest_id');
       expect(localStorage.clear).toHaveBeenCalled();
     });
 
@@ -83,8 +82,6 @@ describe('StartFreshService', () => {
 
       await StartFreshService.startFresh('test-user-id');
 
-      expect(sessionStorage.removeItem).toHaveBeenCalledWith('pathwise_guest_id');
-      expect(sessionStorage.removeItem).toHaveBeenCalledWith('guestUser');
       expect(sessionStorage.removeItem).toHaveBeenCalledWith('pathwise_session_id');
       expect(sessionStorage.removeItem).toHaveBeenCalledWith('splash_shown');
     });

@@ -35,20 +35,28 @@ describe('importUserData', () => {
     mockFileReader = {
       onload: null,
       onerror: null,
-      readAsText: vi.fn(function(this: any, blob: Blob) {
-        // Simulate async file read
-        setTimeout(() => {
-          if (this.onload) {
-            // Access the file content using the _content property we'll set on mock Files
-            const content = (blob as any)._content || '{}';
-            this.onload({ target: { result: content } });
-          }
-        }, 0);
-      }),
+      readAsText: vi.fn(),
       result: null
     };
 
-    global.FileReader = vi.fn(() => mockFileReader) as any;
+    class MockFileReader {
+      public onload: ((event: any) => void) | null = null;
+      public onerror: ((event: any) => void) | null = null;
+      public result: any = null;
+
+      readAsText(blob: Blob) {
+        mockFileReader.readAsText(blob);
+        setTimeout(() => {
+          if (this.onload) {
+            const content = (blob as any)._content || '{}';
+            this.result = content;
+            this.onload({ target: { result: content } });
+          }
+        }, 0);
+      }
+    }
+
+    global.FileReader = MockFileReader as any;
 
     // Mock File constructor to store content
     global.File = class MockFile extends Blob {

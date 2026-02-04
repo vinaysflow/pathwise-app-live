@@ -61,7 +61,7 @@ describe('Integration: Full Matching Pipeline', () => {
     sat75: 1570,
     gpa25: 4.0,
     gpa75: 4.0,
-    acceptanceRate: 0.07,
+    acceptanceRate: 7,
     avg_net_price: 30000,
     median_earnings_10_yrs: 120000,
     average_net_price_by_income: {
