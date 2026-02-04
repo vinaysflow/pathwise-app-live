@@ -1,8 +1,8 @@
-#[build]
+[build]
   command = "npm run build"
   publish = "dist"
 
-# SPA routing (handled via public/_redirects as well)
+# SPA routing is handled via public/_redirects
 
 [context."india-staging".environment]
   VITE_MARKET = "india"
