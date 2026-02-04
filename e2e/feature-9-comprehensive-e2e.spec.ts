@@ -15,8 +15,9 @@
  */
 
 import { test, expect } from '@playwright/test';
+import { clearStorage, seedProfile, waitForSchoolCards } from './helpers/flowHelpers';
 
-const BASE_URL = 'http://localhost:3000';
+const BASE_URL = '';
 
 // Test profile data
 const TEST_PROFILE = {
@@ -30,11 +31,13 @@ const TEST_PROFILE = {
  * Setup: Navigate to results page with profile
  */
 async function setupProfileAndNavigate(page: any) {
+  await clearStorage(page);
+  await seedProfile(page);
   await page.goto(`${BASE_URL}/results`);
 
   // Wait for page to load
   await page.waitForLoadState('networkidle');
-  await page.waitForTimeout(2000);
+  await waitForSchoolCards(page);
 }
 
 test.describe('Feature #9: "Should I Apply?" Decision Helper - E2E', () => {
@@ -45,7 +48,7 @@ test.describe('Feature #9: "Should I Apply?" Decision Helper - E2E', () => {
       await setupProfileAndNavigate(page);
 
       // Look for school cards
-      const schoolCards = page.locator('[data-testid="school-card"], .school-card');
+      const schoolCards = page.locator('[data-testid="school-card"]');
       const cardCount = await schoolCards.count();
 
       console.log(`Found ${cardCount} school cards`);
@@ -149,7 +152,7 @@ test.describe('Feature #9: "Should I Apply?" Decision Helper - E2E', () => {
       await setupProfileAndNavigate(page);
 
       // Find first school card with Add to Applications button
-      const addButton = page.locator('button:has-text("Add to Applications")').first();
+      const addButton = page.locator('[data-testid="add-to-applications"]').first();
       const buttonVisible = await addButton.isVisible().catch(() => false);
 
       if (buttonVisible) {
@@ -166,7 +169,7 @@ test.describe('Feature #9: "Should I Apply?" Decision Helper - E2E', () => {
       await setupProfileAndNavigate(page);
 
       // Check that school cards still show all original elements
-      const firstCard = page.locator('[data-testid="school-card"], .school-card').first();
+      const firstCard = page.locator('[data-testid="school-card"]').first();
 
       if (await firstCard.isVisible().catch(() => false)) {
         const cardHTML = await firstCard.innerHTML();
@@ -320,7 +323,7 @@ test.describe('Feature #9: "Should I Apply?" Decision Helper - E2E', () => {
 
       // Step 2: Verify school cards load
       await page.waitForTimeout(2000);
-      const cards = page.locator('[data-testid="school-card"], .school-card');
+      const cards = page.locator('[data-testid="school-card"]');
       const cardCount = await cards.count();
       expect(cardCount).toBeGreaterThan(0);
       console.log(`✅ Step 2: ${cardCount} school cards loaded`);
@@ -347,7 +350,7 @@ test.describe('Feature #9: "Should I Apply?" Decision Helper - E2E', () => {
       }
 
       // Step 5: Test Add to Applications still works
-      const addButton = page.locator('button:has-text("Add to Applications")').first();
+      const addButton = page.locator('[data-testid="add-to-applications"]').first();
       const buttonVisible = await addButton.isVisible().catch(() => false);
 
       if (buttonVisible) {

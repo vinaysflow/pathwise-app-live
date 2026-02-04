@@ -28,11 +28,11 @@ import OnboardingModal from '../components/compliance/OnboardingModal';
  * 1. Marketing page with CTA
  * 2. Click CTA → Splash screen
  * 3. Onboarding modal (consent + age verification)
- * 4. Guest sign in → Profile setup → Results
+ * 4. Sign in → Profile setup → Results
  */
 export default function MarketingPreview() {
   const navigate = useNavigate();
-  const { signInAsGuest, currentUser } = useAuth();
+  const { user } = useAuth();
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [showSplash, setShowSplash] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
@@ -49,13 +49,11 @@ export default function MarketingPreview() {
 
   // Redirect existing users to dashboard
   useEffect(() => {
-    if (currentUser && !sessionStorage.getItem('new_guest_signup')) {
+    if (user) {
       console.log('🔄 Existing user detected, redirecting to dashboard...');
       navigate('/dashboard');
-    } else if (currentUser && sessionStorage.getItem('new_guest_signup')) {
-      console.log('✅ New guest signup in progress, skipping dashboard redirect');
     }
-  }, [currentUser, navigate]);
+  }, [user, navigate]);
 
   const handleCTAClick = () => {
     // Reset guard for fresh flow
@@ -76,35 +74,14 @@ export default function MarketingPreview() {
     }
     onboardingCompleteRef.current = true;
 
-    console.log('✅ Onboarding complete, starting guest sign in...');
-
+    console.log('✅ Onboarding complete, navigating to auth...');
     try {
-      // Mark this as new guest signup BEFORE anything else
-      sessionStorage.setItem('new_guest_signup', 'true');
-
       // Close modal
       setShowOnboarding(false);
-
-      // Sign in as guest (synchronous, returns immediately)
-      const result = signInAsGuest('student');
-
-      if (result.data) {
-        console.log('✅ Guest sign-in successful, navigating to profile setup...');
-        // Navigate immediately
-        navigate('/profile-setup');
-        // Remove flag after navigation completes
-        setTimeout(() => {
-          sessionStorage.removeItem('new_guest_signup');
-        }, 1000);
-      } else {
-        console.error('❌ Guest sign-in failed:', result.error);
-        onboardingCompleteRef.current = false;
-        sessionStorage.removeItem('new_guest_signup');
-      }
+      navigate('/auth?from=onboarding');
     } catch (error) {
       console.error('Error during onboarding:', error);
       onboardingCompleteRef.current = false;
-      sessionStorage.removeItem('new_guest_signup');
     }
   };
 

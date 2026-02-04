@@ -64,41 +64,16 @@ export interface PortfolioBalance {
 
 /**
  * Student profile for classification (minimal subset)
+ * 
+ * NOTE: Now using shared StudentProfile type for consistency.
+ * Classification only needs gpa, satScore, actScore, but uses
+ * the full StudentProfile type to ensure compatibility.
  */
-export interface StudentProfile {
-  /** GPA on 4.0 scale */
-  gpa?: number;
-  /** SAT score (400-1600) */
-  satScore?: number;
-  /** ACT score (1-36) - will be converted to SAT equivalent */
-  actScore?: number;
-}
+import type { StudentProfile } from '../../../types/StudentProfile.types';
+import type { School } from '../../../types/School.types';
 
-/**
- * School data for classification
- */
-export interface School {
-  /** School name */
-  name: string;
-  /** Acceptance rate as percentage (0-100) */
-  acceptanceRate?: number;
-  /** 25th percentile GPA */
-  gpa25?: number;
-  /** 75th percentile GPA */
-  gpa75?: number;
-  /** 25th percentile SAT */
-  sat25?: number;
-  /** 75th percentile SAT */
-  sat75?: number;
-
-  // Shorthand versions (legacy support)
-  /** Shorthand for acceptanceRate */
-  ar?: number;
-  /** Shorthand for gpa25 */
-  g25?: number;
-  /** Shorthand for gpa75 */
-  g75?: number;
-}
+// Re-export shared types
+export type { StudentProfile, School };
 
 /**
  * Thresholds for classification decisions

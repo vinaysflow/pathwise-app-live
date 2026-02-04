@@ -6,7 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { rootReducer, initialRootState } from '../store/rootReducer';
-import type { StudentProfile } from '../types/State.types';
+import type { StudentProfile } from '../../types/StudentProfile.types';
 
 describe('Root Reducer', () => {
   it('should return initial state', () => {

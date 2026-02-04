@@ -5,12 +5,15 @@
  * based on admission probability calculations.
  */
 
-import type { StudentProfile, School, ClassificationResult } from './types/Classification.types';
+import type { StudentProfile } from '../../../types/StudentProfile.types';
+import type { School } from '../../../types/School.types';
+import type { ClassificationResult } from './types/Classification.types';
 import { normalizeSchool, getAdmissionProbability } from './utils/classificationHelpers';
 import {
   CLASSIFICATION_THRESHOLDS,
   DISPLAY_CONFIG,
 } from './constants/classificationConstants';
+import { logError } from '../../utils/monitoring';
 
 /**
  * Classifies a school for a student as Safety, Match, or Reach
@@ -47,6 +50,31 @@ export function classifySchool(
   includeDisplay: boolean = false
 ): ClassificationResult {
   try {
+    // Input validation
+    if (!student) {
+      logError(new Error('Student profile is required'), {
+        component: 'classifySchool',
+        action: 'classifySchool'
+      });
+      return {
+        label: 'Unknown',
+        category: 'match',
+        chance: 50
+      };
+    }
+
+    if (!school) {
+      logError(new Error('School data is required'), {
+        component: 'classifySchool',
+        action: 'classifySchool'
+      });
+      return {
+        label: 'Unknown',
+        category: 'match',
+        chance: 50
+      };
+    }
+
     // Normalize school data
     const normalized = normalizeSchool(school);
     const acceptanceRate = normalized.acceptanceRate ?? 50;
@@ -121,11 +149,20 @@ export function classifySchool(
       chance,
     };
   } catch (error) {
-    console.warn('Error classifying school:', (error as Error).message);
+    logError(error as Error, {
+      component: 'classifySchool',
+      action: 'classifySchool',
+      metadata: {
+        hasStudent: !!student,
+        hasSchool: !!school,
+        schoolName: school?.name
+      }
+    });
     // Return safe default
     return {
       label: 'Match',
       category: 'match',
+      chance: 50,
       ...(includeDisplay && {
         color: DISPLAY_CONFIG.match.color,
         icon: DISPLAY_CONFIG.match.icon,

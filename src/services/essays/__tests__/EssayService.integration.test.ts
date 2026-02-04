@@ -1,8 +1,8 @@
 /**
  * Integration Tests for EssayService with Supabase
  *
- * Tests the actual Supabase integration with guest users
- * This test suite ensures that guest users can create, read, update, and delete essays
+ * Tests the actual Supabase integration with authenticated users
+ * This test suite ensures that users can create, read, update, and delete essays
  */
 
 import { EssayService, EssayRecord } from '../EssayService';
@@ -10,13 +10,13 @@ import { v4 as uuidv4 } from 'uuid';
 
 describe('EssayService Integration Tests', () => {
   // Test data
-  let testGuestUserId: string;
+  let testUserId: string;
   let createdEssayId: string;
 
   beforeEach(() => {
-    // Generate a valid UUID for guest user (like we'll do in AuthContext)
-    testGuestUserId = uuidv4();
-    console.log('🧪 Test guest user ID:', testGuestUserId);
+    // Generate a valid UUID for user
+    testUserId = uuidv4();
+    console.log('🧪 Test user ID:', testUserId);
   });
 
   afterEach(async () => {
@@ -32,11 +32,11 @@ describe('EssayService Integration Tests', () => {
     }
   });
 
-  describe('CREATE - Guest User Essay Creation', () => {
-    it('should create essay with guest user UUID', async () => {
+  describe('CREATE - User Essay Creation', () => {
+    it('should create essay with user UUID', async () => {
       // ARRANGE
       const essayData: Partial<EssayRecord> = {
-        user_id: testGuestUserId,
+        user_id: testUserId,
         prompt: 'Test essay prompt',
         essay_type: 'personal',
         word_limit: 650,
@@ -50,7 +50,7 @@ describe('EssayService Integration Tests', () => {
       // ASSERT
       expect(result).toBeDefined();
       expect(result.id).toBeDefined();
-      expect(result.user_id).toBe(testGuestUserId);
+      expect(result.user_id).toBe(testUserId);
       expect(result.prompt).toBe('Test essay prompt');
       expect(result.word_count).toBeGreaterThan(0);
 
@@ -61,7 +61,7 @@ describe('EssayService Integration Tests', () => {
     it('should calculate word count automatically', async () => {
       // ARRANGE
       const essayData: Partial<EssayRecord> = {
-        user_id: testGuestUserId,
+        user_id: testUserId,
         prompt: 'Word count test',
         content: 'One two three four five',
         status: 'draft'
@@ -78,11 +78,11 @@ describe('EssayService Integration Tests', () => {
     });
   });
 
-  describe('READ - Get Essays for Guest User', () => {
+  describe('READ - Get Essays for User', () => {
     beforeEach(async () => {
       // Create a test essay first
       const essayData: Partial<EssayRecord> = {
-        user_id: testGuestUserId,
+        user_id: testUserId,
         prompt: 'Test for retrieval',
         content: 'Test content',
         status: 'draft'
@@ -91,15 +91,15 @@ describe('EssayService Integration Tests', () => {
       createdEssayId = created.id;
     });
 
-    it('should retrieve all essays for guest user', async () => {
+    it('should retrieve all essays for user', async () => {
       // ACT
-      const essays = await EssayService.getAll(testGuestUserId);
+      const essays = await EssayService.getAll(testUserId);
 
       // ASSERT
       expect(essays).toBeDefined();
       expect(Array.isArray(essays)).toBe(true);
       expect(essays.length).toBeGreaterThan(0);
-      expect(essays[0].user_id).toBe(testGuestUserId);
+      expect(essays[0].user_id).toBe(testUserId);
     });
 
     it('should retrieve essay by ID', async () => {
@@ -109,7 +109,7 @@ describe('EssayService Integration Tests', () => {
       // ASSERT
       expect(essay).toBeDefined();
       expect(essay?.id).toBe(createdEssayId);
-      expect(essay?.user_id).toBe(testGuestUserId);
+      expect(essay?.user_id).toBe(testUserId);
     });
 
     it('should return empty array for non-existent user', async () => {
@@ -124,11 +124,11 @@ describe('EssayService Integration Tests', () => {
     });
   });
 
-  describe('UPDATE - Update Guest User Essay', () => {
+  describe('UPDATE - Update User Essay', () => {
     beforeEach(async () => {
       // Create a test essay first
       const essayData: Partial<EssayRecord> = {
-        user_id: testGuestUserId,
+        user_id: testUserId,
         prompt: 'Original prompt',
         content: 'Original content',
         status: 'draft'
@@ -166,11 +166,11 @@ describe('EssayService Integration Tests', () => {
     });
   });
 
-  describe('DELETE - Delete Guest User Essay', () => {
+  describe('DELETE - Delete User Essay', () => {
     beforeEach(async () => {
       // Create a test essay first
       const essayData: Partial<EssayRecord> = {
-        user_id: testGuestUserId,
+        user_id: testUserId,
         prompt: 'Essay to delete',
         content: 'Will be deleted',
         status: 'draft'
@@ -196,7 +196,7 @@ describe('EssayService Integration Tests', () => {
     it('should handle empty content', async () => {
       // ARRANGE
       const essayData: Partial<EssayRecord> = {
-        user_id: testGuestUserId,
+        user_id: testUserId,
         prompt: 'Empty content test',
         content: '',
         status: 'not_started'
@@ -216,7 +216,7 @@ describe('EssayService Integration Tests', () => {
       // ARRANGE
       const longContent = 'word '.repeat(1000); // 1000 words
       const essayData: Partial<EssayRecord> = {
-        user_id: testGuestUserId,
+        user_id: testUserId,
         prompt: 'Long content test',
         content: longContent.trim(),
         status: 'draft'

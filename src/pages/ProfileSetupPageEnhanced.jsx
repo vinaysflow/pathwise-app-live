@@ -3,9 +3,11 @@ import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { updateUserProfile, markProfileComplete } from '../services/profileService';
 import { StorageHelper } from '../utils/storage';
+import { useProfile } from '../hooks/useProfile';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
 import ActivitiesInput from '../components/profile/ActivitiesInput';
 import AwardsInput from '../components/profile/AwardsInput';
+import { MarketConfig } from '../config/market';
 
 /**
  * Enhanced Profile Setup Page
@@ -23,27 +25,37 @@ export default function ProfileSetupPageEnhanced() {
   const [error, setError] = useState(null);
 
   // Load existing profile from localStorage for pre-filling
-  const existingProfile = StorageHelper.load('profile');
+  const { profile: normalizedProfile } = useProfile();
+  const existingProfile = normalizedProfile?._raw || {};
+  const normalizedTestType =
+    normalizedProfile?.testType === 'none' ? 'neither' : normalizedProfile?.testType || '';
 
   const [formData, setFormData] = useState({
-    full_name: profile?.full_name || existingProfile?.full_name || '',
-    grade: existingProfile?.grade || '',
-    graduation_year: existingProfile?.graduation_year || new Date().getFullYear() + 4,
-    state: existingProfile?.state || '',
+    full_name: profile?.full_name || normalizedProfile?.fullName || existingProfile?.full_name || '',
+    grade: normalizedProfile?.grade || existingProfile?.grade || '',
+    graduation_year: normalizedProfile?.graduationYear || existingProfile?.graduation_year || new Date().getFullYear() + 4,
+    // Residency / market context (NEW - India pilot)
+    residency_country: normalizedProfile?.residencyCountry || existingProfile?.residency_country || 'US', // 'US' | 'India'
+    residency_region: existingProfile?.residency_region || normalizedProfile?.residencyRegion || '', // State (India) / region text
+    state: normalizedProfile?.homeState || existingProfile?.state || '',
     // Academic (NEW - like alpha)
-    gpa: existingProfile?.gpa || '',
-    test_type: existingProfile?.test_type || '', // 'sat', 'act', 'neither'
-    sat_score: existingProfile?.sat_score || '',
-    act_score: existingProfile?.act_score || '',
+    gpa: normalizedProfile?.gpa || existingProfile?.gpa || '',
+    test_type: existingProfile?.test_type || normalizedTestType, // 'sat', 'act', 'neither'
+    sat_score: normalizedProfile?.satScore || existingProfile?.sat_score || '',
+    act_score: normalizedProfile?.actScore || existingProfile?.act_score || '',
+    sat_test_date: existingProfile?.sat_test_date || '',
+    // India test management (NEW)
+    toefl_score: existingProfile?.toefl_score || '',
+    toefl_test_date: existingProfile?.toefl_test_date || '',
     // Interests
-    interests: existingProfile?.interests || [],
+    interests: normalizedProfile?.interests || existingProfile?.interests || [],
     specific_major: existingProfile?.specific_major || '', // NEW: Detailed major
-    budget: existingProfile?.budget || '',
+    budget: existingProfile?.budget || normalizedProfile?.budget || '',
     // NEW: Enhanced matching fields
-    family_income: existingProfile?.family_income || '', // Income bracket for net pricing
+    family_income: existingProfile?.family_income || normalizedProfile?.familyIncome || '', // Income bracket for net pricing
     demographics: existingProfile?.demographics || '', // Race/ethnicity (optional)
-    first_generation: existingProfile?.first_generation || false, // First-gen student (optional)
-    high_school: existingProfile?.high_school || '',
+    first_generation: existingProfile?.first_generation ?? normalizedProfile?.firstGeneration ?? false, // First-gen student (optional)
+    high_school: existingProfile?.high_school || normalizedProfile?.highSchool || '',
   });
 
   // Extracurricular activities (NEW - Phase 2 requirement)
@@ -257,9 +269,55 @@ export default function ProfileSetupPageEnhanced() {
     setLoading(true);
     setError(null);
 
+    const gpaValue = formData.gpa !== '' ? Number(formData.gpa) : null;
+    if (gpaValue !== null && (Number.isNaN(gpaValue) || gpaValue < 0 || gpaValue > 4)) {
+      setError('GPA must be between 0.0 and 4.0');
+      setLoading(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const satValue = formData.sat_score !== '' ? Number(formData.sat_score) : null;
+    if (satValue !== null && (Number.isNaN(satValue) || satValue < 400 || satValue > 1600)) {
+      setError('SAT score must be between 400 and 1600');
+      setLoading(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const actValue = formData.act_score !== '' ? Number(formData.act_score) : null;
+    if (actValue !== null && (Number.isNaN(actValue) || actValue < 1 || actValue > 36)) {
+      setError('ACT score must be between 1 and 36');
+      setLoading(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const toeflValue = formData.toefl_score !== '' ? Number(formData.toefl_score) : null;
+    if (toeflValue !== null && (Number.isNaN(toeflValue) || toeflValue < 0 || toeflValue > 120)) {
+      setError('TOEFL score must be between 0 and 120');
+      setLoading(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     // Validate required fields
-    if (!formData.grade || !formData.state || formData.interests.length === 0 || !formData.budget) {
-      setError('Please fill in all required fields: Grade, State, Interests, and Budget');
+    const residency = formData.residency_country || 'US';
+    const needsUSState = residency === 'US';
+    const needsIndiaRegion = residency === 'India';
+
+    if (
+      !formData.grade ||
+      formData.interests.length === 0 ||
+      !formData.budget ||
+      (needsUSState && !formData.state) ||
+      (needsIndiaRegion && !formData.residency_region)
+    ) {
+      setError(
+        needsUSState
+          ? 'Please fill in all required fields: Grade, State, Interests, and Budget'
+          : 'Please fill in all required fields: Grade, State (India), Interests, and Budget'
+      );
       setLoading(false);
       // Scroll to top to show error message
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -270,15 +328,23 @@ export default function ProfileSetupPageEnhanced() {
       full_name: formData.full_name,
       grade: formData.grade,
       graduation_year: parseInt(formData.graduation_year),
-      state: formData.state,
+      // Residency
+      residency_country: residency,
+      residency_region: needsIndiaRegion ? (formData.residency_region || null) : null,
+      // Location
+      state: needsUSState ? formData.state : null,
       // Academic fields (NEW)
       gpa: formData.gpa ? parseFloat(formData.gpa) : null,
       test_type: formData.test_type || null,
       sat_score: formData.sat_score ? parseInt(formData.sat_score) : null,
       act_score: formData.act_score ? parseInt(formData.act_score) : null,
+      sat_test_date: formData.sat_test_date || null,
+      // TOEFL (India)
+      toefl_score: formData.toefl_score ? parseInt(formData.toefl_score) : null,
+      toefl_test_date: formData.toefl_test_date || null,
       // Interests
       interests: formData.interests,
-      specific_major: formData.specific_major || null, // NEW
+      major: formData.specific_major ? [formData.specific_major] : [],
       budget: formData.budget,
       // Enhanced matching fields (NEW)
       family_income: formData.family_income || null,
@@ -296,6 +362,17 @@ export default function ProfileSetupPageEnhanced() {
       const isGuest = StorageHelper.isGuest(user);
       console.log(`🔍 Guest mode: ${isGuest}`);
 
+      const isUnderclassman =
+        profileData.grade === '9th' ||
+        profileData.grade === '10th' ||
+        profileData.grade === '11th';
+      const nextPath =
+        MarketConfig.isIndia &&
+        profileData.residency_country === 'India' &&
+        isUnderclassman
+          ? '/explore'
+          : '/results';
+
       if (isGuest) {
         // Guest mode: localStorage only
         const saved = StorageHelper.save('profile', profileData);
@@ -305,8 +382,8 @@ export default function ProfileSetupPageEnhanced() {
         }
 
         console.log('✅ Guest profile saved to localStorage');
-        console.log('🎯 Navigating to /results');
-        navigate('/results');
+        console.log(`🎯 Navigating to ${nextPath}`);
+        navigate(nextPath);
 
       } else {
         // Authenticated: Supabase + localStorage fallback
@@ -316,12 +393,17 @@ export default function ProfileSetupPageEnhanced() {
             grade: profileData.grade,
             graduation_year: profileData.graduation_year,
             state: profileData.state,
+            residency_country: profileData.residency_country,
+            residency_region: profileData.residency_region,
             gpa: profileData.gpa,
             test_type: profileData.test_type,
             sat_score: profileData.sat_score,
             act_score: profileData.act_score,
+            sat_test_date: profileData.sat_test_date,
+            toefl_score: profileData.toefl_score,
+            toefl_test_date: profileData.toefl_test_date,
             interests: profileData.interests,
-            specific_major: profileData.specific_major,
+            major: profileData.major,
             budget: profileData.budget,
             family_income: profileData.family_income,
             demographics: profileData.demographics,
@@ -347,8 +429,8 @@ export default function ProfileSetupPageEnhanced() {
           // Save to localStorage as well
           StorageHelper.save('profile', profileData);
 
-          console.log('🎯 Navigating to /results');
-          navigate('/results');
+          console.log(`🎯 Navigating to ${nextPath}`);
+          navigate(nextPath);
 
         } catch (dbError) {
           console.warn('⚠️ Database save failed, falling back to localStorage', dbError);
@@ -360,8 +442,8 @@ export default function ProfileSetupPageEnhanced() {
           }
 
           console.log('✅ Profile saved to localStorage (fallback)');
-          console.log('🎯 Navigating to /results');
-          navigate('/results');
+          console.log(`🎯 Navigating to ${nextPath}`);
+          navigate(nextPath);
         }
       }
 
@@ -408,7 +490,7 @@ export default function ProfileSetupPageEnhanced() {
 
           <form onSubmit={handleSubmit} className="space-y-6 md:space-y-8">
             {error && (
-              <div className="bg-red-500/20 border border-red-500 rounded-xl p-4 text-white text-sm">
+              <div className="bg-red-500/20 border border-red-500 rounded-xl p-4 text-white text-sm" data-testid="form-error">
                 {error}
               </div>
             )}
@@ -465,6 +547,69 @@ export default function ProfileSetupPageEnhanced() {
                 Academic Information (Optional but recommended)
               </h3>
 
+              {/* Residency selector (NEW - India pilot) */}
+              <div className="mb-6">
+                <label className="block text-white/90 mb-3 font-medium text-sm md:text-base">
+                  🌍 Where do you currently attend school?
+                </label>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleCardSelect('residency_country', 'US')}
+                    className={`
+                      relative p-4 md:p-5 rounded-xl transition-all duration-200 text-left
+                      ${formData.residency_country === 'US'
+                        ? 'bg-gradient-to-br from-blue-500/30 to-purple-500/30 border-2 border-blue-400 shadow-lg'
+                        : 'bg-white/10 border-2 border-white/20 hover:bg-white/15 hover:border-white/30'
+                      }
+                    `}
+                  >
+                    <div className="text-2xl md:text-3xl mb-2">🇺🇸</div>
+                    <div className="text-white font-medium text-sm md:text-base">United States</div>
+                    <div className="text-white/60 text-xs mt-1">US resident student flow</div>
+                    {formData.residency_country === 'US' && (
+                      <div className="absolute top-2 right-2 text-xl">✓</div>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCardSelect('residency_country', 'India')}
+                    className={`
+                      relative p-4 md:p-5 rounded-xl transition-all duration-200 text-left
+                      ${formData.residency_country === 'India'
+                        ? 'bg-gradient-to-br from-blue-500/30 to-purple-500/30 border-2 border-blue-400 shadow-lg'
+                        : 'bg-white/10 border-2 border-white/20 hover:bg-white/15 hover:border-white/30'
+                      }
+                    `}
+                  >
+                    <div className="text-2xl md:text-3xl mb-2">🇮🇳</div>
+                    <div className="text-white font-medium text-sm md:text-base">India</div>
+                    <div className="text-white/60 text-xs mt-1">SAT + TOEFL timeline support</div>
+                    {formData.residency_country === 'India' && (
+                      <div className="absolute top-2 right-2 text-xl">✓</div>
+                    )}
+                  </button>
+                </div>
+
+                {/* India state/region (required when India) */}
+                {formData.residency_country === 'India' && (
+                  <div className="mt-4">
+                    <label className="block text-white/90 mb-2 text-sm">
+                      📍 State (India)
+                    </label>
+                    <input
+                      type="text"
+                      name="residency_region"
+                      value={formData.residency_region}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="e.g., Rajasthan"
+                    />
+                  </div>
+                )}
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* GPA */}
                 <div>
@@ -479,6 +624,7 @@ export default function ProfileSetupPageEnhanced() {
                     min="0"
                     max="4.0"
                     step="0.1"
+                    data-testid="gpa-input"
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     placeholder="3.5"
                   />
@@ -493,6 +639,7 @@ export default function ProfileSetupPageEnhanced() {
                     name="test_type"
                     value={formData.test_type}
                     onChange={handleChange}
+                    data-testid="test-type-select"
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
                     <option value="">Select test type</option>
@@ -515,11 +662,29 @@ export default function ProfileSetupPageEnhanced() {
                       onChange={handleChange}
                       min="400"
                       max="1600"
+                      data-testid="sat-input"
                       className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500"
                       placeholder="1200"
                     />
                   </div>
                 )}
+
+                {/* SAT Test Date (India - optional but used for timeline) */}
+                {formData.residency_country === 'India' &&
+                  (formData.test_type === 'sat' || formData.test_type === 'both') && (
+                    <div>
+                      <label className="block text-white/90 mb-2 text-sm">
+                        SAT Test Date <span className="text-white/60">(Optional)</span>
+                      </label>
+                      <input
+                        type="date"
+                        name="sat_test_date"
+                        value={formData.sat_test_date}
+                        onChange={handleChange}
+                        className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                    </div>
+                  )}
 
                 {/* ACT Score (conditional) */}
                 {(formData.test_type === 'act' || formData.test_type === 'both') && (
@@ -539,27 +704,62 @@ export default function ProfileSetupPageEnhanced() {
                     />
                   </div>
                 )}
+
+                {/* TOEFL (India only) */}
+                {formData.residency_country === 'India' && (
+                  <>
+                    <div>
+                      <label className="block text-white/90 mb-2 text-sm">
+                        TOEFL Score (0-120) <span className="text-white/60">(Recommended)</span>
+                      </label>
+                      <input
+                        type="number"
+                        name="toefl_score"
+                        value={formData.toefl_score}
+                        onChange={handleChange}
+                        min="0"
+                        max="120"
+                        className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="105"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-white/90 mb-2 text-sm">
+                        TOEFL Test Date <span className="text-white/60">(Optional)</span>
+                      </label>
+                      <input
+                        type="date"
+                        name="toefl_test_date"
+                        value={formData.toefl_test_date}
+                        onChange={handleChange}
+                        className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                    </div>
+                  </>
+                )}
               </div>
             </div>
 
             {/* 4. State */}
-            <div>
-              <label className="block text-white/90 mb-3 font-medium text-sm md:text-base">
-                📍 What state do you live in?
-              </label>
-              <select
-                name="state"
-                value={formData.state}
-                onChange={handleChange}
-                required
-                className="w-full px-4 py-3 md:py-4 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-base md:text-lg"
-              >
-                <option value="">Select your state</option>
-                {states.map(state => (
-                  <option key={state} value={state}>{state}</option>
-                ))}
-              </select>
-            </div>
+            {formData.residency_country === 'US' && (
+              <div>
+                <label className="block text-white/90 mb-3 font-medium text-sm md:text-base">
+                  📍 What state do you live in?
+                </label>
+                <select
+                  name="state"
+                  value={formData.state}
+                  onChange={handleChange}
+                  required
+                  className="w-full px-4 py-3 md:py-4 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-base md:text-lg"
+                >
+                  <option value="">Select your state</option>
+                  {states.map(state => (
+                    <option key={state} value={state}>{state}</option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             {/* 5. Interests - Multi-select */}
             <div>
@@ -757,6 +957,7 @@ export default function ProfileSetupPageEnhanced() {
             <button
               type="submit"
               disabled={loading}
+              data-testid="profile-enhance-submit"
               className={`
                 w-full py-4 md:py-5 rounded-xl font-semibold text-lg md:text-xl transition-all duration-200
                 ${loading

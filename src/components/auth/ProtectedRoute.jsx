@@ -1,25 +1,29 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { StorageHelper } from '../../utils/storage';
 
 /**
  * Protected Route Component
  *
- * Wraps routes that require authentication
- * Redirects to /auth if user is not authenticated
- * Redirects to /profile-setup if profile is not completed
+ * Requires real Supabase authentication. No guest mode.
+ *
+ * Props:
+ * - requireAuth: Require user to be authenticated (default: true)
+ * - requireProfileComplete: Require profile to be completed (default: true)
  */
-
-const ProtectedRoute = ({ children, requireProfileComplete = true }) => {
-  const { user, loading, profileCompleted, profile, isGuest } = useAuth();
+const ProtectedRoute = ({
+  children,
+  requireAuth = true,
+  requireProfileComplete = true
+}) => {
+  const { user, loading, profileCompleted, isAuthenticated } = useAuth();
   const location = useLocation();
 
-  // Show loading state while checking auth
+  // Loading state
   if (loading) {
     return (
       <div className="gradient-bg min-h-screen flex items-center justify-center">
-        <div className="glass rounded-xl p-8">
+        <div className="glass rounded-xl p-8 text-center">
           <div className="animate-spin text-6xl mb-4">⏳</div>
           <p className="text-white text-lg">Loading...</p>
         </div>
@@ -27,45 +31,59 @@ const ProtectedRoute = ({ children, requireProfileComplete = true }) => {
     );
   }
 
-  // Allow profile-setup page to be accessed without completed profile
+  // Not authenticated - redirect to auth
+  if (requireAuth && !isAuthenticated) {
+    console.log('🚫 ProtectedRoute: User not authenticated, redirecting to /auth');
+    return (
+      <Navigate
+        to="/auth"
+        state={{ from: location.pathname }}
+        replace
+      />
+    );
+  }
+
+  // Profile incomplete - redirect to setup (unless already on setup page)
   const isProfileSetupPage = location.pathname === '/profile-setup';
-
-  // Redirect to auth page if not authenticated and not a guest
-  if (!user && !isGuest) {
-    return <Navigate to="/auth" replace />;
-  }
-
-  // Guest users: check localStorage for profile completion
-  if (isGuest) {
-    if (requireProfileComplete) {
-      // Use StorageHelper.load() to handle 'pathwise-' prefix and decompression
-      const storedProfile = StorageHelper.load('profile');
-
-      if (storedProfile) {
-        if (!storedProfile.profile_complete) {
-          // Guest has no completed profile, redirect to profile-setup
-          if (!isProfileSetupPage) {
-            return <Navigate to="/profile-setup" replace />;
-          }
-        }
-      } else {
-        if (!isProfileSetupPage) {
-          // No profile at all, redirect to profile-setup
-          return <Navigate to="/profile-setup" replace />;
-        }
-      }
-    }
-    return children;
-  }
-
-  // Redirect to profile setup if profile not completed (unless already on profile-setup)
-  if (requireProfileComplete && !profileCompleted && !isProfileSetupPage && user) {
+  if (requireProfileComplete && isAuthenticated && !profileCompleted && !isProfileSetupPage) {
+    console.log('📝 ProtectedRoute: Profile incomplete, redirecting to /profile-setup');
     return <Navigate to="/profile-setup" replace />;
   }
 
-  // Allow users to stay on profile-setup even if profile is completed (so they can edit it)
+  return children;
+};
 
-  // Render protected content
+/**
+ * Public Only Route Component
+ *
+ * For routes that should redirect authenticated users elsewhere
+ * (e.g., /auth page should redirect to dashboard if already logged in)
+ */
+export const PublicOnlyRoute = ({ children, redirectTo = '/dashboard' }) => {
+  const { loading, isAuthenticated, profileCompleted } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="gradient-bg min-h-screen flex items-center justify-center">
+        <div className="glass rounded-xl p-8 text-center">
+          <div className="animate-spin text-6xl mb-4">⏳</div>
+          <p className="text-white text-lg">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // If user is authenticated, redirect them
+  if (isAuthenticated) {
+    // If profile is incomplete, send to profile setup
+    if (!profileCompleted) {
+      return <Navigate to="/profile-setup" replace />;
+    }
+    // Otherwise, send to the specified redirect
+    return <Navigate to={redirectTo} replace />;
+  }
+
+  // User is not authenticated, show the public content
   return children;
 };
 

@@ -329,10 +329,6 @@ function TestComponentsContent() {
               alert(`Auth success: ${user.email} ✅`)
               setCurrentTest(null)
             }}
-            onContinueAsGuest={() => {
-              alert('Guest mode ✅')
-              setCurrentTest(null)
-            }}
           />
         )}
         

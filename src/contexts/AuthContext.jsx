@@ -5,7 +5,7 @@ import {
   createUserProfile,
   checkProfileCompletion,
 } from '../services/profileService';
-import { v4 as uuidv4 } from 'uuid';
+import { StorageHelper } from '../utils/storage';
 
 /**
  * Authentication Context
@@ -64,59 +64,94 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const migrateGuestData = async (authenticatedUser) => {
+    const guestProfile = StorageHelper.load('profile');
+    if (!guestProfile || !authenticatedUser?.id) {
+      return;
+    }
+
+    const mappedProfile = {
+      id: authenticatedUser.id,
+      email: authenticatedUser.email || null,
+      full_name: guestProfile.full_name ?? guestProfile.fullName ?? null,
+      grade: guestProfile.grade ?? null,
+      graduation_year: guestProfile.graduation_year ?? guestProfile.graduationYear ?? null,
+      high_school: guestProfile.high_school ?? guestProfile.highSchool ?? null,
+      state: guestProfile.state ?? null,
+      interests: guestProfile.interests ?? null,
+      budget: guestProfile.budget ?? null,
+      profile_complete: guestProfile.profile_complete ?? guestProfile.profileComplete ?? null,
+      migrated_from_guest: true,
+    };
+
+    const { error } = await supabase
+      .from('users')
+      .upsert(mappedProfile, { onConflict: 'id' });
+
+    if (!error) {
+      StorageHelper.remove('profile');
+      sessionStorage.removeItem('guestUser');
+      sessionStorage.removeItem('pathwise_guest_id');
+    } else {
+      console.error('Guest profile migration failed:', error);
+    }
+  };
+
   // Initialize auth state
   useEffect(() => {
     let mounted = true;
     console.log('🔐 AuthContext: Starting initialization...');
 
-    // Skip getSession - it hangs
-    // For guest users, create a fake user from localStorage
-   // ALWAYS create guest user (don't require email)
-const guestEmail = localStorage.getItem('pathwise_beta_email') || 'guest-student@mypathwiz.com';
+    const initializeAuth = async () => {
+      try {
+        const { data: { session }, error } = await supabase.auth.getSession();
 
-// ✅ FIX: Generate unique guest ID for each SESSION (not persistent across browser closes)
-// SECURITY: Use sessionStorage to prevent UUID collision on shared devices
-// Each browser tab/window gets its own isolated session
-let guestId = sessionStorage.getItem('pathwise_guest_id');
+        if (error) {
+          throw error;
+        }
 
-if (!guestId) {
-  // Generate new UUID for this session (Supabase requires UUID format)
-  guestId = uuidv4();
+        if (session?.user) {
+          setUser(session.user);
+          setSession(session);
+          await migrateGuestData(session.user);
+          await fetchUserProfile(session.user.id);
+        } else {
+          setUser(null);
+          setSession(null);
+        }
+      } catch (error) {
+        console.error('Auth error:', error);
+        setUser(null);
+        setSession(null);
+      } finally {
+        if (mounted) {
+          setLoading(false);
+        }
+      }
+    };
 
-  // Store in sessionStorage (auto-cleared when tab closes)
-  sessionStorage.setItem('pathwise_guest_id', guestId);
-  console.log('✅ AuthContext: Generated NEW session UUID:', guestId);
-} else {
-  console.log('✅ AuthContext: Using EXISTING session ID:', guestId);
-}
+    initializeAuth();
 
-console.log('✅ AuthContext: Creating guest user', { email: guestEmail, id: guestId });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      async (event, session) => {
+        if (session?.user) {
+          setUser(session.user);
+          setSession(session);
+          await migrateGuestData(session.user);
+          await fetchUserProfile(session.user.id);
+        } else {
+          setUser(null);
+          setSession(null);
+        }
+      }
+    );
 
-const guestUser = {
-  id: guestId,
-  email: guestEmail,
-  role: 'authenticated',
-  isGuest: true  // FIX: Mark as guest user so ProtectedRoute can detect it
-};
+    console.log('✅ AuthContext: Initialization complete (getSession)');
 
-// Also set sessionStorage flag for isGuest() function check
-// SECURITY: Use sessionStorage for session isolation
-sessionStorage.setItem('guestUser', 'true');
-
-setUser(guestUser);
-setSession({ user: guestUser });
-
-// Load user role from localStorage if exists
-const savedRole = localStorage.getItem('userRole');
-if (savedRole) {
-  console.log('🔐 AuthContext: Loaded role from localStorage:', savedRole);
-  setUserRole(savedRole);
-}
-
-    setLoading(false);
-    console.log('✅ AuthContext: Initialization complete (bypassed getSession)');
-
-    return () => { mounted = false; };
+    return () => {
+      mounted = false;
+      subscription?.unsubscribe();
+    };
   }, []);
 
   /**
@@ -210,6 +245,8 @@ if (savedRole) {
       setSession(null);
       setUserRole(null);
       localStorage.removeItem('userRole');
+      sessionStorage.removeItem('pathwise_guest_id');
+      sessionStorage.removeItem('guestUser');
 
       return { error: null };
     } catch (error) {
@@ -228,32 +265,17 @@ if (savedRole) {
   }, []);
 
   /**
-   * Guest mode sign in (no authentication required)
-   * Used for demo/testing purposes
+   * Sign in with Google OAuth
    */
-  const signInAsGuest = useCallback((role) => {
-    const guestUser = {
-      id: uuidv4(), // Generate UUID for Supabase compatibility
-      email: `guest-${role}@mypathwiz.com`,
-      role: role,
-      isGuest: true,
-    };
-
-    setUser(guestUser);
-    setUserRole(role);
-    localStorage.setItem('userRole', role);
-    localStorage.setItem('guestUser', JSON.stringify(guestUser));
-    localStorage.setItem('pathwise_guest_id', guestUser.id); // Store UUID
-
-    return { data: { user: guestUser }, error: null };
+  const signInWithGoogle = useCallback(async () => {
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}/profile-setup`
+      }
+    });
+    return { data, error };
   }, []);
-
-  /**
-   * Check if current user is a guest
-   */
-  const isGuest = () => {
-    return user?.isGuest === true || localStorage.getItem('guestUser') !== null;
-  };
 
   const value = {
     user,
@@ -265,8 +287,9 @@ if (savedRole) {
     signUp,
     signOut,
     setRole,
-    signInAsGuest,
-    isGuest: isGuest(),
+    signInWithGoogle,
+    isAuthenticated: !!user,
+    isGuest: false,
     profileCompleted: profile?.profile_complete || false, // FIX: Use 'profile_complete' not 'profile_completed'
   };
 

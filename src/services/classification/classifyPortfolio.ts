@@ -17,6 +17,7 @@ import {
   PORTFOLIO_SCORING,
   RISK_LEVELS,
 } from './constants/classificationConstants';
+import { logError } from '../../utils/monitoring';
 
 /**
  * Calculates a portfolio balance score and provides recommendations
@@ -58,16 +59,19 @@ export function calculatePortfolioBalance(
   student: StudentProfile,
   reclassify: boolean = true
 ): PortfolioBalance | null {
-  // Validate inputs
-  if (!applications || applications.length === 0) {
-    console.log('📊 Portfolio Balance: No applications to analyze');
-    return null;
-  }
+  try {
+    // Validate inputs
+    if (!applications || applications.length === 0) {
+      return null; // Empty portfolio is valid
+    }
 
-  if (!student) {
-    console.error('❌ Portfolio Balance: student profile is required');
-    return null;
-  }
+    if (!student) {
+      logError(new Error('Student profile is required'), {
+        component: 'classifyPortfolio',
+        action: 'calculatePortfolioBalance'
+      });
+      return null;
+    }
 
   console.log(`📊 Calculating Portfolio Balance for ${applications.length} applications`);
   console.log('📊 Current student profile:', {
@@ -220,6 +224,17 @@ export function calculatePortfolioBalance(
 
   console.log('📊 Portfolio Balance Result:', result);
   return result;
+  } catch (error) {
+    logError(error as Error, {
+      component: 'classifyPortfolio',
+      action: 'calculatePortfolioBalance',
+      metadata: {
+        applicationsCount: applications?.length || 0,
+        hasStudent: !!student
+      }
+    });
+    return null; // Graceful degradation
+  }
 }
 
 /**

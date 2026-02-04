@@ -23,6 +23,12 @@ const AuthPage = () => {
     e.preventDefault();
     setError('');
     setLoading(true);
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!emailValid) {
+      setError('Please enter a valid email address');
+      setLoading(false);
+      return;
+    }
 
     try {
       let result;
@@ -61,7 +67,7 @@ const AuthPage = () => {
 
         {/* Error Message */}
         {error && (
-          <div className="bg-red-500/20 border border-red-500/50 rounded-lg p-3 mb-4">
+          <div className="bg-red-500/20 border border-red-500/50 rounded-lg p-3 mb-4" data-testid="auth-error">
             <p className="text-red-200 text-sm">{error}</p>
           </div>
         )}
@@ -77,6 +83,7 @@ const AuthPage = () => {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              data-testid="email-input"
               className="w-full px-4 py-3 md:py-3.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-white/50 text-base"
               placeholder="your@email.com"
               required
@@ -102,6 +109,7 @@ const AuthPage = () => {
           <button
             type="submit"
             disabled={loading}
+            data-testid="submit-button"
             className="w-full py-3 md:py-3.5 rounded-lg bg-white text-purple-600 font-semibold hover:bg-white/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 text-base md:text-lg"
           >
             {loading

@@ -6,7 +6,7 @@
  * Component #47: Settings System
  */
 
-import { supabase } from '../../lib/supabaseClient';
+import { supabase } from '../../lib/supabase';
 import {
   UserSettings,
   ActivityLog,

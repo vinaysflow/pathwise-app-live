@@ -32,7 +32,7 @@ const EXCELLENT_SCHOOL: School = createMockSchool({
   sat_75th: 1450,
   gpa_25: 3.7,
   gpa_75: 3.9,
-  acceptance_rate: 0.25,
+  acceptance_rate: 25,
   strengths: ['Engineering', 'Computer Science'],
   tuition_in_state: 12000,
   tuition_out_of_state: 35000,
@@ -90,7 +90,7 @@ describe('ConfidenceCalculator.forAcademicData', () => {
   });
 
   it('should award 20 points for acceptance rate', () => {
-    const withAcceptance = createMockSchool({ acceptance_rate: 0.30 });
+    const withAcceptance = createMockSchool({ acceptance_rate: 30 });
     const withoutAcceptance = createMockSchool({});
 
     const confidenceWith = ConfidenceCalculator.forAcademicData(withAcceptance);
@@ -134,7 +134,7 @@ describe('ConfidenceCalculator.forAcademicData', () => {
     const overloaded = createMockSchool({
       sat_25th: 1400,
       gpa_25: 3.8,
-      acceptance_rate: 0.10,
+      acceptance_rate: 10,
       lastUpdated: new Date().toISOString()
     });
 

@@ -15,6 +15,7 @@ import {
   calculateActivityFit,
 } from './scorers';
 import { EnhancedMatchingService } from './EnhancedMatchingService';
+import { logError } from '../../utils/monitoring';
 
 /**
  * Maximum total score cap
@@ -72,6 +73,41 @@ const DEFAULT_QUALITY_MULTIPLIER = 1.0;
  */
 export function calculateEnhancedMatch(student: StudentProfile, school: School): MatchScores {
   try {
+    // Input validation
+    if (!student) {
+      logError(new Error('Student profile is required'), {
+        component: 'MatchingService',
+        action: 'calculateEnhancedMatch'
+      });
+      return {
+        totalScore: 0,
+        academicFit: 0,
+        financialFit: 0,
+        programFit: 0,
+        campusFit: 0,
+        outcomesFit: 0,
+        activityFit: 0,
+        qualityScore: 0,
+      };
+    }
+
+    if (!school) {
+      logError(new Error('School data is required'), {
+        component: 'MatchingService',
+        action: 'calculateEnhancedMatch'
+      });
+      return {
+        totalScore: 0,
+        academicFit: 0,
+        financialFit: 0,
+        programFit: 0,
+        campusFit: 0,
+        outcomesFit: 0,
+        activityFit: 0,
+        qualityScore: 0,
+      };
+    }
+
     // Calculate individual dimension scores
     const academicFit = calculateAcademicFit(student, school);
     const financialFit = calculateFinancialFit(student, school);
@@ -101,7 +137,15 @@ export function calculateEnhancedMatch(student: StudentProfile, school: School):
       qualityScore: Math.round((school.dataQualityScore || 100) * qualityMultiplier),
     };
   } catch (error) {
-    console.warn('Error in calculateEnhancedMatch:', (error as Error).message);
+    logError(error as Error, {
+      component: 'MatchingService',
+      action: 'calculateEnhancedMatch',
+      metadata: {
+        hasStudent: !!student,
+        hasSchool: !!school,
+        schoolName: school?.name
+      }
+    });
     return {
       totalScore: 0,
       academicFit: 0,
@@ -133,7 +177,14 @@ export function calculateMatchScore(student: StudentProfile, school: School): nu
     const enhanced = calculateEnhancedMatch(student, school);
     return enhanced.totalScore || 0;
   } catch (error) {
-    console.warn('Error in calculateMatchScore:', (error as Error).message);
+    logError(error as Error, {
+      component: 'MatchingService',
+      action: 'calculateMatchScore',
+      metadata: {
+        hasStudent: !!student,
+        hasSchool: !!school
+      }
+    });
     return 0;
   }
 }
@@ -165,6 +216,73 @@ export function calculateEnhancedMatchWithV2(
   school: School
 ): MatchScores {
   try {
+    // Input validation
+    if (!student) {
+      logError(new Error('Student profile is required'), {
+        component: 'MatchingService',
+        action: 'calculateEnhancedMatchWithV2'
+      });
+      return {
+        totalScore: 0,
+        academicFit: 0,
+        financialFit: 0,
+        programFit: 0,
+        campusFit: 0,
+        outcomesFit: 0,
+        activityFit: 0,
+        qualityScore: 0,
+        enhancedScores: {
+          programFit: 0,
+          financialFit: 0,
+          outcomesFit: 0,
+          diversityFit: 0,
+          totalScore: 0,
+          percentageScore: 0,
+          letterGrade: 'F',
+          emoji: '🚨',
+          breakdown: {
+            programFit: { score: 0, maxScore: 20, percentage: 0 },
+            financialFit: { score: 0, maxScore: 20, percentage: 0 },
+            outcomesFit: { score: 0, maxScore: 10, percentage: 0 },
+            diversityFit: { score: 0, maxScore: 10, percentage: 0 },
+          },
+        },
+      };
+    }
+
+    if (!school) {
+      logError(new Error('School data is required'), {
+        component: 'MatchingService',
+        action: 'calculateEnhancedMatchWithV2'
+      });
+      return {
+        totalScore: 0,
+        academicFit: 0,
+        financialFit: 0,
+        programFit: 0,
+        campusFit: 0,
+        outcomesFit: 0,
+        activityFit: 0,
+        qualityScore: 0,
+        enhancedScores: {
+          programFit: 0,
+          financialFit: 0,
+          outcomesFit: 0,
+          diversityFit: 0,
+          totalScore: 0,
+          percentageScore: 0,
+          letterGrade: 'F',
+          emoji: '🚨',
+          breakdown: {
+            programFit: { score: 0, maxScore: 20, percentage: 0 },
+            financialFit: { score: 0, maxScore: 20, percentage: 0 },
+            outcomesFit: { score: 0, maxScore: 10, percentage: 0 },
+            diversityFit: { score: 0, maxScore: 10, percentage: 0 },
+          },
+        },
+      };
+    }
+
     // Step 1: Calculate traditional scores (backward compatibility)
     const traditionalScores = calculateEnhancedMatch(student, school);
 
@@ -177,28 +295,70 @@ export function calculateEnhancedMatchWithV2(
       enhancedScores,
     };
   } catch (error) {
-    console.warn('Error in calculateEnhancedMatchWithV2:', (error as Error).message);
+    logError(error as Error, {
+      component: 'MatchingService',
+      action: 'calculateEnhancedMatchWithV2',
+      metadata: {
+        hasStudent: !!student,
+        hasSchool: !!school,
+        schoolName: school?.name
+      }
+    });
 
     // Return traditional scores with empty enhanced scores on error
-    const traditionalScores = calculateEnhancedMatch(student, school);
-    return {
-      ...traditionalScores,
-      enhancedScores: {
-        programFit: 0,
-        financialFit: 0,
-        outcomesFit: 0,
-        diversityFit: 0,
-        totalScore: 0,
-        percentageScore: 0,
-        letterGrade: 'F',
-        emoji: '🚨',
-        breakdown: {
-          programFit: { score: 0, maxScore: 20, percentage: 0 },
-          financialFit: { score: 0, maxScore: 20, percentage: 0 },
-          outcomesFit: { score: 0, maxScore: 10, percentage: 0 },
-          diversityFit: { score: 0, maxScore: 10, percentage: 0 },
+    try {
+      const traditionalScores = calculateEnhancedMatch(student, school);
+      return {
+        ...traditionalScores,
+        enhancedScores: {
+          programFit: 0,
+          financialFit: 0,
+          outcomesFit: 0,
+          diversityFit: 0,
+          totalScore: 0,
+          percentageScore: 0,
+          letterGrade: 'F',
+          emoji: '🚨',
+          breakdown: {
+            programFit: { score: 0, maxScore: 20, percentage: 0 },
+            financialFit: { score: 0, maxScore: 20, percentage: 0 },
+            outcomesFit: { score: 0, maxScore: 10, percentage: 0 },
+            diversityFit: { score: 0, maxScore: 10, percentage: 0 },
+          },
         },
-      },
-    };
+      };
+    } catch (fallbackError) {
+      // Complete fallback if even traditional scores fail
+      logError(fallbackError as Error, {
+        component: 'MatchingService',
+        action: 'calculateEnhancedMatchWithV2-fallback'
+      });
+      return {
+        totalScore: 0,
+        academicFit: 0,
+        financialFit: 0,
+        programFit: 0,
+        campusFit: 0,
+        outcomesFit: 0,
+        activityFit: 0,
+        qualityScore: 0,
+        enhancedScores: {
+          programFit: 0,
+          financialFit: 0,
+          outcomesFit: 0,
+          diversityFit: 0,
+          totalScore: 0,
+          percentageScore: 0,
+          letterGrade: 'F',
+          emoji: '🚨',
+          breakdown: {
+            programFit: { score: 0, maxScore: 20, percentage: 0 },
+            financialFit: { score: 0, maxScore: 20, percentage: 0 },
+            outcomesFit: { score: 0, maxScore: 10, percentage: 0 },
+            diversityFit: { score: 0, maxScore: 10, percentage: 0 },
+          },
+        },
+      };
+    }
   }
 }

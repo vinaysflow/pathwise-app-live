@@ -4,6 +4,7 @@ import { ApplicationsService } from '../services/applications/ApplicationsServic
 import { StorageHelper } from '../utils/storage';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
 import { SkeletonList } from '../components/loading/SkeletonCard';
+import ApplicationProgressCard from '../components/applications/ApplicationProgressCard';
 import toast from 'react-hot-toast';
 
 const STATUS_OPTIONS = [
@@ -47,12 +48,13 @@ const ApplicationsPage = () => {
         setLoading(true);
         setError(null);
 
+        let applicationData = [];
+
         if (isGuest) {
           // GUEST MODE: Load from localStorage
           console.log('💾 Guest mode - loading from localStorage');
-          const data = StorageHelper.load('applications') || [];
-          console.log('✅ ApplicationsPage: Got data from localStorage:', data);
-          setApplications(data);
+          applicationData = StorageHelper.load('applications') || [];
+          console.log('✅ ApplicationsPage: Got data from localStorage:', applicationData);
         } else {
           // AUTHENTICATED MODE: Load from database
           if (!user?.id) {
@@ -63,9 +65,54 @@ const ApplicationsPage = () => {
           }
 
           console.log('🔐 Authenticated mode - loading from database');
-          const data = await ApplicationsService.getAll(user.id);
-          console.log('✅ ApplicationsPage: Got data from database:', data);
-          setApplications(data);
+          applicationData = await ApplicationsService.getAll(user.id);
+          console.log('✅ ApplicationsPage: Got data from database:', applicationData);
+        }
+
+        // Fetch school data for cost calculations
+        if (applicationData.length > 0) {
+          const schoolIds = [...new Set(applicationData.map(app => app.school_id).filter(Boolean))];
+
+          if (schoolIds.length > 0) {
+            try {
+              console.log('🏫 Fetching school data for cost calculations:', schoolIds.length, 'schools');
+
+              // For now, we'll fetch schools individually (can be optimized later)
+              const schoolPromises = schoolIds.map(async (schoolId) => {
+                try {
+                  // We need to get school by ID, but SchoolService.search might work for names
+                  // This is a temporary implementation
+                  const schools = await SchoolService.getAll();
+                  return schools.find(school => school.id === schoolId) || null;
+                } catch (error) {
+                  console.warn(`Failed to fetch school ${schoolId}:`, error);
+                  return null;
+                }
+              });
+
+              const schoolData = await Promise.all(schoolPromises);
+              const schoolMap = {};
+              schoolData.forEach(school => {
+                if (school) schoolMap[school.id] = school;
+              });
+
+              // Enrich applications with school data
+              const enrichedApplications = applicationData.map(app => ({
+                ...app,
+                schoolData: schoolMap[app.school_id] || null
+              }));
+
+              setApplications(enrichedApplications);
+            } catch (error) {
+              console.warn('Failed to fetch school data:', error);
+              // Still set applications without school data
+              setApplications(applicationData);
+            }
+          } else {
+            setApplications(applicationData);
+          }
+        } else {
+          setApplications([]);
         }
       } catch (err) {
         console.error('❌ ApplicationsPage: Failed:', err);
@@ -381,7 +428,7 @@ const ApplicationsPage = () => {
       <div className="glass rounded-xl p-6">
         <h2 className="text-xl font-bold text-white mb-6">All Applications</h2>
         {applications.length === 0 ? (
-          <div className="text-center py-12">
+          <div className="text-center py-12" data-testid="empty-applications">
             <div className="text-6xl mb-4">📚</div>
             <h3 className="text-xl font-semibold text-white mb-2">No Applications Yet</h3>
             <p className="text-white/70 mb-6">Start adding schools to track your college applications</p>
@@ -393,142 +440,17 @@ const ApplicationsPage = () => {
             </button>
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-6">
             {applications.map((app) => (
-              <div key={app.id} className="bg-white/5 rounded-lg p-4 transition-colors">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-white mb-2">
-                      {app.school_name || 'Unknown School'}
-                    </h3>
-
-                    {/* Deadline Date Picker */}
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="text-white/60 text-sm">Deadline:</span>
-                      <input
-                        type="date"
-                        value={app.deadline || ''}
-                        onChange={(e) => handleDeadlineChange(app.id, e.target.value)}
-                        disabled={updating === app.id}
-                        className="px-2 py-1 bg-white/10 border border-white/20 text-white text-sm rounded disabled:opacity-50"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    {/* Status Dropdown */}
-                    <select
-                      value={app.status || 'not_started'}
-                      onChange={(e) => handleStatusChange(app.id, e.target.value)}
-                      disabled={updating === app.id}
-                      className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(app.status)} disabled:opacity-50 cursor-pointer`}
-                    >
-                      {STATUS_OPTIONS.map(opt => (
-                        <option key={opt.value} value={opt.value} className="bg-gray-800">
-                          {opt.label}
-                        </option>
-                      ))}
-                    </select>
-
-                    {/* Remove Button - MORE VISIBLE */}
-                    <button
-                      onClick={() => handleRemoveApplication(app.id, app.school_name, app.category)}
-                      disabled={updating === app.id}
-                      className="flex items-center gap-2 px-3 py-2 text-red-400 hover:text-white bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 hover:border-red-500/50 rounded-lg transition-all disabled:opacity-50 font-medium text-sm"
-                      title="Remove from applications"
-                    >
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                      </svg>
-                      <span className="hidden sm:inline">Remove</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Progress Bar */}
-                <div className="relative h-2 bg-white/10 rounded-full overflow-hidden mb-2">
-                  <div
-                    className="absolute inset-y-0 left-0 bg-blue-500 transition-all"
-                    style={{ width: `${app.progress_percentage || 0}%` }}
-                  ></div>
-                </div>
-                <p className="text-white/60 text-xs mb-3">{app.progress_percentage || 0}% Complete</p>
-
-                {/* Requirements Checklist Toggle */}
-                <button
-                  onClick={() => toggleExpanded(app.id)}
-                  className="text-white/70 hover:text-white text-sm flex items-center gap-2"
-                >
-                  <span>{expandedApps.has(app.id) ? '▼' : '▶'}</span>
-                  Requirements Checklist
-                </button>
-
-                {/* Expandable Requirements */}
-                {expandedApps.has(app.id) && (
-                  <div className="mt-3 space-y-2 pl-6">
-                    <label className="flex items-center gap-2 text-white/80 text-sm cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={app.common_app_complete || false}
-                        onChange={() => handleRequirementToggle(app.id, 'common_app_complete', app.common_app_complete)}
-                        disabled={updating === app.id}
-                        className="w-4 h-4 cursor-pointer disabled:opacity-50"
-                      />
-                      Common App Complete
-                    </label>
-                    <label className="flex items-center gap-2 text-white/80 text-sm cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={app.supplemental_essays_complete || false}
-                        onChange={() => handleRequirementToggle(app.id, 'supplemental_essays_complete', app.supplemental_essays_complete)}
-                        disabled={updating === app.id}
-                        className="w-4 h-4 cursor-pointer disabled:opacity-50"
-                      />
-                      Supplemental Essays Complete
-                    </label>
-                    <label className="flex items-center gap-2 text-white/80 text-sm cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={app.recommendations_complete || false}
-                        onChange={() => handleRequirementToggle(app.id, 'recommendations_complete', app.recommendations_complete)}
-                        disabled={updating === app.id}
-                        className="w-4 h-4 cursor-pointer disabled:opacity-50"
-                      />
-                      Recommendations Complete
-                    </label>
-                    <label className="flex items-center gap-2 text-white/80 text-sm cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={app.test_scores_sent || false}
-                        onChange={() => handleRequirementToggle(app.id, 'test_scores_sent', app.test_scores_sent)}
-                        disabled={updating === app.id}
-                        className="w-4 h-4 cursor-pointer disabled:opacity-50"
-                      />
-                      Test Scores Sent
-                    </label>
-                    <label className="flex items-center gap-2 text-white/80 text-sm cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={app.transcripts_sent || false}
-                        onChange={() => handleRequirementToggle(app.id, 'transcripts_sent', app.transcripts_sent)}
-                        disabled={updating === app.id}
-                        className="w-4 h-4 cursor-pointer disabled:opacity-50"
-                      />
-                      Transcripts Sent
-                    </label>
-                    <label className="flex items-center gap-2 text-white/80 text-sm cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={app.fafsa_complete || false}
-                        onChange={() => handleRequirementToggle(app.id, 'fafsa_complete', app.fafsa_complete)}
-                        disabled={updating === app.id}
-                        className="w-4 h-4 cursor-pointer disabled:opacity-50"
-                      />
-                      FAFSA Complete
-                    </label>
-                  </div>
-                )}
-              </div>
+              <ApplicationProgressCard
+                key={app.id}
+                application={app}
+                onToggleRequirement={handleRequirementToggle}
+                onUpdateStatus={handleStatusChange}
+                onUpdateDeadline={handleDeadlineChange}
+                onRemove={handleRemoveApplication}
+                updating={updating}
+              />
             ))}
           </div>
         )}

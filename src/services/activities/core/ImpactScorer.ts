@@ -9,8 +9,8 @@ import type {
   Activity,
   ImpactScoreBreakdown,
   DepthBreadthAnalysis,
-  ActivityCategory,
 } from '../types';
+import { ActivityCategory } from '../types';
 import { calculateTotalHours, clamp } from '../utils';
 
 /**

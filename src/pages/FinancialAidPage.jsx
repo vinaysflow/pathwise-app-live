@@ -3,7 +3,10 @@ import { useAuth } from '../contexts/AuthContext';
 import { FinancialAidService } from '../services/financial/FinancialAidService';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { useEmailGate } from '../hooks/useEmailGate';
+import { useProfile } from '../hooks/useProfile';
+import { StorageHelper } from '../utils/storage';
 import EmailGateModal from '../components/auth/EmailGateModal';
+import EmptyState from '../components/ui/EmptyState';
 
 /**
  * Financial Aid Page - EFC calculator and net price estimator
@@ -14,6 +17,7 @@ import EmailGateModal from '../components/auth/EmailGateModal';
 
 const FinancialAidPage = () => {
   const { user } = useAuth();
+  const { profile } = useProfile();
 
   // Form state
   const [formData, setFormData] = useState({
@@ -40,7 +44,7 @@ const FinancialAidPage = () => {
     if (user) {
       loadExistingData();
     }
-  }, [user]);
+  }, [user, profile]);
 
   const loadExistingData = async () => {
     try {
@@ -48,16 +52,7 @@ const FinancialAidPage = () => {
       console.log(`💰 FinancialAidPage: Loading data (Guest mode: ${isGuest})`);
 
       // Load user profile to get home state (for in-state tuition calculation)
-      let userProfile = null;
-      if (isGuest) {
-        userProfile = StorageHelper.load('profile');
-      } else if (user?.id) {
-        // For authenticated users, load from database (would need ProfileService)
-        // For now, check localStorage as fallback
-        userProfile = StorageHelper.load('profile');
-      }
-
-      const userHomeState = userProfile?.homeState || null;
+      const userHomeState = profile?.homeState || null;
       console.log(`🏠 User home state: ${userHomeState || 'Not set'}`);
 
       // Load existing financial profile (only for authenticated users)
@@ -421,12 +416,13 @@ const FinancialAidPage = () => {
                 </div>
               </>
             ) : (
-              <div className="text-center py-12">
-                <div className="text-6xl mb-4">🧮</div>
-                <p className="text-white/70 text-sm">
-                  Enter your financial information and click "Calculate EFC" to see your estimated family contribution.
-                </p>
-              </div>
+              <EmptyState
+                type="financial-aid"
+                title="Calculate Your EFC"
+                description="Enter your financial information to see your estimated family contribution and net costs"
+                actionText="Start Calculator"
+                onAction={() => document.getElementById('efc-calculator')?.scrollIntoView({ behavior: 'smooth' })}
+              />
             )}
           </div>
         </div>

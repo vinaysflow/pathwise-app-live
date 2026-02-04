@@ -43,7 +43,7 @@ describe('EnhancedMatchingService', () => {
   const mockSchool: School = {
     id: 'test-school-1',
     name: 'Test University',
-    acceptance_rate: 0.35,
+    acceptance_rate: 35,
     sat_math_25th: 600,
     sat_math_75th: 750,
     programs: { computer: 0.25 },

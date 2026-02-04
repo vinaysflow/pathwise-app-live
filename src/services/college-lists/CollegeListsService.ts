@@ -7,7 +7,8 @@
  * Component #46: College Lists System
  */
 
-import { supabase } from '../../lib/supabaseClient';
+import { supabase } from '../../lib/supabase';
+import { normalizeAcceptanceRate } from '../schools/SchoolService';
 import {
   CollegeList,
   ListSchool,
@@ -23,6 +24,11 @@ import {
   transformSchoolComparisonFromDB,
   transformListPreferencesFromDB
 } from '../../types/college-lists';
+
+function normalizeThreshold(value: number | undefined, fallback: number): number {
+  if (value == null || !Number.isFinite(value)) return fallback;
+  return value <= 1 ? value * 100 : value;
+}
 
 export class CollegeListsService {
   // ==================== COLLEGE LISTS ====================
@@ -290,14 +296,16 @@ export class CollegeListsService {
     },
     preferences?: ListPreferences
   ): CategoryRecommendation {
-    const reachThreshold = preferences?.defaultReachThreshold || 0.30;
-    const matchThreshold = preferences?.defaultMatchThreshold || 0.50;
+    const reachThreshold = normalizeThreshold(preferences?.defaultReachThreshold, 30);
+    const matchThreshold = normalizeThreshold(preferences?.defaultMatchThreshold, 50);
+    const normalizedRate = normalizeAcceptanceRate(acceptanceRate);
+    const effectiveRate = normalizedRate ?? 50;
 
     // Basic categorization by acceptance rate
     let baseCategory: 'reach' | 'match' | 'safety';
-    if (acceptanceRate < reachThreshold) {
+    if (effectiveRate < reachThreshold) {
       baseCategory = 'reach';
-    } else if (acceptanceRate < matchThreshold) {
+    } else if (effectiveRate < matchThreshold) {
       baseCategory = 'match';
     } else {
       baseCategory = 'safety';
@@ -308,7 +316,7 @@ export class CollegeListsService {
 
     let recommendedCategory = baseCategory;
     let confidence = 0.7; // Base confidence
-    let reasoning = `School has ${(acceptanceRate * 100).toFixed(1)}% acceptance rate.`;
+    let reasoning = `School has ${effectiveRate.toFixed(1)}% acceptance rate.`;
 
     // Strong profile can upgrade category
     if (profileStrength >= 0.85 && baseCategory === 'reach') {
@@ -336,7 +344,7 @@ export class CollegeListsService {
     return {
       schoolId: '',
       schoolName: '',
-      acceptanceRate,
+      acceptanceRate: effectiveRate,
       recommendedCategory,
       confidence,
       reasoning
@@ -394,9 +402,10 @@ export class CollegeListsService {
         .eq('id', school.schoolId)
         .single();
 
-      if (schoolData?.acceptance_rate) {
+      const normalizedRate = normalizeAcceptanceRate(schoolData?.acceptance_rate);
+      if (typeof normalizedRate === 'number') {
         const recommendation = this.categorizeSchool(
-          schoolData.acceptance_rate,
+          normalizedRate,
           studentProfile,
           preferences
         );
@@ -454,7 +463,9 @@ export class CollegeListsService {
         .in('id', schoolIds);
 
       if (data && data.length > 0) {
-        const rates = data.map(d => d.acceptance_rate).filter(r => r != null);
+        const rates = data
+          .map(d => normalizeAcceptanceRate(d.acceptance_rate))
+          .filter((rate): rate is number => typeof rate === 'number');
         if (rates.length > 0) {
           stats.averageAcceptanceRate =
             rates.reduce((sum, rate) => sum + rate, 0) / rates.length;
@@ -660,9 +671,9 @@ export class CollegeListsService {
       .insert([
         {
           user_id: userId,
-          default_reach_threshold: 0.30,
-          default_match_threshold: 0.50,
-          default_safety_threshold: 1.00,
+          default_reach_threshold: 30,
+          default_match_threshold: 50,
+          default_safety_threshold: 100,
           auto_categorize: true,
           show_stats: true,
           preferred_list_view: 'grid'

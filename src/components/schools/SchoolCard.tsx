@@ -28,9 +28,11 @@
  */
 
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import type { SchoolCardProps, School } from './SchoolCard.types';
 import { getSchoolRecommendation } from '../../services/recommendations/recommendationEngine';
 import RecommendationBadge from '../recommendations/RecommendationBadge';
+import { useSchoolEarnings } from '../../hooks/useSchoolEarnings';
 
 /**
  * SchoolCard Component
@@ -43,10 +45,60 @@ export const SchoolCard: React.FC<SchoolCardProps> = ({
   onCardClick,
   onAddToApplications,
   generateInsights,
-  isFirst = false
+  isFirst = false,
+  studentMajor,
+  prefetchedEarnings
 }) => {
+  const navigate = useNavigate();
   // Calculate scholarship count
   const scholarshipCount = getScholarshipsCount?.(school.name, studentData) || 0;
+
+  const resolvedMajor = studentMajor || studentData.major;
+  const rawScorecardId =
+    (school as any).college_scorecard_id ||
+    (school as any).scorecard_id ||
+    '';
+  const scorecardId =
+    rawScorecardId ||
+    (typeof (school as any).id === 'string' && (school as any).id.startsWith('school-')
+      ? (school as any).id.replace('school-', '')
+      : '');
+
+  const shouldFetchEarnings = !prefetchedEarnings && !!resolvedMajor && !!scorecardId;
+  const schoolId = (school as any).id || school.name;
+
+  const { earnings, isLoading: earningsLoading } = useSchoolEarnings(
+    shouldFetchEarnings ? schoolId : undefined,
+    shouldFetchEarnings ? scorecardId : undefined,
+    shouldFetchEarnings ? resolvedMajor : undefined
+  );
+
+  console.log('SchoolCard debug:', {
+    studentMajor,
+    studentDataMajor: studentData?.major,
+    resolvedMajor,
+    scorecardId,
+    shouldFetchEarnings,
+    prefetchedEarnings,
+    earnings
+  });
+
+  const displayEarnings =
+    prefetchedEarnings ||
+    (earnings
+      ? {
+          medianEarnings1yr: earnings.medianEarnings1yr,
+          medianEarnings4yr: earnings.medianEarnings4yr,
+          medianEarnings5yr: earnings.medianEarnings5yr,
+          isLoading: earningsLoading,
+        }
+      : null);
+
+  const earningsValue =
+    displayEarnings?.medianEarnings5yr ||
+    displayEarnings?.medianEarnings4yr ||
+    displayEarnings?.medianEarnings1yr;
+  const earningsIsLoading = displayEarnings?.isLoading ?? earningsLoading;
 
   // Determine if student is in-state
   const isInState = studentData.homeState === school.stateCode;
@@ -107,6 +159,7 @@ export const SchoolCard: React.FC<SchoolCardProps> = ({
   return (
     <div
       onClick={handleCardClick}
+      data-testid="school-card"
       className={`relative overflow-visible bg-white/5 rounded-2xl p-4 sm:p-6 backdrop-blur-xl border border-white/30 shadow-2xl shadow-black/20 hover:bg-white/20 hover:scale-[1.01] transition-all cursor-pointer ${
         isFirst ? 'school-card' : ''
       }`}
@@ -134,6 +187,38 @@ export const SchoolCard: React.FC<SchoolCardProps> = ({
           </div>
         </div>
       )}
+
+      {/* Earnings Badge */}
+      <div className={`absolute ${scholarshipCount > 0 ? 'top-12' : 'top-2'} right-2 z-10`}>
+        {earningsIsLoading ? (
+          <div className="bg-white/20 px-3 py-2 rounded-xl animate-pulse">
+            <div className="h-4 w-16 bg-white/30 rounded"></div>
+          </div>
+        ) : earningsValue ? (
+          <div className="bg-gradient-to-br from-green-500 to-emerald-600 text-white px-3 py-2 rounded-xl font-bold shadow-xl text-xs sm:text-sm flex items-center gap-1">
+            <span>💰</span>
+            <span>${Math.round(earningsValue / 1000)}K</span>
+          </div>
+        ) : resolvedMajor ? (
+          <div
+            title="Program earnings data not available for this school"
+            className="bg-white/10 text-white/60 px-3 py-2 rounded-xl text-[10px] sm:text-xs font-medium border border-white/20"
+          >
+            Earnings data unavailable
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              navigate('/profile-enhance');
+            }}
+            className="bg-white/10 text-white/60 px-3 py-2 rounded-xl text-[10px] sm:text-xs font-medium border border-white/20 hover:text-white/80 hover:border-white/40 transition-colors"
+          >
+            Set major for earnings
+          </button>
+        )}
+      </div>
 
       {/* School Info */}
       <div className="pt-12 pb-2">
@@ -193,11 +278,23 @@ export const SchoolCard: React.FC<SchoolCardProps> = ({
 
       {/* Compact Metrics Line */}
       {percentiles && (
-        <div className="mt-2 text-[11px] sm:text-xs text-white/70 flex items-center gap-2">
+        <div className="mt-2 text-[11px] sm:text-xs text-white/70 flex items-center gap-2 flex-wrap">
           <span>📈</span>
           <span>
             AR {acceptanceRate}% · GPA pct {percentiles.gpaPercentile ?? '?'} · SAT pct{' '}
             {percentiles.satPercentile ?? '?'} · Chance {admissionChance}%
+            {resolvedMajor && earningsIsLoading && (
+              <>
+                {' '}
+                · <span className="animate-pulse">Loading earnings...</span>
+              </>
+            )}
+            {resolvedMajor && !earningsIsLoading && earningsValue && (
+              <>
+                {' '}
+                · <span className="text-green-400">{resolvedMajor}: ${Math.round(earningsValue / 1000)}K</span>
+              </>
+            )}
           </span>
         </div>
       )}
@@ -262,6 +359,7 @@ export const SchoolCard: React.FC<SchoolCardProps> = ({
       <div className="mt-4 pt-4 border-t border-white/20">
         <button
           onClick={handleAddToApplications}
+          data-testid="add-to-applications"
           className="w-full py-3 px-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg font-semibold hover:from-purple-600 hover:to-pink-600 transition-all touch-target"
         >
           ➕ Add to Applications

@@ -215,22 +215,20 @@ interface ScholarshipEligibility {
 
 ### StudentProfile
 
-```typescript
-interface StudentProfile {
-  id: string;
-  name: string;
-  gpa: number;
-  satScore?: number;
-  actScore?: number;
-  major?: string[];
-  state?: string;
-  ethnicity?: string;
-  gender?: string;
-  firstGeneration?: boolean;
-  financialNeed?: boolean;
-  classYear?: 'freshman' | 'sophomore' | 'junior' | 'senior';
-}
-```
+The `StudentProfile` type is defined in `src/types/StudentProfile.types.ts` (single source of truth).
+
+See the complete type definition with all fields at: `src/types/StudentProfile.types.ts`
+
+Key fields used by scholarship matching:
+- `gpa?: number` - GPA on 4.0 scale
+- `satScore?: number` - SAT score (400-1600)
+- `actScore?: number` - ACT score (1-36)
+- `major?: string | string[]` - Intended major(s)
+- `homeState?: string` - Home state (alternative: `state`)
+- `firstGeneration?: boolean` - First generation college student
+- `familyIncome?: string | number` - Family income
+
+**Note:** Use `normalizeStudentProfile()` from `src/types/StudentProfile.types.ts` to ensure consistent field names before processing.
 
 ### ScholarshipMatch
 

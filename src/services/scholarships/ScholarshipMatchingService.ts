@@ -9,7 +9,8 @@
  * Based on real-world research and best practices
  */
 
-import type { StudentProfile } from '../matching/types';
+import type { StudentProfile } from '../../types/StudentProfile.types';
+import { logError } from '../../utils/monitoring';
 
 export interface Scholarship {
   id: string;
@@ -78,12 +79,37 @@ export interface ActionItem {
 export class ScholarshipMatchingService {
   /**
    * Match scholarships to student profile with 3-tier system
+   * Production-ready with error handling and validation
    */
   static matchToProfile(
     student: StudentProfile,
     allScholarships: Scholarship[]
   ): ScholarshipBundle {
-    const today = new Date();
+    try {
+      // Input validation
+      if (!student) {
+        logError(new Error('Student profile is required'), {
+          component: 'ScholarshipMatchingService',
+          action: 'matchToProfile'
+        });
+        return this.getEmptyBundle();
+      }
+
+      if (!Array.isArray(allScholarships)) {
+        logError(new Error('Scholarships must be an array'), {
+          component: 'ScholarshipMatchingService',
+          action: 'matchToProfile',
+          metadata: { scholarshipsType: typeof allScholarships }
+        });
+        return this.getEmptyBundle();
+      }
+
+      // Handle empty scholarships array gracefully
+      if (allScholarships.length === 0) {
+        return this.getEmptyBundle();
+      }
+
+      const today = new Date();
 
     // STEP 1: Filter by basic eligibility
     const eligibleScholarships = allScholarships.map(scholarship => {
@@ -126,6 +152,41 @@ export class ScholarshipMatchingService {
         items: reachOpps.slice(0, 5) // Top 5 reach opportunities
       },
       actionTimeline: actionTimeline.slice(0, 15) // Next 15 action items
+    };
+    } catch (error) {
+      // Graceful degradation: return empty bundle
+      logError(error as Error, {
+        component: 'ScholarshipMatchingService',
+        action: 'matchToProfile',
+        metadata: {
+          hasStudent: !!student,
+          scholarshipsCount: allScholarships?.length || 0
+        }
+      });
+      return this.getEmptyBundle();
+    }
+  }
+
+  /**
+   * Get empty bundle for error cases
+   */
+  private static getEmptyBundle(): ScholarshipBundle {
+    return {
+      likelyAid: {
+        total: 0,
+        items: [],
+        confidence: 0
+      },
+      priorityApplications: {
+        total: 0,
+        items: [],
+        estimatedHours: 0
+      },
+      reachOpportunities: {
+        total: 0,
+        items: []
+      },
+      actionTimeline: []
     };
   }
 

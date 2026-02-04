@@ -16,6 +16,7 @@ import { calculateEnhancedFinancialFit } from './scorers/enhancedFinancialFit';
 import { calculateEnhancedOutcomesFit } from './scorers/enhancedOutcomesFit';
 import { calculateDiversityFit } from './scorers/diversityFit';
 import type { StudentProfile, School } from './types/MatchingAlgorithm.types';
+import { SchoolService, normalizeAcceptanceRate } from '../schools/SchoolService';
 
 /**
  * Letter grade type
@@ -63,6 +64,18 @@ export interface FormattedScoreBreakdown {
 }
 
 /**
+ * Search criteria for exploration-based matching
+ */
+export interface SchoolSearchCriteria {
+  majors?: string[];
+  environment?: string;
+  size?: string;
+  gpa?: number;
+  satScore?: number;
+  country?: string;
+}
+
+/**
  * Enhanced Matching Service
  *
  * Public API for calculating enhanced matching scores.
@@ -71,20 +84,22 @@ export class EnhancedMatchingService {
   /**
    * Calculate all 4 enhanced scores for a student-school pair
    *
+   * NOW INCLUDES: Program-level ROI from Full ROI Dataset
+   *
    * @param student - Student profile
    * @param school - School data
    * @returns Enhanced score result with breakdown
    *
    * @example
-   * const scores = EnhancedMatchingService.calculateEnhancedScores(student, school);
+   * const scores = await EnhancedMatchingService.calculateEnhancedScores(student, school);
    * console.log(`Total: ${scores.totalScore}/60 (${scores.letterGrade})`);
    */
-  static calculateEnhancedScores(
+  static async calculateEnhancedScores(
     student: StudentProfile,
     school: School
-  ): EnhancedScoreResult {
-    // Calculate all 4 dimensions
-    let programFit = calculateEnhancedProgramFit(student, school);
+  ): Promise<EnhancedScoreResult> {
+    // Calculate all 4 dimensions (programFit is now async for ROI)
+    let programFit = await calculateEnhancedProgramFit(student, school);
     let financialFit = calculateEnhancedFinancialFit(student, school);
     let outcomesFit = calculateEnhancedOutcomesFit(student, school);
     let diversityFit = calculateDiversityFit(student, school);
@@ -167,6 +182,136 @@ export class EnhancedMatchingService {
     results.sort((a, b) => b.scores.totalScore - a.scores.totalScore);
 
     return results;
+  }
+
+  /**
+   * Find schools that match exploration criteria
+   */
+  static async findSchoolsByCriteria(
+    criteria: SchoolSearchCriteria,
+    limit = 20
+  ): Promise<School[]> {
+    const schools = await SchoolService.getAll();
+    if (!schools.length) return [];
+
+    const normalizedMajors = (criteria.majors || []).map((major) => major.toLowerCase());
+    const normalizedEnvironment = this.normalizeEnvironment(criteria.environment);
+    const normalizedSize = this.normalizeSize(criteria.size);
+
+    const scored = schools.map((school) => {
+      let score = 0;
+
+      if (normalizedMajors.length > 0) {
+        const programMatches = this.matchPrograms(school, normalizedMajors);
+        score += programMatches.exact ? 3 : programMatches.partial ? 1 : 0;
+      }
+
+      if (normalizedEnvironment && normalizedEnvironment !== 'any') {
+        const schoolEnvironment = this.normalizeEnvironment(school.urbanType || school.location);
+        if (schoolEnvironment === normalizedEnvironment) {
+          score += 2;
+        }
+      }
+
+      if (normalizedSize && normalizedSize !== 'any') {
+        const schoolSize = this.normalizeSize(school.size);
+        if (schoolSize === normalizedSize) {
+          score += 2;
+        }
+      }
+
+      if (typeof criteria.gpa === 'number' && school.gpa25 && school.gpa75) {
+        if (criteria.gpa >= school.gpa75) {
+          score += 2;
+        } else if (criteria.gpa >= school.gpa25) {
+          score += 1;
+        }
+      }
+
+      if (typeof criteria.satScore === 'number' && school.sat25 && school.sat75) {
+        if (criteria.satScore >= school.sat75) {
+          score += 2;
+        } else if (criteria.satScore >= school.sat25) {
+          score += 1;
+        }
+      }
+
+      return { school, score };
+    });
+
+    const filtered = normalizedMajors.length > 0
+      ? scored.filter((item) => item.score > 0)
+      : scored;
+
+    return filtered
+      .sort((a, b) => b.score - a.score)
+      .slice(0, limit)
+      .map((item) => item.school);
+  }
+
+  /**
+   * Find similar schools to a given target
+   */
+  static async findSimilarSchools(
+    targetSchool: School,
+    student: StudentProfile,
+    limit = 5
+  ): Promise<School[]> {
+    const schools = await SchoolService.getAll();
+    if (!schools.length) return [];
+
+    const targetAcceptance = normalizeAcceptanceRate(
+      targetSchool.acceptanceRate ??
+      (targetSchool as any).ar ??
+      (targetSchool as any).acceptance_rate ??
+      null
+    );
+    const targetSize = this.normalizeSize(targetSchool.size);
+    const targetType = targetSchool.type;
+    const targetRegion = targetSchool.region;
+    const targetState = targetSchool.stateCode || (targetSchool as any).state;
+
+    const majors = Array.isArray(student.major)
+      ? student.major
+      : student.major
+      ? [student.major]
+      : [];
+    const normalizedMajors = majors.map((major) => major.toLowerCase());
+
+    const scored = schools
+      .filter((school) => school.name !== targetSchool.name)
+      .map((school) => {
+        let score = 0;
+
+        const acceptance = normalizeAcceptanceRate(
+          school.acceptanceRate ??
+          (school as any).ar ??
+          (school as any).acceptance_rate ??
+          null
+        );
+        if (targetAcceptance !== null && acceptance !== null) {
+          const diff = Math.abs(targetAcceptance - acceptance);
+          if (diff <= 5) score += 2;
+          else if (diff <= 15) score += 1;
+        }
+
+        if (targetSize && this.normalizeSize(school.size) === targetSize) score += 2;
+        if (targetType && school.type === targetType) score += 2;
+        if (targetRegion && school.region === targetRegion) score += 1;
+        if (targetState && (school.stateCode || (school as any).state) === targetState) {
+          score += 1;
+        }
+
+        if (normalizedMajors.length > 0) {
+          const programMatches = this.matchPrograms(school, normalizedMajors);
+          score += programMatches.exact ? 2 : programMatches.partial ? 1 : 0;
+        }
+
+        return { school, score };
+      })
+      .sort((a, b) => b.score - a.score);
+
+    return scored.slice(0, limit).map((item) => item.school);
   }
 
   /**
@@ -274,5 +419,70 @@ export class EnhancedMatchingService {
       return 0; // Default to 0 for invalid values
     }
     return Math.max(min, Math.min(max, score));
+  }
+
+  private static normalizeEnvironment(value?: string | null): string | null {
+    if (!value) return null;
+    const lowered = value.toLowerCase();
+    if (lowered.includes('urban') || lowered.includes('city')) return 'urban';
+    if (lowered.includes('suburban') || lowered.includes('suburb') || lowered.includes('town')) {
+      return 'suburban';
+    }
+    if (lowered.includes('rural')) return 'rural';
+    if (lowered === 'any') return 'any';
+    return null;
+  }
+
+  private static normalizeSize(value?: string | number | null): string | null {
+    if (value === null || value === undefined) return null;
+    if (typeof value === 'string') {
+      const lowered = value.toLowerCase();
+      if (['small', 'medium', 'large', 'any'].includes(lowered)) return lowered;
+      return null;
+    }
+
+    if (value < 5000) return 'small';
+    if (value < 15000) return 'medium';
+    return 'large';
+  }
+
+  private static matchPrograms(
+    school: School,
+    majors: string[]
+  ): { exact: boolean; partial: boolean } {
+    const programList = [
+      ...(Array.isArray(school.strengths) ? school.strengths : []),
+      ...this.extractProgramLabels((school as any).programs)
+    ]
+      .filter(Boolean)
+      .map((entry) => entry.toLowerCase());
+
+    const exact = majors.some((major) =>
+      programList.some((program) => program.includes(major))
+    );
+
+    if (exact) {
+      return { exact: true, partial: false };
+    }
+
+    const partial = majors.some((major) =>
+      programList.some((program) => program.split(' ').some((token) => major.includes(token)))
+    );
+
+    return { exact: false, partial };
+  }
+
+  private static extractProgramLabels(programs: any): string[] {
+    if (!programs) return [];
+    if (Array.isArray(programs)) {
+      return programs.map((program) => String(program));
+    }
+    if (typeof programs === 'string') {
+      return programs.split(',').map((program) => program.trim());
+    }
+    if (typeof programs === 'object') {
+      return Object.keys(programs);
+    }
+    return [];
   }
 }

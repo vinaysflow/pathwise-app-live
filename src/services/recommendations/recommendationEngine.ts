@@ -14,7 +14,8 @@
  * Based on Reddit research: Students ask "should I apply?" constantly
  */
 
-import type { StudentProfile } from '../classification/types/Classification.types';
+import type { StudentProfile } from '../../types/StudentProfile.types';
+import { logError } from '../../utils/monitoring';
 
 /**
  * School recommendation result
@@ -214,20 +215,78 @@ export function getSchoolRecommendation(
   school: SchoolForRecommendation,
   profile: StudentProfile
 ): RecommendationResult {
-  // Evaluate rules in priority order (highest priority first)
-  const rules = [
-    evaluateLotteryTicket,
-    evaluateStrongRecommend,
-    evaluateGoodFit,
-  ];
+  try {
+    // Input validation
+    if (!school) {
+      logError(new Error('School data is required'), {
+        component: 'recommendationEngine',
+        action: 'getSchoolRecommendation'
+      });
+      return {
+        label: 'Consider Carefully',
+        message: 'Unable to generate recommendation',
+        reasoning: 'School data is missing',
+        color: 'yellow',
+        priority: 0
+      };
+    }
 
-  for (const rule of rules) {
-    const result = rule(school, profile);
-    if (result) return result;
+    if (!profile) {
+      logError(new Error('Student profile is required'), {
+        component: 'recommendationEngine',
+        action: 'getSchoolRecommendation'
+      });
+      return {
+        label: 'Consider Carefully',
+        message: 'Unable to generate recommendation',
+        reasoning: 'Student profile is missing',
+        color: 'yellow',
+        priority: 0
+      };
+    }
+
+    // Evaluate rules in priority order (highest priority first)
+    const rules = [
+      evaluateLotteryTicket,
+      evaluateStrongRecommend,
+      evaluateGoodFit,
+    ];
+
+    for (const rule of rules) {
+      try {
+        const result = rule(school, profile);
+        if (result) return result;
+      } catch (ruleError) {
+        logError(ruleError as Error, {
+          component: 'recommendationEngine',
+          action: 'ruleEvaluation',
+          metadata: { ruleName: rule.name }
+        });
+        // Continue to next rule
+      }
+    }
+
+    // Fallback to default recommendation
+    return evaluateConsiderCarefully(school, profile);
+  } catch (error) {
+    logError(error as Error, {
+      component: 'recommendationEngine',
+      action: 'getSchoolRecommendation',
+      metadata: {
+        hasSchool: !!school,
+        hasProfile: !!profile,
+        schoolName: school?.name
+      }
+    });
+    // Return safe default
+    return {
+      label: 'Consider Carefully',
+      message: 'Unable to generate recommendation',
+      reasoning: 'An error occurred while analyzing this school',
+      color: 'yellow',
+      priority: 0
+    };
   }
-
-  // Fallback to default recommendation
-  return evaluateConsiderCarefully(school, profile);
 }
 
 /**
@@ -241,8 +300,37 @@ export function getSchoolRecommendations<T extends SchoolForRecommendation>(
   schools: T[],
   profile: StudentProfile
 ): Array<T & { recommendation: RecommendationResult }> {
-  return schools.map((school) => ({
-    ...school,
-    recommendation: getSchoolRecommendation(school, profile),
-  }));
+  try {
+    // Input validation
+    if (!Array.isArray(schools)) {
+      logError(new Error('Schools must be an array'), {
+        component: 'recommendationEngine',
+        action: 'getSchoolRecommendations'
+      });
+      return [];
+    }
+
+    if (!profile) {
+      logError(new Error('Student profile is required'), {
+        component: 'recommendationEngine',
+        action: 'getSchoolRecommendations'
+      });
+      return [];
+    }
+
+    return schools.map((school) => ({
+      ...school,
+      recommendation: getSchoolRecommendation(school, profile),
+    }));
+  } catch (error) {
+    logError(error as Error, {
+      component: 'recommendationEngine',
+      action: 'getSchoolRecommendations',
+      metadata: {
+        schoolsCount: schools?.length || 0,
+        hasProfile: !!profile
+      }
+    });
+    return []; // Graceful degradation
+  }
 }

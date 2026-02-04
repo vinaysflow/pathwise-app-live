@@ -9,7 +9,7 @@ import { useAuth } from '../../contexts/AuthContext';
  */
 
 const Header = () => {
-  const { user, userRole, signOut, isGuest } = useAuth();
+  const { user, userRole, signOut } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -19,9 +19,6 @@ const Header = () => {
 
   // Get user display name
   const getUserName = () => {
-    if (isGuest) {
-      return `Guest ${userRole?.charAt(0).toUpperCase()}${userRole?.slice(1) || 'User'}`;
-    }
     return user?.email?.split('@')[0] || 'User';
   };
 

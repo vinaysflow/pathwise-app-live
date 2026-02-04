@@ -154,7 +154,7 @@ export const StorageHelper = {
    * @returns {boolean} True if guest user
    */
   isGuest: (user) => {
-    if (!user) return true;
+    if (!user) return false;
 
     const email = user?.email || '';
     const id = user?.id;
@@ -194,6 +194,9 @@ export const StorageHelper = {
 
       localStorage.setItem(`${storageKey}-updated`, new Date().toISOString());
       console.log(`💾 Saved to localStorage: ${key}`, data);
+      if (key === 'profile') {
+        window.dispatchEvent(new Event('profile-updated'));
+      }
       return true;
     } catch (error) {
       console.error(`❌ Failed to save to localStorage: ${key}`, error);

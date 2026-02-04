@@ -93,6 +93,17 @@ export interface SchoolCardProps {
 
   /** Optional: First card gets special class for onboarding */
   isFirst?: boolean;
+
+  /** Optional: Student major for earnings lookup */
+  studentMajor?: string;
+
+  /** Optional: Prefetched earnings data */
+  prefetchedEarnings?: {
+    medianEarnings1yr?: number;
+    medianEarnings4yr?: number;
+    medianEarnings5yr?: number;
+    isLoading?: boolean;
+  } | null;
 }
 
 /**

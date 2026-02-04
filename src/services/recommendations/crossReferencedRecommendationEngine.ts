@@ -16,7 +16,8 @@
  * "Apply to Georgia Tech + these 5 scholarships = $85,000 total aid → $15,000 net cost"
  */
 
-import type { StudentProfile, School } from '../classification/types/Classification.types';
+// Use shared types for consistency
+import type { StudentProfile, School } from '../../types';
 import type { Scholarship, ScholarshipMatch } from '../scholarships/types';
 import { calculateEnhancedMatchWithV2 } from '../matching/MatchingService';
 import { ScholarshipMatcher } from '../scholarships/core/ScholarshipMatcher';

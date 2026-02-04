@@ -4,7 +4,8 @@
  * Manages student profile data, form progress, and validation.
  */
 
-import type { StudentState, StudentProfile } from '../types/State.types';
+import type { StudentState } from '../types/State.types';
+import type { StudentProfile } from '../../types/StudentProfile.types';
 import type { StudentAction } from '../types/Actions.types';
 
 /**

@@ -65,12 +65,19 @@ async function testDatabase() {
     logTest('database', 'Users table exists', false);
   }
 
-  // Test 5: Profiles table exists
+  // Test 5: Subscription columns exist on users
   try {
-    const { error } = await supabase.from('profiles').select('id').limit(1);
-    logTest('database', 'Profiles table exists', !error || error.code !== '42P01');
+    const { error } = await supabase
+      .from('users')
+      .select('subscription_status, subscription_tier, stripe_customer_id')
+      .limit(1);
+    logTest(
+      'database',
+      'Subscription columns exist on users',
+      !error || (error.code !== '42P01' && error.code !== '42703')
+    );
   } catch (e) {
-    logTest('database', 'Profiles table exists', false);
+    logTest('database', 'Subscription columns exist on users', false);
   }
 
   // Test 6: Applications table exists

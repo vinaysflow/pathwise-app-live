@@ -51,6 +51,9 @@ export interface CareerOutcome {
   /** Median salary after graduation */
   medianSalary?: number;
 
+  /** Median starting salary (legacy field used by matching services) */
+  medianStartingSalary?: number;
+
   /** Employment rate */
   employmentRate?: number;
 
@@ -187,6 +190,9 @@ export interface School {
   /** Academic strengths/programs */
   strengths?: string[];
 
+  /** Program distribution data (legacy JSONB or list) */
+  programs?: Record<string, number> | string[] | string | null;
+
   /** Campus culture description */
   culture?: string[];
 
@@ -214,6 +220,25 @@ export interface School {
 
   /** Demographics data */
   demographics?: Demographics;
+
+  // Legacy/alternate field names used by scoring services
+  /** Acceptance rate percentage (0-100) */
+  acceptance_rate?: number;
+  gpa_25?: number;
+  gpa_75?: number;
+  gpa_25th?: number;
+  gpa_75th?: number;
+  sat_25th?: number;
+  sat_75th?: number;
+  sat_25th_inferred?: number;
+  sat_75th_inferred?: number;
+  act_25th?: number;
+  act_75th?: number;
+  avg_net_price?: number;
+  average_net_price_by_income?: NetPriceByIncome;
+  tuition_in_state?: number;
+  tuition_out_of_state?: number;
+  tuition_out_state?: number;
 
   // Admissions Preferences
   /** Whether demonstrated interest is tracked */

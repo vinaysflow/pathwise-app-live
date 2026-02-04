@@ -272,27 +272,23 @@ Formula: `(Salary - 4×Cost) / (4×Cost)`
 
 ### `StudentProfile`
 
-```typescript
-interface StudentProfile {
-  // Academic
-  satScore?: number;
-  gpa?: number;
+The `StudentProfile` type is defined in `src/types/StudentProfile.types.ts` (single source of truth).
 
-  // Financial
-  budget?: string | number;
-  familyIncome?: string | number;
-  homeState?: string;
+See the complete type definition with all fields at: `src/types/StudentProfile.types.ts`
 
-  // Program
-  major?: string | string[];
-  careerEarningsGoal?: number;
+Key fields used by matching service:
+- `satScore?: number` - SAT score (400-1600)
+- `gpa?: number` - GPA on 4.0 scale
+- `budget?: string | number` - Annual budget for college
+- `familyIncome?: string | number` - Family income
+- `homeState?: string` - Home state for in-state tuition
+- `major?: string | string[]` - Intended major(s)
+- `careerEarningsGoal?: number` - Career earnings goal
+- `preferredSize?: 'small' | 'medium' | 'large'` - Preferred campus size
+- `preferredClassSize?: 'small' | 'medium' | 'large'` - Preferred class size
+- `firstGeneration?: boolean` - First generation college student
 
-  // Campus
-  preferredSize?: 'small' | 'medium' | 'large';
-  preferredClassSize?: 'small' | 'medium' | 'large';
-  firstGeneration?: boolean;
-}
-```
+**Note:** Use `normalizeStudentProfile()` from `src/types/StudentProfile.types.ts` to ensure consistent field names before processing.
 
 ### `MatchScores`
 

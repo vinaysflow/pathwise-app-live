@@ -8,19 +8,29 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest",
-    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0"
+    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "test:e2e": "bash scripts/test-e2e.sh",
+    "test:e2e:auto": "bash scripts/test-e2e.sh",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:debug": "playwright test --debug",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:report": "playwright show-report",
+    "pretest:e2e": "npx kill-port 5173 --silent || true"
   },
   "dependencies": {
+    "@stripe/stripe-js": "^8.7.0",
     "@supabase/supabase-js": "^2.78.0",
     "chart.js": "^4.4.0",
     "dompurify": "^3.0.6",
     "dotenv": "^17.2.3",
     "framer-motion": "^12.23.24",
+    "lucide-react": "^0.563.0",
     "react": "^18.2.0",
     "react-chartjs-2": "^5.2.0",
     "react-dom": "^18.2.0",
     "react-hot-toast": "^2.6.0",
     "react-router-dom": "^7.9.5",
+    "stripe": "^20.3.0",
     "uuid": "^13.0.0"
   },
   "devDependencies": {

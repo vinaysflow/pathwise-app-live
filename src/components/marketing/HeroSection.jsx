@@ -34,6 +34,7 @@ export default function HeroSection({ onCTAClick = null }) {
         <button
           type="button"
           onClick={handleCTAClick}
+          data-testid="marketing-cta-hero"
           className="btn-primary text-lg px-8 py-4 rounded-lg shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-200"
         >
           Try it for FREE

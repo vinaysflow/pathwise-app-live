@@ -88,17 +88,8 @@ export type ScholarshipCategory =
   | 'major-specific'
   | 'other';
 
-export interface StudentProfile {
-  gpa: number;
-  satScore?: number;
-  actScore?: number;
-  major?: string[];
-  state?: string;
-  ethnicity?: string;
-  gender?: string;
-  firstGeneration?: boolean;
-  financialNeed?: boolean;
-  classYear?: 'freshman' | 'sophomore' | 'junior' | 'senior';
-  citizenship?: string;
-  activities?: string[];
-}
+// Import shared StudentProfile type
+import type { StudentProfile as SharedStudentProfile } from '../../../types/StudentProfile.types';
+
+// Re-export shared type for backward compatibility
+export type { SharedStudentProfile as StudentProfile };

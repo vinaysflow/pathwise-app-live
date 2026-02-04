@@ -6,8 +6,9 @@
 
 import { useCallback, useMemo } from 'react';
 import { useStateContext } from '../store';
-import type { School, MatchScores } from '../../services/matching/types';
+import type { MatchScores } from '../../services/matching/types';
 import type { ClassificationCategory } from '../../services/classification/types';
+import type { School } from '../../types/School.types';
 
 /**
  * Schools hook

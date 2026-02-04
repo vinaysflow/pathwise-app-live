@@ -53,3 +53,12 @@ secrets/
 .vercel
 .netlify
 .firebase
+
+# Test and coverage artifacts
+coverage/
+test-results/
+playwright-report/
+playwright-report.zip
+
+# Supabase local temp
+supabase/.temp/

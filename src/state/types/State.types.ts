@@ -5,56 +5,14 @@
  * Consolidates 12 critical useState hooks into typed state slices.
  */
 
-import type { School, MatchScores } from '../../services/matching/types';
+import type { MatchScores } from '../../services/matching/types';
 import type { ClassificationCategory } from '../../services/classification/types';
+import type { StudentProfile } from '../../types/StudentProfile.types';
+import type { School } from '../../types/School.types';
 
 // ===== STUDENT PROFILE STATE =====
-
-/**
- * Student profile form data
- * Consolidated from formData useState hook
- */
-export interface StudentProfile {
-  // Academic Information
-  gpa: number | null;
-  satScore: number | null;
-  actScore: number | null;
-  classRank?: string;
-
-  // Location & Demographics
-  homeState: string;
-  location?: string;
-
-  // Academic Interests
-  major: string;
-  careerPath: string;
-
-  // Preferences
-  campusSize?: 'small' | 'medium' | 'large';
-  classSize?: 'small' | 'medium' | 'large';
-  locationPreference?: 'urban' | 'suburban' | 'rural';
-
-  // Financial
-  budget?: string;
-  incomeLevel?: string;
-  needFinancialAid?: boolean;
-
-  // Activities (references to ActivityManagement service)
-  ecDepth?: Array<{
-    name: string;
-    category: string;
-    level?: string;
-    achievement?: string;
-    years?: number;
-    hours?: string;
-  }>;
-
-  // Additional
-  intendedMajor?: string;
-  firstGen?: boolean;
-  athlete?: boolean;
-  legacy?: string[];
-}
+// StudentProfile is now imported from shared types (src/types/StudentProfile.types.ts)
+// This ensures type consistency across all services and prevents field name mismatches.
 
 /**
  * Student state slice

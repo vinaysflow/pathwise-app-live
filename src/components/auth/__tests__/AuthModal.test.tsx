@@ -16,7 +16,6 @@ describe('AuthModal', () => {
   const mockOnClose = vi.fn();
   const mockOnSignUp = vi.fn<[string, string], Promise<AuthResult>>();
   const mockOnSignIn = vi.fn<[string, string], Promise<AuthResult>>();
-  const mockOnContinueAsGuest = vi.fn();
   const mockOnAuthSuccess = vi.fn();
 
   // Helper to submit form and wait for async operations
@@ -33,7 +32,6 @@ describe('AuthModal', () => {
     mockOnClose.mockClear();
     mockOnSignUp.mockClear();
     mockOnSignIn.mockClear();
-    mockOnContinueAsGuest.mockClear();
     mockOnAuthSuccess.mockClear();
     sessionStorage.clear();
   });
@@ -139,20 +137,6 @@ describe('AuthModal', () => {
       });
     });
 
-    it('shows guest continuation note', () => {
-      render(
-        <AuthModal
-          show={true}
-          onClose={mockOnClose}
-          onSignUp={mockOnSignUp}
-          onSignIn={mockOnSignIn}
-        />
-      );
-
-      expect(
-        screen.getByText(/Or continue as a guest - you can sign up anytime!/i)
-      ).toBeInTheDocument();
-    });
   });
 
   describe('Form Inputs', () => {
@@ -498,56 +482,6 @@ describe('AuthModal', () => {
     });
   });
 
-  describe('Continue as Guest', () => {
-    it('calls onContinueAsGuest when provided', async () => {
-      render(
-        <AuthModal
-          show={true}
-          onClose={mockOnClose}
-          onSignUp={mockOnSignUp}
-          onSignIn={mockOnSignIn}
-          onContinueAsGuest={mockOnContinueAsGuest}
-        />
-      );
-
-      const guestButton = screen.getByRole('button', { name: /continue as guest/i });
-      fireEvent.click(guestButton);
-
-      expect(mockOnContinueAsGuest).toHaveBeenCalled();
-    });
-
-    it('closes modal when continue as guest is clicked', async () => {
-      render(
-        <AuthModal
-          show={true}
-          onClose={mockOnClose}
-          onSignUp={mockOnSignUp}
-          onSignIn={mockOnSignIn}
-        />
-      );
-
-      const guestButton = screen.getByRole('button', { name: /continue as guest/i });
-      fireEvent.click(guestButton);
-
-      expect(mockOnClose).toHaveBeenCalled();
-    });
-
-    it('sets auth prompt flag in session storage', async () => {
-      render(
-        <AuthModal
-          show={true}
-          onClose={mockOnClose}
-          onSignUp={mockOnSignUp}
-          onSignIn={mockOnSignIn}
-        />
-      );
-
-      const guestButton = screen.getByRole('button', { name: /continue as guest/i });
-      fireEvent.click(guestButton);
-
-      expect(sessionStorage.getItem(AUTH_CONSTANTS.AUTH_PROMPT_KEY)).toBe('true');
-    });
-  });
 
   describe('Loading States', () => {
     it('shows loading text during submission', async () => {

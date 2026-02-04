@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { StorageHelper } from '../utils/storage';
+import { useProfile } from './useProfile';
 
 /**
  * useEmailGate Hook
@@ -24,6 +25,7 @@ import { StorageHelper } from '../utils/storage';
  */
 export const useEmailGate = () => {
   const { user } = useAuth();
+  const { profile } = useProfile();
   const [showEmailGate, setShowEmailGate] = useState(false);
   const [pendingAction, setPendingAction] = useState(null);
   const [gateContext, setGateContext] = useState(null);
@@ -42,7 +44,7 @@ export const useEmailGate = () => {
     // ADDITIONAL CHECK: If user has completed profile (has email in localStorage), don't gate
     const hasCompletedProfile = localStorage.getItem('pathwise-userEmail') ||
                                  localStorage.getItem('userEmail') ||
-                                 localStorage.getItem('pathwise-profile');
+                                 profile?.profileComplete;
 
     if (isGuest && !hasCompletedProfile) {
       // GUEST: Show email gate

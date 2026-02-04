@@ -24,7 +24,7 @@ import { vi } from 'vitest';
  * @example
  * renderWithProviders(<MyComponent />, {
  *   route: '/dashboard',
- *   authValue: { user: mockUser, isGuest: false }
+ *   authValue: { user: mockUser }
  * });
  */
 export function renderWithProviders(ui, options = {}) {
@@ -44,12 +44,11 @@ export function renderWithProviders(ui, options = {}) {
     userRole: null,
     session: null,
     loading: false,
+    isAuthenticated: false,
     signIn: vi.fn(),
     signUp: vi.fn(),
     signOut: vi.fn(),
     setRole: vi.fn(),
-    signInAsGuest: vi.fn(),
-    isGuest: false,
     ...authValue,
   };
 
@@ -95,14 +94,13 @@ export function mockUseNavigate() {
  * @returns {Object} Mock user object
  *
  * @example
- * const guestUser = createMockUser({ isGuest: true, role: 'student' });
+ * const mockUser = createMockUser({ role: 'student' });
  */
 export function createMockUser(overrides = {}) {
   return {
     id: 'test-user-id',
     email: 'test@example.com',
     role: 'student',
-    isGuest: false,
     ...overrides,
   };
 }
