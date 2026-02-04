@@ -1,0 +1,183 @@
+import React from 'react';
+import { X, Check, Sparkles } from 'lucide-react';
+import { PRICING } from '../config/pricing';
+import { redirectToCheckout } from '../services/stripeService';
+import { useAuth } from '../contexts/AuthContext';
+
+interface UpgradeModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  feature: 'schools' | 'scholarships' | 'essays' | 'comparison' | 'aiCoaching';
+  currentCount?: number;
+  limit?: number;
+}
+
+const FEATURE_MESSAGES = {
+  schools: {
+    title: "You've reached your school limit",
+    description: 'Upgrade to add unlimited schools to your list'
+  },
+  scholarships: {
+    title: 'Unlock more scholarships',
+    description: 'Get access to our full scholarship database'
+  },
+  essays: {
+    title: 'Get AI essay feedback',
+    description: 'Let our AI help perfect your college essays'
+  },
+  comparison: {
+    title: 'Compare schools side-by-side',
+    description: 'Make better decisions with detailed comparisons'
+  },
+  aiCoaching: {
+    title: 'Unlock personalized AI coaching',
+    description: 'Get guidance tailored to your goals'
+  }
+};
+
+export const UpgradeModal: React.FC<UpgradeModalProps> = ({
+  isOpen,
+  onClose,
+  feature,
+  currentCount,
+  limit
+}) => {
+  const { user } = useAuth();
+  const [loading, setLoading] = React.useState<'monthly' | 'annual' | null>(null);
+  const [error, setError] = React.useState<string | null>(null);
+
+  if (!isOpen) return null;
+
+  const message = FEATURE_MESSAGES[feature];
+  const monthlyPlan = PRICING.premium_monthly;
+  const annualPlan = PRICING.premium_annual;
+
+  const handleUpgrade = async (plan: 'monthly' | 'annual') => {
+    if (!user?.id || !user?.email) {
+      setError('Please sign in to upgrade');
+      return;
+    }
+
+    setLoading(plan);
+    setError(null);
+
+    try {
+      const priceId = plan === 'monthly'
+        ? monthlyPlan.stripePriceId
+        : annualPlan.stripePriceId;
+
+      await redirectToCheckout(priceId, user.id, user.email);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to start checkout. Please try again.';
+      setError(message);
+      setLoading(null);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      {/* Backdrop */}
+      <div
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        onClick={onClose}
+      />
+
+      {/* Modal */}
+      <div className="relative bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-white/10">
+        {/* Close button */}
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 text-white/60 hover:text-white"
+        >
+          <X size={20} />
+        </button>
+
+        {/* Header */}
+        <div className="text-center mb-6">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 mb-4">
+            <Sparkles className="text-white" size={24} />
+          </div>
+          <h2 className="text-xl font-bold text-white mb-2">{message.title}</h2>
+          <p className="text-white/60">{message.description}</p>
+          {currentCount !== undefined && limit !== undefined && (
+            <p className="text-sm text-white/40 mt-2">
+              Using {currentCount} of {limit} available
+            </p>
+          )}
+        </div>
+
+        {/* Pricing options */}
+        <div className="space-y-3 mb-6">
+          {/* Annual - Best value */}
+          <button
+            onClick={() => handleUpgrade('annual')}
+            disabled={loading !== null}
+            className="w-full p-4 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 transition-all disabled:opacity-50"
+          >
+            <div className="flex justify-between items-center">
+              <div className="text-left">
+                <div className="flex items-center gap-2">
+                  <span className="font-semibold text-white">Annual</span>
+                  <span className="text-xs px-2 py-0.5 bg-white/20 rounded-full text-white">
+                    Save ${annualPlan.savings}
+                  </span>
+                </div>
+                <span className="text-white/80 text-sm">
+                  ${(annualPlan.price / 12).toFixed(2)}/mo
+                </span>
+              </div>
+              <div className="text-right">
+                <span className="text-xl font-bold text-white">
+                  ${annualPlan.price}
+                </span>
+                <span className="text-white/60 text-sm">/year</span>
+              </div>
+            </div>
+            {loading === 'annual' && (
+              <div className="mt-2 text-white/80 text-sm">Redirecting to checkout...</div>
+            )}
+          </button>
+
+          {/* Monthly */}
+          <button
+            onClick={() => handleUpgrade('monthly')}
+            disabled={loading !== null}
+            className="w-full p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all disabled:opacity-50"
+          >
+            <div className="flex justify-between items-center">
+              <div className="text-left">
+                <span className="font-semibold text-white">Monthly</span>
+              </div>
+              <div className="text-right">
+                <span className="text-xl font-bold text-white">
+                  ${monthlyPlan.price}
+                </span>
+                <span className="text-white/60 text-sm">/month</span>
+              </div>
+            </div>
+            {loading === 'monthly' && (
+              <div className="mt-2 text-white/80 text-sm">Redirecting to checkout...</div>
+            )}
+          </button>
+        </div>
+
+        {error && (
+          <p className="text-red-400 text-sm text-center mb-4">{error}</p>
+        )}
+
+        {/* Features list */}
+        <div className="border-t border-white/10 pt-4">
+          <p className="text-white/60 text-sm mb-3">Premium includes:</p>
+          <ul className="space-y-2">
+            {monthlyPlan.features.slice(0, 4).map((feature, i) => (
+              <li key={i} className="flex items-center gap-2 text-sm text-white/80">
+                <Check size={16} className="text-green-400 shrink-0" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+};
