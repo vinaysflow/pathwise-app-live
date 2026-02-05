@@ -11,6 +11,7 @@ import { ThreeDimensionMatchService } from '../services/matching/ThreeDimensionM
 import { logSchoolAdded, logSchoolDetailViewed } from '../utils/activityLogger';
 import { classifySchool } from '../services/classification/classifySchool';
 import { filterIrrelevantSchools } from '../services/matching/filters/seminaryFilter';
+import { getUserProfile as getProfileFromDB } from '../services/profileService';
 import { StorageHelper } from '../utils/storage';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
 import Modal from '../components/ui/Modal';
@@ -192,42 +193,74 @@ const ResultsPage = () => {
   };
 
   const getUserProfile = async () => {
-    // ALWAYS check localStorage first (QuickProfilePage saves here for ALL users)
+    // 1. Check localStorage first (fastest path)
     const rangeProfile = StorageHelper.load('profile');
-    
+
     if (rangeProfile) {
-      // Convert range data to specific values for matching algorithm
       const matchingProfile = convertProfileForMatching(rangeProfile);
-      
+
       // Map budget string to number if needed
-      const budgetMap = {
-        'low': 20000,
-        'medium': 35000,
-        'high': 60000
-      };
+      const budgetMap = { 'low': 20000, 'medium': 35000, 'high': 60000 };
       if (matchingProfile.budget && typeof matchingProfile.budget === 'string') {
         matchingProfile.budget = budgetMap[matchingProfile.budget] || matchingProfile.budget;
       }
-      
+
       return matchingProfile;
     }
-    
-    // Fallback: Check if guest mode (no user logged in)
-    const isGuest = StorageHelper.isGuest(user);
-    if (isGuest) {
-      console.error('❌ No profile found in localStorage for guest');
+
+    // 2. localStorage empty — try database (new device, cleared cache)
+    if (user?.id) {
+      try {
+        const { data, error } = await getProfileFromDB(user.id);
+
+        if (data && !error) {
+          // Sync to localStorage for future reads
+          const profileForStorage = {
+            grade: data.grade || data.grade_level,
+            state: data.state,
+            residency_country: data.residency_country || 'us',
+            residency_region: data.residency_region,
+            gpa_range: data.gpa_range,
+            test_score_range: data.test_score_range,
+            budget: data.budget,
+            major: data.major || data.major_interests,
+            profile_complete: data.profile_complete ?? true,
+            quick_profile: data.quick_profile ?? true,
+            extracurriculars: data.extracurriculars,
+            awards: data.awards,
+            first_generation: data.first_generation,
+            financial_need_level: data.financial_need_level,
+          };
+          StorageHelper.save('profile', profileForStorage);
+
+          // Convert and return
+          const matchingProfile = convertProfileForMatching(profileForStorage);
+          const budgetMap = { 'low': 20000, 'medium': 35000, 'high': 60000 };
+          if (matchingProfile.budget && typeof matchingProfile.budget === 'string') {
+            matchingProfile.budget = budgetMap[matchingProfile.budget] || matchingProfile.budget;
+          }
+          return matchingProfile;
+        }
+      } catch (err) {
+        console.error('Failed to fetch profile from DB:', err);
+      }
+    }
+
+    // 3. Guest mode — no profile available
+    if (StorageHelper.isGuest(user)) {
       return null;
     }
-    
-    // AUTHENTICATED MODE fallback: Get from user object (legacy)
+
+    // 4. Last resort fallback (should rarely hit now)
+    console.warn('Using fallback profile — localStorage and DB both empty');
     return {
-      gpa: parseFloat(user.gpa) || 3.5,
-      satScore: user.sat_score ? parseInt(user.sat_score) : null,
-      actScore: user.act_score ? parseInt(user.act_score) : null,
-      major: user.intended_majors || user.interests || [],
-      homeState: user.home_state || user.state || 'CA',
-      preferredSize: user.school_size_preference || 'any',
-      budget: user.budget || 35000
+      gpa: parseFloat(user?.gpa) || 3.5,
+      satScore: user?.sat_score ? parseInt(user.sat_score) : null,
+      actScore: user?.act_score ? parseInt(user.act_score) : null,
+      major: user?.intended_majors || user?.interests || [],
+      homeState: user?.home_state || user?.state || 'CA',
+      preferredSize: user?.school_size_preference || 'any',
+      budget: user?.budget || 35000
     };
   };
 

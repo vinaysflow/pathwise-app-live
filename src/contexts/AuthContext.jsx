@@ -50,6 +50,27 @@ export const AuthProvider = ({ children }) => {
       if (data) {
         setProfile(data);
 
+        // Sync DB profile to localStorage for ResultsPage and ProtectedRoute
+        // This ensures multi-device users get correct data even with empty localStorage
+        const profileForStorage = {
+          grade: data.grade || data.grade_level,
+          state: data.state,
+          residency_country: data.residency_country || 'us',
+          residency_region: data.residency_region,
+          gpa_range: data.gpa_range,
+          test_score_range: data.test_score_range,
+          budget: data.budget,
+          major: data.major || data.major_interests,
+          profile_complete: data.profile_complete ?? data.profile_completed ?? true,
+          quick_profile: data.quick_profile ?? true,
+          // Preserve any extra fields from DB
+          extracurriculars: data.extracurriculars,
+          awards: data.awards,
+          first_generation: data.first_generation,
+          financial_need_level: data.financial_need_level,
+        };
+        StorageHelper.save('profile', profileForStorage);
+
         // Set role from profile if available
         if (data.grade_level && !userRole) {
           setUserRole('student');
