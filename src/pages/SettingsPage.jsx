@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSubscription } from '../hooks/useSubscription';
+import { openBillingPortal } from '../services/stripeService';
+import { PRICING } from '../config/pricing';
 
 /**
  * Settings Page - User preferences and account settings
@@ -11,6 +14,40 @@ const SettingsPage = () => {
   const navigate = useNavigate();
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const { tier, isPremium, status, stripeCustomerId, endsAt,
+    isLoading: subLoading } = useSubscription();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [portalLoading, setPortalLoading] = useState(false);
+  const premiumFeatures = PRICING.premium_monthly.features;
+  const monthlyPrice = PRICING.premium_monthly.price;
+  const annualPrice = PRICING.premium_annual.price;
+
+  // Handle Stripe success/cancel redirect
+  useEffect(() => {
+    const subStatus = searchParams.get('subscription');
+    if (subStatus === 'success') {
+      alert('Welcome to Premium! Your subscription is active.');
+      searchParams.delete('subscription');
+      setSearchParams(searchParams);
+    }
+    if (subStatus === 'canceled') {
+      searchParams.delete('subscription');
+      setSearchParams(searchParams);
+    }
+  }, [searchParams, setSearchParams]);
+
+  const handleManageBilling = async () => {
+    if (!stripeCustomerId) return;
+    setPortalLoading(true);
+    try {
+      await openBillingPortal(stripeCustomerId);
+    } catch (err) {
+      console.error('Portal error:', err);
+      alert('Failed to open billing portal');
+    } finally {
+      setPortalLoading(false);
+    }
+  };
 
   const handleDeleteAllData = async () => {
     setIsDeleting(true);
@@ -128,6 +165,89 @@ const SettingsPage = () => {
               </select>
             </div>
           </div>
+        </div>
+
+        {/* Subscription */}
+        <div className="glass rounded-xl p-6">
+          <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <span>💎</span>
+            Subscription
+          </h2>
+          {subLoading ? (
+            <div className="animate-pulse space-y-3">
+              <div className="h-4 bg-white/10 rounded w-1/2" />
+              <div className="h-4 bg-white/10 rounded w-3/4" />
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <div>
+                <label className="text-white/70 text-sm">Current Plan</label>
+                <div className="flex items-center gap-2 mt-1">
+                  {isPremium ? (
+                    <>
+                      <span className="px-3 py-1 bg-gradient-to-r from-purple-600
+                        to-pink-600 rounded-full text-white text-sm font-medium">
+                        Premium
+                      </span>
+                      {status === 'canceled' && (
+                        <span className="text-yellow-400 text-xs">(Cancels soon)</span>
+                      )}
+                    </>
+                  ) : (
+                    <span className="px-3 py-1 bg-white/10 rounded-full
+                      text-white/70 text-sm">Free</span>
+                  )}
+                </div>
+              </div>
+
+              {isPremium && endsAt && (
+                <div>
+                  <label className="text-white/70 text-sm">
+                    {status === 'canceled' ? 'Access Until' : 'Next Billing'}
+                  </label>
+                  <p className="text-white">
+                    {endsAt.toLocaleDateString('en-US', {
+                      month: 'long', day: 'numeric', year: 'numeric'
+                    })}
+                  </p>
+                </div>
+              )}
+
+              {isPremium ? (
+                <button
+                  onClick={handleManageBilling}
+                  disabled={portalLoading}
+                  className="w-full py-2 bg-white/10 hover:bg-white/20
+                    text-white rounded-lg transition-colors disabled:opacity-50"
+                >
+                  {portalLoading ? 'Opening...' : 'Manage Billing'}
+                </button>
+              ) : (
+                <button
+                  onClick={() => navigate('/pricing')}
+                  className="w-full py-2 bg-gradient-to-r from-purple-600
+                    to-pink-600 hover:from-purple-500 hover:to-pink-500
+                    text-white font-medium rounded-lg transition-all"
+                >
+                  Upgrade to Premium
+                </button>
+              )}
+
+              {!isPremium && (
+                <div className="pt-3 border-t border-white/10">
+                  <p className="text-white/50 text-xs mb-2">Premium includes:</p>
+                  <ul className="text-white/70 text-sm space-y-1">
+                    {premiumFeatures.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                  <p className="text-white/50 text-xs mt-2">
+                    ${monthlyPrice}/mo or ${annualPrice}/yr
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
 

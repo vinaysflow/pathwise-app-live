@@ -127,10 +127,15 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                 </span>
               </div>
               <div className="text-right">
-                <span className="text-xl font-bold text-white">
-                  ${annualPlan.price}
-                </span>
-                <span className="text-white/60 text-sm">/year</span>
+                <div className="flex items-center gap-2 justify-end">
+                  <span className="text-xl font-bold text-white">
+                    ${annualPlan.price}
+                  </span>
+                  <span className="text-white/60 text-sm">/year</span>
+                  <span className="line-through text-white/40 text-sm">
+                    ${annualPlan.regularPrice}/yr
+                  </span>
+                </div>
               </div>
             </div>
             {loading === 'annual' && (
@@ -164,6 +169,10 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
         {error && (
           <p className="text-red-400 text-sm text-center mb-4">{error}</p>
         )}
+
+        <div className="text-center text-sm text-yellow-400 font-medium">
+          🔥 Early adopter pricing — only for our first 100 students
+        </div>
 
         {/* Features list */}
         <div className="border-t border-white/10 pt-4">
