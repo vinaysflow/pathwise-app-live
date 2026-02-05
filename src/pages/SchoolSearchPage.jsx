@@ -4,6 +4,7 @@ import { ApplicationsService } from '../services/applications/ApplicationsServic
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
 import { StorageHelper } from '../utils/storage';
+import { classifySchool } from '../services/classification/classifySchool';
 import GuestModeBanner from '../components/ui/GuestModeBanner';
 import { useEmailGate } from '../hooks/useEmailGate';
 import EmailGateModal from '../components/auth/EmailGateModal';
@@ -153,6 +154,14 @@ const SchoolSearchPage = () => {
 
       console.log('➕ Adding to applications:', school.name);
 
+      // Classify school for portfolio balance tracking
+      const profile = StorageHelper.load('profile') || {};
+      const studentForClassify = {
+        gpa: profile.gpa || profile.gpaRangeData?.max || 3.5,
+        satScore: profile.testScoreRangeData?.max || profile.satScore,
+      };
+      const classification = classifySchool(studentForClassify, school);
+
       // Check if guest mode
       const isGuest = StorageHelper.isGuest(user);
 
@@ -178,6 +187,10 @@ const SchoolSearchPage = () => {
           status: 'not_started',
           progress_percentage: 0,
           created_at: new Date().toISOString(),
+          // Portfolio Balance fields
+          category: classification?.category || 'match',
+          admission_probability: classification?.chance || 50,
+          classification_at_add: classification?.category || 'match',
           // Store additional school data for display
           school: {
             id: school.id,
@@ -233,6 +246,12 @@ const SchoolSearchPage = () => {
           school_name: school.name,
           status: 'not_started',
           progress_percentage: 0,
+          // Portfolio Balance fields
+          category: classification?.category || 'match',
+          admission_probability: classification?.chance || 50,
+          classification_at_add: classification?.category || 'match',
+          match_score_at_add: classification?.chance || 0,
+          algorithm_version: 'v1.0-enhanced',
           application_type: null,
           deadline: null,
           submitted_date: null,

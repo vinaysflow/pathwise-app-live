@@ -33,12 +33,18 @@ const SmartRecommendations = ({ portfolioBalance, student, applications, allScho
     return null;
   }
 
-  // Handle null/undefined arrays
-  const safeApplications = applications || [];
-  const safeAllSchools = allSchools || [];
+  // Memoize arrays so useMemo deps are stable references (not new arrays every render)
+  const safeApplications = useMemo(() => applications || [], [applications]);
+  const safeAllSchools = useMemo(() => {
+    const all = allSchools || [];
+    // Cap at 200 schools to prevent render freeze from classifying 2000+ schools synchronously
+    if (all.length <= 200) return all;
+    return all.slice(0, 200);
+  }, [allSchools]);
 
   // Generate recommendations using memoization for performance
   const recommendations = useMemo(() => {
+    if (safeAllSchools.length === 0) return { isEmpty: true, safetyToAdd: [], matchToAdd: [], reachToReplace: [], quickWins: [] };
     return generateSmartRecommendations({
       portfolioBalance,
       student,

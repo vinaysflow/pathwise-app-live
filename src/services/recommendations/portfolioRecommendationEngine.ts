@@ -76,9 +76,14 @@ export function generateSmartRecommendations(
   }
 
   // Step 3: Classify all schools and filter out already-applied
+  // Support both camelCase (Application type) and snake_case (raw DB rows)
   const classifiedSchools = allSchools.map((school) => {
     const alreadyApplied = applications.some(
-      (app) => app.schoolData?.name === school.name || app.schoolId === school.name
+      (app) =>
+        app.schoolData?.name === school.name ||
+        app.schoolId === school.id ||
+        (app as any).school_id === school.id ||
+        (app as any).school_name === school.name
     );
     return enrichSchool(school, student, alreadyApplied, portfolioBalance);
   });
@@ -381,7 +386,7 @@ function generateReachReplacements(
         current: app,
         betterOption,
         oddsImprovement,
-        similarityScore: programSimilarity(app.schoolData!, betterOption),
+        similarityScore: app.schoolData ? programSimilarity(app.schoolData, betterOption) : 0.5,
         reasons: [
           `${oddsImprovement.toFixed(1)}x better admission odds`,
           `Similar academic strength`,
@@ -413,9 +418,13 @@ export function findBetterMatch(
 
   const candidates = allSchools
     .filter((s) => {
-      // Not already applied
+      // Not already applied (support both camelCase and snake_case field names)
       const alreadyApplied = applications.some(
-        (app) => app.schoolData?.name === s.name || app.schoolId === s.name
+        (app) =>
+          app.schoolData?.name === s.name ||
+          app.schoolId === s.id ||
+          (app as any).school_id === s.id ||
+          (app as any).school_name === s.name
       );
       if (alreadyApplied || s.name === currentApp.schoolData?.name) {
         return false;

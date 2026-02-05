@@ -49,11 +49,18 @@ const DashboardPage = () => {
 
       const isGuest = StorageHelper.isGuest(user);
 
-      // Create application object
+      // Create application object with full classification data
       const newApplication = {
         user_id: user?.id || 'guest',
         school_id: school.id || school.name,
-        status: 'Researching',
+        school_name: school.name || 'Unknown School',
+        status: 'not_started',
+        progress_percentage: 0,
+        category: school.classification?.category || 'match',
+        admission_probability: school.classification?.chance || 50,
+        classification_at_add: school.classification?.category || 'match',
+        match_score_at_add: school.classification?.chance || 0,
+        algorithm_version: 'v1.0-enhanced',
         deadline: null,
       };
 
@@ -199,14 +206,39 @@ const DashboardPage = () => {
   const now = new Date();
   const sevenDaysFromNow = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
   const upcomingDeadlines = applications.filter(a => {
-    if (!a.deadline_date) return false;
-    const deadline = new Date(a.deadline_date);
+    if (!a.deadline) return false;
+    const deadline = new Date(a.deadline);
     return deadline >= now && deadline <= sevenDaysFromNow;
   });
 
+  // Enrich applications with school data and classification (reused for balance + recommendations)
+  const enrichedApplications = useMemo(() => {
+    if (applications.length === 0 || schools.length === 0) return [];
+
+    return applications.map(app => {
+      const school = schools.find(s => s.id === app.school_id);
+
+      // Convert user's manual category to classification object format
+      // Fall back to classification_at_add (DB column) when category (not a DB column) is missing
+      const categorySource = app.category || app.classification_at_add;
+      const manualClassification = categorySource ? {
+        label: categorySource.charAt(0).toUpperCase() + categorySource.slice(1), // "reach" -> "Reach"
+        category: categorySource === 'target' ? 'match' : categorySource, // Normalize "target" to "match"
+        chance: app.admission_probability || 50
+      } : null;
+
+      return {
+        ...app,
+        schoolData: school,
+        name: school?.name || app.school_name || 'Unknown School',
+        classification: manualClassification // Add manual classification
+      };
+    });
+  }, [applications, schools]);
+
   // Portfolio Balance - Calculate using real algorithm
   const portfolioBalance = useMemo(() => {
-    if (applications.length === 0 || schools.length === 0) return null;
+    if (enrichedApplications.length === 0) return null;
 
     // Get user profile for classification
     const student = {
@@ -216,34 +248,15 @@ const DashboardPage = () => {
       homeState: normalizedProfile.homeState
     };
 
-    // Attach full school data to each application for proper classification
-    const applicationsWithSchoolData = applications.map(app => {
-      const school = schools.find(s => s.id === app.school_id);
-
-      // Convert user's manual category to classification object format
-      const manualClassification = app.category ? {
-        label: app.category.charAt(0).toUpperCase() + app.category.slice(1), // "reach" -> "Reach"
-        category: app.category === 'target' ? 'match' : app.category, // Normalize "target" to "match"
-        chance: app.admission_probability || 50
-      } : null;
-
-
-      return {
-        ...app,
-        schoolData: school,
-        name: school?.name || app.school_name || 'Unknown School',
-        classification: manualClassification // Add manual classification
-      };
-    });
-
     // Pass false for reclassify to respect user's manual categories
-    return calculatePortfolioBalance(applicationsWithSchoolData, student, false);
-  }, [applications, schools]);
+    return calculatePortfolioBalance(enrichedApplications, student, false);
+  }, [enrichedApplications, normalizedProfile]);
 
   // Legacy counts for backward compatibility with other parts of the page
-  const reachApps = portfolioBalance?.reach || applications.filter(a => a.category === 'reach').length;
-  const matchApps = portfolioBalance?.match || applications.filter(a => a.category === 'match' || a.category === 'target').length;
-  const safetyApps = portfolioBalance?.safety || applications.filter(a => a.category === 'safety').length;
+  // Support both category (localStorage) and classification_at_add (DB column)
+  const reachApps = portfolioBalance?.reach || applications.filter(a => (a.category || a.classification_at_add) === 'reach').length;
+  const matchApps = portfolioBalance?.match || applications.filter(a => { const c = a.category || a.classification_at_add; return c === 'match' || c === 'target'; }).length;
+  const safetyApps = portfolioBalance?.safety || applications.filter(a => (a.category || a.classification_at_add) === 'safety').length;
 
   // Build stats array with real data
   const stats = [
@@ -332,7 +345,7 @@ const DashboardPage = () => {
     : 0;
 
   const totalFinancialAid = applications.reduce((sum, app) => {
-    return sum + (app.estimated_financial_aid || 0);
+    return sum + (app.aid_amount_offered || 0);
   }, 0);
 
   const formatCurrency = (amount) => {
@@ -452,7 +465,7 @@ const DashboardPage = () => {
               }
             : null
         }
-        applications={applications}
+        applications={enrichedApplications}
         allSchools={schools}
         onAddSchool={handleAddSchool}
       />
@@ -627,7 +640,7 @@ const DashboardPage = () => {
                   <div className="flex-1 min-w-0">
                     <p className="text-white font-medium text-sm md:text-base truncate">{app.school_name}</p>
                     <p className="text-white/60 text-xs md:text-sm mt-1">
-                      Due: {new Date(app.deadline_date).toLocaleDateString()}
+                      Due: {new Date(app.deadline).toLocaleDateString()}
                     </p>
                   </div>
                   <span
