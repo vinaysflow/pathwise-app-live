@@ -40,7 +40,12 @@ const AuthPage = () => {
 
       if (result.error) {
         setError(result.error.message);
+      } else if (mode === 'signup') {
+        // New users need to complete QuickProfile first
+        navigate('/profile-setup');
       } else {
+        // Returning users go to dashboard
+        // ProtectedRoute will redirect to /profile-setup if profile is still incomplete
         navigate('/dashboard');
       }
     } catch (err) {

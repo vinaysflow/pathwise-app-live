@@ -142,7 +142,6 @@ const ResultsPage = () => {
 
       // Check if guest mode
       const isGuest = StorageHelper.isGuest(user);
-      console.log(`🔍 Guest mode: ${isGuest}`);
 
       // Get profile first
       const profile = await getUserProfile();
@@ -158,29 +157,19 @@ const ResultsPage = () => {
 
       if (isGuest) {
         // GUEST MODE: Load from localStorage
-        console.log('💾 Guest mode - loading from localStorage');
         [allSchools, allScholarships] = await Promise.all([
           SchoolService.getAll(),
           ScholarshipService.getAll()
         ]);
         existingApps = StorageHelper.load('applications') || []; // Load saved applications from localStorage
-        console.log('📦 Loaded applications from localStorage:', existingApps.length);
       } else {
         // AUTHENTICATED MODE: Load from database
-        console.log('🔐 Authenticated mode - loading from database');
         [allSchools, existingApps, allScholarships] = await Promise.all([
           SchoolService.getAll(),
           ApplicationsService.getAll(user.id),
           ScholarshipService.getAll()
         ]);
       }
-
-      console.log('📊 Loaded:', {
-        schools: allSchools.length,
-        applications: existingApps.length,
-        scholarships: allScholarships.length,
-        profile: profile
-      });
 
       setSchools(allSchools);
       setApplications(existingApps);
@@ -203,53 +192,41 @@ const ResultsPage = () => {
   };
 
   const getUserProfile = async () => {
-    // Check if guest mode
-    const isGuest = StorageHelper.isGuest(user);
-
-    if (isGuest) {
-      // GUEST MODE: Load from localStorage using correct key
-      console.log('💾 Loading profile from localStorage');
-      // Load profile from correct key 'pathwise-profile' (StorageHelper.load('profile') uses this internally)
-      const rangeProfile = StorageHelper.load('profile');
-
-      if (!rangeProfile) {
-        console.error('❌ No profile found in localStorage');
-        return null;
-      }
-
+    // ALWAYS check localStorage first (QuickProfilePage saves here for ALL users)
+    const rangeProfile = StorageHelper.load('profile');
+    
+    if (rangeProfile) {
       // Convert range data to specific values for matching algorithm
       const matchingProfile = convertProfileForMatching(rangeProfile);
-
-      console.log('✅ Profile loaded:', matchingProfile);
-      console.log('GPA for matching:', matchingProfile?.gpa);
-      console.log('SAT for matching:', matchingProfile?.satScore);
-
+      
       // Map budget string to number if needed
       const budgetMap = {
         'low': 20000,
         'medium': 35000,
         'high': 60000
       };
-
       if (matchingProfile.budget && typeof matchingProfile.budget === 'string') {
         matchingProfile.budget = budgetMap[matchingProfile.budget] || matchingProfile.budget;
       }
-
-      // Return profile with converted values for matching
+      
       return matchingProfile;
     }
-
-    // AUTHENTICATED MODE: Get from user object
-    // TODO: Query from user_profiles table when schema is ready
-    console.log('🔐 Loading profile from user object');
+    
+    // Fallback: Check if guest mode (no user logged in)
+    const isGuest = StorageHelper.isGuest(user);
+    if (isGuest) {
+      console.error('❌ No profile found in localStorage for guest');
+      return null;
+    }
+    
+    // AUTHENTICATED MODE fallback: Get from user object (legacy)
     return {
       gpa: parseFloat(user.gpa) || 3.5,
-      // ✅ FIXED: Don't default test scores - keep null for students without scores
       satScore: user.sat_score ? parseInt(user.sat_score) : null,
       actScore: user.act_score ? parseInt(user.act_score) : null,
-      major: user.intended_majors || user.interests || [], // FIX: Use 'major' not 'intendedMajors'
+      major: user.intended_majors || user.interests || [],
       homeState: user.home_state || user.state || 'CA',
-      preferredSize: user.school_size_preference || 'any', // FIX: Use 'preferredSize' not 'schoolSizePreference'
+      preferredSize: user.school_size_preference || 'any',
       budget: user.budget || 35000
     };
   };
@@ -267,53 +244,10 @@ const ResultsPage = () => {
   };
 
   const runMatching = async (profile, allSchools, existingApps) => {
-    console.log('🔴 [STEP 1] RAW PROFILE INPUT:', {
-      gpa: profile?.gpa,
-      gpa_range: profile?.gpa_range,
-      satScore: profile?.satScore,
-      test_score_range: profile?.test_score_range,
-      profileType: typeof profile
-    });
-    
-    console.log('🎯 RUNNING REAL MATCHING ALGORITHMS FROM ALPHA');
-    console.log('📊 Total schools received:', allSchools.length);
-    console.log('👤 Original Profile:', profile);
-
-    console.log('🔴 PROFILE LOADED:', JSON.stringify({
-      gpa: profile?.gpa,
-      gpa_range: profile?.gpa_range,
-      satScore: profile?.satScore,
-      test_score_range: profile?.test_score_range
-    }, null, 2));
-
     // Transform profile if it has ranges (from quick profile)
     // Use normalization function to ensure consistent field names
     // This fixes the 35% match accuracy loss from field name mismatches
     let matchingProfile = normalizeStudentProfile(profile);
-
-    console.log('🟡 [STEP 2] AFTER NORMALIZE:', {
-      gpa: matchingProfile?.gpa,
-      satScore: matchingProfile?.satScore,
-      gpa_min: matchingProfile?.gpa_min,
-      sat_min: matchingProfile?.sat_min
-    });
-
-    console.log('🟡 NORMALIZED PROFILE:', JSON.stringify({
-      gpa: matchingProfile?.gpa,
-      satScore: matchingProfile?.satScore,
-      gpa_min: matchingProfile?.gpa_min,
-      gpa_max: matchingProfile?.gpa_max
-    }, null, 2));
-
-    // Verification logging to confirm profile data is being passed correctly
-    console.log('🎯 MATCHING PROFILE VERIFICATION:', {
-      gpa: matchingProfile.gpa,
-      satScore: matchingProfile.satScore,
-      gpa_range: matchingProfile.gpa_range,
-      test_score_range: matchingProfile.test_score_range,
-      major: matchingProfile.major || matchingProfile.interests,
-      homeState: matchingProfile.homeState || matchingProfile.state
-    });
 
     if (profile.gpa_range) {
       // Convert range to midpoint for matching algorithm
@@ -321,7 +255,6 @@ const ResultsPage = () => {
       matchingProfile.gpa = (gpaRange.min + gpaRange.max) / 2;
       matchingProfile.gpa_min = gpaRange.min;
       matchingProfile.gpa_max = gpaRange.max;
-      console.log(`📊 GPA Range: ${gpaRange.display} → Using ${gpaRange.min}-${gpaRange.max} (mid: ${matchingProfile.gpa})`);
     }
 
     if (profile.test_score_range) {
@@ -330,19 +263,10 @@ const ResultsPage = () => {
         matchingProfile.satScore = (testRange.min + testRange.max) / 2;
         matchingProfile.sat_min = testRange.min;
         matchingProfile.sat_max = testRange.max;
-        console.log(`📊 Test Range: ${testRange.display} → Using ${testRange.min}-${testRange.max} (mid: ${matchingProfile.satScore})`);
       } else {
         matchingProfile.satScore = null;
       }
     }
-
-    console.log('🟢 [STEP 3] FINAL MATCHING PROFILE:', {
-      gpa: matchingProfile.gpa,
-      satScore: matchingProfile.satScore,
-      CRITICAL: 'These values must be DIFFERENT for different user inputs!'
-    });
-
-    console.log('👤 Transformed Profile for Matching:', matchingProfile);
 
     if (allSchools.length === 0) {
       console.error('❌ No schools returned from database!');
@@ -362,38 +286,17 @@ const ResultsPage = () => {
         .filter(id => id !== null && id !== undefined) // Only include valid IDs
     );
 
-    console.log(`🔍 Total schools before filtering: ${allSchools.length}`);
-    console.log(`🔍 Existing applications: ${existingApps.length}`);
-    console.log(`🔍 Existing app school IDs:`, Array.from(existingSchoolIds));
-    console.log(`🔍 Sample school ID type:`, allSchools.length > 0 ? `${allSchools[0].id} (${typeof allSchools[0].id})` : 'N/A');
-
     const availableSchools = allSchools.filter(school => {
       // Normalize school.id for comparison
       const schoolId = typeof school.id === 'string' && !isNaN(school.id) ? Number(school.id) : school.id;
       return !existingSchoolIds.has(schoolId);
     });
 
-    console.log(`🔍 Schools after filtering: ${availableSchools.length} (removed ${allSchools.length - availableSchools.length})`);
-
-    // Debug: Show which schools were filtered out
-    if (allSchools.length - availableSchools.length > 0) {
-      const filteredOut = allSchools.filter(school => existingSchoolIds.has(school.id));
-      console.log(`🚫 Filtered out schools:`, filteredOut.map(s => `${s.name} (${s.id})`));
-    }
-
     // ============================================
     // STEP 0.5: Filter out irrelevant specialized schools (seminary bug fix)
     // Remove seminary schools for STEM majors, art schools for non-art majors, etc.
     // ============================================
-    console.log(`🔍 BEFORE seminary filter: ${availableSchools.length} schools`);
-    console.log(`📋 Major for filtering: ${matchingProfile.major || matchingProfile.interests || 'No major specified'}`);
     const relevantSchoolsAfterSeminaryFilter = filterIrrelevantSchools(availableSchools, matchingProfile);
-    console.log(`✅ AFTER seminary filter: ${relevantSchoolsAfterSeminaryFilter.length} schools (filtered ${availableSchools.length - relevantSchoolsAfterSeminaryFilter.length})`);
-
-    // Debug: Show sample of what's left
-    if (relevantSchoolsAfterSeminaryFilter.length > 0 && relevantSchoolsAfterSeminaryFilter.length < 100) {
-      console.log(`📋 Sample schools after seminary filter:`, relevantSchoolsAfterSeminaryFilter.slice(0, 5).map(s => s.name));
-    }
 
     // ============================================
     // STEP 1: Calculate match scores using Enhanced 3-dimension system
@@ -408,53 +311,7 @@ const ResultsPage = () => {
         const threeDimMatch = await ThreeDimensionMatchService.calculateMatch(matchingProfile, school);
         
         // Use ORIGINAL classifySchool for bucketing (safety/match/reach based on admission probability)
-        if (school.name?.includes('UCLA') || school.name?.includes('Harvard')) {
-          console.log(`🟢 CLASSIFYING ${school.name} with profile:`, {
-            studentGpa: matchingProfile?.gpa,
-            studentSat: matchingProfile?.satScore,
-            schoolAcceptance: school.acceptanceRate,
-            schoolSat25: school.sat25,
-            schoolGpa25: school.gpa25
-          });
-        }
-        
         const classification = classifySchool(matchingProfile, school, true);
-        
-        if (school.name?.includes('UCLA') || school.name?.includes('Harvard')) {
-          console.log(`🔵 CLASSIFICATION RESULT for ${school.name}:`, {
-            category: classification?.category,
-            admissionProbability: classification?.admissionProbability
-          });
-        }
-        
-        // Debug logging for key schools to diagnose matching issues
-        const schoolNameLower = (school.name || '').toLowerCase();
-        if (schoolNameLower.includes('stanford') || schoolNameLower.includes('ucla') || 
-            schoolNameLower.includes('berkeley') || schoolNameLower.includes('rice')) {
-          const studentData = {
-            gpa: matchingProfile?.gpa ?? 'MISSING',
-            satScore: matchingProfile?.satScore ?? matchingProfile?.sat ?? 'MISSING'
-          };
-          
-          const schoolData = {
-            acceptanceRate: school?.acceptanceRate ?? school?.ar ?? school?.acceptance_rate ?? 'MISSING',
-            gpa25: school?.gpa25 ?? school?.gpa_25th ?? school?.gpa_25 ?? 'MISSING',
-            gpa75: school?.gpa75 ?? school?.gpa_75th ?? school?.gpa_75 ?? 'MISSING',
-            sat25: school?.sat25 ?? school?.sat_25th ?? school?.sat_lower ?? 'MISSING',
-            sat75: school?.sat75 ?? school?.sat_75th ?? school?.sat_upper ?? 'MISSING'
-          };
-          
-          const result = {
-            category: classification.category,
-            chance: classification.chance
-          };
-          
-          console.log(`🔍 CLASSIFICATION for ${school.name}:`, {
-            student: studentData,
-            school: schoolData,
-            result: result
-          });
-        }
         
         // Generate bucket reason based on admission probability classification
         let bucketReason = '';
@@ -502,38 +359,6 @@ const ResultsPage = () => {
       })
     );
 
-    console.log('✅ Calculated match scores for all schools');
-
-    // 📊 DATA QUALITY SUMMARY
-    const withRealSAT = scoredSchools.filter(s => s.sat25 && s.sat75).length;
-    const withRealGPA = scoredSchools.filter(s => s.gpa25 && s.gpa75).length;
-    console.log('📊 MATCHING DATA SUMMARY:', {
-      totalSchools: scoredSchools.length,
-      schoolsWithRealSATData: withRealSAT,
-      schoolsWithRealGPAData: withRealGPA,
-      schoolsUsingEstimates: scoredSchools.length - withRealSAT,
-      studentProfile: { gpa: matchingProfile.gpa, sat: matchingProfile.satScore }
-    });
-
-    // Sample 5 schools across different selectivity tiers
-    const sampleSchools = [
-      scoredSchools.find(s => s.name?.includes('Harvard')),
-      scoredSchools.find(s => s.name?.includes('UCLA')),
-      scoredSchools.find(s => s.name?.includes('Berkeley')),
-      scoredSchools.find(s => (s.acceptanceRate || 0) > 50),
-      scoredSchools.find(s => (s.acceptanceRate || 0) > 70)
-    ].filter(Boolean);
-
-    sampleSchools.forEach(s => {
-      console.log(`🎯 ${s.name}:`, {
-        acceptanceRate: s.acceptanceRate,
-        category: s.category,
-        admissionProb: s.admissionProbability,
-        sat: `${s.sat25}-${s.sat75}`,
-        gpa: `${s.gpa25}-${s.gpa75}`
-      });
-    });
-
     // ============================================
     // STEP 1.5: FILTER DEAL-BREAKERS
     // CRITICAL: Filter out schools where program is not offered
@@ -541,13 +366,10 @@ const ResultsPage = () => {
     const schoolsWithoutDealBreakers = scoredSchools.filter(school => {
       // If program is not offered (deal-breaker), filter it out completely
       if (school.dealBreakers && school.dealBreakers.some(db => db.includes('Program not offered'))) {
-        console.log(`🚫 Filtered out ${school.name} - Program not offered (deal-breaker)`);
         return false;
       }
       return true;
     });
-
-    console.log(`✅ Filtered deal-breakers: ${scoredSchools.length} → ${schoolsWithoutDealBreakers.length} schools`);
 
     // ============================================
     // STEP 1.6: PROGRAM FIT FILTER
@@ -576,7 +398,6 @@ const ResultsPage = () => {
       // CRITICAL FIX: If school has no strengths data, ALWAYS show it (don't filter)
       // Many schools in database lack strengths data - we shouldn't penalize them
       if (!hasStrengthsData) {
-        console.log(`✅ No strengths data - showing ${school.name} anyway (lenient filter)`);
         return true;
       }
 
@@ -585,16 +406,12 @@ const ResultsPage = () => {
       return programFit >= MIN_THRESHOLD;
     });
 
-    console.log(`✅ Program fit filter: ${scoredSchools.length} → ${relevantSchools.length} schools (removed ${scoredSchools.length - relevantSchools.length} irrelevant schools)`);
-
     // ============================================
     // STEP 2: Bucketing done by original classifySchool function
     // Category (safety/match/reach) is based on admission probability
     // 3-dimension match score is used for display and sorting only
     // ============================================
     const classifiedSchools = relevantSchools; // Already classified in STEP 1 using original classifySchool
-
-    console.log('✅ Schools bucketed using original admission probability algorithm');
 
     // ============================================
     // STEP 3: Sort by match score (best matches first)
@@ -609,36 +426,6 @@ const ResultsPage = () => {
       match: sortedSchools.filter(s => s.category === 'match' || s.category === 'target'),
       safety: sortedSchools.filter(s => s.category === 'safety')
     };
-
-    console.log('✅ Schools categorized using REAL ALGORITHMS:', {
-      reach: categorized.reach.length,
-      match: categorized.match.length,
-      safety: categorized.safety.length,
-      total: sortedSchools.length
-    });
-
-    // Log sample schools with their metrics
-    if (categorized.reach.length > 0) {
-      console.log('🎯 Sample reach school:', {
-        name: categorized.reach[0].name,
-        matchScore: categorized.reach[0].matchScore,
-        admissionProbability: categorized.reach[0].admissionProbability
-      });
-    }
-    if (categorized.match.length > 0) {
-      console.log('⚡ Sample match school:', {
-        name: categorized.match[0].name,
-        matchScore: categorized.match[0].matchScore,
-        admissionProbability: categorized.match[0].admissionProbability
-      });
-    }
-    if (categorized.safety.length > 0) {
-      console.log('✅ Sample safety school:', {
-        name: categorized.safety[0].name,
-        matchScore: categorized.safety[0].matchScore,
-        admissionProbability: categorized.safety[0].admissionProbability
-      });
-    }
 
     // ============================================
     // STEP 5: Store full results (state filtering will happen in render)
@@ -659,7 +446,6 @@ const ResultsPage = () => {
     // This allows state tabs to work correctly with progressive enhancement
     setMatchedSchools(categorized);
     setMatchedScholarships(scholarships);
-    console.log('🎉 SUCCESS: Real matching complete! Stored all schools for filtering.');
   };
 
   // ============================================
@@ -667,7 +453,6 @@ const ResultsPage = () => {
   // ============================================
   const unlockAllResults = () => {
     setShowLimitedResults(false);
-    console.log('🔓 User unlocked all results');
 
     // Re-run matching to show all results
     // The useEffect will trigger when showLimitedResults changes
@@ -687,13 +472,8 @@ const ResultsPage = () => {
 
       if (isGuest) {
         // GUEST MODE: Save to localStorage
-        console.log('💾 Guest mode - saving application to localStorage');
-        console.log('🏫 School being added:', school.name, 'ID:', school.id);
-
         // Load existing applications
         const existingApps = StorageHelper.load('applications') || [];
-        console.log('📦 Current applications in localStorage:', existingApps.length);
-        console.log('📋 Application school IDs:', existingApps.map(app => `${app.school_name} (${app.school_id})`));
 
         // Normalize school.id for comparison (handle string/number mismatch)
         const schoolId = typeof school.id === 'string' && !isNaN(school.id) ? Number(school.id) : school.id;
@@ -709,9 +489,6 @@ const ResultsPage = () => {
           });
           return;
         }
-
-        console.log('✅ School not in applications, proceeding to add');
-        console.log(`📊 School classification: category="${school.category}", admissionProbability=${school.admissionProbability}`);
 
         // Create new application
         const newApp = {
@@ -740,14 +517,10 @@ const ResultsPage = () => {
         const updated = [...existingApps, newApp];
         StorageHelper.save('applications', updated);
 
-        console.log('✅ Application saved to localStorage');
-
         // Update local state
         setApplications(updated);
       } else {
         // AUTHENTICATED MODE: Save to database
-        console.log('🔐 Authenticated mode - saving to database');
-
         await ApplicationsService.create({
           user_id: user.id,
           school_id: school.id,
@@ -762,20 +535,13 @@ const ResultsPage = () => {
           classification_at_add: school.category || 'match',
           algorithm_version: 'v1.0-enhanced'
         });
-
-        console.log('✅ Application saved to database');
       }
 
       // Remove from matched schools (both modes)
       // Use normalized ID comparison
       const normalizedSchoolId = typeof school.id === 'string' && !isNaN(school.id) ? Number(school.id) : school.id;
 
-      // Log bucket counts before removal
       setMatchedSchools(prev => {
-        const reachBefore = prev.reach.length;
-        const matchBefore = prev.match.length;
-        const safetyBefore = prev.safety.length;
-
         const newState = {
           reach: prev.reach.filter(s => {
             const sId = typeof s.id === 'string' && !isNaN(s.id) ? Number(s.id) : s.id;
@@ -790,9 +556,6 @@ const ResultsPage = () => {
             return sId !== normalizedSchoolId;
           })
         };
-
-        console.log(`🗑️  Bucket counts: Reach ${reachBefore}→${newState.reach.length}, Match ${matchBefore}→${newState.match.length}, Safety ${safetyBefore}→${newState.safety.length}`);
-
         return newState;
       });
 
@@ -923,32 +686,15 @@ const ResultsPage = () => {
     safety: filterSchoolsByState(matchedSchools.safety)
   };
 
-  console.log('🗺️ After state filtering:', {
-    stateFilter,
-    reach: stateFilteredSchools.reach.length,
-    match: stateFilteredSchools.match.length,
-    safety: stateFilteredSchools.safety.length,
-    total: stateFilteredSchools.reach.length + stateFilteredSchools.match.length + stateFilteredSchools.safety.length
-  });
-
   // STEP 2: Apply progressive enhancement limiting to state-filtered schools
   let displaySchools = stateFilteredSchools;
 
   if (!isProfileEnhanced && showLimitedResults) {
-    console.log('📊 Limiting state-filtered results for initial view...');
-
     displaySchools = {
       reach: stateFilteredSchools.reach.slice(0, 15),    // Top 15 reach
       match: stateFilteredSchools.match.slice(0, 20),    // Top 20 match
       safety: stateFilteredSchools.safety.slice(0, 15)   // Top 15 safety
     };
-
-    console.log('✅ Limited to:', {
-      reach: displaySchools.reach.length,
-      match: displaySchools.match.length,
-      safety: displaySchools.safety.length,
-      total: displaySchools.reach.length + displaySchools.match.length + displaySchools.safety.length
-    });
   }
 
   // Final schools to display
@@ -960,7 +706,6 @@ const ResultsPage = () => {
 
   if (!isProfileEnhanced && showLimitedResults && matchedScholarships.length > 5) {
     displayScholarships = matchedScholarships.slice(0, 5);
-    console.log(`📚 Limiting scholarships: ${matchedScholarships.length} → ${displayScholarships.length}`);
   }
 
   return (
@@ -1862,8 +1607,6 @@ const SchoolDetailModal = ({ school, userProfile, scholarships, isOpen, onClose 
     }
 
     try {
-      console.log('🎯 Running scholarship matching with', scholarships.length, 'scholarships');
-
       // Convert userProfile to StudentProfile format expected by matching service
       const studentProfile = {
         gpa: userProfile.gpa || 0,
@@ -1918,16 +1661,8 @@ const SchoolDetailModal = ({ school, userProfile, scholarships, isOpen, onClose 
         return true;
       });
 
-      console.log(`✅ Filtered to ${applicableScholarships.length} scholarships applicable to ${school.name} (${schoolState})`);
-
       // Run matching algorithm with filtered scholarships
       const matched = ScholarshipMatchingService.matchToProfile(studentProfile, applicableScholarships);
-
-      console.log('✅ Scholarship matching complete:', {
-        likelyAid: matched.likelyAid.items.length,
-        priority: matched.priorityApplications.items.length,
-        reach: matched.reachOpportunities.items.length
-      });
 
       // Transform to UI format
       const transformMatch = (match) => ({

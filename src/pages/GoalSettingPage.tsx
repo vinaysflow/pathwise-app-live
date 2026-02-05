@@ -192,17 +192,11 @@ export default function GoalSettingPage() {
 
   // Save goals (goal-driven) or exploration profile (exploration)
   const handleSaveGoal = async () => {
-    // #region agent log
-    fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalSettingPage.tsx:handleSaveGoal',message:'Save goal entry',data:{flowMode,goalDrivenStep,explorationStep,selectedSchoolsCount:selectedSchools.length,requirementsCount:requirements.length,gapsCount:gaps.length,actionPlansCount:actionPlans.length,grade},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H1'})}).catch(()=>{});
-    // #endregion
     setLoading(true);
     setError(null);
 
     try {
       if (flowMode === 'exploration' && explorationData) {
-        // #region agent log
-        fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalSettingPage.tsx:handleSaveGoal',message:'Exploration save branch',data:{hasExplorationData:true},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H2'})}).catch(()=>{});
-        // #endregion
         const updatedProfile = {
           ...rawProfile,
           explorationProfile: explorationData,
@@ -215,9 +209,6 @@ export default function GoalSettingPage() {
 
       // Goal-driven: Require schools and full data
       if (selectedSchools.length === 0 || requirements.length === 0 || gaps.length === 0 || actionPlans.length === 0) {
-        // #region agent log
-        fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalSettingPage.tsx:handleSaveGoal',message:'Missing data before save',data:{selectedSchoolsCount:selectedSchools.length,requirementsCount:requirements.length,gapsCount:gaps.length,actionPlansCount:actionPlans.length},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H3'})}).catch(()=>{});
-        // #endregion
         setError('Please complete all steps before saving.');
         setLoading(false);
         return;
@@ -256,9 +247,6 @@ export default function GoalSettingPage() {
       }));
 
       // Create all goals in parallel
-      // #region agent log
-      fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalSettingPage.tsx:handleSaveGoal',message:'Attempting to create goals',data:{goalsCount:goalsData.length,firstSchoolName:goalsData[0]?.targetSchoolName},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H4'})}).catch(()=>{});
-      // #endregion
       const savedGoals = await Promise.all(
         goalsData.map(data => GoalService.createGoal(userId, data))
       );
@@ -266,9 +254,6 @@ export default function GoalSettingPage() {
       // Filter out any failed creations
       const successfulGoals = savedGoals.filter((goal): goal is StudentGoal => goal !== null);
       
-      // #region agent log
-      fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalSettingPage.tsx:handleSaveGoal',message:'Goals created result',data:{successfulGoalsCount:successfulGoals.length},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H5'})}).catch(()=>{});
-      // #endregion
       if (successfulGoals.length > 0) {
         // Update profile with primary goal info
         const updatedProfile = {

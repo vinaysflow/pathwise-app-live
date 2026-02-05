@@ -211,7 +211,7 @@ export default function QuickProfilePage() {
 
       console.log('✅ Profile saved successfully');
 
-      // Navigate directly to results
+      // Navigate to results via React Router (no full page reload)
       navigate('/results');
     } catch (err) {
       console.error('Profile submission error:', err);
@@ -258,9 +258,19 @@ export default function QuickProfilePage() {
       const result = await StartFreshService.startFresh(user.id);
 
 
-      // Reload to Quick Profile (consent flags preserved, skip onboarding)
-      // User goes directly to profile without re-consenting
-      window.location.reload();
+      // Reset local state to re-render QuickProfile without full reload
+      setFormData({
+        residency_country: 'us',
+        grade: '',
+        state: '',
+        residency_region: '',
+        gpa_range: null,
+        test_score_range: null,
+        budget: '',
+        major_interests: []
+      });
+      setError(null);
+      setStartingFresh(false);
 
     } catch (error) {
       console.error('❌ Start Fresh failed:', error);

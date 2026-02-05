@@ -41,9 +41,6 @@ export const getUserProfile = async (userId) => {
  */
 export const createUserProfile = async (userId, profileData = {}) => {
   try {
-    // #region agent log
-    fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'profileService.js:44',message:'Create profile attempt',data:{hasUserId:!!userId,hasEmail:!!profileData?.email,hasFullName:!!profileData?.full_name},timestamp:Date.now(),sessionId:'debug-session',runId:'profile-1',hypothesisId:'H4'})}).catch(()=>{});
-    // #endregion
     const { data, error } = await supabase
       .from('users')
       .upsert(
@@ -62,9 +59,6 @@ export const createUserProfile = async (userId, profileData = {}) => {
       .select()
       .maybeSingle();
 
-    // #region agent log
-    fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'profileService.js:59',message:'Create profile result',data:{hasError:!!error,code:error?.code||null,status:error?.status||null,message:error?.message||null},timestamp:Date.now(),sessionId:'debug-session',runId:'profile-1',hypothesisId:'H4'})}).catch(()=>{});
-    // #endregion
     if (error) throw error;
 
     if (!data) {

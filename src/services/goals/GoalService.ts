@@ -26,9 +26,6 @@ export class GoalService {
     try {
       // Input validation
       if (!userId) {
-        // #region agent log
-        fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalService.ts:createGoal',message:'Missing userId',data:{userId},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H6'})}).catch(()=>{});
-        // #endregion
         logError(new Error('User ID is required'), {
           component: 'GoalService',
           action: 'createGoal'
@@ -37,9 +34,6 @@ export class GoalService {
       }
 
       if (!goalData.targetSchoolName) {
-        // #region agent log
-        fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalService.ts:createGoal',message:'Missing targetSchoolName',data:{hasTargetSchoolId:!!goalData.targetSchoolId,major:goalData.targetMajor},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H7'})}).catch(()=>{});
-        // #endregion
         logError(new Error('Target school name is required'), {
           component: 'GoalService',
           action: 'createGoal'
@@ -51,9 +45,6 @@ export class GoalService {
       const isGuest = userId === 'guest' || !userId || userId.includes('guest');
       
       if (isGuest) {
-        // #region agent log
-        fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalService.ts:createGoal',message:'Guest goal save',data:{userId,schoolName:goalData.targetSchoolName},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H8'})}).catch(()=>{});
-        // #endregion
         return this.saveGoalLocally(userId, goalData);
       }
 
@@ -83,18 +74,12 @@ export class GoalService {
         .single();
 
       if (error) {
-        // #region agent log
-        fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalService.ts:createGoal',message:'Supabase insert error',data:{userId,schoolName:goalData.targetSchoolName,errorMessage:error.message},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H9'})}).catch(()=>{});
-        // #endregion
         logError(error, {
           component: 'GoalService',
           action: 'createGoal',
           metadata: { userId, schoolName: goalData.targetSchoolName }
         });
         if (error.message && error.message.includes('user_goals')) {
-          // #region agent log
-          fetch('http://127.0.0.1:7244/ingest/4fe7f874-9aa5-4a73-8648-155c577bf312',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'GoalService.ts:createGoal',message:'Fallback to local storage after Supabase error',data:{userId,schoolName:goalData.targetSchoolName},timestamp:Date.now(),sessionId:'debug-session',runId:'run2',hypothesisId:'H10'})}).catch(()=>{});
-          // #endregion
           return this.saveGoalLocally(userId, goalData);
         }
         return null;

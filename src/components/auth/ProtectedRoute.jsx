@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 
@@ -6,10 +6,6 @@ import { useAuth } from '../../contexts/AuthContext';
  * Protected Route Component
  *
  * Requires real Supabase authentication. No guest mode.
- *
- * Props:
- * - requireAuth: Require user to be authenticated (default: true)
- * - requireProfileComplete: Require profile to be completed (default: true)
  */
 const ProtectedRoute = ({
   children,
@@ -18,6 +14,32 @@ const ProtectedRoute = ({
 }) => {
   const { user, loading, profileCompleted, isAuthenticated } = useAuth();
   const location = useLocation();
+
+  // Check profile completion from BOTH database AND localStorage
+  const isProfileComplete = useMemo(() => {
+    // 1. Check database (from AuthContext)
+    if (profileCompleted === true) return true;
+    
+    // 2. Check localStorage (QuickProfilePage saves here)
+    try {
+      const localProfile = JSON.parse(localStorage.getItem('pathwise-profile') || 'null');
+      if (localProfile?.profile_complete === true) return true;
+      if (localProfile?.quick_profile === true) return true;
+      
+      // 3. Check alternate localStorage key
+      const oldProfile = JSON.parse(localStorage.getItem('profile') || 'null');
+      if (oldProfile?.profile_complete === true) return true;
+      if (oldProfile?.quick_profile === true) return true;
+      
+      // 4. Check if essential fields exist (fallback)
+      if (localProfile?.grade && localProfile?.gpa_range) return true;
+      if (oldProfile?.grade && oldProfile?.gpa_range) return true;
+    } catch (e) {
+      // JSON parse error - ignore
+    }
+    
+    return false;
+  }, [profileCompleted]);
 
   // Loading state
   if (loading) {
@@ -45,7 +67,7 @@ const ProtectedRoute = ({
 
   // Profile incomplete - redirect to setup (unless already on setup page)
   const isProfileSetupPage = location.pathname === '/profile-setup';
-  if (requireProfileComplete && isAuthenticated && !profileCompleted && !isProfileSetupPage) {
+  if (requireProfileComplete && isAuthenticated && !isProfileComplete && !isProfileSetupPage) {
     console.log('📝 ProtectedRoute: Profile incomplete, redirecting to /profile-setup');
     return <Navigate to="/profile-setup" replace />;
   }
@@ -55,12 +77,23 @@ const ProtectedRoute = ({
 
 /**
  * Public Only Route Component
- *
- * For routes that should redirect authenticated users elsewhere
- * (e.g., /auth page should redirect to dashboard if already logged in)
  */
 export const PublicOnlyRoute = ({ children, redirectTo = '/dashboard' }) => {
   const { loading, isAuthenticated, profileCompleted } = useAuth();
+
+  // Check localStorage too
+  const isProfileComplete = useMemo(() => {
+    if (profileCompleted === true) return true;
+    try {
+      const localProfile = JSON.parse(localStorage.getItem('pathwise-profile') || 'null');
+      const oldProfile = JSON.parse(localStorage.getItem('profile') || 'null');
+      if (localProfile?.profile_complete || localProfile?.quick_profile) return true;
+      if (oldProfile?.profile_complete || oldProfile?.quick_profile) return true;
+      if (localProfile?.grade && localProfile?.gpa_range) return true;
+      if (oldProfile?.grade && oldProfile?.gpa_range) return true;
+    } catch (e) {}
+    return false;
+  }, [profileCompleted]);
 
   if (loading) {
     return (
@@ -76,7 +109,7 @@ export const PublicOnlyRoute = ({ children, redirectTo = '/dashboard' }) => {
   // If user is authenticated, redirect them
   if (isAuthenticated) {
     // If profile is incomplete, send to profile setup
-    if (!profileCompleted) {
+    if (!isProfileComplete) {
       return <Navigate to="/profile-setup" replace />;
     }
     // Otherwise, send to the specified redirect
