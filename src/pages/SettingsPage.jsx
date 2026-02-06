@@ -14,7 +14,7 @@ const SettingsPage = () => {
   const navigate = useNavigate();
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
-  const { tier, isPremium, status, stripeCustomerId, endsAt,
+  const { tier, isPremium, isPastDue, status, stripeCustomerId, endsAt,
     isLoading: subLoading } = useSubscription();
   const [searchParams, setSearchParams] = useSearchParams();
   const [portalLoading, setPortalLoading] = useState(false);
@@ -180,6 +180,27 @@ const SettingsPage = () => {
             </div>
           ) : (
             <div className="space-y-4">
+              {/* Past due warning */}
+              {isPastDue && (
+                <div className="bg-red-500/20 border border-red-500/40 rounded-lg p-3 flex items-start gap-3">
+                  <span className="text-red-400 text-lg mt-0.5">!</span>
+                  <div className="flex-1">
+                    <p className="text-red-200 text-sm font-medium">Payment failed</p>
+                    <p className="text-red-200/70 text-xs mt-1">
+                      Your last payment did not go through. Please update your payment method to keep Premium access.
+                    </p>
+                    {stripeCustomerId && (
+                      <button
+                        type="button"
+                        onClick={handleManageBilling}
+                        className="mt-2 px-3 py-1 rounded bg-red-500/30 text-red-200 text-xs font-medium hover:bg-red-500/40 transition-colors"
+                      >
+                        Update Payment Method
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
               <div>
                 <label className="text-white/70 text-sm">Current Plan</label>
                 <div className="flex items-center gap-2 mt-1">

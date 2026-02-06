@@ -40,6 +40,12 @@ const PricingPage: React.FC = () => {
         ? PRICING.premium_monthly.stripePriceId
         : PRICING.premium_annual.stripePriceId;
 
+      if (!priceId) {
+        setError('Payment is not configured yet. Please try again later.');
+        setLoading(null);
+        return;
+      }
+
       await redirectToCheckout(priceId, user.id, user.email);
     } catch (err) {
       setError('Failed to start checkout. Please try again.');

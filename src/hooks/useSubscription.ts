@@ -110,6 +110,7 @@ export function useSubscription() {
     ...state,
     limits,
     isPremium: state.tier === 'premium',
+    isPastDue: state.status === 'past_due',
     refresh: fetchSubscription
   };
 }

@@ -13,7 +13,7 @@ serve(async (req) => {
   }
 
   try {
-    const { priceId, userId, userEmail } = await req.json();
+    const { priceId, userId, userEmail, successUrl, cancelUrl } = await req.json();
 
     if (!priceId || !userId || !userEmail) {
       return new Response(JSON.stringify({ error: 'Missing required fields' }), {
@@ -37,6 +37,18 @@ serve(async (req) => {
     const supabase = createClient(supabaseUrl, supabaseServiceRoleKey, {
       auth: { persistSession: false }
     });
+
+    // Verify the caller's JWT to ensure they are who they claim to be
+    const authHeader = req.headers.get('Authorization')?.replace('Bearer ', '');
+    if (authHeader) {
+      const { data: callerData, error: callerError } = await supabase.auth.getUser(authHeader);
+      if (!callerError && callerData?.user && callerData.user.id !== userId) {
+        return new Response(
+          JSON.stringify({ error: 'Unauthorized', detail: 'Token does not match requested userId' }),
+          { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+    }
 
     // public.users.id references auth.users(id) — ensure user exists in auth first
     const { data: authUser, error: authError } = await supabase.auth.admin.getUserById(userId);
@@ -89,16 +101,21 @@ serve(async (req) => {
     }
 
     const origin = req.headers.get('origin') ?? 'http://localhost:5173';
+    // Use URLs from the client if provided, otherwise fall back to origin-based defaults
+    const resolvedSuccessUrl = successUrl || `${origin}/settings?subscription=success`;
+    const resolvedCancelUrl = cancelUrl || `${origin}/pricing?subscription=canceled`;
+
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       customer: customerId,
       line_items: [{ price: priceId, quantity: 1 }],
-      success_url: `${origin}/pricing?success=true`,
-      cancel_url: `${origin}/pricing?canceled=true`,
+      success_url: resolvedSuccessUrl,
+      cancel_url: resolvedCancelUrl,
       metadata: { userId }
     });
 
-    return new Response(JSON.stringify({ sessionId: session.id }), {
+    // Return both sessionId (legacy) and url (modern Stripe redirect)
+    return new Response(JSON.stringify({ sessionId: session.id, url: session.url }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' }
     });
   } catch (error: unknown) {

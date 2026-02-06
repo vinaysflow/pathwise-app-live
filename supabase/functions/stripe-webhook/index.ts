@@ -143,6 +143,29 @@ serve(async (req) => {
         await logEvent(invoice.metadata?.userId);
         break;
       }
+      case 'invoice.paid': {
+        // Recover from past_due: when a retry succeeds, restore active/premium status
+        const invoice = event.data.object as Stripe.Invoice;
+        const customerId = invoice.customer as string | null;
+        const subscriptionId = invoice.subscription as string | null;
+
+        if (customerId && subscriptionId) {
+          const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+          const isActive = subscription.status === 'active';
+
+          await supabase
+            .from('users')
+            .update({
+              subscription_status: subscription.status ?? 'inactive',
+              subscription_tier: isActive ? 'premium' : 'free',
+              subscription_ends_at: getUnixIso(subscription.current_period_end)
+            })
+            .eq('stripe_customer_id', customerId);
+        }
+
+        await logEvent(invoice.metadata?.userId);
+        break;
+      }
       default:
         await logEvent();
         break;

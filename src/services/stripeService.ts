@@ -1,4 +1,5 @@
 import { loadStripe, Stripe } from '@stripe/stripe-js';
+import { supabase } from '../lib/supabase';
 
 let stripePromise: Promise<Stripe | null>;
 
@@ -17,6 +18,12 @@ export const getStripe = () => {
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
+/** Get the current user's JWT for authenticated edge function calls */
+async function getUserJwt(): Promise<string> {
+  const { data } = await supabase.auth.getSession();
+  return data?.session?.access_token || import.meta.env.VITE_SUPABASE_ANON_KEY;
+}
+
 export const createCheckoutSession = async (
   priceId: string,
   userId: string,
@@ -27,12 +34,13 @@ export const createCheckoutSession = async (
       throw new Error('Missing VITE_SUPABASE_URL env variable');
     }
 
+    const jwt = await getUserJwt();
     const response = await fetch(
       `${SUPABASE_URL}/functions/v1/create-checkout-session`,
       {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+          Authorization: `Bearer ${jwt}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
@@ -67,17 +75,23 @@ export const createCheckoutSession = async (
 export const redirectToCheckout = async (
   priceId: string, userId: string, userEmail: string
 ) => {
-  const stripe = await getStripe();
-  if (!stripe) {
-    throw new Error('Stripe failed to load. Check your internet connection.');
+  if (!priceId) {
+    throw new Error('Stripe Price ID is not configured. Please check environment variables.');
   }
 
   const result = await createCheckoutSession(priceId, userId, userEmail);
   if ('error' in result) throw new Error(result.error);
 
+  // Prefer session.url (modern Stripe API) over redirectToCheckout (deprecated)
   if (result.url) {
     window.location.href = result.url;
     return;
+  }
+
+  // Fallback to legacy redirectToCheckout if url not returned
+  const stripe = await getStripe();
+  if (!stripe) {
+    throw new Error('Stripe failed to load. Check your internet connection.');
   }
 
   const { error } = await stripe.redirectToCheckout({
@@ -91,12 +105,13 @@ export const createPortalSession = async (
 ): Promise<string> => {
   if (!SUPABASE_URL) throw new Error('Missing VITE_SUPABASE_URL');
 
+  const jwt = await getUserJwt();
   const response = await fetch(
     `${SUPABASE_URL}/functions/v1/create-portal-session`,
     {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+        Authorization: `Bearer ${jwt}`,
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({ customerId })
