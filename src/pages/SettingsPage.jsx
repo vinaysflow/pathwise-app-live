@@ -18,6 +18,7 @@ const SettingsPage = () => {
   const navigate = useNavigate();
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteConfirmText, setDeleteConfirmText] = useState('');
   const { tier, isPremium, isPastDue, status, stripeCustomerId, endsAt,
     isLoading: subLoading } = useSubscription();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -55,30 +56,44 @@ const SettingsPage = () => {
     }
   };
 
-  const handleDeleteAllData = async () => {
+  const handleDeleteAccount = async () => {
     setIsDeleting(true);
 
     try {
-      // Clear all localStorage
-      storageAdapter.clear();
+      // Call the Edge Function to delete all server-side data + auth user
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        toast.error('You must be signed in to delete your account.');
+        setIsDeleting(false);
+        return;
+      }
 
-      // Clear all sessionStorage
+      const response = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/delete-account`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${session.access_token}`,
+            'Content-Type': 'application/json',
+          },
+        }
+      );
+
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}));
+        throw new Error(body.error || 'Account deletion failed');
+      }
+
+      // Clear all local storage
+      storageAdapter.clear();
       sessionAdapter.clear();
 
-      // Sign out from Supabase
-      await signOut();
-
-      // Show success message
-      toast.success('All data has been deleted.');
-
-      // Navigate to landing page
+      toast.success('Your account and all data have been permanently deleted.');
       navigate('/');
-
-      // Force reload to clear any remaining state
       window.location.reload();
     } catch (error) {
-      console.error('Error deleting data:', error);
-      toast.error('Error deleting data. Please try again.');
+      console.error('Error deleting account:', error);
+      toast.error('Failed to delete account. Please try again or contact support.');
       setIsDeleting(false);
     }
   };
@@ -260,14 +275,20 @@ const SettingsPage = () => {
               )}
 
               {isPremium ? (
-                <button
-                  onClick={handleManageBilling}
-                  disabled={portalLoading}
-                  className="w-full py-2 bg-white/10 hover:bg-white/20
-                    text-white rounded-lg transition-colors disabled:opacity-50"
-                >
-                  {portalLoading ? 'Opening...' : 'Manage Billing'}
-                </button>
+                Capacitor.isNativePlatform() ? (
+                  <p className="text-white/60 text-sm text-center py-2">
+                    Manage your subscription at mypathwiz.com
+                  </p>
+                ) : (
+                  <button
+                    onClick={handleManageBilling}
+                    disabled={portalLoading}
+                    className="w-full py-2 bg-white/10 hover:bg-white/20
+                      text-white rounded-lg transition-colors disabled:opacity-50"
+                  >
+                    {portalLoading ? 'Opening...' : 'Manage Billing'}
+                  </button>
+                )
               ) : (
                 <button
                   onClick={() => navigate('/pricing')}
@@ -353,8 +374,8 @@ const SettingsPage = () => {
             className="p-4 bg-red-500/10 hover:bg-red-500/20 rounded-lg text-left transition-colors"
           >
             <div className="text-2xl mb-2">🗑️</div>
-            <p className="text-red-200 font-medium">Delete All Data</p>
-            <p className="text-red-200/60 text-sm">Permanently delete</p>
+            <p className="text-red-200 font-medium">Delete Account</p>
+            <p className="text-red-200/60 text-sm">Permanently delete your account</p>
           </button>
         </div>
       </div>
@@ -365,9 +386,9 @@ const SettingsPage = () => {
           <div className="glass rounded-xl p-8 max-w-md w-full shadow-2xl">
             <div className="text-center">
               <div className="text-6xl mb-4">⚠️</div>
-              <h2 className="text-2xl font-bold text-white mb-4">Delete All Data?</h2>
+              <h2 className="text-2xl font-bold text-white mb-4">Delete Your Account?</h2>
               <p className="mb-4 text-white/80">
-                This action will permanently delete:
+                This will permanently delete your account and all associated data:
               </p>
               <ul className="text-left mb-6 space-y-2 text-white/70 text-sm">
                 <li className="flex items-center gap-2">
@@ -386,26 +407,41 @@ const SettingsPage = () => {
                   <span className="text-red-400">•</span>
                   All your activity history
                 </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-red-400">•</span>
+                  Your authentication credentials
+                </li>
               </ul>
-              <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 mb-6">
+              <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 mb-4">
                 <p className="text-red-200 text-sm font-semibold">
-                  ⚠️ This action cannot be undone!
+                  This action cannot be undone!
                 </p>
               </div>
+              <p className="text-white/80 text-sm mb-2">
+                Type <strong className="text-red-300">DELETE</strong> to confirm:
+              </p>
+              <input
+                type="text"
+                value={deleteConfirmText}
+                onChange={(e) => setDeleteConfirmText(e.target.value)}
+                placeholder="Type DELETE"
+                className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/30 mb-4"
+                autoComplete="off"
+              />
               <div className="space-y-3">
                 <button
-                  onClick={handleDeleteAllData}
-                  disabled={isDeleting}
+                  onClick={handleDeleteAccount}
+                  disabled={isDeleting || deleteConfirmText !== 'DELETE'}
                   className={`w-full px-6 py-3 rounded-xl font-semibold transition-all duration-200 ${
-                    isDeleting
-                      ? 'bg-gray-500 cursor-not-allowed'
+                    isDeleting || deleteConfirmText !== 'DELETE'
+                      ? 'bg-gray-500 cursor-not-allowed opacity-50'
                       : 'bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 active:scale-95'
                   } text-white shadow-lg`}
                 >
-                  {isDeleting ? 'Deleting...' : 'Yes, Delete Everything'}
+                  {isDeleting ? 'Deleting Account...' : 'Permanently Delete Account'}
                 </button>
                 <button
-                  onClick={() => setShowDeleteModal(false)}
+                  onClick={() => { setShowDeleteModal(false); setDeleteConfirmText(''); }}
                   disabled={isDeleting}
                   className="w-full px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-all duration-200 font-semibold border border-white/20"
                 >

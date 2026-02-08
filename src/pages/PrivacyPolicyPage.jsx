@@ -24,7 +24,7 @@ const PrivacyPolicyPage = () => {
           </button>
           <h1 className="text-5xl font-bold text-white mb-4">Privacy Policy</h1>
           <p className="text-white/70 text-lg">
-            Last Updated: November 2, 2025
+            Last Updated: February 8, 2026
           </p>
         </div>
 
@@ -54,6 +54,7 @@ const PrivacyPolicyPage = () => {
                   <li><strong className="text-white">Preferences:</strong> Intended major, college preferences, location preferences, budget</li>
                   <li><strong className="text-white">Extracurricular Activities:</strong> Clubs, sports, volunteer work, leadership positions</li>
                   <li><strong className="text-white">Application Materials:</strong> Essays, recommendation requests, application status</li>
+                  <li><strong className="text-white">Push Notification Tokens:</strong> If you enable push notifications on our mobile app, we collect a device token to deliver notifications about application deadlines, scholarship matches, and important updates. You can disable push notifications at any time in your device settings.</li>
                 </ul>
               </div>
               <div>
@@ -106,8 +107,9 @@ const PrivacyPolicyPage = () => {
             </h2>
             <div className="space-y-4 text-white/80">
               <p>
-                <strong className="text-white">Local Storage:</strong> Some data is stored locally in your browser
-                for performance and offline access. This data is cleared when you log out or clear your browser data.
+                <strong className="text-white">Local Storage:</strong> On the web, some data is stored in your browser
+                for performance. On our mobile apps, data is stored securely in your device's native storage.
+                This data is cleared when you log out or delete your account.
               </p>
               <p>
                 <strong className="text-white">Cloud Storage:</strong> Your account data is securely stored in
@@ -171,7 +173,7 @@ const PrivacyPolicyPage = () => {
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-green-400 mt-1">✓</span>
-                  <span><strong className="text-white">Delete:</strong> Request deletion of all your data (Settings → Delete All Data)</span>
+                  <span><strong className="text-white">Delete:</strong> Request deletion of all your data (Settings → Delete Account) — removes all data from our servers, including your profile, applications, essays, and authentication credentials.</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-green-400 mt-1">✓</span>
@@ -242,7 +244,27 @@ const PrivacyPolicyPage = () => {
                 You can control cookies through your browser settings, but some features may not work
                 if you disable them.
               </p>
+              <p>
+                On iOS, we request your permission via App Tracking Transparency before any analytics
+                tracking occurs. If you decline, no analytics data is collected. On Android, analytics
+                data is collected for service improvement; you can opt out in your device settings.
+              </p>
             </div>
+          </section>
+
+          {/* Mobile App Specific */}
+          <section>
+            <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
+              <span>📱</span>
+              Mobile App Users
+            </h2>
+            <p className="text-white/80">
+              Our mobile apps (iOS and Android) access the same backend services as our website.
+              Additional data practices specific to mobile include: device push notification tokens
+              (if permitted), App Tracking Transparency consent status (iOS), and native device
+              storage for session persistence. No additional personal data is collected beyond what
+              is described above.
+            </p>
           </section>
 
           {/* Changes to Policy */}
