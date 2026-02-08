@@ -3,6 +3,13 @@
 import { supabase } from '../lib/supabase';
 import { getScorecard4DigitCIP } from '../utils/cipLookup';
 
+/**
+ * Circuit-breaker: if the program_earnings_cache table is missing or
+ * returns a 400/42P01 error, disable all cache queries for this session
+ * to stop spamming the console with repeated 400 Bad Request errors.
+ */
+let cacheTableAvailable = true;
+
 export interface CachedEarnings {
   scorecardId: string;
   cip4Code: string;
@@ -33,6 +40,8 @@ export async function getCachedEarnings(
   majorName: string,
   credentialLevel: number = 3
 ): Promise<CachedEarnings | null> {
+  if (!cacheTableAvailable) return null;
+
   const cip4 = getScorecard4DigitCIP(majorName);
   if (!cip4) return null;
 
@@ -45,7 +54,11 @@ export async function getCachedEarnings(
     .gt('expires_at', new Date().toISOString())
     .single();
 
-  if (error || !data) return null;
+  if (error) {
+    cacheTableAvailable = false;
+    return null;
+  }
+  if (!data) return null;
 
   return mapCacheRowToEarnings(data, true);
 }
@@ -57,6 +70,7 @@ export async function batchGetCachedEarnings(
   lookups: CacheLookupKey[],
   credentialLevel: number = 3
 ): Promise<Map<string, CachedEarnings>> {
+  if (!cacheTableAvailable) return new Map();
   if (lookups.length === 0) return new Map();
 
   const conditions = lookups.map(
@@ -70,7 +84,11 @@ export async function batchGetCachedEarnings(
     .gt('expires_at', new Date().toISOString())
     .or(conditions.join(','));
 
-  if (error || !data) return new Map();
+  if (error) {
+    cacheTableAvailable = false;
+    return new Map();
+  }
+  if (!data) return new Map();
 
   const result = new Map<string, CachedEarnings>();
   for (const row of data) {
@@ -88,6 +106,8 @@ export async function setCachedEarnings(
   earnings: Omit<CachedEarnings, 'cachedAt' | 'fromCache'>,
   ttlDays: number = 30
 ): Promise<void> {
+  if (!cacheTableAvailable) return;
+
   const expiresAt = new Date(Date.now() + ttlDays * 24 * 60 * 60 * 1000).toISOString();
 
   const { error } = await supabase
@@ -112,6 +132,7 @@ export async function setCachedEarnings(
     );
 
   if (error) {
+    cacheTableAvailable = false;
     console.warn('Failed to cache earnings:', error);
   }
 }
@@ -123,6 +144,7 @@ export async function batchSetCachedEarnings(
   earningsArray: Omit<CachedEarnings, 'cachedAt' | 'fromCache'>[],
   ttlDays: number = 30
 ): Promise<void> {
+  if (!cacheTableAvailable) return;
   if (earningsArray.length === 0) return;
 
   const expiresAt = new Date(Date.now() + ttlDays * 24 * 60 * 60 * 1000).toISOString();
@@ -147,6 +169,7 @@ export async function batchSetCachedEarnings(
     .upsert(rows, { onConflict: 'scorecard_id,cip4_code,credential_level' });
 
   if (error) {
+    cacheTableAvailable = false;
     console.warn('Failed to batch cache earnings:', error);
   }
 }

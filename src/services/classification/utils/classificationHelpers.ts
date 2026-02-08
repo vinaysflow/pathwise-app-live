@@ -178,15 +178,19 @@ function calculatePercentile(value: number, p25: number, p75: number): number {
  * // Returns: { gpaPercentile: 70, satPercentile: 70, overallPercentile: 70 }
  */
 export function computePercentiles(student: StudentProfile, school: School): Percentiles {
-  // Extract student scores
-  const gpa = parseFloat(String(student?.gpa)) || 0;
-  let sat = 0;
+  // Extract student scores — preserve null so "no data" is neutral, not worst-case.
+  const rawGpa = student?.gpa != null ? parseFloat(String(student.gpa)) : null;
+  const gpa = (rawGpa != null && !isNaN(rawGpa)) ? rawGpa : null;
+
+  let sat: number | null = null;
 
   // Get SAT score (direct or converted from ACT)
   if (student?.satScore) {
-    sat = parseInt(String(student.satScore));
+    const parsed = parseInt(String(student.satScore));
+    if (!isNaN(parsed) && parsed > 0) sat = parsed;
   } else if (student?.actScore) {
-    sat = convertActToSat(parseInt(String(student.actScore)));
+    const parsed = convertActToSat(parseInt(String(student.actScore)));
+    if (!isNaN(parsed) && parsed > 0) sat = parsed;
   }
 
   // ✅ TIER-BASED ESTIMATION: Estimate ranges from acceptance rate when data is missing
@@ -277,13 +281,22 @@ export function computePercentiles(student: StudentProfile, school: School): Per
     }
   }
 
-  // Calculate percentiles
-  const gpaPercentile = calculatePercentile(gpa, schoolGpa25, schoolGpa75);
-  const satPercentile =
-    sat > 0 ? calculatePercentile(sat, schoolSat25, schoolSat75) : gpaPercentile;
+  // Calculate percentiles — null means "no data" → neutral 50th percentile
+  const gpaPercentile = gpa != null ? calculatePercentile(gpa, schoolGpa25, schoolGpa75) : null;
+  const satPercentile = sat != null ? calculatePercentile(sat, schoolSat25, schoolSat75) : null;
 
-  // Overall is average, or just GPA if no SAT
-  const overallPercentile = sat > 0 ? (gpaPercentile + satPercentile) / 2 : gpaPercentile;
+  // Overall: average of available dimensions, or neutral 50 if neither is present.
+  // This ensures underclassmen without GPA/SAT are not penalised.
+  let overallPercentile: number;
+  if (gpaPercentile != null && satPercentile != null) {
+    overallPercentile = (gpaPercentile + satPercentile) / 2;
+  } else if (gpaPercentile != null) {
+    overallPercentile = gpaPercentile;
+  } else if (satPercentile != null) {
+    overallPercentile = satPercentile;
+  } else {
+    overallPercentile = 50; // Neutral — no academic data available
+  }
 
   // Debug logging (development only)
   if (import.meta.env.DEV && Math.random() < 0.05) {
@@ -296,16 +309,16 @@ export function computePercentiles(student: StudentProfile, school: School): Per
         sat75: schoolSat75
       },
       percentiles: {
-        gpa: Math.round(gpaPercentile),
-        sat: Math.round(satPercentile),
+        gpa: gpaPercentile != null ? Math.round(gpaPercentile) : 'N/A',
+        sat: satPercentile != null ? Math.round(satPercentile) : 'N/A',
         overall: Math.round(overallPercentile)
       }
     });
   }
 
   return {
-    gpaPercentile,
-    satPercentile,
+    gpaPercentile: gpaPercentile ?? 50,
+    satPercentile: satPercentile ?? 50,
     overallPercentile,
   };
 }

@@ -331,16 +331,18 @@ export function normalizeStudentProfile(profile: any): StudentProfile {
   // Handle gpa_range and test_score_range objects (from QuickProfilePage)
   if (profile.gpa_range && typeof profile.gpa_range === 'object') {
     // Extract min/max from range object and set individual fields
-    if (!normalized.gpa_min && profile.gpa_range.min !== undefined) {
+    if (!normalized.gpa_min && profile.gpa_range.min != null) {
       normalized.gpa_min = profile.gpa_range.min;
     }
-    if (!normalized.gpa_max && profile.gpa_range.max !== undefined) {
+    if (!normalized.gpa_max && profile.gpa_range.max != null) {
       normalized.gpa_max = profile.gpa_range.max;
     }
     if (!normalized.gpa) {
       // Calculate midpoint for main gpa field
+      // Use != null (loose) so both null and undefined are caught —
+      // prevents (null + null) / 2 = 0 for "No GPA yet" students.
       const { min, max } = profile.gpa_range;
-      if (min !== undefined && max !== undefined) {
+      if (min != null && max != null) {
         normalized.gpa = (min + max) / 2;
       }
     }

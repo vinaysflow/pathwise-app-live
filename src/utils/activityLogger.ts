@@ -7,7 +7,9 @@
  */
 
 import { supabase } from '../lib/supabase';
-import { StorageHelper } from './storage';
+
+/** Matches standard UUID v1-v5 format */
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
  * Log a user activity to the database
@@ -49,35 +51,27 @@ export async function logActivity(
   try {
     // For authenticated users: log to database
     if (userId) {
+      // Guard: related_id column is uuid — move non-UUID values to metadata
+      const safeRelatedId = relatedId && UUID_RE.test(relatedId) ? relatedId : null;
+      const enrichedMetadata = { ...(metadata || {}) };
+      if (relatedId && !UUID_RE.test(relatedId)) {
+        enrichedMetadata.related_id_raw = relatedId;
+      }
+
       const { error } = await supabase
         .from('user_activities')
         .insert({
           user_id: userId,
           activity_type: activityType,
           activity_category: category,
-          related_id: relatedId || null,
-          metadata: metadata || {},
+          related_id: safeRelatedId,
+          metadata: enrichedMetadata,
           created_at: new Date().toISOString()
         });
 
       if (error) {
-        // Log error but don't throw (non-critical)
         console.warn('Activity logging failed:', error.message);
       }
-    } else {
-      // For guest users: log to localStorage for potential future sync
-      const guestActivities = StorageHelper.load('guest_activities') || [];
-      guestActivities.push({
-        activity_type: activityType,
-        activity_category: category,
-        related_id: relatedId || null,
-        metadata: metadata || {},
-        timestamp: new Date().toISOString()
-      });
-
-      // Keep only last 100 activities (prevent localStorage bloat)
-      const trimmed = guestActivities.slice(-100);
-      StorageHelper.save('guest_activities', trimmed);
     }
   } catch (error) {
     // Silently fail - logging should never break user experience
@@ -203,44 +197,3 @@ export async function logDeadlineAction(
   );
 }
 
-/**
- * Sync guest activities to database when user signs up
- * Call this after user authentication
- */
-export async function syncGuestActivities(userId: string): Promise<void> {
-  try {
-    const guestActivities = StorageHelper.load('guest_activities') || [];
-    
-    if (guestActivities.length === 0) {
-      return;
-    }
-
-    // Convert guest activities to database format
-    const activities = guestActivities.map((activity: any) => ({
-      user_id: userId,
-      activity_type: activity.activity_type,
-      activity_category: activity.activity_category,
-      related_id: activity.related_id,
-      metadata: activity.metadata,
-      created_at: activity.timestamp
-    }));
-
-    // Insert in batches (Supabase has limits)
-    const batchSize = 50;
-    for (let i = 0; i < activities.length; i += batchSize) {
-      const batch = activities.slice(i, i + batchSize);
-      const { error } = await supabase
-        .from('user_activities')
-        .insert(batch);
-
-      if (error) {
-        console.warn('Failed to sync guest activities batch:', error.message);
-      }
-    }
-
-    // Clear guest activities after sync
-    StorageHelper.remove('guest_activities');
-  } catch (error) {
-    console.warn('Failed to sync guest activities:', error);
-  }
-}

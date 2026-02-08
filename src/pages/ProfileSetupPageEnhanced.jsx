@@ -4,10 +4,10 @@ import { useNavigate } from 'react-router-dom';
 import { updateUserProfile, markProfileComplete } from '../services/profileService';
 import { StorageHelper } from '../utils/storage';
 import { useProfile } from '../hooks/useProfile';
-import GuestModeBanner from '../components/ui/GuestModeBanner';
 import ActivitiesInput from '../components/profile/ActivitiesInput';
 import AwardsInput from '../components/profile/AwardsInput';
 import { MarketConfig } from '../config/market';
+import { isUnderclassman } from '../utils/gradeUtils';
 
 /**
  * Enhanced Profile Setup Page
@@ -359,92 +359,62 @@ export default function ProfileSetupPageEnhanced() {
     };
 
     try {
-      const isGuest = StorageHelper.isGuest(user);
-      console.log(`🔍 Guest mode: ${isGuest}`);
-
-      const isUnderclassman =
-        profileData.grade === '9th' ||
-        profileData.grade === '10th' ||
-        profileData.grade === '11th';
       const nextPath =
         MarketConfig.isIndia &&
         profileData.residency_country === 'India' &&
-        isUnderclassman
+        isUnderclassman(profileData.grade)
           ? '/explore'
           : '/results';
 
-      if (isGuest) {
-        // Guest mode: localStorage only
-        const saved = StorageHelper.save('profile', profileData);
+      try {
+        const { data, error: updateError } = await updateUserProfile(user.id, {
+          full_name: profileData.full_name,
+          grade: profileData.grade,
+          graduation_year: profileData.graduation_year,
+          state: profileData.state,
+          residency_country: profileData.residency_country,
+          residency_region: profileData.residency_region,
+          gpa: profileData.gpa,
+          test_type: profileData.test_type,
+          sat_score: profileData.sat_score,
+          act_score: profileData.act_score,
+          sat_test_date: profileData.sat_test_date,
+          toefl_score: profileData.toefl_score,
+          toefl_test_date: profileData.toefl_test_date,
+          interests: profileData.interests,
+          major: profileData.major,
+          budget: profileData.budget,
+          family_income: profileData.family_income,
+          demographics: profileData.demographics,
+          first_generation: profileData.first_generation,
+          high_school: profileData.high_school,
+        });
 
-        if (!saved) {
-          throw new Error('Failed to save profile to localStorage');
+        if (updateError) {
+          console.error('❌ Database update error:', updateError);
+          throw updateError;
         }
 
-        console.log('✅ Guest profile saved to localStorage');
-        console.log(`🎯 Navigating to ${nextPath}`);
+        // Mark profile as complete
+        const { error: completeError } = await markProfileComplete(user.id);
+        if (completeError) {
+          console.warn('⚠️ Failed to mark profile complete:', completeError);
+        }
+
+        // Save to localStorage as cache
+        StorageHelper.save('profile', profileData);
+
         navigate(nextPath);
 
-      } else {
-        // Authenticated: Supabase + localStorage fallback
-        try {
-          const { data, error: updateError } = await updateUserProfile(user.id, {
-            full_name: profileData.full_name,
-            grade: profileData.grade,
-            graduation_year: profileData.graduation_year,
-            state: profileData.state,
-            residency_country: profileData.residency_country,
-            residency_region: profileData.residency_region,
-            gpa: profileData.gpa,
-            test_type: profileData.test_type,
-            sat_score: profileData.sat_score,
-            act_score: profileData.act_score,
-            sat_test_date: profileData.sat_test_date,
-            toefl_score: profileData.toefl_score,
-            toefl_test_date: profileData.toefl_test_date,
-            interests: profileData.interests,
-            major: profileData.major,
-            budget: profileData.budget,
-            family_income: profileData.family_income,
-            demographics: profileData.demographics,
-            first_generation: profileData.first_generation,
-            high_school: profileData.high_school,
-          });
+      } catch (dbError) {
+        console.warn('⚠️ Database save failed, falling back to localStorage', dbError);
 
-          if (updateError) {
-            console.error('❌ Database update error:', updateError);
-            throw updateError;
-          }
-
-          console.log('✅ Profile updated in database');
-
-          // Mark profile as complete
-          const { error: completeError } = await markProfileComplete(user.id);
-          if (completeError) {
-            console.warn('⚠️ Failed to mark profile complete:', completeError);
-          }
-
-          console.log('✅ Profile marked as complete in database');
-
-          // Save to localStorage as well
-          StorageHelper.save('profile', profileData);
-
-          console.log(`🎯 Navigating to ${nextPath}`);
-          navigate(nextPath);
-
-        } catch (dbError) {
-          console.warn('⚠️ Database save failed, falling back to localStorage', dbError);
-
-          const saved = StorageHelper.save('profile', profileData);
-
-          if (!saved) {
-            throw new Error('Failed to save profile (database and localStorage both failed)');
-          }
-
-          console.log('✅ Profile saved to localStorage (fallback)');
-          console.log(`🎯 Navigating to ${nextPath}`);
-          navigate(nextPath);
+        const saved = StorageHelper.save('profile', profileData);
+        if (!saved) {
+          throw new Error('Failed to save profile (database and localStorage both failed)');
         }
+
+        navigate(nextPath);
       }
 
     } catch (err) {
@@ -465,8 +435,6 @@ export default function ProfileSetupPageEnhanced() {
 
   return (
     <>
-      <GuestModeBanner />
-
       <div className="gradient-bg min-h-screen flex items-center justify-center p-4 md:p-6">
         <div className="glass rounded-2xl p-6 md:p-8 max-w-4xl w-full">
           {/* Header */}

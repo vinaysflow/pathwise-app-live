@@ -5,9 +5,9 @@ import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
 import { StorageHelper } from '../utils/storage';
 import { classifySchool } from '../services/classification/classifySchool';
-import GuestModeBanner from '../components/ui/GuestModeBanner';
-import { useEmailGate } from '../hooks/useEmailGate';
-import EmailGateModal from '../components/auth/EmailGateModal';
+import { useFeatureGate } from '../hooks/useFeatureGate';
+import { UpgradeModal } from '../components/UpgradeModal';
+import toast from 'react-hot-toast';
 
 /**
  * School Search Page
@@ -18,6 +18,7 @@ import EmailGateModal from '../components/auth/EmailGateModal';
 
 const SchoolSearchPage = () => {
   const { user } = useAuth();
+  const { checkSchoolLimit } = useFeatureGate();
   const [searchQuery, setSearchQuery] = useState('');
   const [schools, setSchools] = useState([]);
   const [filteredSchools, setFilteredSchools] = useState([]);
@@ -28,14 +29,19 @@ const SchoolSearchPage = () => {
   const [savingSchool, setSavingSchool] = useState(null);
   const [addedApplications, setAddedApplications] = useState(new Set());
   const [addingApplication, setAddingApplication] = useState(null);
+  const [applicationCount, setApplicationCount] = useState(0);
+  const [showUpgrade, setShowUpgrade] = useState(false);
 
-  // ✨ Email gate for adding schools (High-impact Gate #3)
-  const addSchoolGate = useEmailGate();
-
-  // Fetch all schools on mount
+  // Fetch all schools and application count on mount
   useEffect(() => {
     fetchSchools();
-  }, []);
+    // Load current application count for gate enforcement
+    if (user?.id) {
+      ApplicationsService.getAll(user.id)
+        .then(apps => setApplicationCount(apps?.length || 0))
+        .catch(() => {});
+    }
+  }, [user?.id]);
 
   const fetchSchools = async () => {
     try {
@@ -62,7 +68,7 @@ const SchoolSearchPage = () => {
     e.stopPropagation();
 
     if (!user) {
-      alert('Please sign in to save schools');
+      toast.error('Please sign in to save schools');
       return;
     }
 
@@ -76,7 +82,7 @@ const SchoolSearchPage = () => {
       const token = session?.access_token;
 
       if (!token) {
-        alert('Session expired. Please refresh.');
+        toast.error('Session expired. Please refresh the page.');
         return;
       }
 
@@ -100,15 +106,15 @@ const SchoolSearchPage = () => {
 
       if (response.ok) {
         setSavedSchools(prev => new Set([...prev, schoolId]));
-        alert(`✓ ${school.name} saved!`);
+        toast.success(`${school.name} saved!`);
       } else {
         const error = await response.text();
         console.error('Error:', error);
-        alert('Failed to save');
+        toast.error('Failed to save school');
       }
     } catch (err) {
       console.error('Exception:', err);
-      alert(`Error: ${err.message}`);
+      toast.error(err.message || 'Something went wrong');
     } finally {
       setSavingSchool(null);
     }
@@ -121,33 +127,21 @@ const SchoolSearchPage = () => {
 
     // Check if already added
     if (addedApplications.has(schoolId)) {
-      alert('This school is already in your applications');
+      toast('This school is already in your applications', { icon: 'ℹ️' });
       return;
     }
 
-    // Check if guest mode
-    const isGuest = StorageHelper.isGuest(user);
-
-    if (isGuest) {
-      // ✨ GUEST: Show email gate before adding
-      addSchoolGate.gateAction(
-        () => executeAddToApplication(school, schoolId),
-        {
-          feature: 'Add to Applications',
-          metadata: {
-            school_name: school.name,
-            location: school.location
-          }
-        }
-      );
-      return; // Stop here - will continue after signup
+    // Enforce subscription school limit
+    const gate = checkSchoolLimit(applicationCount);
+    if (!gate.allowed) {
+      setShowUpgrade(true);
+      return;
     }
 
-    // Authenticated: Add immediately
     executeAddToApplication(school, schoolId);
   };
 
-  // Actual add logic (called after gate or immediately for authenticated users)
+  // Actual add logic — authenticated users only
   const executeAddToApplication = async (school, schoolId) => {
     try {
       setAddingApplication(schoolId);
@@ -162,128 +156,30 @@ const SchoolSearchPage = () => {
       };
       const classification = classifySchool(studentForClassify, school);
 
-      // Check if guest mode
-      const isGuest = StorageHelper.isGuest(user);
+      // Save to database
+      const applicationData = {
+        user_id: user.id,
+        school_id: schoolId,
+        school_name: school.name,
+        status: 'not_started',
+        progress_percentage: 0,
+        category: classification?.category || 'match',
+        admission_probability: classification?.chance || 50,
+        classification_at_add: classification?.category || 'match',
+        match_score_at_add: classification?.chance || 0,
+        algorithm_version: 'v1.0-enhanced',
+      };
 
-      if (isGuest) {
-        // GUEST MODE: Save to localStorage
-        console.log('💾 Guest mode - saving application to localStorage');
+      await ApplicationsService.create(applicationData);
 
-        // Load existing applications
-        const existingApps = StorageHelper.load('applications') || [];
-
-        // Check if already exists in localStorage
-        if (existingApps.some(app => app.school_id === schoolId)) {
-          alert(`${school.name} is already in your applications!`);
-          setAddingApplication(null);
-          return;
-        }
-
-        // Create new application
-        const newApp = {
-          id: `app-${Date.now()}`,
-          school_id: schoolId,
-          school_name: school.name,
-          status: 'not_started',
-          progress_percentage: 0,
-          created_at: new Date().toISOString(),
-          // Portfolio Balance fields
-          category: classification?.category || 'match',
-          admission_probability: classification?.chance || 50,
-          classification_at_add: classification?.category || 'match',
-          // Store additional school data for display
-          school: {
-            id: school.id,
-            name: school.name,
-            location: school.location,
-            acceptanceRate: school.acceptanceRate,
-            tuition: school.tuition,
-            sat25: school.sat25,
-            sat75: school.sat75,
-            act25: school.act25,
-            act75: school.act75
-          },
-          // Application fields with defaults
-          application_type: null,
-          deadline: null,
-          submitted_date: null,
-          decision_date: null,
-          common_app_complete: false,
-          coalition_app_complete: false,
-          supplemental_essays_complete: false,
-          recommendations_complete: false,
-          test_scores_sent: false,
-          transcripts_sent: false,
-          fafsa_complete: false,
-          css_profile_complete: false,
-          fee_paid: false,
-          fee_waiver_applied: false,
-          required_recommendations: 0,
-          optional_recommendations: 0,
-          admitted: null,
-          notes: null
-        };
-
-        // Save to localStorage
-        const updated = [...existingApps, newApp];
-        StorageHelper.save('applications', updated);
-
-        console.log('✅ Application saved to localStorage');
-      } else {
-        // AUTHENTICATED MODE: Save to database
-        if (!user?.id) {
-          alert('Please sign in to add applications');
-          setAddingApplication(null);
-          return;
-        }
-
-        console.log('🔐 Authenticated mode - saving to database');
-
-        // Create application record with all fields
-        const applicationData = {
-          user_id: user.id,
-          school_id: schoolId,
-          school_name: school.name,
-          status: 'not_started',
-          progress_percentage: 0,
-          // Portfolio Balance fields
-          category: classification?.category || 'match',
-          admission_probability: classification?.chance || 50,
-          classification_at_add: classification?.category || 'match',
-          match_score_at_add: classification?.chance || 0,
-          algorithm_version: 'v1.0-enhanced',
-          application_type: null,
-          deadline: null,
-          submitted_date: null,
-          decision_date: null,
-          common_app_complete: false,
-          coalition_app_complete: false,
-          supplemental_essays_complete: false,
-          recommendations_complete: false,
-          test_scores_sent: false,
-          transcripts_sent: false,
-          fafsa_complete: false,
-          css_profile_complete: false,
-          fee_paid: false,
-          fee_waiver_applied: false,
-          required_recommendations: 0,
-          optional_recommendations: 0,
-          admitted: null,
-          notes: null
-        };
-
-        await ApplicationsService.create(applicationData);
-
-        console.log('✅ Application saved to database');
-      }
-
-      // Update state (both modes)
+      // Update state
       setAddedApplications(prev => new Set([...prev, schoolId]));
-      alert(`✓ ${school.name} added to applications!`);
+      setApplicationCount(prev => prev + 1);
+      toast.success(`${school.name} added to applications!`);
 
     } catch (err) {
       console.error('Failed to add application:', err);
-      alert(`Error: ${err.message || 'Failed to add application'}`);
+      toast.error(err.message || 'Failed to add application');
     } finally {
       setAddingApplication(null);
     }
@@ -343,7 +239,13 @@ const SchoolSearchPage = () => {
 
   return (
     <div className="fade-in">
-      <GuestModeBanner />
+      <UpgradeModal
+        isOpen={showUpgrade}
+        onClose={() => setShowUpgrade(false)}
+        feature="schools"
+        currentCount={applicationCount}
+        limit={5}
+      />
 
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-white mb-2">School Search</h1>
@@ -498,10 +400,6 @@ const SchoolSearchPage = () => {
         </div>
       </div>
 
-      {/* Email Gate Modal - Add to Applications */}
-      {addSchoolGate.showEmailGate && (
-        <EmailGateModal {...addSchoolGate.emailGateProps} />
-      )}
     </div>
   );
 };

@@ -7,6 +7,7 @@ import { EssayReuseSuggestions } from '../components/essay/EssayReuseSuggestions
 import EmptyState from '../components/ui/EmptyState';
 import { useFeatureGate } from '../hooks/useFeatureGate';
 import { UpgradeModal } from '../components/UpgradeModal';
+import toast from 'react-hot-toast';
 
 /**
  * Essays Page - Essay management and tracking
@@ -103,7 +104,7 @@ const EssaysPage = () => {
     }));
     // In a real implementation, you'd adapt the essay content here
     setShowReuseSuggestions(false);
-    alert('Essay content adapted! Review and modify as needed.');
+    toast.success('Essay content adapted! Review and modify as needed.');
   };
 
   const handleCreateEssay = async (e) => {
@@ -116,7 +117,7 @@ const EssaysPage = () => {
     }
 
     if (!newEssay.prompt.trim()) {
-      alert('Please enter an essay prompt');
+      toast.error('Please enter an essay prompt');
       return;
     }
 
@@ -144,10 +145,10 @@ const EssaysPage = () => {
 
       // Reload essays
       await loadEssays();
-      alert('✓ Essay created successfully!');
+      toast.success('Essay created!');
     } catch (err) {
       console.error('Failed to create essay:', err);
-      alert('Failed to create essay. Please try again.');
+      toast.error('Failed to create essay. Please try again.');
     } finally {
       setUpdating(null);
     }
@@ -166,7 +167,7 @@ const EssaysPage = () => {
       );
     } catch (err) {
       console.error('Failed to update status:', err);
-      alert('Failed to update status');
+      toast.error('Failed to update status');
     } finally {
       setUpdating(null);
     }
@@ -183,7 +184,7 @@ const EssaysPage = () => {
       await loadEssays();
     } catch (err) {
       console.error('Failed to delete essay:', err);
-      alert('Failed to delete essay');
+      toast.error('Failed to delete essay');
     } finally {
       setUpdating(null);
     }
@@ -239,10 +240,10 @@ const EssaysPage = () => {
       // Exit editing mode
       setEditingEssayId(null);
       setEditingContent('');
-      alert('✓ Essay saved successfully!');
+      toast.success('Essay saved!');
     } catch (err) {
       console.error('Failed to save essay:', err);
-      alert('Failed to save essay. Please try again.');
+      toast.error('Failed to save essay. Please try again.');
     } finally {
       setUpdating(null);
     }

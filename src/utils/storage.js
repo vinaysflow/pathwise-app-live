@@ -149,28 +149,6 @@ const validateProfileSchema = (data) => {
 
 export const StorageHelper = {
   /**
-   * Check if user is in guest mode
-   * @param {Object} user - User object from auth context
-   * @returns {boolean} True if guest user
-   */
-  isGuest: (user) => {
-    if (!user) return false;
-
-    const email = user?.email || '';
-    const id = user?.id;
-
-    // Check for guest indicators
-    const isGuestEmail =
-      email === 'guest-student@mypathwiz.com' ||
-      email.includes('guest') ||
-      email === '';
-
-    const hasNoId = !id || id === '' || id === 'guest';
-
-    return isGuestEmail || hasNoId;
-  },
-
-  /**
    * Save data to localStorage with pathwise- prefix
    * @param {string} key - Storage key
    * @param {any} data - Data to save (will be JSON stringified)

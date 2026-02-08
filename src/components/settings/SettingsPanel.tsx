@@ -10,6 +10,7 @@
 import React, { useState, useEffect } from 'react';
 import { SettingsService } from '../../services/settings/SettingsService';
 import { UserSettings } from '../../types/settings/Settings.types';
+import toast from 'react-hot-toast';
 
 interface SettingsPanelProps {
   userId: string;
@@ -54,7 +55,7 @@ export function SettingsPanel({ userId }: SettingsPanelProps) {
       });
     } catch (error) {
       console.error('Failed to update settings:', error);
-      alert('Failed to save settings');
+      toast.error('Failed to save settings');
     } finally {
       setSaving(false);
     }

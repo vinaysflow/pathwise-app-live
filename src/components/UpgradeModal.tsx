@@ -7,7 +7,7 @@ import { useAuth } from '../contexts/AuthContext';
 interface UpgradeModalProps {
   isOpen: boolean;
   onClose: () => void;
-  feature: 'schools' | 'scholarships' | 'essays' | 'comparison' | 'aiCoaching';
+  feature?: 'schools' | 'scholarships' | 'essays' | 'comparison' | 'aiCoaching';
   currentCount?: number;
   limit?: number;
 }
@@ -35,6 +35,12 @@ const FEATURE_MESSAGES = {
   }
 };
 
+// Fallback message if feature prop is missing (defensive programming)
+const DEFAULT_MESSAGE = {
+  title: 'Upgrade to Premium',
+  description: 'Unlock all features and get unlimited access'
+};
+
 export const UpgradeModal: React.FC<UpgradeModalProps> = ({
   isOpen,
   onClose,
@@ -48,7 +54,8 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
 
   if (!isOpen) return null;
 
-  const message = FEATURE_MESSAGES[feature];
+  // Defensive: use fallback if feature is undefined or not in FEATURE_MESSAGES
+  const message = (feature && FEATURE_MESSAGES[feature]) || DEFAULT_MESSAGE;
   const monthlyPlan = PRICING.premium_monthly;
   const annualPlan = PRICING.premium_annual;
 
@@ -65,6 +72,14 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
       const priceId = plan === 'monthly'
         ? monthlyPlan.stripePriceId
         : annualPlan.stripePriceId;
+
+      // Validate priceId exists before attempting checkout
+      if (!priceId) {
+        console.error('Missing Stripe Price ID for plan:', plan);
+        setError('Payment is not configured. Please try again later.');
+        setLoading(null);
+        return;
+      }
 
       await redirectToCheckout(priceId, user.id, user.email);
     } catch (err) {
@@ -176,7 +191,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
 
         {/* Features list */}
         <div className="border-t border-white/10 pt-4">
-          <p className="text-white/60 text-sm mb-3">Premium includes:</p>
+          <p className="text-white/60 text-sm mb-3">Access to more schools and AI Essay features</p>
           <ul className="space-y-2">
             {monthlyPlan.features.slice(0, 4).map((feature, i) => (
               <li key={i} className="flex items-center gap-2 text-sm text-white/80">

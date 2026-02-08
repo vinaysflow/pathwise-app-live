@@ -125,9 +125,6 @@ export class StartFreshService {
       const ageVerified = sessionStorage.getItem('age_verified');
       const consentGiven = sessionStorage.getItem('consent_given');
 
-      // Remove guest ID from sessionStorage (triggers new UUID generation)
-      sessionStorage.removeItem('pathwise_guest_id');
-      sessionStorage.removeItem('guestUser');
       sessionStorage.removeItem('pathwise_session_id');
       sessionStorage.removeItem('splash_shown');
       sessionStorage.removeItem('beta_email');
@@ -152,7 +149,6 @@ export class StartFreshService {
       console.error('❌ Storage clear failed (rare):', error);
       // Even if this fails, try individual removals
       try {
-        sessionStorage.removeItem('pathwise_guest_id');
         localStorage.removeItem('pathwise-profile');
         localStorage.removeItem('pathwise_beta_email');
       } catch {}

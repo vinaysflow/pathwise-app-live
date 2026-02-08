@@ -4,9 +4,9 @@ import { useNavigate, Link } from 'react-router-dom';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { EssayService } from '../services/essays/EssayService';
 import { SchoolService } from '../services/schools/SchoolService';
-import { StorageHelper } from '../utils/storage';
 import { useProfile } from '../hooks/useProfile';
-import GuestModeBanner from '../components/ui/GuestModeBanner';
+import { useFeatureGate } from '../hooks/useFeatureGate';
+import { UpgradeModal } from '../components/UpgradeModal';
 import PortfolioBalanceCard from '../components/portfolio/PortfolioBalanceCard';
 import { calculatePortfolioBalance } from '../services/classification/classifyPortfolio';
 import { SkeletonGrid } from '../components/loading/SkeletonCard';
@@ -28,6 +28,7 @@ const DashboardPage = () => {
   const { user, userRole } = useAuth();
   const navigate = useNavigate();
   const { profile: normalizedProfile } = useProfile();
+  const { checkSchoolLimit } = useFeatureGate();
   const rawProfile = normalizedProfile?._raw;
 
   // State for real data
@@ -36,6 +37,7 @@ const DashboardPage = () => {
   const [schools, setSchools] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [showUpgrade, setShowUpgrade] = useState(false);
   const [indiaTestEvents, setIndiaTestEvents] = useState([]);
   const [indiaAlerts, setIndiaAlerts] = useState([]);
   const [goals, setGoals] = useState([]);
@@ -46,12 +48,16 @@ const DashboardPage = () => {
    */
   const handleAddSchool = async (school) => {
     try {
-
-      const isGuest = StorageHelper.isGuest(user);
+      // Enforce subscription school limit
+      const gate = checkSchoolLimit(applications.length);
+      if (!gate.allowed) {
+        setShowUpgrade(true);
+        return;
+      }
 
       // Create application object with full classification data
       const newApplication = {
-        user_id: user?.id || 'guest',
+        user_id: user.id,
         school_id: school.id || school.name,
         school_name: school.name || 'Unknown School',
         status: 'not_started',
@@ -64,20 +70,10 @@ const DashboardPage = () => {
         deadline: null,
       };
 
-      if (isGuest) {
-        // Guest mode: Save to localStorage
-        const currentApps = StorageHelper.load('applications') || [];
-        const updatedApps = [...currentApps, { ...newApplication, id: `guest-${Date.now()}` }];
-        StorageHelper.save('applications', updatedApps);
-        setApplications(updatedApps);
-      } else {
-        // Authenticated: Save to database
-        const created = await ApplicationsService.create(newApplication);
-        setApplications([...applications, created]);
-      }
+      const created = await ApplicationsService.create(newApplication);
+      setApplications(prev => [...prev, created]);
     } catch (err) {
       console.error('Failed to add school:', err);
-      // Show error to user (you could use toast notification here)
       setError(`Failed to add ${school.name}. Please try again.`);
     }
   };
@@ -89,40 +85,23 @@ const DashboardPage = () => {
       setError(null);
 
       try {
-        // Check if guest mode
-        const isGuest = StorageHelper.isGuest(user);
-
-        if (isGuest) {
-          // GUEST MODE: Load from localStorage
-
-          const appsData = StorageHelper.load('applications') || [];
-          const essaysData = StorageHelper.load('essays') || [];
-          const schoolsData = await SchoolService.getAll(); // Schools still from API
-
-          setApplications(appsData);
-          setEssays(essaysData);
-          setSchools(schoolsData);
-        } else {
-          // AUTHENTICATED MODE: Load from database
-          if (!user?.id) {
-            setApplications([]);
-            setEssays([]);
-            setSchools([]);
-            setLoading(false);
-            return;
-          }
-
-
-          const [appsData, essaysData, schoolsData] = await Promise.all([
-            ApplicationsService.getAll(user.id),
-            EssayService.getAll(user.id),
-            SchoolService.getAll()
-          ]);
-
-          setApplications(appsData || []);
-          setEssays(essaysData || []);
-          setSchools(schoolsData || []);
+        if (!user?.id) {
+          setApplications([]);
+          setEssays([]);
+          setSchools([]);
+          setLoading(false);
+          return;
         }
+
+        const [appsData, essaysData, schoolsData] = await Promise.all([
+          ApplicationsService.getAll(user.id),
+          EssayService.getAll(user.id),
+          SchoolService.getAll()
+        ]);
+
+        setApplications(appsData || []);
+        setEssays(essaysData || []);
+        setSchools(schoolsData || []);
       } catch (err) {
         console.error('Dashboard load error:', err);
         setError('Failed to load dashboard data');
@@ -178,10 +157,8 @@ const DashboardPage = () => {
 
       setIndiaTestEvents(upcoming);
 
-      const isGuest = StorageHelper.isGuest(user);
       IndiaAlertsService.buildAlerts({
         userId: user?.id,
-        isGuest,
         applications,
       }).then(setIndiaAlerts);
     } catch (e) {
@@ -356,7 +333,13 @@ const DashboardPage = () => {
 
   return (
     <div className="fade-in space-y-4 md:space-y-6">
-      <GuestModeBanner />
+      <UpgradeModal
+        isOpen={showUpgrade}
+        onClose={() => setShowUpgrade(false)}
+        feature="schools"
+        currentCount={applications.length}
+        limit={5}
+      />
 
       {/* Summary Banner (from alpha) */}
       {totalApplications > 0 && (

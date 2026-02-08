@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { supabase } from '../lib/supabase';
 
 /**
  * Authentication Page
@@ -10,7 +11,8 @@ import { useAuth } from '../contexts/AuthContext';
  */
 
 const AuthPage = () => {
-  const [mode, setMode] = useState('signin'); // 'signin' or 'signup'
+  const [mode, setMode] = useState('signin'); // 'signin' or 'signup' or 'forgot'
+  const [resetSent, setResetSent] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -55,16 +57,47 @@ const AuthPage = () => {
     }
   };
 
+  const handleForgotPassword = async (e) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!emailValid) {
+      setError('Please enter a valid email address');
+      setLoading(false);
+      return;
+    }
+
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/auth?mode=reset`,
+      });
+
+      if (error) {
+        setError(error.message);
+      } else {
+        setResetSent(true);
+      }
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="gradient-bg min-h-screen flex items-center justify-center p-4 md:p-6">
       <div className="glass rounded-xl md:rounded-2xl p-6 md:p-8 max-w-md w-full fade-in">
         {/* Header */}
         <div className="text-center mb-6 md:mb-8">
           <h1 className="text-2xl md:text-3xl font-bold text-white mb-2">
-            {mode === 'signin' ? 'Welcome Back!' : 'Create Account'}
+            {mode === 'forgot' ? 'Reset Password' : mode === 'signin' ? 'Welcome Back!' : 'Create Account'}
           </h1>
           <p className="text-sm md:text-base text-white/70">
-            {mode === 'signin'
+            {mode === 'forgot'
+              ? 'Enter your email and we\'ll send you a reset link'
+              : mode === 'signin'
               ? 'Sign in to continue your college journey'
               : 'Join MyPathWiz and start planning'}
           </p>
@@ -77,8 +110,17 @@ const AuthPage = () => {
           </div>
         )}
 
+        {/* Reset Email Sent */}
+        {resetSent && (
+          <div className="bg-green-500/20 border border-green-500/50 rounded-lg p-3 mb-4">
+            <p className="text-green-200 text-sm">
+              ✅ Password reset email sent! Check your inbox (and spam folder) for a link to reset your password.
+            </p>
+          </div>
+        )}
+
         {/* Auth Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={mode === 'forgot' ? handleForgotPassword : handleSubmit} className="space-y-4">
           {/* Email */}
           <div>
             <label className="block text-white/80 text-xs md:text-sm font-medium mb-2">
@@ -96,19 +138,38 @@ const AuthPage = () => {
           </div>
 
           {/* Password */}
-          <div>
-            <label className="block text-white/80 text-xs md:text-sm font-medium mb-2">
-              Password
-            </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 md:py-3.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-white/50 text-base"
-              placeholder="••••••••"
-              required
-            />
-          </div>
+          {mode !== 'forgot' && (
+            <div>
+              <label className="block text-white/80 text-xs md:text-sm font-medium mb-2">
+                Password
+              </label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full px-4 py-3 md:py-3.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-white/50 text-base"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+          )}
+
+          {/* Forgot Password Link */}
+          {mode === 'signin' && (
+            <div className="text-right">
+              <button
+                type="button"
+                onClick={() => {
+                  setMode('forgot');
+                  setError('');
+                  setResetSent(false);
+                }}
+                className="text-white/60 text-xs hover:text-white/80 transition-colors"
+              >
+                Forgot password?
+              </button>
+            </div>
+          )}
 
           {/* Submit Button */}
           <button
@@ -119,6 +180,8 @@ const AuthPage = () => {
           >
             {loading
               ? 'Loading...'
+              : mode === 'forgot'
+              ? 'Send Reset Link'
               : mode === 'signin'
               ? 'Sign In'
               : 'Create Account'}
@@ -127,20 +190,36 @@ const AuthPage = () => {
 
         {/* Toggle Mode */}
         <div className="text-center mt-6">
-          <p className="text-white/60 text-xs md:text-sm">
-            {mode === 'signin'
-              ? "Don't have an account? "
-              : 'Already have an account? '}
-            <button
-              onClick={() => {
-                setMode(mode === 'signin' ? 'signup' : 'signin');
-                setError('');
-              }}
-              className="text-white underline hover:text-white/80 transition-colors"
-            >
-              {mode === 'signin' ? 'Sign Up' : 'Sign In'}
-            </button>
-          </p>
+          {mode === 'forgot' ? (
+            <p className="text-white/60 text-xs md:text-sm">
+              Remember your password?{' '}
+              <button
+                onClick={() => {
+                  setMode('signin');
+                  setError('');
+                  setResetSent(false);
+                }}
+                className="text-white underline hover:text-white/80 transition-colors"
+              >
+                Sign In
+              </button>
+            </p>
+          ) : (
+            <p className="text-white/60 text-xs md:text-sm">
+              {mode === 'signin'
+                ? "Don't have an account? "
+                : 'Already have an account? '}
+              <button
+                onClick={() => {
+                  setMode(mode === 'signin' ? 'signup' : 'signin');
+                  setError('');
+                }}
+                className="text-white underline hover:text-white/80 transition-colors"
+              >
+                {mode === 'signin' ? 'Sign Up' : 'Sign In'}
+              </button>
+            </p>
+          )}
         </div>
 
         {/* Divider */}

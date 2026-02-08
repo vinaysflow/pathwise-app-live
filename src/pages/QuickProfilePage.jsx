@@ -4,6 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
 import { StorageHelper } from '../utils/storage';
 import { StartFreshService } from '../services/data/StartFreshService';
+import { isGpaRequired } from '../utils/gradeUtils';
 
 /**
  * Quick Profile Page - Lightweight onboarding
@@ -117,17 +118,18 @@ export default function QuickProfilePage() {
     setError(null);
 
     // Validate required fields
-    const isUnderclassman = formData.grade === '9th' || formData.grade === '10th';
-    const gpaRequired = !isUnderclassman; // Only require GPA for 11th/12th graders
+    const gpaRequired = isGpaRequired(formData.grade);
 
     if (!formData.grade || 
-        (gpaRequired && !formData.gpa_range) ||
+        (gpaRequired && (!formData.gpa_range || formData.gpa_range === 'none')) ||
         !formData.test_score_range || 
         !formData.budget || 
         formData.major_interests.length === 0) {
-      setError(gpaRequired 
-        ? 'Please fill in all required fields' 
-        : 'Please fill in all required fields (GPA is optional for 9th/10th graders)');
+      setError(
+        gpaRequired && (!formData.gpa_range || formData.gpa_range === 'none')
+          ? 'Please select your GPA range (required for 11th/12th graders)'
+          : 'Please fill in all required fields (GPA is optional for 9th/10th graders)'
+      );
       setLoading(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -208,11 +210,23 @@ export default function QuickProfilePage() {
 
       // Also save to localStorage as backup
       StorageHelper.save('profile', profileData);
+      if (import.meta.env.DEV) {
+        console.log('[DEBUG][QuickProfile] storage_saved', {
+          hasGrade: !!profileData?.grade,
+          hasGpaRange: !!profileData?.gpa_range,
+          hasTestRange: !!profileData?.test_score_range,
+          profileComplete: profileData?.profile_complete,
+          quickProfile: profileData?.quick_profile
+        });
+      }
 
-      console.log('✅ Profile saved successfully');
-
-      // Navigate to results via React Router (no full page reload)
-      navigate('/results');
+      // Navigate: 9th/10th graders → /explore (age-appropriate assessments),
+      // 11th/12th graders → /results (full matching).
+      const destination = isGpaRequired(profileData.grade) ? '/results' : '/explore';
+      if (import.meta.env.DEV) {
+        console.log('[DEBUG][QuickProfile] navigating', { path: destination, grade: profileData.grade });
+      }
+      navigate(destination);
     } catch (err) {
       console.error('Profile submission error:', err);
       setError('Something went wrong. Please try again.');

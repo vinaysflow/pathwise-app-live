@@ -35,6 +35,25 @@ export function getMajorPercentage(school: School, majorKey: string): number {
 }
 
 /**
+ * Check if a school has meaningful program data in its `programs` JSONB field.
+ *
+ * Returns `true` only when `school.programs` is a non-null, non-array plain
+ * object with at least one key.  The bulk-load placeholder `'[]'::jsonb` (an
+ * empty JSON array), `null`, `undefined`, and `{}` all return `false`.
+ *
+ * @example
+ * hasProgramData({ programs: { computer: 0.30 } }) // true
+ * hasProgramData({ programs: null })                // false
+ * hasProgramData({ programs: [] })                  // false  (bulk-load placeholder)
+ * hasProgramData({ programs: {} })                  // false  (empty object)
+ */
+export function hasProgramData(school: School): boolean {
+  const p = school?.programs;
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return false;
+  return Object.keys(p).length > 0;
+}
+
+/**
  * Get net price for specific family income bracket
  *
  * Uses average_net_price_by_income JSONB field, with fallback chain

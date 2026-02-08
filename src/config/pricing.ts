@@ -32,10 +32,10 @@ export const PRICING = {
       aiCoaching: 'full' as const
     },
     features: [
-      'Unlimited schools',
-      'Full scholarship database',
+      'More than 2000 schools',
       'AI essay feedback & suggestions',
       'Side-by-side school comparison',
+      'Full scholarship database',
       'Personalized AI coaching',
       'Priority support'
     ]

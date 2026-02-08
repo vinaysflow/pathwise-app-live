@@ -19,6 +19,7 @@ import React, { useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import Modal from '../ui/Modal';
 import toast from 'react-hot-toast';
+import { useNavigate } from 'react-router-dom';
 
 /**
  * Send admin notification email (client-side)
@@ -71,6 +72,7 @@ const EmailGateModal = ({
   feature = 'Email Gate',
   metadata = {}
 }) => {
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -157,7 +159,7 @@ const EmailGateModal = ({
   const handleSignInInstead = () => {
     onClose();
     // Navigate to /auth with return URL
-    window.location.href = '/auth?returnUrl=/results';
+    navigate('/auth?returnUrl=/results');
   };
 
   return (

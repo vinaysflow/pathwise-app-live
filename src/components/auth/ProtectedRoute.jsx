@@ -16,7 +16,7 @@ const ProtectedRoute = ({
   const location = useLocation();
 
   // Check profile completion from BOTH database AND localStorage
-  const isProfileComplete = useMemo(() => {
+  const isProfileComplete = (() => {
     // 1. Check database (from AuthContext)
     if (profileCompleted === true) return true;
     
@@ -39,7 +39,7 @@ const ProtectedRoute = ({
     }
     
     return false;
-  }, [profileCompleted]);
+  })();
 
   // Loading state
   if (loading) {
@@ -55,7 +55,7 @@ const ProtectedRoute = ({
 
   // Not authenticated - redirect to auth
   if (requireAuth && !isAuthenticated) {
-    console.log('🚫 ProtectedRoute: User not authenticated, redirecting to /auth');
+    if (import.meta.env.DEV) console.log('🚫 ProtectedRoute: User not authenticated, redirecting to /auth');
     return (
       <Navigate
         to="/auth"
@@ -68,7 +68,7 @@ const ProtectedRoute = ({
   // Profile incomplete - redirect to setup (unless already on setup page)
   const isProfileSetupPage = location.pathname === '/profile-setup';
   if (requireProfileComplete && isAuthenticated && !isProfileComplete && !isProfileSetupPage) {
-    console.log('📝 ProtectedRoute: Profile incomplete, redirecting to /profile-setup');
+    if (import.meta.env.DEV) console.log('📝 ProtectedRoute: Profile incomplete, redirecting to /profile-setup');
     return <Navigate to="/profile-setup" replace />;
   }
 

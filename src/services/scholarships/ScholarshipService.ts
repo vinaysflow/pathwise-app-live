@@ -33,7 +33,7 @@ export class ScholarshipService {
       if (!response.ok) {
         const error = await response.text();
         console.error('❌ Failed to fetch:', response.status, error);
-        throw new Error(`Failed to fetch scholarships: ${response.status}`);
+        return [];
       }
 
       const data = await response.json();
@@ -41,7 +41,7 @@ export class ScholarshipService {
       return data;
     } catch (err) {
       console.error('💥 Exception fetching scholarships:', err);
-      throw err;
+      return [];
     }
   }
 
@@ -72,14 +72,15 @@ export class ScholarshipService {
       });
 
       if (!response.ok) {
-        throw new Error(`Search failed: ${response.status}`);
+        console.error('❌ Search failed:', response.status);
+        return [];
       }
 
       const data = await response.json();
       return data;
     } catch (err) {
       console.error('Search error:', err);
-      throw err;
+      return [];
     }
   }
 }

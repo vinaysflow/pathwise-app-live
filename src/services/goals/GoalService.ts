@@ -7,7 +7,6 @@
 
 import { supabase } from '../../lib/supabase';
 import { logError } from '../../utils/monitoring';
-import { StorageHelper } from '../../utils/storage';
 import type { StudentGoal } from '../../types/GoalTypes';
 import type { StudentProfile } from '../../types/StudentProfile.types';
 import type { School } from '../../types/School.types';
@@ -41,14 +40,7 @@ export class GoalService {
         return null;
       }
 
-      // Check if user is guest (save to localStorage)
-      const isGuest = userId === 'guest' || !userId || userId.includes('guest');
-      
-      if (isGuest) {
-        return this.saveGoalLocally(userId, goalData);
-      }
-
-      // Authenticated user: Save to Supabase
+      // Save to Supabase
       const { data, error } = await supabase
         .from('user_goals')
         .insert({
@@ -79,9 +71,6 @@ export class GoalService {
           action: 'createGoal',
           metadata: { userId, schoolName: goalData.targetSchoolName }
         });
-        if (error.message && error.message.includes('user_goals')) {
-          return this.saveGoalLocally(userId, goalData);
-        }
         return null;
       }
 
@@ -95,38 +84,6 @@ export class GoalService {
       });
       return null;
     }
-  }
-
-  private static saveGoalLocally(
-    userId: string,
-    goalData: Omit<StudentGoal, 'id' | 'userId' | 'createdAt' | 'updatedAt' | 'version'>
-  ): StudentGoal {
-    const localGoal: StudentGoal = {
-      id: `guest-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-      userId: userId,
-      targetSchoolId: goalData.targetSchoolId,
-      targetSchoolName: goalData.targetSchoolName,
-      targetMajor: goalData.targetMajor,
-      priority: goalData.priority,
-      applicationDeadline: goalData.applicationDeadline,
-      gradeWhenSet: goalData.gradeWhenSet,
-      country: goalData.country,
-      isLocked: goalData.isLocked || false,
-      isPrimary: goalData.isPrimary || false,
-      requirements: goalData.requirements,
-      gaps: goalData.gaps,
-      actionPlan: goalData.actionPlan,
-      progress: goalData.progress,
-      version: 1,
-      previousGoalId: goalData.previousGoalId,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-
-    const existingGoals = StorageHelper.load('goals') || [];
-    existingGoals.push(localGoal);
-    StorageHelper.save('goals', existingGoals);
-    return localGoal;
   }
 
   /**
@@ -177,16 +134,6 @@ export class GoalService {
         return [];
       }
 
-      // Check if user is guest (load from localStorage)
-      const isGuest = userId === 'guest' || !userId || userId.includes('guest');
-      
-      if (isGuest) {
-        const guestGoals = StorageHelper.load('goals') || [];
-        // Filter goals for this guest user (if we track by userId in localStorage)
-        return guestGoals.filter((goal: StudentGoal) => goal.userId === userId || !goal.userId);
-      }
-
-      // Authenticated user: Load from Supabase
       const { data, error } = await supabase
         .from('user_goals')
         .select('*')
@@ -274,36 +221,6 @@ export class GoalService {
           metadata: { goalId }
         });
         return null;
-      }
-
-      // Check if this is a guest goal (starts with 'guest-')
-      const isGuestGoal = goalId.startsWith('guest-');
-      
-      if (isGuestGoal) {
-        // Guest mode: Update in localStorage
-        const guestGoals = StorageHelper.load('goals') || [];
-        const goalIndex = guestGoals.findIndex((g: StudentGoal) => g.id === goalId);
-        
-        if (goalIndex === -1) {
-          logError(new Error('Goal not found'), {
-            component: 'GoalService',
-            action: 'updateGoal',
-            metadata: { goalId }
-          });
-          return null;
-        }
-
-        // Update goal
-        const updatedGoal: StudentGoal = {
-          ...guestGoals[goalIndex],
-          ...updates,
-          updatedAt: new Date().toISOString(),
-        };
-
-        guestGoals[goalIndex] = updatedGoal;
-        StorageHelper.save('goals', guestGoals);
-
-        return updatedGoal;
       }
 
       // Build update object
@@ -451,17 +368,6 @@ export class GoalService {
         return null;
       }
 
-      // Check if this is a guest goal (starts with 'guest-')
-      const isGuestGoal = goalId.startsWith('guest-');
-      
-      if (isGuestGoal) {
-        // Guest mode: Load from localStorage
-        const guestGoals = StorageHelper.load('goals') || [];
-        const goal = guestGoals.find((g: StudentGoal) => g.id === goalId);
-        return goal || null;
-      }
-
-      // Authenticated user: Load from Supabase
       const { data, error } = await supabase
         .from('user_goals')
         .select('*')

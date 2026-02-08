@@ -7,7 +7,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { StorageHelper } from '../utils/storage';
 import { useProfile } from '../hooks/useProfile';
 import { GoalService } from '../services/goals/GoalService';
 import { GoalReengineeringService } from '../services/goals/GoalReengineeringService';
@@ -46,19 +45,10 @@ export default function GoalProgressPage() {
       try {
         setLoading(true);
 
-        // Check if user is guest
-        const isGuest = StorageHelper.isGuest(user);
-
-        if (isGuest) {
-          // Guest mode: Load from localStorage
-          const guestGoals = StorageHelper.load('goals') || [];
-          setGoals(guestGoals);
-        } else if (user?.id) {
-          // Authenticated mode: Load from database
+        if (user?.id) {
           const userGoals = await GoalService.getGoals(user.id);
           setGoals(userGoals);
         } else {
-          // No user at all
           setGoals([]);
         }
       } catch (err) {

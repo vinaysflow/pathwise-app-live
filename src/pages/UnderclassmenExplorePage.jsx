@@ -9,6 +9,7 @@ import Grade11Assessment from '../components/assessments/Grade11Assessment';
 import { logError } from '../utils/monitoring';
 import { useBatchSchoolEarnings } from '../hooks/useSchoolEarnings';
 import { useProfile } from '../hooks/useProfile';
+import { isUnderclassman as checkIsUnderclassman } from '../utils/gradeUtils';
 
 const ASSESSMENT_RESULTS_KEY = 'underclassmen_assessment_results';
 
@@ -25,7 +26,7 @@ export default function UnderclassmenExplorePage() {
 
   const grade = profile.grade || '12th';
   const normalizedGrade = String(grade).toLowerCase();
-  const isUnderclassman = ['9th', '10th', '11th'].includes(normalizedGrade);
+  const isUnderclassman = checkIsUnderclassman(normalizedGrade);
   const country = profile.residency_country || profile.residencyCountry || 'US';
 
   const hasExploration = !!explorationProfile;
@@ -454,7 +455,7 @@ function GoalBasedView({ goals }) {
 
       <button
         onClick={() => {
-          window.location.href = '/goals';
+          navigate('/goals');
         }}
         className="w-full p-4 rounded-xl border border-dashed border-white/30 hover:border-white/50 transition-colors"
       >

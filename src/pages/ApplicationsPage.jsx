@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
-import { StorageHelper } from '../utils/storage';
-import GuestModeBanner from '../components/ui/GuestModeBanner';
+import { SchoolService } from '../services/schools';
 import { SkeletonList } from '../components/loading/SkeletonCard';
 import ApplicationProgressCard from '../components/applications/ApplicationProgressCard';
 import toast from 'react-hot-toast';
+import { useNavigate } from 'react-router-dom';
 
 const STATUS_OPTIONS = [
   { value: 'not_started', label: 'Not Started' },
@@ -24,6 +24,7 @@ const STATUS_OPTIONS = [
 
 const ApplicationsPage = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -40,34 +41,17 @@ const ApplicationsPage = () => {
     console.log('🔄 ApplicationsPage: useEffect triggered, user:', user);
 
     const fetchApplications = async () => {
-      // Check if guest mode
-      const isGuest = StorageHelper.isGuest(user);
-      console.log(`🔍 Guest mode: ${isGuest}`);
-
       try {
         setLoading(true);
         setError(null);
 
-        let applicationData = [];
-
-        if (isGuest) {
-          // GUEST MODE: Load from localStorage
-          console.log('💾 Guest mode - loading from localStorage');
-          applicationData = StorageHelper.load('applications') || [];
-          console.log('✅ ApplicationsPage: Got data from localStorage:', applicationData);
-        } else {
-          // AUTHENTICATED MODE: Load from database
-          if (!user?.id) {
-            console.log('⚠️ ApplicationsPage: No user.id, returning early');
-            setApplications([]);
-            setLoading(false);
-            return;
-          }
-
-          console.log('🔐 Authenticated mode - loading from database');
-          applicationData = await ApplicationsService.getAll(user.id);
-          console.log('✅ ApplicationsPage: Got data from database:', applicationData);
+        if (!user?.id) {
+          setApplications([]);
+          setLoading(false);
+          return;
         }
+
+        const applicationData = await ApplicationsService.getAll(user.id);
 
         // Fetch school data for cost calculations
         if (applicationData.length > 0) {
@@ -128,27 +112,9 @@ const ApplicationsPage = () => {
   const handleStatusChange = async (appId, newStatus) => {
     try {
       setUpdating(appId);
+      await ApplicationsService.update(appId, { status: newStatus });
 
-      // Check if guest mode
-      const isGuest = StorageHelper.isGuest(user);
-
-      if (isGuest) {
-        // GUEST MODE: Update localStorage
-        console.log('💾 Guest mode - updating status in localStorage');
-        const apps = StorageHelper.load('applications') || [];
-        const updated = apps.map(app =>
-          app.id === appId ? { ...app, status: newStatus } : app
-        );
-        StorageHelper.save('applications', updated);
-        console.log('✅ Status updated in localStorage');
-      } else {
-        // AUTHENTICATED MODE: Update database
-        console.log('🔐 Authenticated mode - updating status in database');
-        await ApplicationsService.update(appId, { status: newStatus });
-        console.log('✅ Status updated in database');
-      }
-
-      // Update local state (both modes)
+      // Update local state
       setApplications(prev =>
         prev.map(app =>
           app.id === appId ? { ...app, status: newStatus } : app
@@ -156,7 +122,7 @@ const ApplicationsPage = () => {
       );
     } catch (err) {
       console.error('Failed to update status:', err);
-      alert('Failed to update status');
+      toast.error('Failed to update status');
     } finally {
       setUpdating(null);
     }
@@ -165,27 +131,9 @@ const ApplicationsPage = () => {
   const handleDeadlineChange = async (appId, newDeadline) => {
     try {
       setUpdating(appId);
+      await ApplicationsService.update(appId, { deadline: newDeadline });
 
-      // Check if guest mode
-      const isGuest = StorageHelper.isGuest(user);
-
-      if (isGuest) {
-        // GUEST MODE: Update localStorage
-        console.log('💾 Guest mode - updating deadline in localStorage');
-        const apps = StorageHelper.load('applications') || [];
-        const updated = apps.map(app =>
-          app.id === appId ? { ...app, deadline: newDeadline } : app
-        );
-        StorageHelper.save('applications', updated);
-        console.log('✅ Deadline updated in localStorage');
-      } else {
-        // AUTHENTICATED MODE: Update database
-        console.log('🔐 Authenticated mode - updating deadline in database');
-        await ApplicationsService.update(appId, { deadline: newDeadline });
-        console.log('✅ Deadline updated in database');
-      }
-
-      // Update local state (both modes)
+      // Update local state
       setApplications(prev =>
         prev.map(app =>
           app.id === appId ? { ...app, deadline: newDeadline } : app
@@ -193,7 +141,7 @@ const ApplicationsPage = () => {
       );
     } catch (err) {
       console.error('Failed to update deadline:', err);
-      alert('Failed to update deadline');
+      toast.error('Failed to update deadline');
     } finally {
       setUpdating(null);
     }
@@ -214,24 +162,9 @@ const ApplicationsPage = () => {
       setUpdating(appId);
       console.log(`🗑️ Removing application: ${schoolName} (ID: ${appId}, Category: ${category})`);
 
-      // Check if guest mode
-      const isGuest = StorageHelper.isGuest(user);
+      await ApplicationsService.delete(appId);
 
-      if (isGuest) {
-        // GUEST MODE: Remove from localStorage
-        console.log('💾 Guest mode - removing from localStorage');
-        const apps = StorageHelper.load('applications') || [];
-        const updated = apps.filter(app => app.id !== appId);
-        StorageHelper.save('applications', updated);
-        console.log('✅ Removed from localStorage');
-      } else {
-        // AUTHENTICATED MODE: Delete from database
-        console.log('🔐 Authenticated mode - deleting from database');
-        await ApplicationsService.delete(appId);
-        console.log('✅ Deleted from database');
-      }
-
-      // Update local state (both modes)
+      // Update local state
       setApplications(prev => prev.filter(app => app.id !== appId));
 
       // Portfolio balance will auto-update on next render
@@ -259,14 +192,8 @@ const ApplicationsPage = () => {
       setUpdating(appId);
       const newValue = !currentValue;
 
-      // Check if guest mode
-      const isGuest = StorageHelper.isGuest(user);
-
-      // Calculate the updated app with new value and progress
       const calculateUpdatedApp = (app) => {
         const updatedApp = { ...app, [field]: newValue };
-
-        // Recalculate progress
         const requirements = [
           updatedApp.common_app_complete,
           updatedApp.supplemental_essays_complete,
@@ -277,27 +204,12 @@ const ApplicationsPage = () => {
         ];
         const completedCount = requirements.filter(Boolean).length;
         updatedApp.progress_percentage = Math.round((completedCount / requirements.length) * 100);
-
         return updatedApp;
       };
 
-      if (isGuest) {
-        // GUEST MODE: Update localStorage
-        console.log('💾 Guest mode - updating requirement in localStorage');
-        const apps = StorageHelper.load('applications') || [];
-        const updated = apps.map(app =>
-          app.id === appId ? calculateUpdatedApp(app) : app
-        );
-        StorageHelper.save('applications', updated);
-        console.log('✅ Requirement updated in localStorage');
-      } else {
-        // AUTHENTICATED MODE: Update database
-        console.log('🔐 Authenticated mode - updating requirement in database');
-        await ApplicationsService.update(appId, { [field]: newValue });
-        console.log('✅ Requirement updated in database');
-      }
+      await ApplicationsService.update(appId, { [field]: newValue });
 
-      // Update local state (both modes)
+      // Update local state
       setApplications(prev =>
         prev.map(app =>
           app.id === appId ? calculateUpdatedApp(app) : app
@@ -305,7 +217,7 @@ const ApplicationsPage = () => {
       );
     } catch (err) {
       console.error('Failed to toggle requirement:', err);
-      alert('Failed to update requirement');
+      toast.error('Failed to update requirement');
     } finally {
       setUpdating(null);
     }
@@ -400,8 +312,6 @@ const ApplicationsPage = () => {
 
   return (
     <div className="fade-in">
-      <GuestModeBanner />
-
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-white mb-2">Applications</h1>
         <p className="text-white/70">Track your college applications</p>
@@ -433,7 +343,7 @@ const ApplicationsPage = () => {
             <h3 className="text-xl font-semibold text-white mb-2">No Applications Yet</h3>
             <p className="text-white/70 mb-6">Start adding schools to track your college applications</p>
             <button
-              onClick={() => window.location.href = '/schools'}
+              onClick={() => navigate('/schools')}
               className="px-6 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg text-white transition-colors"
             >
               Browse Schools

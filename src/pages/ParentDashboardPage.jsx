@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import GuestModeBanner from '../components/ui/GuestModeBanner';
 import { StorageHelper } from '../utils/storage';
 import { useProfile } from '../hooks/useProfile';
 import { MarketConfig } from '../config/market';
@@ -58,8 +57,6 @@ const ParentDashboardPage = () => {
 
   return (
     <div className="fade-in space-y-4 md:space-y-6">
-      <GuestModeBanner />
-
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold text-white mb-1">

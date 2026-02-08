@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { SchoolService } from '../services/schools/SchoolService';
@@ -11,9 +11,10 @@ import { ThreeDimensionMatchService } from '../services/matching/ThreeDimensionM
 import { logSchoolAdded, logSchoolDetailViewed } from '../utils/activityLogger';
 import { classifySchool } from '../services/classification/classifySchool';
 import { filterIrrelevantSchools } from '../services/matching/filters/seminaryFilter';
+import { computeDataQuality } from '../services/matching/utils/dataQuality';
+import { hasProgramData } from '../services/matching/utils/dataExtractors';
 import { getUserProfile as getProfileFromDB } from '../services/profileService';
 import { StorageHelper } from '../utils/storage';
-import GuestModeBanner from '../components/ui/GuestModeBanner';
 import Modal from '../components/ui/Modal';
 import EnhancementEngagementCard from '../components/engagement/EnhancementEngagementCard';
 import toast from 'react-hot-toast';
@@ -32,14 +33,26 @@ import { UpgradeModal } from '../components/UpgradeModal';
 function convertProfileForMatching(rangeProfile) {
   if (!rangeProfile) return null;
   
-  // Convert ranges to midpoint values for matching algorithm
-  const gpa = rangeProfile.gpa_range 
-    ? (rangeProfile.gpa_range.min + rangeProfile.gpa_range.max) / 2
-    : rangeProfile.gpa || null;
+  // Convert ranges to midpoint values for matching algorithm.
+  // Priority: exact numeric value (from enhanced profile) > range midpoint (from quick profile).
+  // Guard: when min/max are null (e.g. "No GPA yet"), return null instead of NaN.
+  const gpa = (typeof rangeProfile.gpa === 'number' && !isNaN(rangeProfile.gpa))
+    ? rangeProfile.gpa
+    : rangeProfile.gpa_range
+      ? (rangeProfile.gpa_range.min != null && rangeProfile.gpa_range.max != null
+          ? (rangeProfile.gpa_range.min + rangeProfile.gpa_range.max) / 2
+          : null)
+      : null;
     
-  const sat = rangeProfile.test_score_range
-    ? (rangeProfile.test_score_range.min + rangeProfile.test_score_range.max) / 2
-    : rangeProfile.satScore || null;
+  const sat = (typeof rangeProfile.sat_score === 'number' && !isNaN(rangeProfile.sat_score))
+    ? rangeProfile.sat_score
+    : (typeof rangeProfile.satScore === 'number' && !isNaN(rangeProfile.satScore))
+      ? rangeProfile.satScore
+      : rangeProfile.test_score_range
+        ? (rangeProfile.test_score_range.min != null && rangeProfile.test_score_range.max != null
+            ? (rangeProfile.test_score_range.min + rangeProfile.test_score_range.max) / 2
+            : null)
+        : null;
   
   return {
     ...rangeProfile,
@@ -130,9 +143,14 @@ const ResultsPage = () => {
   // School detail modal state
   const [selectedSchool, setSelectedSchool] = useState(null);
 
-  // Load data and run matching
+  // Session guard: prevent repeated loadDataAndMatch calls from auth state changes
+  // (e.g. user going null → object during AuthContext init, or StrictMode re-runs)
+  const hasLoadedRef = useRef(false);
+
+  // Load data and run matching — once per page visit
   useEffect(() => {
-    // Run for both authenticated and guest users
+    if (hasLoadedRef.current) return;
+    hasLoadedRef.current = true;
     loadDataAndMatch();
   }, [user]);
 
@@ -140,9 +158,6 @@ const ResultsPage = () => {
     try {
       setLoading(true);
       setError(null);
-
-      // Check if guest mode
-      const isGuest = StorageHelper.isGuest(user);
 
       // Get profile first
       const profile = await getUserProfile();
@@ -153,24 +168,12 @@ const ResultsPage = () => {
         return;
       }
 
-      // Load schools, applications, and scholarships
-      let allSchools, existingApps, allScholarships;
-
-      if (isGuest) {
-        // GUEST MODE: Load from localStorage
-        [allSchools, allScholarships] = await Promise.all([
-          SchoolService.getAll(),
-          ScholarshipService.getAll()
-        ]);
-        existingApps = StorageHelper.load('applications') || []; // Load saved applications from localStorage
-      } else {
-        // AUTHENTICATED MODE: Load from database
-        [allSchools, existingApps, allScholarships] = await Promise.all([
-          SchoolService.getAll(),
-          ApplicationsService.getAll(user.id),
-          ScholarshipService.getAll()
-        ]);
-      }
+      // Load schools, applications, and scholarships from database
+      const [allSchools, existingApps, allScholarships] = await Promise.all([
+        SchoolService.getAll(),
+        ApplicationsService.getAll(user.id),
+        ScholarshipService.getAll()
+      ]);
 
       setSchools(allSchools);
       setApplications(existingApps);
@@ -179,7 +182,7 @@ const ResultsPage = () => {
 
       // Run matching algorithm
       if (profile && allSchools.length > 0) {
-        await runMatching(profile, allSchools, existingApps);
+        await runMatching(profile, allSchools, existingApps, allScholarships);
       } else {
         setError('No schools available for matching');
       }
@@ -246,12 +249,7 @@ const ResultsPage = () => {
       }
     }
 
-    // 3. Guest mode — no profile available
-    if (StorageHelper.isGuest(user)) {
-      return null;
-    }
-
-    // 4. Last resort fallback (should rarely hit now)
+    // 3. Last resort fallback (should rarely hit now)
     console.warn('Using fallback profile — localStorage and DB both empty');
     return {
       gpa: parseFloat(user?.gpa) || 3.5,
@@ -276,7 +274,7 @@ const ResultsPage = () => {
     return hasECAs || hasAwards || hasDemographics;
   };
 
-  const runMatching = async (profile, allSchools, existingApps) => {
+  const runMatching = async (profile, allSchools, existingApps, loadedScholarships = []) => {
     // Transform profile if it has ranges (from quick profile)
     // Use normalization function to ensure consistent field names
     // This fixes the 35% match accuracy loss from field name mismatches
@@ -284,10 +282,15 @@ const ResultsPage = () => {
 
     if (profile.gpa_range) {
       // Convert range to midpoint for matching algorithm
+      // Guard: when min/max are null ("No GPA yet"), set gpa to null, not NaN
       const gpaRange = profile.gpa_range;
-      matchingProfile.gpa = (gpaRange.min + gpaRange.max) / 2;
-      matchingProfile.gpa_min = gpaRange.min;
-      matchingProfile.gpa_max = gpaRange.max;
+      if (gpaRange.min !== null && gpaRange.max !== null) {
+        matchingProfile.gpa = (gpaRange.min + gpaRange.max) / 2;
+        matchingProfile.gpa_min = gpaRange.min;
+        matchingProfile.gpa_max = gpaRange.max;
+      } else {
+        matchingProfile.gpa = null;
+      }
     }
 
     if (profile.test_score_range) {
@@ -332,6 +335,14 @@ const ResultsPage = () => {
     const relevantSchoolsAfterSeminaryFilter = filterIrrelevantSchools(availableSchools, matchingProfile);
 
     // ============================================
+    // STEP 0.75: Data Quality Gate
+    // Filter out schools with insufficient data to produce meaningful matches.
+    // A school must have at least admissions data OR cost data to qualify.
+    // ============================================
+    const qualifiedSchools = relevantSchoolsAfterSeminaryFilter.filter(s => computeDataQuality(s).hasMinimumData);
+    console.log(`📊 [Data Quality Gate] ${relevantSchoolsAfterSeminaryFilter.length} → ${qualifiedSchools.length} schools (removed ${relevantSchoolsAfterSeminaryFilter.length - qualifiedSchools.length} with no data)`);
+
+    // ============================================
     // STEP 1: Calculate match scores using Enhanced 3-dimension system
     // Dimensions: Admission Fit, Major Fit, Financial Fit
     // Features: Weighted scoring, deal-breakers, confidence scores
@@ -339,7 +350,7 @@ const ResultsPage = () => {
     // ============================================
     // Use Promise.all for parallel async scoring
     const scoredSchools = await Promise.all(
-      relevantSchoolsAfterSeminaryFilter.map(async (school) => {
+      qualifiedSchools.map(async (school) => {
         // Use Enhanced 3-Dimension Match Service for match quality scoring
         const threeDimMatch = await ThreeDimensionMatchService.calculateMatch(matchingProfile, school);
         
@@ -405,11 +416,10 @@ const ResultsPage = () => {
     });
 
     // ============================================
-    // STEP 1.6: PROGRAM FIT FILTER
-    // RELAXED: More lenient filtering to prevent over-filtering schools
-    // CRITICAL FIX: Schools without strengths data are always shown
+    // STEP 1.6: PROGRAM FIT FILTER (Module F)
+    // Smart filtering: Instead of blindly passing schools with no data,
+    // require at least one quality signal when neither strengths nor programs exist.
     // ============================================
-    // RELAX PROGRAM FIT FILTER - Make it more lenient
     const relevantSchools = schoolsWithoutDealBreakers.filter(school => {
       // Skip filter if student hasn't selected a major
       if (!matchingProfile.major) {
@@ -425,17 +435,24 @@ const ResultsPage = () => {
         return true;
       }
 
-      const programFit = calculateProgramFit(matchingProfile, school);
       const hasStrengthsData = school.strengths && Array.isArray(school.strengths) && school.strengths.length > 0;
+      const schoolHasPrograms = hasProgramData(school);
 
-      // CRITICAL FIX: If school has no strengths data, ALWAYS show it (don't filter)
-      // Many schools in database lack strengths data - we shouldn't penalize them
-      if (!hasStrengthsData) {
+      // If school has NEITHER strengths NOR programs, it cannot demonstrate relevance.
+      // Only pass if the school has some other quality signal (ranking, graduation rate, retention).
+      if (!hasStrengthsData && !schoolHasPrograms) {
+        const hasQualitySignal = !!(school.ranking || school.four_year_graduation_rate || school.retention_rate);
+        return hasQualitySignal;
+      }
+
+      // If school has programs data, the major fit dimension already scored it
+      if (schoolHasPrograms) {
         return true;
       }
 
-      // Only filter if we have data AND fit is truly poor
-      const MIN_THRESHOLD = 1; // Lowered from 2
+      // School has strengths but no programs - use existing program fit check
+      const programFit = calculateProgramFit(matchingProfile, school);
+      const MIN_THRESHOLD = 1;
       return programFit >= MIN_THRESHOLD;
     });
 
@@ -478,7 +495,7 @@ const ResultsPage = () => {
     // Store ALL schools - filtering and limiting will happen in render phase
     // This allows state tabs to work correctly with progressive enhancement
     setMatchedSchools(categorized);
-    setMatchedScholarships(scholarships);
+    setMatchedScholarships(loadedScholarships);
   };
 
   // ============================================
@@ -500,77 +517,23 @@ const ResultsPage = () => {
         return;
       }
 
-      // Check if guest mode
-      const isGuest = StorageHelper.isGuest(user);
+      // Save to database
+      const created = await ApplicationsService.create({
+        user_id: user.id,
+        school_id: school.id,
+        school_name: school.name,
+        status: 'not_started',
+        progress_percentage: 0,
+        category: school.category || 'match',
+        admission_probability: school.admissionProbability || 50,
+        match_score_at_add: school.matchScore || 0,
+        classification_at_add: school.category || 'match',
+        algorithm_version: 'v1.0-enhanced'
+      });
+      // Update local state so checkSchoolLimit sees the correct count
+      setApplications(prev => [...prev, created]);
 
-      if (isGuest) {
-        // GUEST MODE: Save to localStorage
-        // Load existing applications
-        const existingApps = StorageHelper.load('applications') || [];
-
-        // Normalize school.id for comparison (handle string/number mismatch)
-        const schoolId = typeof school.id === 'string' && !isNaN(school.id) ? Number(school.id) : school.id;
-
-        // Check if already added (with normalized ID comparison)
-        if (existingApps.some(app => {
-          const appSchoolId = typeof app.school_id === 'string' && !isNaN(app.school_id) ? Number(app.school_id) : app.school_id;
-          return appSchoolId === schoolId;
-        })) {
-          console.warn(`⚠️ School ${school.name} (${school.id}) already exists in applications`);
-          toast.error(`${school.name} is already in your applications!`, {
-            duration: 2500,
-          });
-          return;
-        }
-
-        // Create new application
-        const newApp = {
-          id: `app-${Date.now()}`,
-          school_id: school.id,
-          school_name: school.name,
-          status: 'not_started',
-          progress_percentage: 0,
-          created_at: new Date().toISOString(),
-          // Portfolio Balance fields
-          category: school.category || 'match',
-          admission_probability: school.admissionProbability || 50,
-          // Store additional school data for display
-          school: {
-            id: school.id,
-            name: school.name,
-            city: school.city,
-            state: school.state,
-            acceptance_rate: school.acceptance_rate,
-            tuition_in_state: school.tuition_in_state,
-            category: school.category || 'match'
-          }
-        };
-
-        // Save to localStorage
-        const updated = [...existingApps, newApp];
-        StorageHelper.save('applications', updated);
-
-        // Update local state
-        setApplications(updated);
-      } else {
-        // AUTHENTICATED MODE: Save to database
-        await ApplicationsService.create({
-          user_id: user.id,
-          school_id: school.id,
-          school_name: school.name,
-          status: 'not_started',
-          progress_percentage: 0,
-          // Portfolio Balance fields
-          category: school.category || 'match',
-          admission_probability: school.admissionProbability || 50,
-          // ML Foundation: Store match context for training
-          match_score_at_add: school.matchScore || 0,
-          classification_at_add: school.category || 'match',
-          algorithm_version: 'v1.0-enhanced'
-        });
-      }
-
-      // Remove from matched schools (both modes)
+      // Remove from matched schools
       // Use normalized ID comparison
       const normalizedSchoolId = typeof school.id === 'string' && !isNaN(school.id) ? Number(school.id) : school.id;
 
@@ -743,7 +706,6 @@ const ResultsPage = () => {
 
   return (
     <div className="fade-in space-y-6">
-      <GuestModeBanner />
       <UpgradeModal
         isOpen={showUpgrade}
         onClose={() => setShowUpgrade(false)}
@@ -1263,7 +1225,7 @@ const SchoolCard = ({
         <div className="mb-3">
           <button
             type="button"
-            onClick={() => window.location.href = '/profile-enhance'}
+            onClick={() => navigate('/profile-enhance')}
             className="inline-flex items-center gap-2 px-3 md:px-4 py-2 md:py-2.5 bg-white/10 text-white/60 rounded-lg text-sm font-medium border border-white/20 hover:text-white/80 hover:border-white/40 transition-colors"
           >
             Set major for earnings
@@ -1421,9 +1383,10 @@ const SchoolCard = ({
                       <span className={`text-[10px] px-1.5 py-0.5 rounded ${
                         school.admissionFitDetail.confidence === 'high' ? 'bg-green-500/20 text-green-300' :
                         school.admissionFitDetail.confidence === 'medium' ? 'bg-yellow-500/20 text-yellow-300' :
+                        school.admissionFitDetail.confidence === 'none' ? 'bg-white/10 text-white/50' :
                         'bg-red-500/20 text-red-300'
                       }`}>
-                        {school.admissionFitDetail.confidence}
+                        {school.admissionFitDetail.confidence === 'none' ? 'no data' : school.admissionFitDetail.confidence}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -1455,9 +1418,10 @@ const SchoolCard = ({
                       <span className={`text-[10px] px-1.5 py-0.5 rounded ${
                         school.majorFitDetail.confidence === 'high' ? 'bg-green-500/20 text-green-300' :
                         school.majorFitDetail.confidence === 'medium' ? 'bg-yellow-500/20 text-yellow-300' :
+                        school.majorFitDetail.confidence === 'none' ? 'bg-white/10 text-white/50' :
                         'bg-red-500/20 text-red-300'
                       }`}>
-                        {school.majorFitDetail.confidence}
+                        {school.majorFitDetail.confidence === 'none' ? 'no data' : school.majorFitDetail.confidence}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -1489,9 +1453,10 @@ const SchoolCard = ({
                       <span className={`text-[10px] px-1.5 py-0.5 rounded ${
                         school.financialFitDetail.confidence === 'high' ? 'bg-green-500/20 text-green-300' :
                         school.financialFitDetail.confidence === 'medium' ? 'bg-yellow-500/20 text-yellow-300' :
+                        school.financialFitDetail.confidence === 'none' ? 'bg-white/10 text-white/50' :
                         'bg-red-500/20 text-red-300'
                       }`}>
-                        {school.financialFitDetail.confidence}
+                        {school.financialFitDetail.confidence === 'none' ? 'no data' : school.financialFitDetail.confidence}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">

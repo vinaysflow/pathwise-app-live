@@ -3,7 +3,6 @@ import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { updateUserProfile, markProfileComplete } from '../services/profileService';
 import { StorageHelper } from '../utils/storage';
-import GuestModeBanner from '../components/ui/GuestModeBanner';
 
 /**
  * Profile Setup Page (Single-Screen Quick Profile)
@@ -124,35 +123,7 @@ const ProfileSetupPage = () => {
     };
 
     try {
-      // Check if user is in guest mode
-      const isGuest = StorageHelper.isGuest(user);
-      console.log(`🔍 Guest mode: ${isGuest}`);
-
-      if (isGuest) {
-        // GUEST MODE: Save to localStorage only
-        console.log('💾 Guest mode detected - saving to localStorage');
-
-        const saved = StorageHelper.save('profile', profileData);
-
-        if (!saved) {
-          throw new Error('Failed to save profile to localStorage');
-        }
-
-        console.log('✅ Profile saved to localStorage');
-        console.log('🎯 Navigating to /results');
-
-        // Navigate to results page
-        navigate('/results');
-
-        console.log('✅ Navigation complete');
-        return;
-      }
-
-      // AUTHENTICATED MODE: Save to database with localStorage fallback
-      console.log('🔐 Authenticated mode - saving to database');
-
       try {
-        // Update user profile
         const { error: updateError } = await updateUserProfile(user.id, {
           full_name: profileData.full_name,
           grade: profileData.grade,
@@ -168,40 +139,24 @@ const ProfileSetupPage = () => {
           throw updateError;
         }
 
-        console.log('✅ Profile updated in database');
-
-        // Mark profile as completed
         const { error: completeError } = await markProfileComplete(user.id);
-
         if (completeError) {
           console.error('❌ Mark complete error:', completeError);
           throw completeError;
         }
 
-        console.log('✅ Profile marked as complete in database');
-
-        // Save to localStorage as well for immediate access
+        // Save to localStorage as cache
         StorageHelper.save('profile', profileData);
-
-        console.log('🎯 Navigating to /results');
-
-        // Navigate to results page (no reload needed - localStorage is updated)
         navigate('/results');
 
       } catch (dbError) {
-        // Database failed - fallback to localStorage
         console.warn('⚠️ Database save failed, falling back to localStorage', dbError);
 
         const saved = StorageHelper.save('profile', profileData);
-
         if (!saved) {
           throw new Error('Failed to save profile (database and localStorage both failed)');
         }
 
-        console.log('✅ Profile saved to localStorage (fallback)');
-        console.log('🎯 Navigating to /results');
-
-        // Navigate to results page
         navigate('/results');
       }
 
@@ -214,8 +169,6 @@ const ProfileSetupPage = () => {
 
   return (
     <>
-      <GuestModeBanner />
-
       <div className="gradient-bg min-h-screen flex items-center justify-center p-4 md:p-6">
         <div className="glass rounded-2xl p-6 md:p-8 max-w-3xl w-full">
           {/* Header */}

@@ -4,6 +4,8 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useSubscription } from '../hooks/useSubscription';
 import { openBillingPortal } from '../services/stripeService';
 import { PRICING } from '../config/pricing';
+import toast from 'react-hot-toast';
+import { supabase } from '../lib/supabase';
 
 /**
  * Settings Page - User preferences and account settings
@@ -18,6 +20,8 @@ const SettingsPage = () => {
     isLoading: subLoading } = useSubscription();
   const [searchParams, setSearchParams] = useSearchParams();
   const [portalLoading, setPortalLoading] = useState(false);
+  const [changingPassword, setChangingPassword] = useState(false);
+  const [passwordResetSent, setPasswordResetSent] = useState(false);
   const premiumFeatures = PRICING.premium_monthly.features;
   const monthlyPrice = PRICING.premium_monthly.price;
   const annualPrice = PRICING.premium_annual.price;
@@ -26,7 +30,7 @@ const SettingsPage = () => {
   useEffect(() => {
     const subStatus = searchParams.get('subscription');
     if (subStatus === 'success') {
-      alert('Welcome to Premium! Your subscription is active.');
+      toast.success('🎉 Welcome to Premium! Your subscription is active.');
       searchParams.delete('subscription');
       setSearchParams(searchParams);
     }
@@ -43,7 +47,7 @@ const SettingsPage = () => {
       await openBillingPortal(stripeCustomerId);
     } catch (err) {
       console.error('Portal error:', err);
-      alert('Failed to open billing portal');
+      toast.error('Failed to open billing portal');
     } finally {
       setPortalLoading(false);
     }
@@ -63,7 +67,7 @@ const SettingsPage = () => {
       await signOut();
 
       // Show success message
-      alert('✅ All data has been deleted successfully!');
+      toast.success('All data has been deleted.');
 
       // Navigate to landing page
       navigate('/');
@@ -72,8 +76,25 @@ const SettingsPage = () => {
       window.location.reload();
     } catch (error) {
       console.error('Error deleting data:', error);
-      alert('❌ Error deleting data. Please try again.');
+      toast.error('Error deleting data. Please try again.');
       setIsDeleting(false);
+    }
+  };
+
+  const handleChangePassword = async () => {
+    if (!user?.email) return;
+    setChangingPassword(true);
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(user.email, {
+        redirectTo: `${window.location.origin}/auth?mode=reset`,
+      });
+      if (error) throw error;
+      setPasswordResetSent(true);
+      toast.success('Password reset email sent!');
+    } catch (err) {
+      toast.error(err.message || 'Failed to send reset email');
+    } finally {
+      setChangingPassword(false);
     }
   };
 
@@ -272,6 +293,32 @@ const SettingsPage = () => {
         </div>
       </div>
 
+      {/* Account Security */}
+      <div className="glass rounded-xl p-6 mt-6">
+        <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+          <span>🔒</span>
+          Account Security
+        </h2>
+        <div className="space-y-4">
+          <div>
+            <label className="text-white/70 text-sm">Email</label>
+            <p className="text-white">{user?.email || 'Not set'}</p>
+          </div>
+          <button
+            onClick={handleChangePassword}
+            disabled={changingPassword}
+            className="w-full py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors disabled:opacity-50"
+          >
+            {changingPassword ? 'Sending...' : 'Change Password'}
+          </button>
+          {passwordResetSent && (
+            <p className="text-green-400 text-sm">
+              ✅ Password reset email sent! Check your inbox.
+            </p>
+          )}
+        </div>
+      </div>
+
       {/* Data Management */}
       <div className="glass rounded-xl p-6 mt-6">
         <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
@@ -279,15 +326,23 @@ const SettingsPage = () => {
           Data Management
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <button className="p-4 bg-white/5 hover:bg-white/10 rounded-lg text-left transition-colors">
+          <button
+            className="p-4 bg-white/5 rounded-lg text-left opacity-50 cursor-not-allowed"
+            disabled
+            title="Coming soon"
+          >
             <div className="text-2xl mb-2">📥</div>
             <p className="text-white font-medium">Export Data</p>
-            <p className="text-white/60 text-sm">Download all your data</p>
+            <p className="text-white/60 text-sm">Coming soon</p>
           </button>
-          <button className="p-4 bg-white/5 hover:bg-white/10 rounded-lg text-left transition-colors">
+          <button
+            className="p-4 bg-white/5 rounded-lg text-left opacity-50 cursor-not-allowed"
+            disabled
+            title="Coming soon"
+          >
             <div className="text-2xl mb-2">📤</div>
             <p className="text-white font-medium">Import Data</p>
-            <p className="text-white/60 text-sm">Restore from backup</p>
+            <p className="text-white/60 text-sm">Coming soon</p>
           </button>
           <button
             onClick={() => setShowDeleteModal(true)}

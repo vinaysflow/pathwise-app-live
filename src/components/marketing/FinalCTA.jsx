@@ -37,7 +37,7 @@ export default function FinalCTA({ onGetStarted }) {
 
         {/* Subheadline */}
         <p className="text-xl md:text-2xl text-gray-600 dark:text-white/80 mb-12 max-w-2xl mx-auto">
-          Join thousands of students who found their dream schools with PathWiz
+          Start your college journey with smart, AI-powered guidance
         </p>
 
         {/* CTA Button */}
@@ -99,7 +99,7 @@ export default function FinalCTA({ onGetStarted }) {
                 clipRule="evenodd"
               />
             </svg>
-            <span>100% free forever</span>
+            <span>Free to get started</span>
           </div>
         </div>
 

@@ -4,9 +4,10 @@ import { FinancialAidService } from '../services/financial/FinancialAidService';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { useEmailGate } from '../hooks/useEmailGate';
 import { useProfile } from '../hooks/useProfile';
-import { StorageHelper } from '../utils/storage';
 import EmailGateModal from '../components/auth/EmailGateModal';
 import EmptyState from '../components/ui/EmptyState';
+import toast from 'react-hot-toast';
+import { useNavigate } from 'react-router-dom';
 
 /**
  * Financial Aid Page - EFC calculator and net price estimator
@@ -18,6 +19,7 @@ import EmptyState from '../components/ui/EmptyState';
 const FinancialAidPage = () => {
   const { user } = useAuth();
   const { profile } = useProfile();
+  const navigate = useNavigate();
 
   // Form state
   const [formData, setFormData] = useState({
@@ -48,19 +50,14 @@ const FinancialAidPage = () => {
 
   const loadExistingData = async () => {
     try {
-      const isGuest = StorageHelper.isGuest(user);
-      console.log(`💰 FinancialAidPage: Loading data (Guest mode: ${isGuest})`);
-
       // Load user profile to get home state (for in-state tuition calculation)
       const userHomeState = profile?.homeState || null;
-      console.log(`🏠 User home state: ${userHomeState || 'Not set'}`);
 
-      // Load existing financial profile (only for authenticated users)
-      if (!isGuest && user?.id) {
+      // Load existing financial profile
+      if (user?.id) {
         const profile = await FinancialAidService.getProfile(user.id);
         if (profile) {
           setExistingProfile(profile);
-          // Pre-fill form with existing data
           setFormData({
             parentIncome: profile.annualIncome?.toString() || '',
             studentIncome: '0',
@@ -69,7 +66,6 @@ const FinancialAidPage = () => {
             householdSize: profile.householdSize || 4,
             numInCollege: profile.numInCollege || 1,
           });
-          // Pre-calculate if we have data
           if (profile.calculatedEFC) {
             setEfcResult({
               estimatedEFC: profile.calculatedEFC,
@@ -80,19 +76,7 @@ const FinancialAidPage = () => {
       }
 
       // Load user's applications WITH school cost data
-      let apps = [];
-
-      if (isGuest) {
-        // GUEST MODE: Load from localStorage
-        console.log('💾 Loading applications from localStorage');
-        apps = StorageHelper.load('applications') || [];
-        console.log(`✅ Found ${apps.length} applications in localStorage`);
-      } else {
-        // AUTHENTICATED MODE: Load from database
-        console.log('🔐 Loading applications from database');
-        apps = await ApplicationsService.getAll(user.id);
-        console.log(`✅ Found ${apps.length} applications in database`);
-      }
+      const apps = user?.id ? await ApplicationsService.getAll(user.id) : [];
 
       // Fetch school details for each application (including cost data + state)
       const appsWithSchoolData = await Promise.all(
@@ -169,7 +153,7 @@ const FinancialAidPage = () => {
       setEfcResult(result);
     } catch (err) {
       console.error('Calculation failed:', err);
-      alert('Failed to calculate EFC. Please check your inputs.');
+      toast.error('Failed to calculate EFC. Please check your inputs.');
     } finally {
       setLoading(false);
     }
@@ -207,15 +191,15 @@ const FinancialAidPage = () => {
 
       if (existingProfile) {
         await FinancialAidService.updateProfile(existingProfile.id, profileData);
-        alert('✓ Profile updated successfully!');
+        toast.success('Profile updated!');
       } else {
         const created = await FinancialAidService.createProfile(profileData);
         setExistingProfile(created);
-        alert('✓ Profile saved successfully!');
+        toast.success('Profile saved!');
       }
     } catch (err) {
       console.error('Failed to save profile:', err);
-      alert('Failed to save profile. Please try again.');
+      toast.error('Failed to save profile. Please try again.');
     } finally {
       setSaving(false);
     }
@@ -556,7 +540,7 @@ const FinancialAidPage = () => {
             <div className="text-center py-8">
               <p className="text-white/60 mb-4">No applications yet</p>
               <button
-                onClick={() => window.location.href = '/schools'}
+                onClick={() => navigate('/schools')}
                 className="px-6 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg text-white transition-colors"
               >
                 Browse Schools

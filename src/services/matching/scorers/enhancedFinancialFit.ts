@@ -9,6 +9,7 @@
 
 import type { StudentProfile, School } from '../types/MatchingAlgorithm.types';
 import { getNetPriceForIncome } from '../utils/dataExtractors';
+import { hasCostData } from '../utils/dataQuality';
 import { scoreAffordability, scoreDebtBurden } from './helpers/scoreCalculators';
 
 /**
@@ -91,7 +92,14 @@ export function calculateEnhancedFinancialFit(
 
   // Step 2: Get real net price for student's income bracket
   let netPrice = getNetPriceForIncome(school, familyIncome);
-  
+
+  // Step 2.1: Guard against missing cost data being treated as "free school"
+  // When netPrice is 0 because the school has NO cost data at all (not because
+  // it is genuinely free), return a neutral score instead of max affordability.
+  if (netPrice === 0 && !hasCostData(school)) {
+    return 10; // Neutral: 10/25 = 40% financial fit
+  }
+
   // Step 2.5: Add international fees for international students
   const isInternationalStudent = (student as any).residency_country && 
                                  (student as any).residency_country !== 'US' && 

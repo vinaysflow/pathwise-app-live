@@ -66,11 +66,9 @@ function normalizeSchoolId(app: AppLike): string | undefined {
 export class IndiaAlertsService {
   static async buildAlerts(params: {
     userId?: string | null;
-    isGuest?: boolean;
     applications: AppLike[];
   }): Promise<IndiaAlert[]> {
     const alerts: IndiaAlert[] = [];
-    const isGuest = params.isGuest ?? false;
 
     // 1) Test milestones (from TimelineManager)
     const manager = new TimelineManager();
@@ -113,7 +111,7 @@ export class IndiaAlertsService {
     }
 
     // 3) Emit to DB notifications for authenticated users (deduped client-side)
-    if (!isGuest && params.userId) {
+    if (params.userId) {
       const emitted = loadEmitted();
       const now = Date.now();
 

@@ -16,7 +16,7 @@ const FAQS = [
   },
   {
     question: 'Is the annual plan discounted?',
-    answer: 'Yes. The annual plan saves you $36 per year compared to monthly.'
+    answer: 'Yes. The annual plan saves you about $18 per year compared to paying monthly.'
   }
 ];
 

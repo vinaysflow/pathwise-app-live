@@ -11,11 +11,11 @@ import { useAuth } from '../contexts/AuthContext';
 import { SchoolService } from '../services/schools/SchoolService';
 import { CollegeListsService } from '../services/college-lists/CollegeListsService';
 import { StorageHelper } from '../utils/storage';
+import toast from 'react-hot-toast';
 import { logError } from '../utils/monitoring';
 import type { School } from '../components/school/types/School.types';
 import type { SchoolComparison } from '../types/college-lists/CollegeLists.types';
 import SchoolComparisonTable from '../components/schools/SchoolComparisonTable';
-import GuestModeBanner from '../components/ui/GuestModeBanner';
 import { useFeatureGate } from '../hooks/useFeatureGate';
 import { UpgradeModal } from '../components/UpgradeModal';
 
@@ -157,12 +157,12 @@ export default function SchoolComparisonPage() {
    */
   const addSchool = (school: School) => {
     if (schools.length >= MAX_SCHOOLS) {
-      alert(`You can only compare up to ${MAX_SCHOOLS} schools at once.`);
+      toast(`You can compare up to ${MAX_SCHOOLS} schools at once`, { icon: 'ℹ️' });
       return;
     }
 
     if (schools.some(s => s.id === school.id)) {
-      alert('This school is already in your comparison.');
+      toast('This school is already in your comparison', { icon: 'ℹ️' });
       return;
     }
 
@@ -183,12 +183,12 @@ export default function SchoolComparisonPage() {
    */
   const saveComparison = async () => {
     if (!user?.id) {
-      alert('Please sign in to save comparisons.');
+      toast.error('Please sign in to save comparisons');
       return;
     }
 
     if (schools.length < 2) {
-      alert('Add at least 2 schools to save a comparison.');
+      toast.error('Add at least 2 schools to save a comparison');
       return;
     }
 
@@ -208,7 +208,7 @@ export default function SchoolComparisonPage() {
         }
       );
 
-      alert('Comparison saved successfully!');
+      toast.success('Comparison saved!');
       setComparisonName('');
       loadSavedComparisons(); // Refresh saved comparisons
     } catch (error) {
@@ -216,7 +216,7 @@ export default function SchoolComparisonPage() {
         component: 'SchoolComparisonPage',
         action: 'saveComparison'
       });
-      alert('Failed to save comparison. Please try again.');
+      toast.error('Failed to save comparison. Please try again.');
     } finally {
       setSaving(false);
     }
@@ -296,8 +296,6 @@ export default function SchoolComparisonPage() {
           </div>
         </div>
 
-        {/* Guest Banner */}
-        <GuestModeBanner />
 
         {/* Saved Comparisons */}
         {showSavedComparisons && savedComparisons.length > 0 && (

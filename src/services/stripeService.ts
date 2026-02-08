@@ -1,6 +1,7 @@
 import { loadStripe, Stripe } from '@stripe/stripe-js';
 import { supabase } from '../lib/supabase';
 
+// ── Stripe.js (client-side redirect) ──────────────────────────────────────
 let stripePromise: Promise<Stripe | null>;
 
 const stripeKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
@@ -16,62 +17,67 @@ export const getStripe = () => {
   return stripePromise;
 };
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-
-/** Get the current user's JWT for authenticated edge function calls */
-async function getUserJwt(): Promise<string> {
-  const { data } = await supabase.auth.getSession();
-  return data?.session?.access_token || import.meta.env.VITE_SUPABASE_ANON_KEY;
+// ── Helper: extract error message from FunctionsHttpError ──────────────────
+async function extractFnError(fnError: { message?: string; context?: Response }): Promise<string> {
+  const fallback = fnError.message || 'Request failed';
+  try {
+    if (fnError.context && typeof fnError.context.json === 'function') {
+      const body = await fnError.context.json();
+      return body?.detail || body?.error || body?.message || fallback;
+    }
+  } catch { /* response already consumed or not JSON */ }
+  return fallback;
 }
 
+// ── Create Checkout Session ────────────────────────────────────────────────
 export const createCheckoutSession = async (
   priceId: string,
   userId: string,
   userEmail: string
 ): Promise<{ sessionId: string; url?: string } | { error: string }> => {
   try {
-    if (!SUPABASE_URL) {
-      throw new Error('Missing VITE_SUPABASE_URL env variable');
+    // Refresh session to ensure valid JWT
+    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError || !sessionData.session) {
+      console.error('No active session:', sessionError?.message);
+      return { error: 'Please sign in again to continue' };
     }
+    console.log('Session valid, user:', sessionData.session.user.id);
 
-    const jwt = await getUserJwt();
-    const response = await fetch(
-      `${SUPABASE_URL}/functions/v1/create-checkout-session`,
+    const { data, error: fnError } = await supabase.functions.invoke(
+      'create-checkout-session',
       {
-        method: 'POST',
         headers: {
-          Authorization: `Bearer ${jwt}`,
-          'Content-Type': 'application/json'
+          Authorization: `Bearer ${sessionData.session.access_token}`,
         },
-        body: JSON.stringify({
+        body: {
           priceId,
           userId,
           userEmail,
           successUrl: `${window.location.origin}/settings?subscription=success`,
           cancelUrl: `${window.location.origin}/pricing?subscription=canceled`
-        })
+        }
       }
     );
 
-    const data = await response.json().catch(() => ({}));
-
-    if (!response.ok) {
-      const raw = data?.detail ?? data?.error;
-      const serverMessage =
-        typeof raw === 'string' ? raw
-        : typeof raw === 'object' && raw != null ? JSON.stringify(raw)
-        : 'Failed to create checkout session';
-      throw new Error(serverMessage);
+    if (fnError) {
+      const msg = await extractFnError(fnError);
+      throw new Error(msg);
     }
 
-    return data;
+    if (!data || (!data.sessionId && !data.url)) {
+      throw new Error('Invalid response from checkout service');
+    }
+
+    return data as { sessionId: string; url?: string };
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Failed to start checkout';
-    console.error('Checkout error:', message);
+    if (import.meta.env.DEV) console.error('Checkout error:', message);
     return { error: message };
   }
 };
 
+// ── Redirect to Stripe Checkout ────────────────────────────────────────────
 export const redirectToCheckout = async (
   priceId: string, userId: string, userEmail: string
 ) => {
@@ -100,31 +106,21 @@ export const redirectToCheckout = async (
   if (error) throw error;
 };
 
+// ── Billing Portal ─────────────────────────────────────────────────────────
 export const createPortalSession = async (
   customerId: string
 ): Promise<string> => {
-  if (!SUPABASE_URL) throw new Error('Missing VITE_SUPABASE_URL');
-
-  const jwt = await getUserJwt();
-  const response = await fetch(
-    `${SUPABASE_URL}/functions/v1/create-portal-session`,
-    {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${jwt}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ customerId })
-    }
+  const { data, error: fnError } = await supabase.functions.invoke(
+    'create-portal-session',
+    { body: { customerId } }
   );
 
-  if (!response.ok) {
-    const data = await response.json().catch(() => ({}));
-    throw new Error(data.error || 'Failed to create portal session');
+  if (fnError) {
+    const msg = await extractFnError(fnError);
+    throw new Error(msg);
   }
 
-  const { url } = await response.json();
-  return url;
+  return data?.url;
 };
 
 export const openBillingPortal = async (customerId: string) => {

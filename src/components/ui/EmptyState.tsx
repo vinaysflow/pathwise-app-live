@@ -6,6 +6,7 @@
  */
 
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export interface EmptyStateProps {
   /** Type of empty state to determine icon, message, and actions */
@@ -39,6 +40,8 @@ const EmptyState: React.FC<EmptyStateProps> = ({
   onAction,
   tips = []
 }) => {
+  const navigate = useNavigate();
+
   // Default configurations for each type
   const getConfig = () => {
     switch (type) {
@@ -172,22 +175,22 @@ const EmptyState: React.FC<EmptyStateProps> = ({
             switch (type) {
               case 'applications':
               case 'results':
-                window.location.href = '/results';
+                navigate('/results');
                 break;
               case 'essays':
-                window.location.href = '/essays';
+                navigate('/essays');
                 break;
               case 'scholarships':
-                window.location.href = '/scholarships';
+                navigate('/scholarships');
                 break;
               case 'goals':
-                window.location.href = '/goals/new';
+                navigate('/goals/new');
                 break;
               case 'financial-aid':
-                window.location.href = '/financial-aid';
+                navigate('/financial-aid');
                 break;
               case 'schools':
-                window.location.href = '/schools';
+                navigate('/schools');
                 break;
               default:
                 break;

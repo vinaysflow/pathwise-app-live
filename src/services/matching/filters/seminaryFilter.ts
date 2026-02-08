@@ -16,14 +16,16 @@
  * School category types
  */
 type SchoolCategory =
-  | 'seminary'       // Religious/theological schools
-  | 'art_design'     // Art & design schools
-  | 'music'          // Music conservatories
-  | 'culinary'       // Culinary schools
-  | 'health'         // Health sciences schools
-  | 'technical'      // Technical/vocational schools
-  | 'graduate_only'  // Graduate-only institutions
-  | 'default';       // General universities (always OK)
+  | 'seminary'              // Religious/theological schools
+  | 'art_design'            // Art & design schools
+  | 'music'                 // Music conservatories
+  | 'culinary'              // Culinary schools
+  | 'health'                // Health sciences schools
+  | 'technical'             // Technical/vocational schools
+  | 'graduate_only'         // Graduate-only institutions
+  | 'alternative_medicine'  // Acupuncture, chiropractic, naturopathic schools
+  | 'trade_vocational'      // Barber, cosmetology, mortuary, welding schools
+  | 'default';              // General universities (always OK)
 
 /**
  * Detect school category from name
@@ -35,9 +37,10 @@ function detectSchoolCategory(schoolName: string): SchoolCategory {
   const nameLower = schoolName.toLowerCase();
 
   // Seminary/Religious schools
-  // Includes: seminaries, Bible schools, Baptist universities, Christian colleges, Jewish schools, etc.
+  // Includes: seminaries, Bible schools, Baptist universities, Christian colleges, Jewish schools,
+  // and standalone "religion" academies (e.g., "Academy for Jewish Religion")
   if (
-    /seminary|theological|divinity|bible (college|institute)|baptist|rabbinical|yeshiva|yeshivah|yeshivath|talmudic|talmudical|jewish theological|hebrew|christian (college|university)|catholic university|seventh-day adventist|biola|azusa pacific|wheaton college|gordon college|calvin (college|university)|pepperdine|oral roberts|messianic|messiah college|liberty university|bob jones|brigham young|byu/i.test(nameLower)
+    /seminary|theological|divinity|bible (college|institute)|baptist|rabbinical|yeshiva|yeshivah|yeshivath|talmudic|talmudical|jewish theological|hebrew|christian (college|university)|catholic university|seventh-day adventist|biola|azusa pacific|wheaton college|gordon college|calvin (college|university)|pepperdine|oral roberts|messianic|messiah college|liberty university|bob jones|brigham young|byu|academy.*(religion|religious)|religion.*academy|college of.*religion/i.test(nameLower)
   ) {
     return 'seminary';
   }
@@ -70,11 +73,18 @@ function detectSchoolCategory(schoolName: string): SchoolCategory {
     return 'culinary';
   }
 
-  // Health sciences schools
+  // Health sciences schools (expanded word-order matching)
   if (
-    /health sciences university|college of (osteopathic )?medicine|medical university|nursing college|pharmacy school/i.test(nameLower)
+    /health sciences university|(college of (osteopathic )?medicine|medicine college|medical college)|medical university|nursing college|pharmacy school/i.test(nameLower)
   ) {
     return 'health';
+  }
+
+  // Alternative medicine schools (acupuncture, chiropractic, naturopathic, etc.)
+  if (
+    /acupuncture|chiropractic|naturopath|ayurved|homeopath|oriental medicine|integrative medicine/i.test(nameLower)
+  ) {
+    return 'alternative_medicine';
   }
 
   // Technical/vocational schools
@@ -82,6 +92,13 @@ function detectSchoolCategory(schoolName: string): SchoolCategory {
     /technical (college|institute)|vocational|iti college/i.test(nameLower)
   ) {
     return 'technical';
+  }
+
+  // Trade/vocational schools (barber, cosmetology, mortuary, etc.)
+  if (
+    /barber|cosmetology|beauty (college|school|academy)|mortuary|funeral|welding (school|institute)|truck driving|cdl training/i.test(nameLower)
+  ) {
+    return 'trade_vocational';
   }
 
   // Default: General university (always relevant)
@@ -153,6 +170,11 @@ function isCategoryRelevantForMajor(
     return /health|medical|nursing|nurs|pharmacy|medicine|doctor|physician|therapist|therapy|kinesiology|exercise science|pre-med/i.test(majorText);
   }
 
+  // Alternative medicine schools - ONLY for alt medicine majors
+  if (category === 'alternative_medicine') {
+    return /alternative.*medicine|acupuncture|chiropractic|naturopath|integrative.*health|oriental medicine|ayurved|homeopath/i.test(majorText);
+  }
+
   // Technical/Vocational schools - OK for applied/technical majors
   if (category === 'technical') {
     // Good for: engineering, computer science, technology, applied sciences
@@ -161,6 +183,11 @@ function isCategoryRelevantForMajor(
     const isTheoreticalField = /liberal arts|humanities|literature|philosophy|history|languages|pure.*science/i.test(majorText);
 
     return isAppliedField && !isTheoreticalField;
+  }
+
+  // Trade/vocational schools - ONLY for specific trade majors
+  if (category === 'trade_vocational') {
+    return /cosmetology|barber|mortuary|welding|automotive|diesel|cdl|truck|funeral|beauty/i.test(majorText);
   }
 
   // Unknown category - be permissive

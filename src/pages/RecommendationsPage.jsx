@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { RecommendationsService } from '../services/recommendations/RecommendationsService';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
+import toast from 'react-hot-toast';
 
 /**
  * Recommendations Page - Track teacher and counselor recommendations
@@ -75,7 +76,7 @@ const RecommendationsPage = () => {
     e.preventDefault();
 
     if (!newRecommender.name.trim() || !newRecommender.email.trim()) {
-      alert('Please enter recommender name and email');
+      toast.error('Please enter recommender name and email');
       return;
     }
 
@@ -112,10 +113,10 @@ const RecommendationsPage = () => {
 
       // Reload recommendations
       await loadData();
-      alert('✓ Recommender added successfully!');
+      toast.success('Recommender added!');
     } catch (err) {
       console.error('Failed to create recommender:', err);
-      alert('Failed to create recommender. Please try again.');
+      toast.error('Failed to add recommender. Please try again.');
     } finally {
       setUpdating(null);
     }
@@ -147,7 +148,7 @@ const RecommendationsPage = () => {
       );
     } catch (err) {
       console.error('Failed to update status:', err);
-      alert('Failed to update status');
+      toast.error('Failed to update status');
     } finally {
       setUpdating(null);
     }
@@ -164,7 +165,7 @@ const RecommendationsPage = () => {
       await loadData();
     } catch (err) {
       console.error('Failed to delete recommender:', err);
-      alert('Failed to delete recommender');
+      toast.error('Failed to delete recommender');
     } finally {
       setUpdating(null);
     }

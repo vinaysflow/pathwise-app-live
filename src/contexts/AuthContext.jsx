@@ -85,47 +85,24 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const migrateGuestData = async (authenticatedUser) => {
-    const guestProfile = StorageHelper.load('profile');
-    if (!guestProfile || !authenticatedUser?.id) {
-      return;
-    }
-
-    const mappedProfile = {
-      id: authenticatedUser.id,
-      email: authenticatedUser.email || null,
-      full_name: guestProfile.full_name ?? guestProfile.fullName ?? null,
-      grade: guestProfile.grade ?? null,
-      graduation_year: guestProfile.graduation_year ?? guestProfile.graduationYear ?? null,
-      high_school: guestProfile.high_school ?? guestProfile.highSchool ?? null,
-      state: guestProfile.state ?? null,
-      interests: guestProfile.interests ?? null,
-      budget: guestProfile.budget ?? null,
-      profile_complete: guestProfile.profile_complete ?? guestProfile.profileComplete ?? null,
-      migrated_from_guest: true,
-    };
-
-    const { error } = await supabase
-      .from('users')
-      .upsert(mappedProfile, { onConflict: 'id' });
-
-    if (!error) {
-      StorageHelper.remove('profile');
-      sessionStorage.removeItem('guestUser');
-      sessionStorage.removeItem('pathwise_guest_id');
-    } else {
-      console.error('Guest profile migration failed:', error);
-    }
-  };
-
   // Initialize auth state
   useEffect(() => {
     let mounted = true;
     console.log('🔐 AuthContext: Starting initialization...');
 
+    // Safety net: never let loading hang more than 8 seconds
+    const loadingTimeout = setTimeout(() => {
+      if (mounted) {
+        console.warn('⚠️ AuthContext: Loading timeout reached (8s), forcing ready state');
+        setLoading(false);
+      }
+    }, 8000);
+
     const initializeAuth = async () => {
       try {
+        console.log('🔐 AuthContext: Calling getSession...');
         const { data: { session }, error } = await supabase.auth.getSession();
+        console.log('🔐 AuthContext: getSession returned', { hasSession: !!session, error: error?.message });
 
         if (error) {
           throw error;
@@ -134,19 +111,35 @@ export const AuthProvider = ({ children }) => {
         if (session?.user) {
           setUser(session.user);
           setSession(session);
-          await migrateGuestData(session.user);
-          await fetchUserProfile(session.user.id);
+
+          // CRITICAL: Set loading to false BEFORE profile fetch
+          // Profile data is not needed for routing decisions - auth state is enough
+          if (mounted) {
+            setLoading(false);
+            clearTimeout(loadingTimeout);
+            console.log('✅ AuthContext: Initialization complete (authenticated)');
+          }
+
+          // Fetch profile in background (non-blocking)
+          fetchUserProfile(session.user.id).catch(err =>
+            console.warn('⚠️ Profile fetch error (non-fatal):', err)
+          );
         } else {
           setUser(null);
           setSession(null);
+          if (mounted) {
+            setLoading(false);
+            clearTimeout(loadingTimeout);
+            console.log('✅ AuthContext: Initialization complete (no session)');
+          }
         }
       } catch (error) {
         console.error('Auth error:', error);
         setUser(null);
         setSession(null);
-      } finally {
         if (mounted) {
           setLoading(false);
+          clearTimeout(loadingTimeout);
         }
       }
     };
@@ -155,11 +148,12 @@ export const AuthProvider = ({ children }) => {
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, session) => {
+        console.log('🔐 AuthContext: onAuthStateChange event:', event);
         if (session?.user) {
           setUser(session.user);
           setSession(session);
-          await migrateGuestData(session.user);
-          await fetchUserProfile(session.user.id);
+          // Background profile fetch (non-blocking)
+          fetchUserProfile(session.user.id).catch(() => {});
         } else {
           setUser(null);
           setSession(null);
@@ -167,10 +161,9 @@ export const AuthProvider = ({ children }) => {
       }
     );
 
-    console.log('✅ AuthContext: Initialization complete (getSession)');
-
     return () => {
       mounted = false;
+      clearTimeout(loadingTimeout);
       subscription?.unsubscribe();
     };
   }, []);
@@ -266,8 +259,6 @@ export const AuthProvider = ({ children }) => {
       setSession(null);
       setUserRole(null);
       localStorage.removeItem('userRole');
-      sessionStorage.removeItem('pathwise_guest_id');
-      sessionStorage.removeItem('guestUser');
 
       return { error: null };
     } catch (error) {
@@ -310,7 +301,6 @@ export const AuthProvider = ({ children }) => {
     setRole,
     signInWithGoogle,
     isAuthenticated: !!user,
-    isGuest: false,
     profileCompleted: profile?.profile_complete || false, // FIX: Use 'profile_complete' not 'profile_completed'
   };
 

@@ -53,9 +53,10 @@ const SchoolComparisonPage = lazy(() => import('./pages/SchoolComparisonPage'));
  */
 
 function App() {
-  // Helpful debug in staging builds (does not affect UI/behavior).
-  // eslint-disable-next-line no-console
-  console.log('🌍 MarketConfig:', { market: MarketConfig.market });
+  if (import.meta.env.DEV) {
+    // eslint-disable-next-line no-console
+    console.log('🌍 MarketConfig:', { market: MarketConfig.market });
+  }
 
   return (
     <BrowserRouter>
@@ -110,11 +111,15 @@ function App() {
           <Route path="/privacy" element={<PrivacyPolicyPage />} /> {/* Privacy Policy */}
           <Route path="/terms" element={<PrivacyPolicyPage />} /> {/* Terms (reuse privacy for now) */}
           <Route path="/pricing" element={<PricingPage />} />
-          <Route path="/test-profile" element={<TestProfileForm />} />
-          <Route path="/test-scores" element={<TestScoreBreakdown />} />
-          <Route path="/test-e2e" element={<TestE2EFlow />} />
-          <Route path="/test-school-data" element={<TestSchoolData />} />
-          <Route path="/update-strengths" element={<UpdateSchoolStrengths />} />
+          {import.meta.env.DEV && (
+            <>
+              <Route path="/test-profile" element={<TestProfileForm />} />
+              <Route path="/test-scores" element={<TestScoreBreakdown />} />
+              <Route path="/test-e2e" element={<TestE2EFlow />} />
+              <Route path="/test-school-data" element={<TestSchoolData />} />
+              <Route path="/update-strengths" element={<UpdateSchoolStrengths />} />
+            </>
+          )}
 
           {/* Profile Setup - Protected but standalone */}
           <Route
@@ -163,7 +168,9 @@ function App() {
             <Route path="scholarships" element={<ErrorBoundary><ScholarshipsPage /></ErrorBoundary>} />
             <Route path="recommendations" element={<RecommendationsPage />} />
             <Route path="settings" element={<SettingsPage />} />
-            <Route path="test-modal" element={<TestModal />} />
+            {import.meta.env.DEV && (
+              <Route path="test-modal" element={<TestModal />} />
+            )}
 
             {/* Redirect any unmatched routes to dashboard */}
             <Route path="*" element={<Navigate to="/dashboard" replace />} />

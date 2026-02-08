@@ -18,7 +18,7 @@ import type { StudentProfile, School } from './types/MatchingAlgorithm.types';
 import { getAdmissionProbability, computePercentiles } from '../classification/utils/classificationHelpers';
 import { calculateEnhancedProgramFit } from './scorers/enhancedProgramFit';
 import { calculateEnhancedFinancialFit } from './scorers/enhancedFinancialFit';
-import { getMajorPercentage, getMajorKey, getNetPriceForIncome } from './utils/dataExtractors';
+import { getMajorPercentage, getMajorKey, getNetPriceForIncome, hasProgramData } from './utils/dataExtractors';
 
 /**
  * Parse income/budget value that can be string or number
@@ -45,7 +45,7 @@ function parseFinancialValue(value: string | number | undefined): number {
 
 export interface DimensionScore {
   score: number;           // 0-100%
-  confidence: 'high' | 'medium' | 'low';  // Data quality
+  confidence: 'high' | 'medium' | 'low' | 'none';  // Data quality ('none' = no data available)
   reason: string;          // Why this score
   actionable?: string;     // What to improve
 }
@@ -98,14 +98,30 @@ export class ThreeDimensionMatchService {
     student: StudentProfile,
     school: School
   ): Promise<EnhancedThreeDimensionMatchResult> {
+   try {
     // Calculate weights based on student priorities
     const weights = this.calculateWeights(student);
+
+    // Check if school has real program data (vs null / [] placeholder)
+    const schoolHasProgramData = hasProgramData(school);
     
     // 1. Admission Fit (0-100%)
     const admissionFit = this.calculateAdmissionFit(student, school);
     
     // 2. Major Fit (0-100%)
-    const majorFit = await this.calculateMajorFit(student, school);
+    // Skip the expensive major-fit calculation when the school has no program
+    // data — we cannot distinguish "program not offered" from "data missing",
+    // so assign a neutral score with confidence 'none'.
+    // Module D: When program data is missing and student HAS a major, penalize
+    // (score 30) instead of staying neutral (score 50). If the student hasn't
+    // selected a major, remain neutral since there's nothing to penalize against.
+    const majorFit: DimensionScore = schoolHasProgramData
+      ? await this.calculateMajorFit(student, school)
+      : {
+          score: student.major ? 30 : 50,
+          confidence: 'none',
+          reason: 'No program data available for this school'
+        };
     
     // 3. Financial Fit (0-100%)
     const financialFit = this.calculateFinancialFit(student, school);
@@ -114,32 +130,68 @@ export class ThreeDimensionMatchService {
     const admissionScore = isNaN(admissionFit.score) || !isFinite(admissionFit.score) ? 0 : admissionFit.score;
     const majorScore = isNaN(majorFit.score) || !isFinite(majorFit.score) ? 0 : majorFit.score;
     const financialScore = isNaN(financialFit.score) || !isFinite(financialFit.score) ? 0 : financialFit.score;
+
+    // Module D: When program data is missing, keep 40% of major weight as a
+    // penalty signal (when the student has a major) instead of fully zeroing it.
+    // This ensures the student's interest is reflected in the score.
+    let effectiveWeights = weights;
+    if (!schoolHasProgramData) {
+      const majorPenaltyWeight = student.major ? weights.major * 0.4 : 0;
+      const redistributable = weights.major - majorPenaltyWeight;
+      const totalNonMajor = weights.admission + weights.financial;
+      effectiveWeights = {
+        admission: weights.admission + (totalNonMajor > 0 ? redistributable * (weights.admission / totalNonMajor) : redistributable / 2),
+        major: majorPenaltyWeight,
+        financial: weights.financial + (totalNonMajor > 0 ? redistributable * (weights.financial / totalNonMajor) : redistributable / 2),
+      };
+    }
     
     const weightedScore = Math.round(
-      admissionScore * weights.admission +
-      majorScore * weights.major +
-      financialScore * weights.financial
+      admissionScore * effectiveWeights.admission +
+      majorScore * effectiveWeights.major +
+      financialScore * effectiveWeights.financial
     );
     
-    const averageScore = Math.round(
-      (admissionScore + majorScore + financialScore) / 3
-    );
+    // Include major in averages when: (a) school has program data, or
+    // (b) school has no program data BUT student has a major (penalty is active).
+    // Exclude major only when no program data AND no major selected.
+    const includeMajorInAverages = schoolHasProgramData || !!student.major;
+    const averageScore = includeMajorInAverages
+      ? Math.round((admissionScore + majorScore + financialScore) / 3)
+      : Math.round((admissionScore + financialScore) / 2);
     
+    // Module G: Confidence discount - penalize schools where most dimensions
+    // lack data so they rank below schools with similar raw scores but better data.
+    const confidenceLevels = [admissionFit.confidence, majorFit.confidence, financialFit.confidence];
+    const noneCount = confidenceLevels.filter(c => c === 'none').length;
+    const lowCount = confidenceLevels.filter(c => c === 'low').length;
+
+    let confidenceDiscount = 1.0;
+    if (noneCount >= 2) confidenceDiscount = 0.80;            // 2+ unknown dimensions: -20%
+    else if (noneCount === 1 && lowCount >= 1) confidenceDiscount = 0.88; // 1 unknown + 1 low: -12%
+    else if (noneCount === 1) confidenceDiscount = 0.92;      // 1 unknown: -8%
+    else if (lowCount >= 2) confidenceDiscount = 0.90;        // 2+ low: -10%
+
+    const discountedWeightedScore = Math.round(weightedScore * confidenceDiscount);
+    const discountedAverageScore = Math.round(averageScore * confidenceDiscount);
+
     // Final guard - ensure scores are valid numbers
-    const finalWeightedScore = isNaN(weightedScore) || !isFinite(weightedScore) ? 0 : weightedScore;
-    const finalAverageScore = isNaN(averageScore) || !isFinite(averageScore) ? 0 : averageScore;
+    const finalWeightedScore = isNaN(discountedWeightedScore) || !isFinite(discountedWeightedScore) ? 0 : discountedWeightedScore;
+    const finalAverageScore = isNaN(discountedAverageScore) || !isFinite(discountedAverageScore) ? 0 : discountedAverageScore;
     
     // Identify deal-breakers and warnings
     const dealBreakers = this.identifyDealBreakers(admissionFit, majorFit, financialFit, student);
     const warnings = this.identifyWarnings(admissionFit, majorFit, financialFit, student);
     
     // Calculate bucket factors with NaN guards
+    const scoresToCompare = includeMajorInAverages
+      ? [admissionScore, majorScore, financialScore]
+      : [admissionScore, financialScore];
     const bucketFactors = {
       average: finalAverageScore,
       weighted: finalWeightedScore,
-      minimums: Math.min(admissionScore, majorScore, financialScore),
-      consistency: 100 - (Math.max(admissionScore, majorScore, financialScore) - 
-                          Math.min(admissionScore, majorScore, financialScore))
+      minimums: Math.min(...scoresToCompare),
+      consistency: 100 - (Math.max(...scoresToCompare) - Math.min(...scoresToCompare))
     };
     
     // Determine bucket with explainability
@@ -168,7 +220,7 @@ export class ThreeDimensionMatchService {
       bucket,
       bucketReason,
       bucketFactors,
-      weights,
+      weights: effectiveWeights,
       breakdown: {
         admissionFit: {
           score: admissionFit.score,
@@ -190,6 +242,30 @@ export class ThreeDimensionMatchService {
         }
       }
     };
+   } catch (err) {
+    // One bad school must not crash the entire Promise.all scoring loop.
+    console.error(`⚠️ calculateMatch failed for school "${school?.name ?? 'unknown'}":`, err);
+    const fallback: DimensionScore = { score: 0, confidence: 'low', reason: 'Scoring error' };
+    return {
+      admissionFit: fallback,
+      majorFit: fallback,
+      financialFit: fallback,
+      weightedScore: 0,
+      averageScore: 0,
+      letterGrade: 'F',
+      dealBreakers: [],
+      warnings: ['Scoring error — this school could not be fully evaluated'],
+      bucket: 'match',
+      bucketReason: 'Default bucket (scoring error)',
+      bucketFactors: { average: 0, weighted: 0, minimums: 0, consistency: 100 },
+      weights: { admission: 0.33, major: 0.33, financial: 0.34 },
+      breakdown: {
+        admissionFit: { score: 0, percentage: 0, label: 'Unknown', confidence: 'low' },
+        majorFit: { score: 0, percentage: 0, label: 'Unknown', confidence: 'low' },
+        financialFit: { score: 0, percentage: 0, label: 'Unknown', confidence: 'low' },
+      },
+    };
+   }
   }
   
   /**
@@ -254,6 +330,28 @@ export class ThreeDimensionMatchService {
     student: StudentProfile,
     school: School
   ): DimensionScore {
+    // Module C: Early-return when school has NO real admissions data.
+    // Without acceptance_rate or SAT/GPA ranges, the system would fabricate
+    // ranges from a default 50% acceptance rate and inflate the probability.
+    const hasRealAdmissionData = !!(
+      (school as any).acceptance_rate ||
+      (school as any).acceptanceRate ||
+      (school as any).ar ||
+      school.sat25 || school.sat75 ||
+      school.gpa25 || school.gpa75 ||
+      (school as any).sat_25th || (school as any).sat_75th ||
+      (school as any).gpa_25th || (school as any).gpa_75th
+    );
+
+    if (!hasRealAdmissionData) {
+      return {
+        score: 45, // Below-neutral: unknown selectivity should not be assumed easy
+        confidence: 'none',
+        reason: 'No admission data available for this school',
+        actionable: 'Research this school directly for admission requirements'
+      };
+    }
+
     const admissionProbability = getAdmissionProbability(student, school);
     // Guard against NaN/undefined
     const score = isNaN(admissionProbability) || !isFinite(admissionProbability) 
@@ -407,8 +505,9 @@ export class ThreeDimensionMatchService {
   ): string[] {
     const dealBreakers: string[] = [];
     
-    // Major is critical if student has selected one
-    if (student.major && majorFit.score === 0) {
+    // Major is critical if student has selected one AND we have actual data
+    // confirming the program is not offered (confidence !== 'none').
+    if (student.major && majorFit.score === 0 && majorFit.confidence !== 'none') {
       dealBreakers.push('Program not offered');
     }
     

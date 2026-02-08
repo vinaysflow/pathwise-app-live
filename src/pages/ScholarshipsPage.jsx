@@ -8,6 +8,7 @@ import { useProfile } from '../hooks/useProfile';
 import EmptyState from '../components/ui/EmptyState';
 import { useFeatureGate } from '../hooks/useFeatureGate';
 import { UpgradeModal } from '../components/UpgradeModal';
+import { useNavigate } from 'react-router-dom';
 
 /**
  * Scholarships Page - Find and track scholarship opportunities
@@ -18,6 +19,7 @@ import { UpgradeModal } from '../components/UpgradeModal';
 const ScholarshipsPage = () => {
   const { user, profile } = useAuth();
   const { profile: normalizedProfile } = useProfile();
+  const navigate = useNavigate();
   const [matchedBundle, setMatchedBundle] = useState(null);
   const [allScholarships, setAllScholarships] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -441,7 +443,7 @@ const ScholarshipsPage = () => {
           ) : (
             <EmptyState
               type="scholarships"
-              onAction={() => window.location.href = '/profile-enhance'}
+              onAction={() => navigate('/profile-enhance')}
             />
           )
         ) : (

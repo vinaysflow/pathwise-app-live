@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /auth
+Disallow: /dashboard
+Disallow: /results
+Disallow: /settings
+Disallow: /profile-setup
+
+Sitemap: https://mypathwiz.com/sitemap.xml

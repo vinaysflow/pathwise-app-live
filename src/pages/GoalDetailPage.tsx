@@ -8,7 +8,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { StorageHelper } from '../utils/storage';
 import { GoalService } from '../services/goals/GoalService';
 import { logError } from '../utils/monitoring';
 import type { StudentGoal } from '../types/GoalTypes';
@@ -34,24 +33,15 @@ export default function GoalDetailPage() {
       try {
         setLoading(true);
 
-        // Try to load from database first (authenticated users)
-        if (user?.id && !user.id.includes('guest')) {
+        if (user?.id) {
           const goalData = await GoalService.getGoalById(id);
           if (goalData) {
             setGoal(goalData);
-            setLoading(false);
-            return;
+          } else {
+            setError('Goal not found');
           }
-        }
-
-        // Fall back to localStorage (guest users)
-        const goals = StorageHelper.load('goals') || [];
-        const foundGoal = goals.find((g: StudentGoal) => g.id === id);
-
-        if (foundGoal) {
-          setGoal(foundGoal);
         } else {
-          setError('Goal not found');
+          setError('Please sign in to view goals');
         }
 
       } catch (err) {
