@@ -6,10 +6,12 @@
  *
  * Component #44: Financial Aid System
  *
- * IMPORTANT: Uses raw fetch + anon key only (no supabase.auth.getSession())
- * to avoid authentication hangs. Follows ApplicationsService pattern.
+ * Profile methods use the logged-in user's JWT via getAuthHeaders() so
+ * RLS policies referencing auth.uid() resolve correctly.
+ * Aid package/document/deadline methods already use supabase.from().
  */
 
+import { getAuthHeaders } from '../../lib/getAuthHeaders';
 import type {
   FinancialProfile,
   FinancialAidPackage,
@@ -27,18 +29,11 @@ export class FinancialAidService {
    */
   static async getProfile(userId: string): Promise<FinancialProfile | null> {
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
     const url = `${SUPABASE_URL}/rest/v1/financial_profiles?user_id=eq.${userId}&select=*`;
 
     try {
-      const response = await fetch(url, {
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json'
-        }
-      });
+      const headers = await getAuthHeaders();
+      const response = await fetch(url, { headers });
 
       if (!response.ok) {
         console.error('Failed to fetch profile:', await response.text());
@@ -60,19 +55,13 @@ export class FinancialAidService {
    */
   static async createProfile(profile: Partial<FinancialProfile>): Promise<FinancialProfile> {
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
     const url = `${SUPABASE_URL}/rest/v1/financial_profiles`;
 
     try {
+      const headers = await getAuthHeaders();
       const response = await fetch(url, {
         method: 'POST',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=representation'
-        },
+        headers,
         body: JSON.stringify({
           user_id: profile.userId,
           annual_income: profile.annualIncome,
@@ -109,19 +98,13 @@ export class FinancialAidService {
     updates: Partial<FinancialProfile>
   ): Promise<FinancialProfile> {
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
     const url = `${SUPABASE_URL}/rest/v1/financial_profiles?id=eq.${id}`;
 
     try {
+      const headers = await getAuthHeaders();
       const response = await fetch(url, {
         method: 'PATCH',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=representation'
-        },
+        headers,
         body: JSON.stringify({
           annual_income: updates.annualIncome,
           household_size: updates.householdSize,

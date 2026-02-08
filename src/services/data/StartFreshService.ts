@@ -12,6 +12,8 @@
  * - Comprehensive logging for debugging
  */
 
+import { getAuthHeaders } from '../../lib/getAuthHeaders';
+
 export interface StartFreshResult {
   storageCleared: boolean;
   databaseResults: {
@@ -58,20 +60,20 @@ export class StartFreshService {
   ): Promise<{ success: boolean; error?: string; count?: number }> {
     try {
       const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-      const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-      if (!SUPABASE_URL || !SUPABASE_KEY) {
-        console.warn('⚠️ Supabase credentials not found, skipping DB cleanup');
+      if (!SUPABASE_URL) {
+        console.warn('⚠️ Supabase URL not found, skipping DB cleanup');
         return { success: false, error: 'Missing credentials' };
       }
+
+      const headers = await getAuthHeaders();
 
       // First, count records (for logging)
       const countUrl = `${SUPABASE_URL}/rest/v1/${tableName}?user_id=eq.${userId}&select=count`;
       const countResponse = await fetch(countUrl, {
         method: 'HEAD',
         headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          ...headers,
           'Prefer': 'count=exact'
         }
       });
@@ -87,11 +89,7 @@ export class StartFreshService {
       const deleteUrl = `${SUPABASE_URL}/rest/v1/${tableName}?user_id=eq.${userId}`;
       const deleteResponse = await fetch(deleteUrl, {
         method: 'DELETE',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json'
-        }
+        headers
       });
 
       if (!deleteResponse.ok) {
@@ -244,18 +242,17 @@ export class StartFreshService {
    */
   static async getDataStats(userId: string): Promise<Record<string, number>> {
     const stats: Record<string, number> = {};
+    const headers = await getAuthHeaders();
 
     for (const tableName of this.TABLES) {
       try {
         const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-        const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
         const url = `${SUPABASE_URL}/rest/v1/${tableName}?user_id=eq.${userId}&select=count`;
         const response = await fetch(url, {
           method: 'HEAD',
           headers: {
-            'apikey': SUPABASE_KEY,
-            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            ...headers,
             'Prefer': 'count=exact'
           }
         });

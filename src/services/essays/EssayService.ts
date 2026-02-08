@@ -3,9 +3,11 @@
  *
  * Supabase-backed service for essay data operations.
  *
- * IMPORTANT: Uses raw fetch + anon key only (no supabase.auth.getSession())
- * to avoid authentication hangs. Follows ApplicationsService pattern.
+ * Uses the logged-in user's JWT via getAuthHeaders() so RLS policies
+ * referencing auth.uid() resolve correctly.
  */
+
+import { getAuthHeaders } from '../../lib/getAuthHeaders';
 
 export interface EssayRecord {
   id: string;
@@ -34,18 +36,11 @@ export class EssayService {
     console.log('📝 Fetching essays for user:', userId);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
     const url = `${SUPABASE_URL}/rest/v1/user_essays?user_id=eq.${userId}&select=*&order=updated_at.desc`;
 
     try {
-      const response = await fetch(url, {
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json'
-        }
-      });
+      const headers = await getAuthHeaders();
+      const response = await fetch(url, { headers });
 
       console.log('📡 Response:', response.status);
 
@@ -72,18 +67,11 @@ export class EssayService {
     console.log('🔍 Fetching essay:', id);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
     const url = `${SUPABASE_URL}/rest/v1/user_essays?id=eq.${id}&select=*`;
 
     try {
-      const response = await fetch(url, {
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json'
-        }
-      });
+      const headers = await getAuthHeaders();
+      const response = await fetch(url, { headers });
 
       if (!response.ok) {
         const text = await response.text();
@@ -108,7 +96,6 @@ export class EssayService {
     console.log('➕ Creating essay:', essay);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
     try {
       const url = `${SUPABASE_URL}/rest/v1/user_essays`;
@@ -118,14 +105,10 @@ export class EssayService {
         ? essay.content.trim().split(/\s+/).filter(w => w.length > 0).length
         : 0;
 
+      const headers = await getAuthHeaders();
       const response = await fetch(url, {
         method: 'POST',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=representation'
-        },
+        headers,
         body: JSON.stringify({
           user_id: essay.user_id,
           application_id: essay.application_id || null,
@@ -163,7 +146,6 @@ export class EssayService {
     console.log('✏️ Updating essay:', id, updates);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
     try {
       const url = `${SUPABASE_URL}/rest/v1/user_essays?id=eq.${id}`;
@@ -176,14 +158,10 @@ export class EssayService {
         updates.character_count = updates.content?.length || 0;
       }
 
+      const headers = await getAuthHeaders();
       const response = await fetch(url, {
         method: 'PATCH',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=representation'
-        },
+        headers,
         body: JSON.stringify({
           ...updates,
           updated_at: new Date().toISOString()
@@ -213,18 +191,14 @@ export class EssayService {
     console.log('🗑️ Deleting essay:', id);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
     try {
       const url = `${SUPABASE_URL}/rest/v1/user_essays?id=eq.${id}`;
 
+      const headers = await getAuthHeaders();
       const response = await fetch(url, {
         method: 'DELETE',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json'
-        }
+        headers
       });
 
       if (!response.ok) {
@@ -248,18 +222,11 @@ export class EssayService {
     console.log('📝 Fetching essays for application:', applicationId);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
     const url = `${SUPABASE_URL}/rest/v1/user_essays?application_id=eq.${applicationId}&select=*&order=updated_at.desc`;
 
     try {
-      const response = await fetch(url, {
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json'
-        }
-      });
+      const headers = await getAuthHeaders();
+      const response = await fetch(url, { headers });
 
       if (!response.ok) {
         const error = await response.text();

@@ -3,9 +3,11 @@
  *
  * Supabase-backed service for recommendation tracking.
  *
- * IMPORTANT: Uses raw fetch + anon key only (no supabase.auth.getSession())
- * to avoid authentication hangs. Follows ApplicationsService pattern.
+ * Uses the logged-in user's JWT via getAuthHeaders() so RLS policies
+ * referencing auth.uid() resolve correctly.
  */
+
+import { getAuthHeaders } from '../../lib/getAuthHeaders';
 
 export interface RecommendationRecord {
   id: string;
@@ -35,18 +37,11 @@ export class RecommendationsService {
     console.log('📋 Fetching recommendations for user:', userId);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
     const url = `${SUPABASE_URL}/rest/v1/user_recommendations?user_id=eq.${userId}&select=*&order=created_at.desc`;
 
     try {
-      const response = await fetch(url, {
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json'
-        }
-      });
+      const headers = await getAuthHeaders();
+      const response = await fetch(url, { headers });
 
       console.log('📡 Response:', response.status);
 
@@ -73,18 +68,11 @@ export class RecommendationsService {
     console.log('🔍 Fetching recommendation:', id);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
     const url = `${SUPABASE_URL}/rest/v1/user_recommendations?id=eq.${id}&select=*`;
 
     try {
-      const response = await fetch(url, {
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json'
-        }
-      });
+      const headers = await getAuthHeaders();
+      const response = await fetch(url, { headers });
 
       if (!response.ok) {
         const text = await response.text();
@@ -109,19 +97,14 @@ export class RecommendationsService {
     console.log('➕ Creating recommendation:', recommendation);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
     try {
       const url = `${SUPABASE_URL}/rest/v1/user_recommendations`;
 
+      const headers = await getAuthHeaders();
       const response = await fetch(url, {
         method: 'POST',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=representation'
-        },
+        headers,
         body: JSON.stringify({
           user_id: recommendation.user_id,
           recommender_name: recommendation.recommender_name || '',
@@ -162,19 +145,14 @@ export class RecommendationsService {
     console.log('✏️ Updating recommendation:', id, updates);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
     try {
       const url = `${SUPABASE_URL}/rest/v1/user_recommendations?id=eq.${id}`;
 
+      const headers = await getAuthHeaders();
       const response = await fetch(url, {
         method: 'PATCH',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=representation'
-        },
+        headers,
         body: JSON.stringify({
           ...updates,
           updated_at: new Date().toISOString()
@@ -204,18 +182,14 @@ export class RecommendationsService {
     console.log('🗑️ Deleting recommendation:', id);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
     try {
       const url = `${SUPABASE_URL}/rest/v1/user_recommendations?id=eq.${id}`;
 
+      const headers = await getAuthHeaders();
       const response = await fetch(url, {
         method: 'DELETE',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json'
-        }
+        headers
       });
 
       if (!response.ok) {
@@ -239,18 +213,11 @@ export class RecommendationsService {
     console.log('🔍 Fetching recommendations by status:', status);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
     const url = `${SUPABASE_URL}/rest/v1/user_recommendations?user_id=eq.${userId}&status=eq.${status}&select=*&order=created_at.desc`;
 
     try {
-      const response = await fetch(url, {
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json'
-        }
-      });
+      const headers = await getAuthHeaders();
+      const response = await fetch(url, { headers });
 
       if (!response.ok) {
         const error = await response.text();

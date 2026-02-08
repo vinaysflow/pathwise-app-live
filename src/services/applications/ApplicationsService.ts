@@ -4,9 +4,11 @@
  * Supabase-backed service for college applications data operations.
  * Provides CRUD operations for user_applications table.
  *
- * IMPORTANT: Uses raw fetch + anon key only (no supabase.auth.getSession())
- * to avoid authentication hangs. RLS must be disabled for guest access.
+ * Uses the logged-in user's JWT via getAuthHeaders() so RLS policies
+ * referencing auth.uid() resolve correctly.
  */
+
+import { getAuthHeaders } from '../../lib/getAuthHeaders';
 
 /**
  * Application data from Supabase
@@ -64,19 +66,11 @@ export class ApplicationsService {
     console.log('📝 Fetching applications for user:', userId);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
-    // Use raw fetch + anon key (RLS disabled for guest access)
     const url = `${SUPABASE_URL}/rest/v1/user_applications?user_id=eq.${userId}&select=*`;
 
     try {
-      const response = await fetch(url, {
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json'
-        }
-      });
+      const headers = await getAuthHeaders();
+      const response = await fetch(url, { headers });
 
       console.log('📡 Response:', response.status);
 
@@ -110,7 +104,6 @@ export class ApplicationsService {
     console.log('➕ Creating application:', application);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
     try {
       const url = `${SUPABASE_URL}/rest/v1/user_applications`;
@@ -121,14 +114,10 @@ export class ApplicationsService {
         algorithm_version: application.algorithm_version || 'v1.0'
       };
 
+      const headers = await getAuthHeaders();
       const response = await fetch(url, {
         method: 'POST',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=representation'
-        },
+        headers,
         body: JSON.stringify(applicationWithML)
       });
 
@@ -159,19 +148,14 @@ export class ApplicationsService {
     console.log('✏️ Updating application:', id, updates);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
     try {
       const url = `${SUPABASE_URL}/rest/v1/user_applications?id=eq.${id}`;
 
+      const headers = await getAuthHeaders();
       const response = await fetch(url, {
         method: 'PATCH',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=representation'
-        },
+        headers,
         body: JSON.stringify({
           ...updates,
           updated_at: new Date().toISOString()
@@ -204,18 +188,14 @@ export class ApplicationsService {
     console.log('🗑️ Deleting application:', id);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
     try {
       const url = `${SUPABASE_URL}/rest/v1/user_applications?id=eq.${id}`;
 
+      const headers = await getAuthHeaders();
       const response = await fetch(url, {
         method: 'DELETE',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json'
-        }
+        headers
       });
 
       if (!response.ok) {
@@ -242,18 +222,12 @@ export class ApplicationsService {
     console.log('🔍 Fetching application:', id);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-    const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
     try {
       const url = `${SUPABASE_URL}/rest/v1/user_applications?id=eq.${id}&select=*`;
 
-      const response = await fetch(url, {
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json'
-        }
-      });
+      const headers = await getAuthHeaders();
+      const response = await fetch(url, { headers });
 
       if (!response.ok) {
         const text = await response.text();
