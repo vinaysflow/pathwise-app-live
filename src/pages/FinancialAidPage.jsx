@@ -2,9 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { FinancialAidService } from '../services/financial/FinancialAidService';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
-import { useEmailGate } from '../hooks/useEmailGate';
 import { useProfile } from '../hooks/useProfile';
-import EmailGateModal from '../components/auth/EmailGateModal';
 import EmptyState from '../components/ui/EmptyState';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
@@ -37,9 +35,6 @@ const FinancialAidPage = () => {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [existingProfile, setExistingProfile] = useState(null);
-
-  // ✨ Email gate for EFC Calculator (High-impact Gate #2)
-  const efcGate = useEmailGate();
 
   // Load existing profile and applications
   useEffect(() => {
@@ -159,20 +154,6 @@ const FinancialAidPage = () => {
     }
   };
 
-  // ✨ Gated handler for EFC calculation
-  const handleGatedCalculate = () => {
-    efcGate.gateAction(
-      () => handleCalculate(),
-      {
-        feature: 'Calculate EFC',
-        metadata: {
-          parent_income: formData.parentIncome,
-          household_size: formData.householdSize,
-          num_in_college: formData.numInCollege
-        }
-      }
-    );
-  };
 
   const handleSaveProfile = async () => {
     if (!user?.id || !efcResult) return;
@@ -341,7 +322,7 @@ const FinancialAidPage = () => {
 
               {/* Calculate Button */}
               <button
-                onClick={handleGatedCalculate}
+                onClick={handleCalculate}
                 disabled={loading || !formData.parentIncome}
                 className="w-full py-3 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
@@ -550,10 +531,6 @@ const FinancialAidPage = () => {
         </div>
       )}
 
-      {/* Email Gate Modal - EFC Calculator */}
-      {efcGate.showEmailGate && (
-        <EmailGateModal {...efcGate.emailGateProps} />
-      )}
     </div>
   );
 };

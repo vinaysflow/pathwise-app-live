@@ -155,6 +155,8 @@ const EssaysPage = () => {
   };
 
   const handleStatusChange = async (essayId, newStatus) => {
+    const gate = canAccessFeature('essays');
+    if (!gate.allowed) { setShowUpgrade(true); return; }
     try {
       setUpdating(essayId);
       await EssayService.update(essayId, { status: newStatus });
@@ -346,7 +348,11 @@ const EssaysPage = () => {
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-xl font-bold text-white">All Essays</h2>
           <button
-            onClick={() => setShowNewEssayModal(true)}
+            onClick={() => {
+              const gate = canAccessFeature('essays');
+              if (!gate.allowed) { setShowUpgrade(true); return; }
+              setShowNewEssayModal(true);
+            }}
             className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-medium transition-colors"
           >
             + New Essay
@@ -356,7 +362,11 @@ const EssaysPage = () => {
         {essays.length === 0 ? (
           <EmptyState
             type="essays"
-            onAction={() => setShowNewEssayModal(true)}
+            onAction={() => {
+              const gate = canAccessFeature('essays');
+              if (!gate.allowed) { setShowUpgrade(true); return; }
+              setShowNewEssayModal(true);
+            }}
           />
         ) : (
           <div className="space-y-4">

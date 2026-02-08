@@ -70,10 +70,11 @@ export const EssayAnalyzer: React.FC<EssayAnalyzerProps> = ({
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [useAI, setUseAI] = useState(false);
   const [aiAnalysis, setAiAnalysis] = useState<any>(null);
-  const [activeTab, setActiveTab] = useState<'analysis' | 'reasoning'>('analysis');
+  const [activeTab, setActiveTab] = useState<'analysis' | 'reasoning' | 'coach'>('analysis');
   const [reasoningAnswers, setReasoningAnswers] = useState<Record<string, string>>({});
   const [showUpgrade, setShowUpgrade] = useState(false);
-  const { canAccessFeature } = useFeatureGate();
+  const { canAccessFeature, isPremium } = useFeatureGate();
+  const vidyaAvailable = VidyaService.isConfigured();
   
   const analyzerService = new EssayAnalyzerService();
 
@@ -183,6 +184,30 @@ export const EssayAnalyzer: React.FC<EssayAnalyzerProps> = ({
         >
           Think Deeper
         </button>
+        {vidyaAvailable && (
+          <button
+            onClick={() => {
+              const gate = canAccessFeature('aiCoaching');
+              if (!gate.allowed) {
+                setShowUpgrade(true);
+                return;
+              }
+              setActiveTab('coach');
+            }}
+            className={`px-4 py-2 font-medium transition-colors flex items-center gap-1.5 ${
+              activeTab === 'coach'
+                ? 'text-white border-b-2 border-purple-400'
+                : 'text-white/50 hover:text-white/70'
+            }`}
+          >
+            AI Coach
+            {!isPremium && (
+              <span className="text-[10px] bg-purple-500/30 text-purple-300 px-1.5 py-0.5 rounded-full">
+                PRO
+              </span>
+            )}
+          </button>
+        )}
       </div>
 
       {/* Textarea */}
@@ -267,49 +292,64 @@ export const EssayAnalyzer: React.FC<EssayAnalyzerProps> = ({
             </div>
           </div>
 
-          {/* Detailed Scores */}
-          <div className="grid grid-cols-3 gap-3">
-            <div className={`p-3 rounded-lg ${getScoreBg(analysis.authenticityScore)}`}>
-              <div className="text-xs text-white/70 mb-1">Authenticity</div>
-              <div className={`text-lg font-bold ${getScoreColor(analysis.authenticityScore)}`}>
-                {analysis.authenticityScore}
+          {/* Detailed Scores, Strengths, Suggestions — Premium only (defense-in-depth) */}
+          {canAccessFeature('essays').allowed ? (
+            <>
+              {/* Detailed Scores */}
+              <div className="grid grid-cols-3 gap-3">
+                <div className={`p-3 rounded-lg ${getScoreBg(analysis.authenticityScore)}`}>
+                  <div className="text-xs text-white/70 mb-1">Authenticity</div>
+                  <div className={`text-lg font-bold ${getScoreColor(analysis.authenticityScore)}`}>
+                    {analysis.authenticityScore}
+                  </div>
+                </div>
+                <div className={`p-3 rounded-lg ${getScoreBg(analysis.insightScore)}`}>
+                  <div className="text-xs text-white/70 mb-1">Insight</div>
+                  <div className={`text-lg font-bold ${getScoreColor(analysis.insightScore)}`}>
+                    {analysis.insightScore}
+                  </div>
+                </div>
+                <div className={`p-3 rounded-lg ${getScoreBg(analysis.structureScore)}`}>
+                  <div className="text-xs text-white/70 mb-1">Structure</div>
+                  <div className={`text-lg font-bold ${getScoreColor(analysis.structureScore)}`}>
+                    {analysis.structureScore}
+                  </div>
+                </div>
               </div>
-            </div>
-            <div className={`p-3 rounded-lg ${getScoreBg(analysis.insightScore)}`}>
-              <div className="text-xs text-white/70 mb-1">Insight</div>
-              <div className={`text-lg font-bold ${getScoreColor(analysis.insightScore)}`}>
-                {analysis.insightScore}
-              </div>
-            </div>
-            <div className={`p-3 rounded-lg ${getScoreBg(analysis.structureScore)}`}>
-              <div className="text-xs text-white/70 mb-1">Structure</div>
-              <div className={`text-lg font-bold ${getScoreColor(analysis.structureScore)}`}>
-                {analysis.structureScore}
-              </div>
-            </div>
-          </div>
 
-          {/* Strengths */}
-          {analysis.strengths.length > 0 && (
-            <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-3">
-              <h6 className="font-semibold text-green-300 mb-2">✅ Strengths</h6>
-              <ul className="text-sm text-white/80 space-y-1">
-                {analysis.strengths.map((strength, i) => (
-                  <li key={i}>• {strength}</li>
-                ))}
-              </ul>
-            </div>
-          )}
+              {/* Strengths */}
+              {analysis.strengths.length > 0 && (
+                <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-3">
+                  <h6 className="font-semibold text-green-300 mb-2">Strengths</h6>
+                  <ul className="text-sm text-white/80 space-y-1">
+                    {analysis.strengths.map((strength: string, i: number) => (
+                      <li key={i}>• {strength}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-          {/* Suggestions */}
-          {analysis.suggestions.length > 0 && (
-            <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-3">
-              <h6 className="font-semibold text-blue-300 mb-2">💡 Suggestions</h6>
-              <ul className="text-sm text-white/80 space-y-1">
-                {analysis.suggestions.map((suggestion, i) => (
-                  <li key={i}>{suggestion}</li>
-                ))}
-              </ul>
+              {/* Suggestions */}
+              {analysis.suggestions.length > 0 && (
+                <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-3">
+                  <h6 className="font-semibold text-blue-300 mb-2">Suggestions</h6>
+                  <ul className="text-sm text-white/80 space-y-1">
+                    {analysis.suggestions.map((suggestion: string, i: number) => (
+                      <li key={i}>{suggestion}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="bg-white/5 rounded-lg p-4 text-center">
+              <p className="text-white/60 text-sm mb-2">Upgrade to Premium for detailed score breakdowns, strengths, and suggestions.</p>
+              <button
+                onClick={() => setShowUpgrade(true)}
+                className="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg text-sm transition-colors"
+              >
+                Unlock Detailed Feedback
+              </button>
             </div>
           )}
 
@@ -324,18 +364,30 @@ export const EssayAnalyzer: React.FC<EssayAnalyzerProps> = ({
         </>
       )}
 
-      {/* Critical Reasoning Tab */}
-      {activeTab === 'reasoning' && argumentAnalysis && evidenceEvaluation && (
-        <CriticalReasoningPanel
-          questions={reasoningQuestions}
-          argumentAnalysis={argumentAnalysis}
-          evidenceEvaluation={evidenceEvaluation}
-          reflectionPrompts={reflectionPrompts}
-          onAnswerChange={(key, answer) => {
-            setReasoningAnswers(prev => ({ ...prev, [key]: answer }));
-          }}
-          answers={reasoningAnswers}
-        />
+      {/* Critical Reasoning Tab — gated with aiCoaching (defense-in-depth) */}
+      {activeTab === 'reasoning' && (
+        canAccessFeature('aiCoaching').allowed && argumentAnalysis && evidenceEvaluation ? (
+          <CriticalReasoningPanel
+            questions={reasoningQuestions}
+            argumentAnalysis={argumentAnalysis}
+            evidenceEvaluation={evidenceEvaluation}
+            reflectionPrompts={reflectionPrompts}
+            onAnswerChange={(key, answer) => {
+              setReasoningAnswers(prev => ({ ...prev, [key]: answer }));
+            }}
+            answers={reasoningAnswers}
+          />
+        ) : (
+          <div className="bg-white/5 rounded-lg p-6 text-center">
+            <p className="text-white/70 text-sm mb-2">Critical reasoning analysis is a Premium feature.</p>
+            <button
+              onClick={() => setShowUpgrade(true)}
+              className="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg text-sm transition-colors"
+            >
+              Unlock Critical Reasoning
+            </button>
+          </div>
+        )
       )}
     </div>
   );
