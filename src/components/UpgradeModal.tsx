@@ -1,5 +1,6 @@
 import React from 'react';
 import { X, Check, Sparkles } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
 import { PRICING } from '../config/pricing';
 import { redirectToCheckout } from '../services/stripeService';
 import { useAuth } from '../contexts/AuthContext';
@@ -122,6 +123,16 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
         </div>
 
         {/* Pricing options */}
+        {Capacitor.isNativePlatform() ? (
+          <div className="text-center py-4 mb-6">
+            <p className="text-white/80 text-sm mb-3">
+              Subscribe at mypathwiz.com to unlock all premium features.
+            </p>
+            <p className="text-white/50 text-xs">
+              Already subscribed? Sign out and sign back in to refresh your subscription status.
+            </p>
+          </div>
+        ) : (
         <div className="space-y-3 mb-6">
           {/* Annual - Best value */}
           <button
@@ -180,6 +191,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
             )}
           </button>
         </div>
+        )}
 
         {error && (
           <p className="text-red-400 text-sm text-center mb-4">{error}</p>

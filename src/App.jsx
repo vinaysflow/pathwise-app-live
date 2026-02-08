@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { Capacitor } from '@capacitor/core';
 import { AuthProvider } from './contexts/AuthContext';
 import { Toaster } from 'react-hot-toast';
 
@@ -44,6 +45,7 @@ const GoalSettingPage = lazy(() => import('./pages/GoalSettingPage'));
 const GoalProgressPage = lazy(() => import('./pages/GoalProgressPage'));
 const GoalDetailPage = lazy(() => import('./pages/GoalDetailPage'));
 const SchoolComparisonPage = lazy(() => import('./pages/SchoolComparisonPage'));
+const MobileWelcomeScreen = lazy(() => import('./components/mobile/MobileWelcomeScreen'));
 
 /**
  * Main App Component
@@ -98,7 +100,7 @@ function App() {
         }>
           <Routes>
           {/* Public Routes */}
-          <Route path="/" element={<MarketingPreview />} /> {/* INVESTOR-READY: Marketing page is now home */}
+          <Route path="/" element={Capacitor.isNativePlatform() ? <MobileWelcomeScreen /> : <MarketingPreview />} />
           <Route path="/splash" element={<LandingPage />} /> {/* Splash screen moved to /splash */}
           <Route
             path="/auth"

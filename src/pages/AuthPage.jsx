@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
+import { Capacitor } from '@capacitor/core';
 
 /**
  * Authentication Page
@@ -71,7 +72,9 @@ const AuthPage = () => {
 
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/auth?mode=reset`,
+        redirectTo: Capacitor.isNativePlatform()
+          ? 'com.mypathwiz.app://auth?mode=reset'
+          : `${window.location.origin}/auth?mode=reset`,
       });
 
       if (error) {

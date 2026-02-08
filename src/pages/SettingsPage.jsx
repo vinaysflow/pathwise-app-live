@@ -7,6 +7,7 @@ import { PRICING } from '../config/pricing';
 import toast from 'react-hot-toast';
 import { supabase } from '../lib/supabase';
 import { storageAdapter, sessionAdapter } from '../lib/storage';
+import { Capacitor } from '@capacitor/core';
 
 /**
  * Settings Page - User preferences and account settings
@@ -87,7 +88,9 @@ const SettingsPage = () => {
     setChangingPassword(true);
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(user.email, {
-        redirectTo: `${window.location.origin}/auth?mode=reset`,
+        redirectTo: Capacitor.isNativePlatform()
+          ? 'com.mypathwiz.app://auth?mode=reset'
+          : `${window.location.origin}/auth?mode=reset`,
       });
       if (error) throw error;
       setPasswordResetSent(true);

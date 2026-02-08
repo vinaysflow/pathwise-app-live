@@ -1,5 +1,6 @@
 import React from 'react';
 import { Check, Sparkles } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
 import { PRICING } from '../config/pricing';
 import { redirectToCheckout } from '../services/stripeService';
 import { useAuth } from '../contexts/AuthContext';
@@ -112,14 +113,20 @@ const PricingPage: React.FC = () => {
                 </li>
               ))}
             </ul>
-            <button
-              type="button"
-              onClick={() => handleCheckout('monthly')}
-              disabled={loading !== null || isPremium}
-              className="w-full rounded-lg bg-white text-slate-900 px-4 py-2 text-sm font-semibold hover:bg-white/90 disabled:opacity-60"
-            >
-              {isPremium ? 'Current Plan' : loading === 'monthly' ? 'Redirecting...' : 'Choose Monthly'}
-            </button>
+            {Capacitor.isNativePlatform() ? (
+              <div className="w-full text-center py-2">
+                <p className="text-white/60 text-xs">Subscribe at mypathwiz.com</p>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => handleCheckout('monthly')}
+                disabled={loading !== null || isPremium}
+                className="w-full rounded-lg bg-white text-slate-900 px-4 py-2 text-sm font-semibold hover:bg-white/90 disabled:opacity-60"
+              >
+                {isPremium ? 'Current Plan' : loading === 'monthly' ? 'Redirecting...' : 'Choose Monthly'}
+              </button>
+            )}
           </div>
 
           {/* Annual */}
@@ -138,14 +145,20 @@ const PricingPage: React.FC = () => {
                 </li>
               ))}
             </ul>
-            <button
-              type="button"
-              onClick={() => handleCheckout('annual')}
-              disabled={loading !== null || isPremium}
-              className="w-full rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold text-white hover:border-white/40 disabled:opacity-60"
-            >
-              {isPremium ? 'Current Plan' : loading === 'annual' ? 'Redirecting...' : 'Choose Annual'}
-            </button>
+            {Capacitor.isNativePlatform() ? (
+              <div className="w-full text-center py-2">
+                <p className="text-white/60 text-xs">Subscribe at mypathwiz.com</p>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => handleCheckout('annual')}
+                disabled={loading !== null || isPremium}
+                className="w-full rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold text-white hover:border-white/40 disabled:opacity-60"
+              >
+                {isPremium ? 'Current Plan' : loading === 'annual' ? 'Redirecting...' : 'Choose Annual'}
+              </button>
+            )}
           </div>
         </div>
 

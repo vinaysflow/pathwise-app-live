@@ -1,4 +1,5 @@
 import { loadStripe, Stripe } from '@stripe/stripe-js';
+import { Capacitor } from '@capacitor/core';
 import { supabase } from '../lib/supabase';
 
 // ── Stripe.js (client-side redirect) ──────────────────────────────────────
@@ -81,6 +82,10 @@ export const createCheckoutSession = async (
 export const redirectToCheckout = async (
   priceId: string, userId: string, userEmail: string
 ) => {
+  if (Capacitor.isNativePlatform()) {
+    throw new Error('In-app purchase is not available. Subscribe at mypathwiz.com');
+  }
+
   if (!priceId) {
     throw new Error('Stripe Price ID is not configured. Please check environment variables.');
   }
@@ -124,6 +129,10 @@ export const createPortalSession = async (
 };
 
 export const openBillingPortal = async (customerId: string) => {
+  if (Capacitor.isNativePlatform()) {
+    throw new Error('Billing portal is not available in the app. Visit mypathwiz.com');
+  }
+
   const url = await createPortalSession(customerId);
   window.location.href = url;
 };

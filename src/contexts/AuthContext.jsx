@@ -7,6 +7,7 @@ import {
 } from '../services/profileService';
 import { StorageHelper } from '../utils/storage';
 import { storageAdapter } from '../lib/storage';
+import { Capacitor } from '@capacitor/core';
 
 /**
  * Authentication Context
@@ -169,6 +170,21 @@ export const AuthProvider = ({ children }) => {
     };
   }, []);
 
+  // Deep link listener for native OAuth callbacks
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    let cleanup;
+    import('@capacitor/app').then(({ App }) => {
+      App.addListener('appUrlOpen', async ({ url }) => {
+        if (url.includes('auth/callback')) {
+          const { Browser } = await import('@capacitor/browser');
+          await Browser.close();
+        }
+      }).then(handle => { cleanup = handle; });
+    });
+    return () => { if (cleanup) cleanup.remove(); };
+  }, []);
+
   /**
    * Sign in with email and password
    */
@@ -281,6 +297,21 @@ export const AuthProvider = ({ children }) => {
    * Sign in with Google OAuth
    */
   const signInWithGoogle = useCallback(async () => {
+    if (Capacitor.isNativePlatform()) {
+      const { data, error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: 'com.mypathwiz.app://auth/callback',
+          skipBrowserRedirect: true,
+        }
+      });
+      if (data?.url) {
+        const { Browser } = await import('@capacitor/browser');
+        await Browser.open({ url: data.url });
+      }
+      return { data, error };
+    }
+    // Web: existing flow, unchanged
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
