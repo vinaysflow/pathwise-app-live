@@ -24,20 +24,22 @@
 <meta name="twitter:title" content="MyPathWiz | College Application Planner">
 <meta name="twitter:description" content="Plan, track, and apply to colleges easily with MyPathWiz.">
 <meta name="twitter:image" content="https://mypathwiz.com/assets/og-image.svg">
-    <!-- EMERGENCY CACHE CLEAR - Remove after confirmed working -->
+    <!-- EMERGENCY CACHE CLEAR - Skip on native (no service workers in Capacitor WebView) -->
     <script>
-        // Force clear all caches and service workers
-        if ('caches' in window) {
-            caches.keys().then(keys => {
-                keys.forEach(key => caches.delete(key));
-                console.log('🔄 Cleared', keys.length, 'caches');
-            });
-        }
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.getRegistrations().then(regs => {
-                regs.forEach(reg => reg.unregister());
-                console.log('🔄 Unregistered', regs.length, 'service workers');
-            });
+        if (!window.Capacitor) {
+            // Force clear all caches and service workers (web only)
+            if ('caches' in window) {
+                caches.keys().then(keys => {
+                    keys.forEach(key => caches.delete(key));
+                    console.log('🔄 Cleared', keys.length, 'caches');
+                });
+            }
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations().then(regs => {
+                    regs.forEach(reg => reg.unregister());
+                    console.log('🔄 Unregistered', regs.length, 'service workers');
+                });
+            }
         }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -58,29 +60,15 @@
     
     <!-- Apple Touch Icons -->
     <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8xXzEpIi8+CjxwYXRoIGQ9Ik05NiA0OEw4MCA2NEw5NiA4MEwxMTIgNjRMOTYgNDhaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNODAgNjRMMTYgMTI4TDMyIDE0NEw4MCA4MEw4MCA2NFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xMTIgNjRMMTYwIDEyOEwxNDQgMTQ0TDExMiA4MEwxMTIgNjRaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTYgMTI4TDk2IDE5MkwxNzYgMTI4TDk2IDY0TDE2IDEyOFoiIGZpbGw9IndoaXRlIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMV8xIiB4MT0iMCIgeTE9IjAiIHgyPSIxOTIiIHkyPSIxOTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzNiODJmNiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K">
-    <!-- DNS Prefetch for CDN domains -->
-    <link rel="dns-prefetch" href="https://unpkg.com">
-    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <!-- DNS Prefetch for critical domains -->
     <link rel="dns-prefetch" href="https://fonts.googleapis.com">
     <link rel="dns-prefetch" href="https://fonts.gstatic.com">
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     
-    <!-- Preconnect to critical domains -->
-    <link rel="preconnect" href="https://unpkg.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    
-    <!-- Preload critical scripts -->
-    <link rel="preload" href="https://unpkg.com/react@18/umd/react.production.min.js" as="script">
-    <link rel="preload" href="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" as="script">
-    
-    <!-- Tailwind CSS is already included via PostCSS in the Vite build (see tailwind.config.js) -->
-    <script src="https://unpkg.com/react@18/umd/react.production.min.js" defer></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" defer></script>
-    <!-- JavaScript precompiled - Babel standalone no longer needed -->
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js" defer></script>
-    <!-- Chart.js will be loaded lazily when needed -->
-    <!-- <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script> -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <!-- CDN scripts removed: React, ReactDOM, DOMPurify, Supabase JS are all
+         imported via npm/ES modules and bundled by Vite. Zero global references
+         to window.React, window.ReactDOM, window.DOMPurify, window.supabase
+         exist in the codebase (verified by audit). -->
     <!-- Enhanced Analytics Tracking Helper -->
     <script>
         // Lazy load Chart.js when needed
