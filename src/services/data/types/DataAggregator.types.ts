@@ -8,7 +8,7 @@
  * @module DataAggregator.types
  */
 
-import type { School } from '../../../components/school/types/School.types';
+import type { School } from '../../../types/School.types';
 
 /**
  * Data source priority levels

@@ -1,4 +1,4 @@
-import { School } from '@/components/school/types/School.types';
+import { School } from '../../types/School.types';
 
 /**
  * School Database

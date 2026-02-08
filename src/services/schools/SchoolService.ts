@@ -10,7 +10,7 @@
 
 import { supabase } from '../../lib/supabase';
 import { SCHOOL_DATABASE } from '../../data/schools';
-import type { School } from '../../components/school/types/School.types';
+import type { School } from '../../types/School.types';
 
 export function normalizeAcceptanceRate(rawRate: number | null | undefined): number | null {
   if (rawRate == null) return null;

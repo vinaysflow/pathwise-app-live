@@ -17,7 +17,7 @@ import { NotificationProvider, useNotifications } from './components/notificatio
 import { StatusBadge } from './components/ui'
 import type { FormData } from './types/formData'
 import type { StudentProfile } from './components/scholarship/types/Scholarship.types'
-import type { School as SchoolMatch } from './components/school/types/School.types'
+import type { School as SchoolMatch } from './types/School.types'
 import type { SchoolCost, FamilyProfile, StudentProfile as FinancialStudentProfile } from './components/financial/types/Financial.types'
 import type { FeedbackData } from './components/feedback/FeedbackModal.types'
 import type { Scholarship } from './components/scholarships/ScholarshipCard.types'

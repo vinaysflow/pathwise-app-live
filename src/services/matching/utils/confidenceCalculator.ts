@@ -15,7 +15,7 @@
  * @module ConfidenceCalculator
  */
 
-import type { School } from '../../../components/school/types/School.types';
+import type { School } from '../../../types/School.types';
 
 /**
  * Confidence badge for UI display

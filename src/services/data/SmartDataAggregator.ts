@@ -16,7 +16,7 @@
  * @module SmartDataAggregator
  */
 
-import type { School } from '../../components/school/types/School.types';
+import type { School } from '../../types/School.types';
 import type { StudentProfile } from '../../types/StudentProfile.types';
 import type {
   AcademicData,

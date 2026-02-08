@@ -10,7 +10,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { ConfidenceCalculator } from '../confidenceCalculator';
-import type { School } from '../../../../components/school/types/School.types';
+import type { School } from '../../../../types/School.types';
 
 // ============================================================================
 // TEST DATA FIXTURES

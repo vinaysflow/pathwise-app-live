@@ -11,7 +11,7 @@
  * 4. School type defaults (60% confidence)
  */
 
-import type { School } from '../../../components/school/types/School.types';
+import type { School } from '../../../types/School.types';
 
 /**
  * Exact name matches - schools with known program focus

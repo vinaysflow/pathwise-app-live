@@ -24,7 +24,15 @@ export { normalizeStudentProfile } from './StudentProfile.types';
 export type {
   School,
   MinimalSchool,
-  NetPriceByIncome
+  NetPriceByIncome,
+  SchoolClassification,
+  PredictionData,
+  NextStep,
+  CareerOutcome,
+  Demographics,
+  StudentPercentiles,
+  StudentData,
+  SmartInsights,
 } from './School.types';
 
 export { normalizeSchool } from './School.types';

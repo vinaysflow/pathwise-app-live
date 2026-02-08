@@ -13,7 +13,7 @@
 
 import { describe, it, expect, beforeEach } from 'vitest';
 import { SmartDataAggregator } from '../SmartDataAggregator';
-import type { School } from '../../../components/school/types/School.types';
+import type { School } from '../../../types/School.types';
 
 // ============================================================================
 // TEST DATA FIXTURES

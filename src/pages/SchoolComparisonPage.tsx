@@ -13,7 +13,7 @@ import { CollegeListsService } from '../services/college-lists/CollegeListsServi
 import { StorageHelper } from '../utils/storage';
 import toast from 'react-hot-toast';
 import { logError } from '../utils/monitoring';
-import type { School } from '../components/school/types/School.types';
+import type { School } from '../types/School.types';
 import type { SchoolComparison } from '../types/college-lists/CollegeLists.types';
 import SchoolComparisonTable from '../components/schools/SchoolComparisonTable';
 import { useFeatureGate } from '../hooks/useFeatureGate';
