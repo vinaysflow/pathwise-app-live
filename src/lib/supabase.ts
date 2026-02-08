@@ -12,6 +12,7 @@
  */
 
 import { createClient } from '@supabase/supabase-js';
+import { Capacitor } from '@capacitor/core';
 
 // Validate environment variables
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -40,12 +41,37 @@ if (!supabaseAnonKey) {
  * - Authentication
  * - Storage (future)
  */
+// On native, store auth tokens in Capacitor Preferences (secure, durable).
+// On web, leave undefined so Supabase uses its default localStorage behavior.
+const authStorage = Capacitor.isNativePlatform()
+  ? (() => {
+      // Lazy-load Preferences to avoid bundling on web
+      const getPrefs = () => import('@capacitor/preferences').then((m) => m.Preferences);
+      return {
+        getItem: async (key: string) => {
+          const Preferences = await getPrefs();
+          const { value } = await Preferences.get({ key });
+          return value;
+        },
+        setItem: async (key: string, value: string) => {
+          const Preferences = await getPrefs();
+          await Preferences.set({ key, value });
+        },
+        removeItem: async (key: string) => {
+          const Preferences = await getPrefs();
+          await Preferences.remove({ key });
+        },
+      };
+    })()
+  : undefined;
+
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
     autoRefreshToken: true,
     persistSession: true,
-    detectSessionInUrl: true,
-    flowType: 'pkce'
+    detectSessionInUrl: !Capacitor.isNativePlatform(),
+    flowType: 'pkce',
+    ...(authStorage && { storage: authStorage }),
   }
 });
 

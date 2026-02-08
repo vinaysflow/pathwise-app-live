@@ -7,6 +7,7 @@
 
 import { useState, useEffect } from 'react';
 import { OutcomeService } from '../services/outcomes/OutcomeService';
+import { storageAdapter } from '../lib/storage';
 
 const PROMPT_DISMISSAL_KEY = 'mypathwiz_outcome_prompt_dismissed';
 const ADMISSION_SEASON_START_MONTH = 4; // April
@@ -26,14 +27,14 @@ function isAdmissionSeason(): boolean {
  */
 function isPromptDismissed(): boolean {
   try {
-    const dismissed = localStorage.getItem(PROMPT_DISMISSAL_KEY);
+    const dismissed = storageAdapter.getItem(PROMPT_DISMISSAL_KEY);
     if (!dismissed) return false;
 
     const dismissedDate = new Date(dismissed);
     const now = new Date();
     // Reset dismissal after admission season ends
     if (now.getMonth() + 1 > ADMISSION_SEASON_END_MONTH) {
-      localStorage.removeItem(PROMPT_DISMISSAL_KEY);
+      storageAdapter.removeItem(PROMPT_DISMISSAL_KEY);
       return false;
     }
 
@@ -64,7 +65,7 @@ export function useOutcomePrompt(userId: string) {
 
   const dismissPrompt = () => {
     try {
-      localStorage.setItem(PROMPT_DISMISSAL_KEY, new Date().toISOString());
+      storageAdapter.setItem(PROMPT_DISMISSAL_KEY, new Date().toISOString());
       setShouldShowPrompt(false);
     } catch (error) {
       console.error('Error dismissing prompt:', error);

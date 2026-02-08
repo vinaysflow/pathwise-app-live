@@ -9,6 +9,7 @@
  */
 
 import { initialFormData } from '../types/ProfileForm.types';
+import { storageAdapter } from '../lib/storage';
 
 /**
  * Simple compression using LZ-based algorithm simulation
@@ -163,14 +164,14 @@ export const StorageHelper = {
       // Compress if data is large (>10KB)
       if (dataSize > 10000) {
         const compressed = compress(jsonData);
-        localStorage.setItem(storageKey, compressed);
-        localStorage.setItem(`${storageKey}-compressed`, 'true');
-        localStorage.setItem(`${storageKey}-original-size`, dataSize.toString());
+        storageAdapter.setItem(storageKey, compressed);
+        storageAdapter.setItem(`${storageKey}-compressed`, 'true');
+        storageAdapter.setItem(`${storageKey}-original-size`, dataSize.toString());
       } else {
-        localStorage.setItem(storageKey, jsonData);
+        storageAdapter.setItem(storageKey, jsonData);
       }
 
-      localStorage.setItem(`${storageKey}-updated`, new Date().toISOString());
+      storageAdapter.setItem(`${storageKey}-updated`, new Date().toISOString());
       console.log(`💾 Saved to localStorage: ${key}`, data);
       if (key === 'profile') {
         window.dispatchEvent(new Event('profile-updated'));
@@ -190,7 +191,7 @@ export const StorageHelper = {
   load: (key) => {
     try {
       const storageKey = `pathwise-${key}`;
-      const data = localStorage.getItem(storageKey);
+      const data = storageAdapter.getItem(storageKey);
 
       if (!data) {
         console.log(`📦 No data found in localStorage for: ${key}`);
@@ -198,7 +199,7 @@ export const StorageHelper = {
       }
 
       // Check if data is compressed
-      const isCompressed = localStorage.getItem(`${storageKey}-compressed`) === 'true';
+      const isCompressed = storageAdapter.getItem(`${storageKey}-compressed`) === 'true';
       const jsonData = isCompressed ? decompress(data) : data;
 
       const parsed = JSON.parse(jsonData);
@@ -268,9 +269,9 @@ export const StorageHelper = {
    */
   getCompressionInfo: (key) => {
     const storageKey = `pathwise-${key}`;
-    const isCompressed = localStorage.getItem(`${storageKey}-compressed`) === 'true';
-    const compressedSize = (localStorage.getItem(storageKey) || '').length;
-    const originalSize = parseInt(localStorage.getItem(`${storageKey}-original-size`) || compressedSize);
+    const isCompressed = storageAdapter.getItem(`${storageKey}-compressed`) === 'true';
+    const compressedSize = (storageAdapter.getItem(storageKey) || '').length;
+    const originalSize = parseInt(storageAdapter.getItem(`${storageKey}-original-size`) || compressedSize);
 
     return {
       originalSize,
@@ -290,7 +291,7 @@ export const StorageHelper = {
 
     keys.forEach(key => {
       const storageKey = `pathwise-${key}`;
-      const data = localStorage.getItem(storageKey);
+      const data = storageAdapter.getItem(storageKey);
       if (data) {
         used += data.length;
       }
@@ -391,10 +392,10 @@ export const StorageHelper = {
   remove: (key) => {
     try {
       const storageKey = `pathwise-${key}`;
-      localStorage.removeItem(storageKey);
-      localStorage.removeItem(`${storageKey}-updated`);
-      localStorage.removeItem(`${storageKey}-compressed`);
-      localStorage.removeItem(`${storageKey}-original-size`);
+      storageAdapter.removeItem(storageKey);
+      storageAdapter.removeItem(`${storageKey}-updated`);
+      storageAdapter.removeItem(`${storageKey}-compressed`);
+      storageAdapter.removeItem(`${storageKey}-original-size`);
       console.log(`🗑️ Removed from localStorage: ${key}`);
     } catch (error) {
       console.error(`❌ Failed to remove from localStorage: ${key}`, error);
@@ -407,14 +408,14 @@ export const StorageHelper = {
   clear: () => {
     try {
       const keys = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
+      for (let i = 0; i < storageAdapter.length; i++) {
+        const key = storageAdapter.key(i);
         if (key && key.startsWith('pathwise-')) {
           keys.push(key);
         }
       }
 
-      keys.forEach(key => localStorage.removeItem(key));
+      keys.forEach(key => storageAdapter.removeItem(key));
       console.log(`🧹 Cleared ${keys.length} items from localStorage`);
     } catch (error) {
       console.error('❌ Failed to clear localStorage', error);
@@ -428,8 +429,8 @@ export const StorageHelper = {
   getKeys: () => {
     try {
       const keys = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
+      for (let i = 0; i < storageAdapter.length; i++) {
+        const key = storageAdapter.key(i);
         if (key && key.startsWith('pathwise-')) {
           const cleanKey = key.replace('pathwise-', '');
           // Exclude metadata keys

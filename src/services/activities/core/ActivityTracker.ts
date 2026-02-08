@@ -19,6 +19,7 @@ import type {
   ActivityCategory,
 } from '../types';
 import { ActivityError, ActivityErrorCodes } from '../types';
+import { storageAdapter } from '../../../lib/storage';
 import {
   generateId,
   calculateTotalHours,
@@ -539,7 +540,7 @@ export class ActivityTracker {
         activities: Array.from(this.activities.values()),
         version: STORAGE_VERSION,
       };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      storageAdapter.setItem(STORAGE_KEY, JSON.stringify(data));
     } catch (error) {
       console.error('Failed to save activities to localStorage:', error);
     }
@@ -550,7 +551,7 @@ export class ActivityTracker {
    */
   private loadFromStorage(): void {
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
+      const stored = storageAdapter.getItem(STORAGE_KEY);
       if (stored) {
         const data = JSON.parse(stored);
         data.activities?.forEach((activity: Activity) => {

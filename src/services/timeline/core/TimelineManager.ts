@@ -5,6 +5,7 @@ import {
   TimelineStatistics,
   MilestoneType
 } from '../types';
+import { storageAdapter } from '../../../lib/storage';
 
 /**
  * TimelineManager - Manages application timeline and milestones
@@ -217,7 +218,7 @@ export class TimelineManager {
    */
   private saveToStorage(): void {
     try {
-      localStorage.setItem(this.storageKey, JSON.stringify(this.milestones));
+      storageAdapter.setItem(this.storageKey, JSON.stringify(this.milestones));
     } catch (error) {
       console.error('Failed to save timeline to storage:', error);
     }
@@ -228,7 +229,7 @@ export class TimelineManager {
    */
   private loadFromStorage(): void {
     try {
-      const data = localStorage.getItem(this.storageKey);
+      const data = storageAdapter.getItem(this.storageKey);
       if (data) {
         const parsed = JSON.parse(data);
         // Convert date strings back to Date objects

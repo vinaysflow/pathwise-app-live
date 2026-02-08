@@ -6,6 +6,7 @@ import { openBillingPortal } from '../services/stripeService';
 import { PRICING } from '../config/pricing';
 import toast from 'react-hot-toast';
 import { supabase } from '../lib/supabase';
+import { storageAdapter, sessionAdapter } from '../lib/storage';
 
 /**
  * Settings Page - User preferences and account settings
@@ -58,10 +59,10 @@ const SettingsPage = () => {
 
     try {
       // Clear all localStorage
-      localStorage.clear();
+      storageAdapter.clear();
 
       // Clear all sessionStorage
-      sessionStorage.clear();
+      sessionAdapter.clear();
 
       // Sign out from Supabase
       await signOut();

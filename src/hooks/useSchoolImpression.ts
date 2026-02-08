@@ -11,6 +11,7 @@
 
 import { useEffect, useRef } from 'react';
 import { supabase } from '../lib/supabase';
+import { sessionAdapter } from '../lib/storage';
 
 interface SchoolImpressionContext {
   schoolId: string;
@@ -107,11 +108,11 @@ async function logImpression(
  * Get or create session ID (for grouping interactions)
  */
 function getSessionId(): string {
-  let sessionId = sessionStorage.getItem('pathwise_session_id');
+  let sessionId = sessionAdapter.getItem('pathwise_session_id');
 
   if (!sessionId) {
     sessionId = `session_${Date.now()}_${Math.random().toString(36).substring(7)}`;
-    sessionStorage.setItem('pathwise_session_id', sessionId);
+    sessionAdapter.setItem('pathwise_session_id', sessionId);
   }
 
   return sessionId;

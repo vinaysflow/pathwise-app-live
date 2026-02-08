@@ -2,7 +2,7 @@
  * Outcome Service
  *
  * Manages admission outcome data collection and storage.
- * Uses localStorage for guest users, can be extended to use Supabase for authenticated users.
+ * Uses storageAdapter for guest users, can be extended to use Supabase for authenticated users.
  */
 
 import type {
@@ -12,6 +12,7 @@ import type {
   AdmissionDecision,
 } from './types/Outcome.types';
 import { logError } from '../../utils/monitoring';
+import { storageAdapter } from '../../lib/storage';
 
 const OUTCOMES_STORAGE_KEY = 'mypathwiz_outcomes_v1';
 const OUTCOME_STATS_STORAGE_KEY = 'mypathwiz_outcome_stats_v1';
@@ -55,7 +56,7 @@ export class OutcomeService {
     try {
       const outcomes = this.getUserOutcomes(userId);
       outcomes.push(outcome);
-      localStorage.setItem(OUTCOMES_STORAGE_KEY, JSON.stringify(outcomes));
+      storageAdapter.setItem(OUTCOMES_STORAGE_KEY, JSON.stringify(outcomes));
 
       // Update stats
       this.updateSchoolStats(schoolId, schoolName, decision, profileSnapshot);
@@ -72,7 +73,7 @@ export class OutcomeService {
    */
   static getUserOutcomes(userId: string): OutcomeReport[] {
     try {
-      const stored = localStorage.getItem(OUTCOMES_STORAGE_KEY);
+      const stored = storageAdapter.getItem(OUTCOMES_STORAGE_KEY);
       if (!stored) return [];
 
       const allOutcomes: OutcomeReport[] = JSON.parse(stored);
@@ -96,7 +97,7 @@ export class OutcomeService {
    */
   static getSchoolStats(schoolId: string): SchoolOutcomeStats | null {
     try {
-      const stored = localStorage.getItem(OUTCOME_STATS_STORAGE_KEY);
+      const stored = storageAdapter.getItem(OUTCOME_STATS_STORAGE_KEY);
       if (!stored) return null;
 
       const allStats: SchoolOutcomeStats[] = JSON.parse(stored);
@@ -115,12 +116,12 @@ export class OutcomeService {
       const outcomes = this.getUserOutcomes(userId);
       const filtered = outcomes.filter(o => o.id !== outcomeId);
       
-      // Update localStorage with all outcomes (need to preserve other users' data)
-      const stored = localStorage.getItem(OUTCOMES_STORAGE_KEY);
+      // Update storageAdapter with all outcomes (need to preserve other users' data)
+      const stored = storageAdapter.getItem(OUTCOMES_STORAGE_KEY);
       if (stored) {
         const allOutcomes: OutcomeReport[] = JSON.parse(stored);
         const updated = allOutcomes.filter(o => !(o.userId === userId && o.id === outcomeId));
-        localStorage.setItem(OUTCOMES_STORAGE_KEY, JSON.stringify(updated));
+        storageAdapter.setItem(OUTCOMES_STORAGE_KEY, JSON.stringify(updated));
       }
 
       return filtered.length < outcomes.length;
@@ -148,7 +149,7 @@ export class OutcomeService {
     profileSnapshot: ProfileSnapshot
   ): void {
     try {
-      const stored = localStorage.getItem(OUTCOME_STATS_STORAGE_KEY);
+      const stored = storageAdapter.getItem(OUTCOME_STATS_STORAGE_KEY);
       let allStats: SchoolOutcomeStats[] = stored ? JSON.parse(stored) : [];
 
       let stats = allStats.find(s => s.schoolId === schoolId);
@@ -185,7 +186,7 @@ export class OutcomeService {
 
       stats.lastUpdated = new Date().toISOString();
 
-      localStorage.setItem(OUTCOME_STATS_STORAGE_KEY, JSON.stringify(allStats));
+      storageAdapter.setItem(OUTCOME_STATS_STORAGE_KEY, JSON.stringify(allStats));
     } catch (error) {
       logError('Error updating school stats', error as Error);
     }

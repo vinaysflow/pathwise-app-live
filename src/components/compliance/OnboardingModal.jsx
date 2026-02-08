@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { sessionAdapter } from '../../lib/storage';
 
 /**
  * Combined Onboarding Modal - P1.12
@@ -24,8 +25,8 @@ const OnboardingModal = ({ onComplete, forceShow = false }) => {
     }
 
     // Otherwise check sessionStorage for resume capability
-    const ageVerified = sessionStorage.getItem('age_verified');
-    const consentGiven = sessionStorage.getItem('consent_given');
+    const ageVerified = sessionAdapter.getItem('age_verified');
+    const consentGiven = sessionAdapter.getItem('consent_given');
 
     if (ageVerified === 'true' && consentGiven === 'true') {
       setStep('complete');
@@ -41,7 +42,7 @@ const OnboardingModal = ({ onComplete, forceShow = false }) => {
   }, []); // Empty dependency array - only run once on mount
 
   const handleAgeVerified = () => {
-    sessionStorage.setItem('age_verified', 'true');
+    sessionAdapter.setItem('age_verified', 'true');
     setStep('consent');
   };
 
@@ -57,8 +58,8 @@ const OnboardingModal = ({ onComplete, forceShow = false }) => {
     }
 
     hasCalledComplete.current = true;
-    sessionStorage.setItem('consent_given', 'true');
-    sessionStorage.setItem('consent_date', new Date().toISOString());
+    sessionAdapter.setItem('consent_given', 'true');
+    sessionAdapter.setItem('consent_date', new Date().toISOString());
     setStep('complete');
 
     if (onComplete) {

@@ -7,6 +7,7 @@ import MarketingNavbar from '../components/marketing/MarketingNavbar';
 import HeroSection from '../components/marketing/HeroSection';
 import ValueCards from '../components/marketing/ValueCards';
 import MarketingFooter from '../components/marketing/MarketingFooter';
+import { storageAdapter, sessionAdapter } from '../lib/storage';
 
 /**
  * Landing Page - CORRECT FLOW (User Approved)
@@ -46,14 +47,14 @@ const LandingPage = () => {
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('reset') === 'true') {
       console.log('🔄 Resetting session...');
-      sessionStorage.clear();
-      localStorage.clear();
+      sessionAdapter.clear();
+      storageAdapter.clear();
       // Remove query param and reload
       window.history.replaceState({}, '', window.location.pathname);
     }
 
     // Don't redirect if showing onboarding or splash - let marketing page show
-    const splashShown = sessionStorage.getItem('splash_shown');
+    const splashShown = sessionAdapter.getItem('splash_shown');
     if (!splashShown) {
       // First time visitor - just show marketing page (no auto-splash)
       setIsLoading(false);
@@ -61,11 +62,11 @@ const LandingPage = () => {
     }
 
     // Check if they've completed consent
-    const ageVerified = sessionStorage.getItem('age_verified');
-    const consentGiven = sessionStorage.getItem('consent_given');
+    const ageVerified = sessionAdapter.getItem('age_verified');
+    const consentGiven = sessionAdapter.getItem('consent_given');
 
     // Check if profile is complete
-    const profileData = sessionStorage.getItem('profile');
+    const profileData = sessionAdapter.getItem('profile');
     if (profileData) {
       try {
         const profile = JSON.parse(profileData);
@@ -90,7 +91,7 @@ const LandingPage = () => {
 
   const handleCTAClick = () => {
     // User clicked "Try it for FREE" button
-    sessionStorage.setItem('splash_shown', 'true');
+    sessionAdapter.setItem('splash_shown', 'true');
     setShowSplash(true);
   };
 

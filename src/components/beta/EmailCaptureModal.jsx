@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { storageAdapter } from '../../lib/storage';
 
 /**
  * Email Capture Modal for Beta Access
@@ -40,8 +41,8 @@ const EmailCaptureModal = ({ isOpen, onClose, onSuccess }) => {
 
       if (response.ok) {
         // Store email in localStorage for guest session
-        localStorage.setItem('beta_email', email);
-        localStorage.setItem('beta_role', role);
+        storageAdapter.setItem('beta_email', email);
+        storageAdapter.setItem('beta_role', role);
 
         if (onSuccess) {
           onSuccess({ email, role });

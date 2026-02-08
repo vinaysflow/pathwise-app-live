@@ -13,6 +13,7 @@
  */
 
 import { getAuthHeaders } from '../../lib/getAuthHeaders';
+import { storageAdapter, sessionAdapter } from '../../lib/storage';
 
 export interface StartFreshResult {
   storageCleared: boolean;
@@ -120,23 +121,23 @@ export class StartFreshService {
       console.log('🧹 Clearing storage...');
 
       // PRESERVE compliance flags (age verification, consent)
-      const ageVerified = sessionStorage.getItem('age_verified');
-      const consentGiven = sessionStorage.getItem('consent_given');
+      const ageVerified = sessionAdapter.getItem('age_verified');
+      const consentGiven = sessionAdapter.getItem('consent_given');
 
-      sessionStorage.removeItem('pathwise_session_id');
-      sessionStorage.removeItem('splash_shown');
-      sessionStorage.removeItem('beta_email');
+      sessionAdapter.removeItem('pathwise_session_id');
+      sessionAdapter.removeItem('splash_shown');
+      sessionAdapter.removeItem('beta_email');
 
       // Clear all localStorage (profile, settings, etc.)
-      localStorage.clear();
+      storageAdapter.clear();
 
       // RESTORE compliance flags (so user doesn't see consent again)
       if (ageVerified) {
-        sessionStorage.setItem('age_verified', ageVerified);
+        sessionAdapter.setItem('age_verified', ageVerified);
         console.log('✅ Preserved age_verified flag');
       }
       if (consentGiven) {
-        sessionStorage.setItem('consent_given', consentGiven);
+        sessionAdapter.setItem('consent_given', consentGiven);
         console.log('✅ Preserved consent_given flag');
       }
 
@@ -147,8 +148,8 @@ export class StartFreshService {
       console.error('❌ Storage clear failed (rare):', error);
       // Even if this fails, try individual removals
       try {
-        localStorage.removeItem('pathwise-profile');
-        localStorage.removeItem('pathwise_beta_email');
+        storageAdapter.removeItem('pathwise-profile');
+        storageAdapter.removeItem('pathwise_beta_email');
       } catch {}
       return false;
     }

@@ -9,6 +9,7 @@
  */
 
 import { useEffect, useRef } from 'react';
+import { sessionAdapter } from '../lib/storage';
 
 /**
  * Hook to persist state when app is backgrounded
@@ -33,7 +34,7 @@ export function useStatePersistence(key, state, restoreCallback) {
       isInitialMount.current = false;
 
       try {
-        const saved = sessionStorage.getItem(storageKey);
+        const saved = sessionAdapter.getItem(storageKey);
         if (saved) {
           const parsedState = JSON.parse(saved);
           console.log(`🔄 Restoring state for ${key}:`, parsedState);
@@ -51,7 +52,7 @@ export function useStatePersistence(key, state, restoreCallback) {
       if (document.hidden) {
         try {
           console.log(`💾 Saving state for ${key}:`, state);
-          sessionStorage.setItem(storageKey, JSON.stringify(state));
+          sessionAdapter.setItem(storageKey, JSON.stringify(state));
         } catch (err) {
           console.error(`❌ Failed to save state for ${key}:`, err);
         }
@@ -71,7 +72,7 @@ export function useStatePersistence(key, state, restoreCallback) {
   useEffect(() => {
     return () => {
       try {
-        sessionStorage.removeItem(storageKey);
+        sessionAdapter.removeItem(storageKey);
         console.log(`🧹 Cleared state for ${key}`);
       } catch (err) {
         console.error(`❌ Failed to clear state for ${key}:`, err);

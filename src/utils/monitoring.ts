@@ -5,6 +5,8 @@
  * Integrates with external services (Sentry, LogRocket, etc.) when available.
  */
 
+import { storageAdapter } from '../lib/storage';
+
 interface ErrorContext {
   userId?: string;
   userEmail?: string;
@@ -53,12 +55,12 @@ export function logError(
       userAgent: navigator.userAgent,
     };
     
-    const existingLogs = JSON.parse(localStorage.getItem('pathwise-error-logs') || '[]');
+    const existingLogs = JSON.parse(storageAdapter.getItem('pathwise-error-logs') || '[]');
     existingLogs.push(errorLog);
     
     // Keep only last 50 errors
     const recentLogs = existingLogs.slice(-50);
-    localStorage.setItem('pathwise-error-logs', JSON.stringify(recentLogs));
+    storageAdapter.setItem('pathwise-error-logs', JSON.stringify(recentLogs));
   } catch (e) {
     // Silently fail if localStorage is unavailable
   }

@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { storageAdapter } from '../../lib/storage';
 
 /**
  * Protected Route Component
@@ -22,12 +23,12 @@ const ProtectedRoute = ({
     
     // 2. Check localStorage (QuickProfilePage saves here)
     try {
-      const localProfile = JSON.parse(localStorage.getItem('pathwise-profile') || 'null');
+      const localProfile = JSON.parse(storageAdapter.getItem('pathwise-profile') || 'null');
       if (localProfile?.profile_complete === true) return true;
       if (localProfile?.quick_profile === true) return true;
       
       // 3. Check alternate localStorage key
-      const oldProfile = JSON.parse(localStorage.getItem('profile') || 'null');
+      const oldProfile = JSON.parse(storageAdapter.getItem('profile') || 'null');
       if (oldProfile?.profile_complete === true) return true;
       if (oldProfile?.quick_profile === true) return true;
       
@@ -85,8 +86,8 @@ export const PublicOnlyRoute = ({ children, redirectTo = '/dashboard' }) => {
   const isProfileComplete = useMemo(() => {
     if (profileCompleted === true) return true;
     try {
-      const localProfile = JSON.parse(localStorage.getItem('pathwise-profile') || 'null');
-      const oldProfile = JSON.parse(localStorage.getItem('profile') || 'null');
+      const localProfile = JSON.parse(storageAdapter.getItem('pathwise-profile') || 'null');
+      const oldProfile = JSON.parse(storageAdapter.getItem('profile') || 'null');
       if (localProfile?.profile_complete || localProfile?.quick_profile) return true;
       if (oldProfile?.profile_complete || oldProfile?.quick_profile) return true;
       if (localProfile?.grade && localProfile?.gpa_range) return true;

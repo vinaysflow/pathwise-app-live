@@ -6,6 +6,7 @@
 
 import type { UserData } from './DataManagement.types';
 import { STORAGE_KEYS } from './DataManagement.types';
+import { storageAdapter } from '../../lib/storage';
 
 /**
  * Import user data from JSON file
@@ -31,32 +32,32 @@ export function importUserData(file: File): Promise<boolean> {
 
         // Import profile data
         if (userData.profile.formData) {
-          localStorage.setItem(STORAGE_KEYS.FORM_DATA, JSON.stringify(userData.profile.formData));
+          storageAdapter.setItem(STORAGE_KEYS.FORM_DATA, JSON.stringify(userData.profile.formData));
         }
 
         if (userData.profile.applicationResults) {
-          localStorage.setItem(STORAGE_KEYS.USER_RESULTS, JSON.stringify(userData.profile.applicationResults));
+          storageAdapter.setItem(STORAGE_KEYS.USER_RESULTS, JSON.stringify(userData.profile.applicationResults));
         }
 
         if (userData.profile.xp !== undefined) {
-          localStorage.setItem(STORAGE_KEYS.XP, userData.profile.xp.toString());
+          storageAdapter.setItem(STORAGE_KEYS.XP, userData.profile.xp.toString());
         }
 
         if (userData.profile.premiumInsights) {
-          localStorage.setItem(STORAGE_KEYS.PREMIUM_INSIGHTS, 'true');
+          storageAdapter.setItem(STORAGE_KEYS.PREMIUM_INSIGHTS, 'true');
         }
 
         // Import application data
         if (userData.data.outcomes) {
-          localStorage.setItem(STORAGE_KEYS.OUTCOMES, JSON.stringify(userData.data.outcomes));
+          storageAdapter.setItem(STORAGE_KEYS.OUTCOMES, JSON.stringify(userData.data.outcomes));
         }
 
         if (userData.data.historicalData) {
-          localStorage.setItem(STORAGE_KEYS.HISTORICAL_DATA, JSON.stringify(userData.data.historicalData));
+          storageAdapter.setItem(STORAGE_KEYS.HISTORICAL_DATA, JSON.stringify(userData.data.historicalData));
         }
 
         if (userData.data.historicalDataTimestamp) {
-          localStorage.setItem(STORAGE_KEYS.HISTORICAL_DATA_TIMESTAMP, userData.data.historicalDataTimestamp);
+          storageAdapter.setItem(STORAGE_KEYS.HISTORICAL_DATA_TIMESTAMP, userData.data.historicalDataTimestamp);
         }
 
         console.log('💾 User data imported successfully');

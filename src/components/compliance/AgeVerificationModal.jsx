@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { storageAdapter } from '../../lib/storage';
 
 /**
  * Age Verification Modal - COPPA/FERPA Compliance
@@ -16,7 +17,7 @@ const AgeVerificationModal = ({ onVerified }) => {
 
   // Check if already verified
   useEffect(() => {
-    const verified = localStorage.getItem('age_verified');
+    const verified = storageAdapter.getItem('age_verified');
     if (verified === 'true') {
       onVerified();
     }
@@ -24,7 +25,7 @@ const AgeVerificationModal = ({ onVerified }) => {
 
   const handleAgeVerification = (is13Plus) => {
     if (is13Plus) {
-      localStorage.setItem('age_verified', 'true');
+      storageAdapter.setItem('age_verified', 'true');
       onVerified();
     } else {
       // Block access with clear message
@@ -37,7 +38,7 @@ const AgeVerificationModal = ({ onVerified }) => {
     const grade = parseInt(currentGrade);
     if (grade >= 9) {
       // Grade 9+ students are typically 14+ years old
-      localStorage.setItem('age_verified', 'true');
+      storageAdapter.setItem('age_verified', 'true');
       onVerified();
     } else {
       // Block access - too young

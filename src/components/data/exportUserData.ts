@@ -6,6 +6,7 @@
 
 import type { UserData } from './DataManagement.types';
 import { STORAGE_KEYS, EXPORT_CONFIG } from './DataManagement.types';
+import { storageAdapter } from '../../lib/storage';
 
 /**
  * Export user data to JSON file
@@ -20,15 +21,15 @@ export function exportUserData(): boolean {
     // Collect data from localStorage
     const userData: UserData = {
       profile: {
-        formData: JSON.parse(localStorage.getItem(STORAGE_KEYS.FORM_DATA) || '{}'),
-        applicationResults: JSON.parse(localStorage.getItem(STORAGE_KEYS.USER_RESULTS) || '[]'),
-        xp: parseInt(localStorage.getItem(STORAGE_KEYS.XP) || '0'),
-        premiumInsights: localStorage.getItem(STORAGE_KEYS.PREMIUM_INSIGHTS) === 'true'
+        formData: JSON.parse(storageAdapter.getItem(STORAGE_KEYS.FORM_DATA) || '{}'),
+        applicationResults: JSON.parse(storageAdapter.getItem(STORAGE_KEYS.USER_RESULTS) || '[]'),
+        xp: parseInt(storageAdapter.getItem(STORAGE_KEYS.XP) || '0'),
+        premiumInsights: storageAdapter.getItem(STORAGE_KEYS.PREMIUM_INSIGHTS) === 'true'
       },
       data: {
-        outcomes: JSON.parse(localStorage.getItem(STORAGE_KEYS.OUTCOMES) || '[]'),
-        historicalData: JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORICAL_DATA) || '{}'),
-        historicalDataTimestamp: localStorage.getItem(STORAGE_KEYS.HISTORICAL_DATA_TIMESTAMP) || undefined
+        outcomes: JSON.parse(storageAdapter.getItem(STORAGE_KEYS.OUTCOMES) || '[]'),
+        historicalData: JSON.parse(storageAdapter.getItem(STORAGE_KEYS.HISTORICAL_DATA) || '{}'),
+        historicalDataTimestamp: storageAdapter.getItem(STORAGE_KEYS.HISTORICAL_DATA_TIMESTAMP) || undefined
       },
       metadata: {
         exportDate: new Date().toISOString(),

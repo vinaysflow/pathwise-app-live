@@ -11,6 +11,8 @@
  * }
  */
 
+import { storageAdapter } from '../lib/storage';
+
 const STORAGE_KEY = 'profile_draft';
 
 interface ProfileDraft {
@@ -28,7 +30,7 @@ export function saveProfileDraft(data: any): void {
       timestamp: Date.now()
     };
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+    storageAdapter.setItem(STORAGE_KEY, JSON.stringify(draft));
   } catch (error) {
     console.error('Failed to save profile draft:', error);
   }
@@ -40,7 +42,7 @@ export function saveProfileDraft(data: any): void {
  */
 export function loadProfileDraft(): any | null {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = storageAdapter.getItem(STORAGE_KEY);
 
     if (!saved) {
       return null;
@@ -64,7 +66,7 @@ export function loadProfileDraft(): any | null {
  */
 export function clearProfileDraft(): void {
   try {
-    localStorage.removeItem(STORAGE_KEY);
+    storageAdapter.removeItem(STORAGE_KEY);
   } catch (error) {
     console.error('Failed to clear profile draft:', error);
   }
@@ -75,7 +77,7 @@ export function clearProfileDraft(): void {
  */
 export function hasProfileDraft(): boolean {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = storageAdapter.getItem(STORAGE_KEY);
 
     if (!saved) {
       return false;
@@ -95,7 +97,7 @@ export function hasProfileDraft(): boolean {
  */
 export function getProfileDraftTimestamp(): number | null {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = storageAdapter.getItem(STORAGE_KEY);
 
     if (!saved) {
       return null;

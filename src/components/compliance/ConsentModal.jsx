@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { storageAdapter } from '../../lib/storage';
 
 /**
  * Consent Modal - FERPA/Data Collection Consent
@@ -17,7 +18,7 @@ const ConsentModal = ({ onConsent }) => {
 
   // Check if already consented
   useEffect(() => {
-    const consented = localStorage.getItem('consent_given');
+    const consented = storageAdapter.getItem('consent_given');
     if (consented === 'true') {
       onConsent();
     }
@@ -25,8 +26,8 @@ const ConsentModal = ({ onConsent }) => {
 
   const handleAccept = () => {
     // Store consent in localStorage
-    localStorage.setItem('consent_given', 'true');
-    localStorage.setItem('consent_date', new Date().toISOString());
+    storageAdapter.setItem('consent_given', 'true');
+    storageAdapter.setItem('consent_date', new Date().toISOString());
 
     // If user is logged in, also save to Supabase
     if (user) {
@@ -43,7 +44,7 @@ const ConsentModal = ({ onConsent }) => {
 
   const handleExit = () => {
     // Clear all storage and reload
-    localStorage.clear();
+    storageAdapter.clear();
     sessionStorage.clear();
     window.location.reload();
   };

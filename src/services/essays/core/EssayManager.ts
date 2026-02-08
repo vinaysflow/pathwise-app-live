@@ -1,5 +1,6 @@
 import { Essay, EssayVersion, EssayStatistics } from '../types';
 import { EssayAnalyzer } from './EssayAnalyzer';
+import { storageAdapter } from '../../../lib/storage';
 
 /**
  * EssayManager - Manage essays and versions
@@ -172,7 +173,7 @@ export class EssayManager {
    */
   private saveToStorage(): void {
     try {
-      localStorage.setItem(this.storageKey, JSON.stringify({
+      storageAdapter.setItem(this.storageKey, JSON.stringify({
         essays: this.essays,
         versions: this.versions
       }));
@@ -186,7 +187,7 @@ export class EssayManager {
    */
   private loadFromStorage(): void {
     try {
-      const data = localStorage.getItem(this.storageKey);
+      const data = storageAdapter.getItem(this.storageKey);
       if (data) {
         const parsed = JSON.parse(data);
         this.essays = parsed.essays.map((e: any) => ({

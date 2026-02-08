@@ -1,5 +1,6 @@
 import { TimelineManager } from '../timeline/core/TimelineManager';
 import { NotificationsService } from '../notifications/NotificationsService';
+import { storageAdapter } from '../../lib/storage';
 
 export type IndiaAlertPriority = 'low' | 'normal' | 'high' | 'urgent';
 
@@ -25,7 +26,7 @@ const EMITTED_KEY = 'india-emitted-notifications-v1';
 
 function loadEmitted(): Record<string, number> {
   try {
-    const raw = localStorage.getItem(EMITTED_KEY);
+    const raw = storageAdapter.getItem(EMITTED_KEY);
     return raw ? (JSON.parse(raw) as Record<string, number>) : {};
   } catch {
     return {};
@@ -34,7 +35,7 @@ function loadEmitted(): Record<string, number> {
 
 function saveEmitted(map: Record<string, number>) {
   try {
-    localStorage.setItem(EMITTED_KEY, JSON.stringify(map));
+    storageAdapter.setItem(EMITTED_KEY, JSON.stringify(map));
   } catch {
     // ignore
   }

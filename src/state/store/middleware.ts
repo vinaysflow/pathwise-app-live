@@ -6,6 +6,7 @@
 
 import type { RootState, SerializedState } from '../types/State.types';
 import type { StateAction, StateDispatch } from '../types/Actions.types';
+import { storageAdapter } from '../../lib/storage';
 
 /**
  * Persistence middleware
@@ -30,7 +31,7 @@ export function createPersistenceMiddleware(
         version: 1,
       };
 
-      localStorage.setItem(storageKey, JSON.stringify(serialized));
+      storageAdapter.setItem(storageKey, JSON.stringify(serialized));
     } catch (error) {
       console.error('[Persistence] Failed to save state:', error);
     }
@@ -44,7 +45,7 @@ export function loadPersistedState(
   storageKey: string = 'pathwise-state'
 ): Partial<RootState> | null {
   try {
-    const stored = localStorage.getItem(storageKey);
+    const stored = storageAdapter.getItem(storageKey);
     if (!stored) return null;
 
     const serialized: SerializedState = JSON.parse(stored);
@@ -67,7 +68,7 @@ export function loadPersistedState(
  */
 export function clearPersistedState(storageKey: string = 'pathwise-state'): void {
   try {
-    localStorage.removeItem(storageKey);
+    storageAdapter.removeItem(storageKey);
   } catch (error) {
     console.error('[Persistence] Failed to clear state:', error);
   }

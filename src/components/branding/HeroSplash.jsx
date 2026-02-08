@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { sessionAdapter } from '../../lib/storage';
 
 /**
  * HeroSplash - Animated Logo Splash Screen
@@ -29,7 +30,7 @@ const HeroSplash = ({ onComplete }) => {
     // Phase 3: Fade out and complete (1500-2000ms)
     const fadeOutTimer = setTimeout(() => {
       // Mark splash as shown in session
-      sessionStorage.setItem('splash_shown', 'true');
+      sessionAdapter.setItem('splash_shown', 'true');
       // Notify parent
       if (onComplete) {
         onComplete();

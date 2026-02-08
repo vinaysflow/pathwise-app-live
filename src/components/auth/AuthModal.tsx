@@ -40,6 +40,7 @@ import {
   AUTH_CONSTANTS,
   ACCOUNT_BENEFITS,
 } from './AuthModal.types';
+import { sessionAdapter } from '../../lib/storage';
 
 export default function AuthModal({
   show,
@@ -101,7 +102,7 @@ export default function AuthModal({
    */
   const handleSkip = () => {
     // Mark that auth prompt has been shown
-    sessionStorage.setItem(AUTH_CONSTANTS.AUTH_PROMPT_KEY, 'true');
+    sessionAdapter.setItem(AUTH_CONSTANTS.AUTH_PROMPT_KEY, 'true');
 
     if (onContinueAsGuest) {
       onContinueAsGuest();

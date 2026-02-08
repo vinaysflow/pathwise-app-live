@@ -2,6 +2,7 @@
 // This hook is the SINGLE SOURCE OF TRUTH for reading profile data
 
 import { useState, useEffect } from 'react';
+import { storageAdapter } from '../lib/storage';
 
 // Normalized profile shape - what consumers receive
 export interface NormalizedProfile {
@@ -180,9 +181,9 @@ function normalizeTestScores(
 export const cleanOrphanProfileKeys = () => {
   const orphanKeys = ['mypathwiz_profile', 'userProfile', 'profile'];
   orphanKeys.forEach((key) => {
-    if (localStorage.getItem(key)) {
+    if (storageAdapter.getItem(key)) {
       console.log(`🧹 Removing orphan key: ${key}`);
-      localStorage.removeItem(key);
+      storageAdapter.removeItem(key);
     }
   });
 };
@@ -190,7 +191,7 @@ export const cleanOrphanProfileKeys = () => {
 function loadProfile(): NormalizedProfile {
   try {
     cleanOrphanProfileKeys();
-    const stored = localStorage.getItem(PROFILE_KEY);
+    const stored = storageAdapter.getItem(PROFILE_KEY);
     if (!stored) return {};
 
     const raw = JSON.parse(stored);

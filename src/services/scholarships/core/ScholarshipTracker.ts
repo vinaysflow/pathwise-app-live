@@ -1,4 +1,5 @@
 import { ScholarshipApplication, ScholarshipStatistics } from '../types';
+import { storageAdapter } from '../../../lib/storage';
 
 /**
  * ScholarshipTracker - Track scholarship applications
@@ -72,7 +73,7 @@ export class ScholarshipTracker {
 
   private saveToStorage(): void {
     try {
-      localStorage.setItem(this.storageKey, JSON.stringify(this.applications));
+      storageAdapter.setItem(this.storageKey, JSON.stringify(this.applications));
     } catch (error) {
       console.error('Failed to save scholarship applications:', error);
     }
@@ -80,7 +81,7 @@ export class ScholarshipTracker {
 
   private loadFromStorage(): void {
     try {
-      const data = localStorage.getItem(this.storageKey);
+      const data = storageAdapter.getItem(this.storageKey);
       if (data) {
         this.applications = JSON.parse(data).map((a: any) => ({
           ...a,

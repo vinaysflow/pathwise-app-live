@@ -6,6 +6,7 @@ import {
   checkProfileCompletion,
 } from '../services/profileService';
 import { StorageHelper } from '../utils/storage';
+import { storageAdapter } from '../lib/storage';
 
 /**
  * Authentication Context
@@ -189,7 +190,7 @@ export const AuthProvider = ({ children }) => {
       }
 
       // Load user role from profile or localStorage
-      const savedRole = localStorage.getItem('userRole');
+      const savedRole = storageAdapter.getItem('userRole');
       if (savedRole) {
         setUserRole(savedRole);
       }
@@ -258,7 +259,7 @@ export const AuthProvider = ({ children }) => {
       setUser(null);
       setSession(null);
       setUserRole(null);
-      localStorage.removeItem('userRole');
+      storageAdapter.removeItem('userRole');
 
       return { error: null };
     } catch (error) {
@@ -273,7 +274,7 @@ export const AuthProvider = ({ children }) => {
    */
   const setRole = useCallback((role) => {
     setUserRole(role);
-    localStorage.setItem('userRole', role);
+    storageAdapter.setItem('userRole', role);
   }, []);
 
   /**
