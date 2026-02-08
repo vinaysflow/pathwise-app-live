@@ -15,9 +15,23 @@
     "test:e2e:debug": "playwright test --debug",
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:report": "playwright show-report",
-    "pretest:e2e": "npx kill-port 5173 --silent || true"
+    "pretest:e2e": "npx kill-port 5173 --silent || true",
+    "cap:sync": "npx cap sync",
+    "cap:build": "vite build && npx cap sync",
+    "cap:open:ios": "npx cap open ios",
+    "cap:open:android": "npx cap open android"
   },
   "dependencies": {
+    "@capacitor/android": "^8.0.2",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/browser": "^8.0.0",
+    "@capacitor/cli": "^8.0.2",
+    "@capacitor/core": "^8.0.2",
+    "@capacitor/ios": "^8.0.2",
+    "@capacitor/preferences": "^8.0.0",
+    "@capacitor/push-notifications": "^8.0.0",
+    "@capacitor/splash-screen": "^8.0.0",
+    "@capacitor/status-bar": "^8.0.0",
     "@stripe/stripe-js": "^8.7.0",
     "@supabase/supabase-js": "^2.78.0",
     "chart.js": "^4.4.0",
@@ -52,6 +66,7 @@
     "jsdom": "^27.0.1",
     "postcss": "^8.4.32",
     "tailwindcss": "^3.4.0",
+    "typescript": "^5.9.3",
     "vite": "^5.0.8",
     "vitest": "^1.0.4"
   }
