@@ -32,6 +32,50 @@ async function getPreferences() {
 }
 
 // ---------------------------------------------------------------------------
+// Durable session keys — compliance-critical keys that survive app restarts
+// on native (persisted via Preferences with a "session_" prefix).
+// Declared here so hydrateStorage() can reference them.
+// ---------------------------------------------------------------------------
+const DURABLE_SESSION_KEYS = new Set([
+  'age_verified',
+  'consent_given',
+  'consent_date',
+]);
+
+// ---------------------------------------------------------------------------
+// Hydration cache — pre-loads all Preferences keys into a sync-readable Map
+// so that existing sync getItem/setItem/removeItem calls work on native.
+// ---------------------------------------------------------------------------
+const _cache: Map<string, string> = new Map();
+let _hydrated = false;
+
+/**
+ * Pre-load all Capacitor Preferences keys into the in-memory cache.
+ * Must be called (and awaited) before React mounts.
+ * On web this is a no-op that resolves immediately.
+ */
+export async function hydrateStorage(): Promise<void> {
+  if (!isNative() || _hydrated) return;
+  const Preferences = await getPreferences();
+  const { keys } = await Preferences.keys();
+  for (const key of keys) {
+    const { value } = await Preferences.get({ key });
+    if (value !== null) _cache.set(key, value);
+  }
+  _hydrated = true;
+
+  // Also hydrate durable session keys into _memoryStore so that
+  // sessionAdapter.getItem() works synchronously on native after boot.
+  for (const durableKey of DURABLE_SESSION_KEYS) {
+    const prefKey = `session_${durableKey}`;
+    const cached = _cache.get(prefKey);
+    if (cached !== undefined) {
+      _memoryStore[durableKey] = cached;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // In-memory fallback for truly ephemeral session keys on native
 // ---------------------------------------------------------------------------
 const _memoryStore: Record<string, string> = {};
@@ -43,10 +87,10 @@ const _memoryStore: Record<string, string> = {};
 export const storageAdapter = {
   /**
    * Synchronous read. Works on web (delegates to localStorage).
-   * On native returns null — use getItemAsync instead.
+   * On native reads from the hydration cache (populated by hydrateStorage()).
    */
   getItem(key: string): string | null {
-    if (isNative()) return null;
+    if (isNative()) return _cache.get(key) ?? null;
     try {
       return localStorage.getItem(key);
     } catch {
@@ -106,21 +150,31 @@ export const storageAdapter = {
       }
       return;
     }
+    _cache.clear();
+    _hydrated = false;
     const Preferences = await getPreferences();
     await Preferences.clear();
   },
 
   // --- Synchronous convenience wrappers (web-only, no-op on native) -------
 
-  /** Sync write. On native this is a no-op — use setItemAsync. */
+  /** Sync write. On native writes to cache and fire-and-forgets to Preferences. */
   setItem(key: string, value: string): void {
-    if (isNative()) return;
+    if (isNative()) {
+      _cache.set(key, value);
+      getPreferences().then((P) => P.set({ key, value }));
+      return;
+    }
     localStorage.setItem(key, value);
   },
 
-  /** Sync remove. On native this is a no-op — use removeItemAsync. */
+  /** Sync remove. On native removes from cache and fire-and-forgets to Preferences. */
   removeItem(key: string): void {
-    if (isNative()) return;
+    if (isNative()) {
+      _cache.delete(key);
+      getPreferences().then((P) => P.remove({ key }));
+      return;
+    }
     try {
       localStorage.removeItem(key);
     } catch {
@@ -128,9 +182,9 @@ export const storageAdapter = {
     }
   },
 
-  /** Sync key(). On native returns null. */
+  /** Sync key(). On native reads from hydration cache. */
   key(index: number): string | null {
-    if (isNative()) return null;
+    if (isNative()) return [..._cache.keys()][index] ?? null;
     try {
       return localStorage.key(index);
     } catch {
@@ -138,9 +192,9 @@ export const storageAdapter = {
     }
   },
 
-  /** Sync length. On native returns 0. */
+  /** Sync length. On native reads from hydration cache. */
   get length(): number {
-    if (isNative()) return 0;
+    if (isNative()) return _cache.size;
     try {
       return localStorage.length;
     } catch {
@@ -159,12 +213,6 @@ export const storageAdapter = {
 //   - Truly ephemeral keys (splash_shown, auth_prompt_shown) use in-memory
 //     storage on native so they clear on app kill — matching web behavior.
 // ---------------------------------------------------------------------------
-
-const DURABLE_SESSION_KEYS = new Set([
-  'age_verified',
-  'consent_given',
-  'consent_date',
-]);
 
 function sessionKey(key: string): string {
   return `session_${key}`;

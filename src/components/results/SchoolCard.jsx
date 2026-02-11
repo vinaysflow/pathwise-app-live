@@ -1,6 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSchoolEarnings } from '../../hooks/useSchoolEarnings';
+import { FitBreakdown } from './FitBreakdown';
+import { ClassificationExplainer } from './ClassificationExplainer';
 
 /**
  * School Card Component - P1.11 Enhanced
@@ -238,6 +240,11 @@ const SchoolCard = ({
         </span>
       </div>
 
+      {/* Quick fit explainer — one-line "why" */}
+      {school.quickExplainer && (
+        <p className="text-white/60 text-xs mb-2 leading-relaxed">{school.quickExplainer}</p>
+      )}
+
       {/* Key Stats */}
       <div className="mb-3 space-y-2 text-xs md:text-sm">
         {school.acceptance_rate !== null && school.acceptance_rate !== undefined && (
@@ -362,7 +369,10 @@ const SchoolCard = ({
             </div>
           )}
 
-          {/* Enhanced 3-Dimension Breakdown */}
+          {/* Enhanced 3-Dimension Breakdown — hidden by default, enable with VITE_SHOW_LEGACY_BREAKDOWN=true.
+              Kept because it contains Major Fit data not yet in the 5-dimension system.
+              TODO: Fold Major/Program Fit into FitScoreService as a 6th dimension, then remove this. */}
+          {import.meta.env.VITE_SHOW_LEGACY_BREAKDOWN === 'true' && (
           <details className="mt-2">
             <summary className="text-white/60 hover:text-white text-xs cursor-pointer flex items-center gap-1 mb-2">
               <span>📊</span>
@@ -497,6 +507,25 @@ const SchoolCard = ({
               </div>
             </div>
           </details>
+          )}
+
+          {/* 5-Dimension Fit Breakdown + Classification Explainer */}
+          {school.fitScore && (
+            <details className="mt-2">
+              <summary className="text-white/60 hover:text-white text-xs cursor-pointer flex items-center gap-1 mb-2">
+                <span>🔍</span>
+                <span>Why is this a {school.category}? See full fit breakdown</span>
+              </summary>
+              <div className="mt-3 space-y-4 pt-2 border-t border-white/10">
+                <ClassificationExplainer
+                  explanation={school.explanation}
+                  classification={school.fitScore.classification}
+                  schoolName={school.name}
+                />
+                <FitBreakdown fitScore={school.fitScore} />
+              </div>
+            </details>
+          )}
         </div>
       )}
 

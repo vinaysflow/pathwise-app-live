@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import ConfirmDialog from '../../components/ui/ConfirmDialog';
+import { useConfirmDialog } from '../../hooks/useConfirmDialog';
 
 /**
  * AwardsInput Component
@@ -14,6 +16,7 @@ import React, { useState } from 'react';
  */
 
 export default function AwardsInput({ awards = [], onChange }) {
+  const { dialogProps, showConfirm } = useConfirmDialog();
   const [isAdding, setIsAdding] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState(null);
@@ -97,9 +100,15 @@ export default function AwardsInput({ awards = [], onChange }) {
   };
 
   const handleDelete = (id) => {
-    if (window.confirm('Are you sure you want to delete this award?')) {
-      onChange(awards.filter(a => a.id !== id));
-    }
+    showConfirm({
+      title: 'Delete Award',
+      message: 'Are you sure you want to delete this award?',
+      confirmLabel: 'Delete',
+      variant: 'danger',
+      onConfirm: () => {
+        onChange(awards.filter(a => a.id !== id));
+      },
+    });
   };
 
   const handleCancel = () => {
@@ -128,6 +137,7 @@ export default function AwardsInput({ awards = [], onChange }) {
 
   return (
     <div className="space-y-4">
+      <ConfirmDialog {...dialogProps} />
       {/* Header with count */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">

@@ -7,7 +7,11 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { Capacitor } from '@capacitor/core';
+import toast from 'react-hot-toast';
 import { DataManagementService } from '../../services/data/DataManagementService';
+import ConfirmDialog from '../ui/ConfirmDialog';
+import InputDialog from '../ui/InputDialog';
 
 interface DataManagementProps {
   userId: string;
@@ -17,6 +21,29 @@ export function DataManagement({ userId }: DataManagementProps) {
   const [stats, setStats] = useState<Record<string, number> | null>(null);
   const [loading, setLoading] = useState(false);
   const [dataSize, setDataSize] = useState<number>(0);
+
+  // Dialog state for replacing window.confirm / window.prompt
+  const [confirmDialog, setConfirmDialog] = useState<{
+    isOpen: boolean;
+    title: string;
+    message: string;
+    confirmLabel: string;
+    variant: 'danger' | 'warning' | 'info';
+    onConfirm: () => void;
+  }>({
+    isOpen: false, title: '', message: '', confirmLabel: 'Confirm',
+    variant: 'info', onConfirm: () => {},
+  });
+  const [inputDialog, setInputDialog] = useState<{
+    isOpen: boolean;
+    title: string;
+    message: string;
+    placeholder: string;
+    onSubmit: (value: string) => void;
+  }>({
+    isOpen: false, title: '', message: '', placeholder: '',
+    onSubmit: () => {},
+  });
 
   useEffect(() => {
     loadStats();
@@ -41,25 +68,37 @@ export function DataManagement({ userId }: DataManagementProps) {
     }
   };
 
+  /** Share a file via native share sheet or web anchor download */
+  const downloadOrShare = async (data: string, filename: string, mimeType: string) => {
+    if (Capacitor.isNativePlatform()) {
+      const { Filesystem, Directory } = await import('@capacitor/filesystem');
+      const { Share } = await import('@capacitor/share');
+      await Filesystem.writeFile({ path: filename, data, directory: Directory.Cache });
+      const uri = await Filesystem.getUri({ path: filename, directory: Directory.Cache });
+      await Share.share({ title: filename, url: uri.uri });
+    } else {
+      const blob = new Blob([data], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  };
+
   const handleExport = async (format: 'json' | 'csv') => {
     setLoading(true);
     try {
       const data = await DataManagementService.exportAllData(userId, format);
+      const mimeType = format === 'json' ? 'application/json' : 'text/csv';
+      const filename = `pathwise-data-${new Date().toISOString().split('T')[0]}.${format}`;
+      await downloadOrShare(data, filename, mimeType);
 
-      const blob = new Blob([data], {
-        type: format === 'json' ? 'application/json' : 'text/csv'
-      });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `pathwise-data-${new Date().toISOString().split('T')[0]}.${format}`;
-      a.click();
-      URL.revokeObjectURL(url);
-
-      alert('✅ Export successful!');
+      toast.success('Export successful!');
     } catch (err) {
       console.error('Export failed:', err);
-      alert('❌ Export failed');
+      toast.error('Export failed');
     } finally {
       setLoading(false);
     }
@@ -68,17 +107,25 @@ export function DataManagement({ userId }: DataManagementProps) {
   const handleBackup = async () => {
     setLoading(true);
     try {
-      const url = await DataManagementService.createBackup(userId);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `pathwise-backup-${Date.now()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
+      const backupUrl = await DataManagementService.createBackup(userId);
 
-      alert('✅ Backup created successfully!');
+      if (Capacitor.isNativePlatform()) {
+        // On native the backup URL is a blob: URL — fetch its content and share
+        const resp = await fetch(backupUrl);
+        const text = await resp.text();
+        await downloadOrShare(text, `pathwise-backup-${Date.now()}.json`, 'application/json');
+      } else {
+        const a = document.createElement('a');
+        a.href = backupUrl;
+        a.download = `pathwise-backup-${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(backupUrl);
+      }
+
+      toast.success('Backup created successfully!');
     } catch (err) {
       console.error('Backup failed:', err);
-      alert('❌ Backup failed');
+      toast.error('Backup failed');
     } finally {
       setLoading(false);
     }
@@ -95,62 +142,59 @@ export function DataManagement({ userId }: DataManagementProps) {
 
       const result = await DataManagementService.importData(userId, data);
 
-      alert(
-        `✅ Import complete!\n\n` +
-          `Imported: ${result.imported}\n` +
-          `Failed: ${result.failed}\n\n` +
-          (result.errors.length > 0
-            ? `Errors:\n${result.errors.slice(0, 5).join('\n')}`
-            : '')
-      );
+      if (result.failed > 0) {
+        toast.error(`Import: ${result.imported} ok, ${result.failed} failed`);
+      } else {
+        toast.success(`Import complete! ${result.imported} items imported.`);
+      }
 
       loadStats();
     } catch (err) {
       console.error('Import failed:', err);
-      alert('❌ Import failed. Please check the file format.');
+      toast.error('Import failed. Please check the file format.');
     } finally {
       setLoading(false);
       event.target.value = '';
     }
   };
 
-  const handleDeleteAll = async () => {
-    if (
-      !confirm(
-        '⚠️ WARNING: This will permanently delete ALL your data!\n\n' +
-          'This action cannot be undone. Are you absolutely sure?'
-      )
-    ) {
-      return;
-    }
-
-    if (
-      !confirm(
-        'This is your FINAL warning. All applications, schools, ' +
-          'recommendations, and settings will be deleted.\n\n' +
-          'Type "DELETE" in the next dialog to confirm.'
-      )
-    ) {
-      return;
-    }
-
-    const confirmation = prompt('Type "DELETE" to confirm:');
-    if (confirmation !== 'DELETE') {
-      alert('❌ Deletion cancelled');
-      return;
-    }
-
-    setLoading(true);
-    try {
-      await DataManagementService.deleteAllData(userId);
-      alert('✅ All data has been deleted');
-      loadStats();
-    } catch (err) {
-      console.error('Delete failed:', err);
-      alert('❌ Failed to delete data');
-    } finally {
-      setLoading(false);
-    }
+  const handleDeleteAll = () => {
+    // Step 1: First confirmation
+    setConfirmDialog({
+      isOpen: true,
+      title: 'Delete All Data?',
+      message: 'This will permanently delete ALL your data. This action cannot be undone. Are you absolutely sure?',
+      confirmLabel: 'Yes, Delete Everything',
+      variant: 'danger',
+      onConfirm: () => {
+        setConfirmDialog((prev) => ({ ...prev, isOpen: false }));
+        // Step 2: Final confirmation — type DELETE
+        setInputDialog({
+          isOpen: true,
+          title: 'Final Confirmation',
+          message: 'All applications, schools, recommendations, and settings will be deleted. Type "DELETE" to confirm.',
+          placeholder: 'Type DELETE',
+          onSubmit: async (value: string) => {
+            setInputDialog((prev) => ({ ...prev, isOpen: false }));
+            if (value !== 'DELETE') {
+              toast.error('Deletion cancelled');
+              return;
+            }
+            setLoading(true);
+            try {
+              await DataManagementService.deleteAllData(userId);
+              toast.success('All data has been deleted');
+              loadStats();
+            } catch (err) {
+              console.error('Delete failed:', err);
+              toast.error('Failed to delete data');
+            } finally {
+              setLoading(false);
+            }
+          },
+        });
+      },
+    });
   };
 
   const formatBytes = (bytes: number): string => {
@@ -163,6 +207,23 @@ export function DataManagement({ userId }: DataManagementProps) {
 
   return (
     <div className="max-w-4xl mx-auto p-6">
+      <ConfirmDialog
+        isOpen={confirmDialog.isOpen}
+        title={confirmDialog.title}
+        message={confirmDialog.message}
+        confirmLabel={confirmDialog.confirmLabel}
+        variant={confirmDialog.variant}
+        onConfirm={confirmDialog.onConfirm}
+        onCancel={() => setConfirmDialog((prev) => ({ ...prev, isOpen: false }))}
+      />
+      <InputDialog
+        isOpen={inputDialog.isOpen}
+        title={inputDialog.title}
+        message={inputDialog.message}
+        placeholder={inputDialog.placeholder}
+        onSubmit={inputDialog.onSubmit}
+        onCancel={() => setInputDialog((prev) => ({ ...prev, isOpen: false }))}
+      />
       <h1 className="text-3xl font-bold mb-6">Data Management</h1>
 
       {loading && (

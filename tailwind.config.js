@@ -45,6 +45,13 @@ export default {
         '102': '1.02',
         '98': '0.98',
       },
+      padding: {
+        'safe-bottom': 'env(safe-area-inset-bottom, 0px)',
+        'safe-top': 'env(safe-area-inset-top, 0px)',
+      },
+      minHeight: {
+        'screen-dvh': '100dvh',
+      },
     },
   },
   plugins: [],

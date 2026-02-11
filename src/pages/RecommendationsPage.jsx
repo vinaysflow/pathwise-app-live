@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { RecommendationsService } from '../services/recommendations/RecommendationsService';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
+import ConfirmDialog from '../components/ui/ConfirmDialog';
+import { useConfirmDialog } from '../hooks/useConfirmDialog';
 import toast from 'react-hot-toast';
 
 /**
@@ -24,6 +26,7 @@ const RELATIONSHIP_OPTIONS = [
 ];
 
 const RecommendationsPage = () => {
+  const { dialogProps, showConfirm } = useConfirmDialog();
   const { user } = useAuth();
   const [recommenders, setRecommenders] = useState([]);
   const [applications, setApplications] = useState([]);
@@ -154,21 +157,25 @@ const RecommendationsPage = () => {
     }
   };
 
-  const handleDeleteRecommender = async (recommenderId) => {
-    if (!confirm('Are you sure you want to delete this recommender? This cannot be undone.')) {
-      return;
-    }
-
-    try {
-      setUpdating(recommenderId);
-      await RecommendationsService.delete(recommenderId);
-      await loadData();
-    } catch (err) {
-      console.error('Failed to delete recommender:', err);
-      toast.error('Failed to delete recommender');
-    } finally {
-      setUpdating(null);
-    }
+  const handleDeleteRecommender = (recommenderId) => {
+    showConfirm({
+      title: 'Delete Recommender',
+      message: 'Are you sure you want to delete this recommender? This cannot be undone.',
+      confirmLabel: 'Delete',
+      variant: 'danger',
+      onConfirm: async () => {
+        try {
+          setUpdating(recommenderId);
+          await RecommendationsService.delete(recommenderId);
+          await loadData();
+        } catch (err) {
+          console.error('Failed to delete recommender:', err);
+          toast.error('Failed to delete recommender');
+        } finally {
+          setUpdating(null);
+        }
+      },
+    });
   };
 
   const handleSchoolToggle = (schoolName) => {
@@ -244,6 +251,7 @@ const RecommendationsPage = () => {
 
   return (
     <div className="fade-in">
+      <ConfirmDialog {...dialogProps} />
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-white mb-2">Recommendations</h1>
         <p className="text-white/70">Manage your recommendation letters</p>

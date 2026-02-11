@@ -132,7 +132,7 @@ export default function UnderclassmenExplorePage() {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-black text-white p-4 md:p-6">
+    <div className="min-h-screen-dvh bg-gradient-to-br from-purple-900 via-blue-900 to-black text-white p-4 md:p-6">
       <div className="max-w-6xl mx-auto fade-in">
         <PageHeader
           hasExploration={hasExploration}

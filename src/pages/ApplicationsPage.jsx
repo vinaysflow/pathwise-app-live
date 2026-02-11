@@ -4,6 +4,8 @@ import { ApplicationsService } from '../services/applications/ApplicationsServic
 import { SchoolService } from '../services/schools';
 import { SkeletonList } from '../components/loading/SkeletonCard';
 import ApplicationProgressCard from '../components/applications/ApplicationProgressCard';
+import ConfirmDialog from '../components/ui/ConfirmDialog';
+import { useConfirmDialog } from '../hooks/useConfirmDialog';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 
@@ -25,6 +27,7 @@ const STATUS_OPTIONS = [
 const ApplicationsPage = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const { dialogProps, showConfirm } = useConfirmDialog();
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -147,17 +150,19 @@ const ApplicationsPage = () => {
     }
   };
 
-  const handleRemoveApplication = async (appId, schoolName, category) => {
-    // Confirmation dialog
-    const confirmed = window.confirm(
-      `Remove "${schoolName}" from your applications?\n\nThis will:\n• Delete the application\n• Update your portfolio balance\n\nThis cannot be undone.`
-    );
+  const handleRemoveApplication = (appId, schoolName, category) => {
+    showConfirm({
+      title: 'Remove Application?',
+      message: `Remove "${schoolName}" from your applications? This will delete the application and update your portfolio balance. This cannot be undone.`,
+      confirmLabel: 'Remove',
+      variant: 'danger',
+      onConfirm: async () => {
+        doRemoveApplication(appId, schoolName, category);
+      },
+    });
+  };
 
-    if (!confirmed) {
-      console.log('❌ User cancelled removal');
-      return;
-    }
-
+  const doRemoveApplication = async (appId, schoolName, category) => {
     try {
       setUpdating(appId);
       console.log(`🗑️ Removing application: ${schoolName} (ID: ${appId}, Category: ${category})`);
@@ -312,6 +317,7 @@ const ApplicationsPage = () => {
 
   return (
     <div className="fade-in">
+      <ConfirmDialog {...dialogProps} />
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-white mb-2">Applications</h1>
         <p className="text-white/70">Track your college applications</p>

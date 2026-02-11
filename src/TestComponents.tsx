@@ -211,7 +211,7 @@ function TestComponentsContent() {
   ]
 
   return (
-    <div className="min-h-screen bg-gray-50 p-8">
+    <div className="min-h-screen-dvh bg-gray-50 p-8">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-4xl font-bold mb-6 text-center">🎉 Tonight's Components</h1>
         
@@ -333,7 +333,7 @@ function TestComponentsContent() {
         )}
         
         {currentTest === 'profile' && (
-          <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8 rounded-lg shadow-lg min-h-screen">
+          <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8 rounded-lg shadow-lg min-h-screen-dvh">
             <button
               onClick={() => setCurrentTest(null)}
               className="mb-4 px-4 py-2 bg-white/20 text-white rounded hover:bg-white/30 backdrop-blur-sm"
@@ -364,7 +364,7 @@ function TestComponentsContent() {
         )}
 
         {currentTest === 'scholarship' && (
-          <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8 rounded-lg shadow-lg min-h-screen">
+          <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8 rounded-lg shadow-lg min-h-screen-dvh">
             <button
               onClick={() => setCurrentTest(null)}
               className="mb-4 px-4 py-2 bg-white/20 text-white rounded hover:bg-white/30 backdrop-blur-sm"
@@ -379,7 +379,7 @@ function TestComponentsContent() {
         )}
 
         {currentTest === 'school' && (
-          <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8 rounded-lg shadow-lg min-h-screen">
+          <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8 rounded-lg shadow-lg min-h-screen-dvh">
             <button
               onClick={() => setCurrentTest(null)}
               className="mb-4 px-4 py-2 bg-white/20 text-white rounded hover:bg-white/30 backdrop-blur-sm"
@@ -415,7 +415,7 @@ function TestComponentsContent() {
         )}
 
         {currentTest === 'scattergram' && (
-          <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8 rounded-lg shadow-lg min-h-screen">
+          <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8 rounded-lg shadow-lg min-h-screen-dvh">
             <button
               onClick={() => setCurrentTest(null)}
               className="mb-4 px-4 py-2 bg-white/20 text-white rounded hover:bg-white/30 backdrop-blur-sm"
@@ -437,7 +437,7 @@ function TestComponentsContent() {
         )}
 
         {currentTest === 'essay' && (
-          <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8 rounded-lg shadow-lg min-h-screen">
+          <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8 rounded-lg shadow-lg min-h-screen-dvh">
             <button
               onClick={() => setCurrentTest(null)}
               className="mb-4 px-4 py-2 bg-white/20 text-white rounded hover:bg-white/30 backdrop-blur-sm"
@@ -458,7 +458,7 @@ function TestComponentsContent() {
         )}
 
         {currentTest === 'calendar' && (
-          <div className="bg-gradient-to-br from-amber-900 via-orange-900 to-red-900 p-8 rounded-lg shadow-lg min-h-screen">
+          <div className="bg-gradient-to-br from-amber-900 via-orange-900 to-red-900 p-8 rounded-lg shadow-lg min-h-screen-dvh">
             <button
               onClick={() => setCurrentTest(null)}
               className="mb-4 px-4 py-2 bg-white/20 text-white rounded hover:bg-white/30 backdrop-blur-sm"
@@ -545,7 +545,7 @@ function TestComponentsContent() {
         )}
 
         {currentTest === 'data' && (
-          <div className="bg-gradient-to-br from-slate-900 via-gray-900 to-zinc-900 p-8 rounded-lg shadow-lg min-h-screen">
+          <div className="bg-gradient-to-br from-slate-900 via-gray-900 to-zinc-900 p-8 rounded-lg shadow-lg min-h-screen-dvh">
             <button
               onClick={() => setCurrentTest(null)}
               className="mb-4 px-4 py-2 bg-white/20 text-white rounded hover:bg-white/30 backdrop-blur-sm"
@@ -583,7 +583,7 @@ function TestComponentsContent() {
         )}
 
         {currentTest === 'scholarshipMatcher' && (
-          <div className="bg-gradient-to-br from-green-900 via-emerald-900 to-teal-900 p-8 rounded-lg shadow-lg min-h-screen">
+          <div className="bg-gradient-to-br from-green-900 via-emerald-900 to-teal-900 p-8 rounded-lg shadow-lg min-h-screen-dvh">
             <button
               onClick={() => setCurrentTest(null)}
               className="mb-4 px-4 py-2 bg-white/20 text-white rounded hover:bg-white/30 backdrop-blur-sm"
@@ -649,7 +649,7 @@ function TestComponentsContent() {
         )}
 
         {currentTest === 'schoolSection' && (
-          <div className="bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 p-8 rounded-lg shadow-lg min-h-screen">
+          <div className="bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 p-8 rounded-lg shadow-lg min-h-screen-dvh">
             <button
               onClick={() => setCurrentTest(null)}
               className="mb-4 px-4 py-2 bg-white/20 text-white rounded hover:bg-white/30 backdrop-blur-sm"
@@ -814,7 +814,7 @@ function TestComponentsContent() {
         )}
 
         {currentTest === 'costComparison' && (
-          <div className="bg-gradient-to-br from-emerald-900 via-teal-900 to-cyan-900 p-8 rounded-lg shadow-2xl min-h-screen">
+          <div className="bg-gradient-to-br from-emerald-900 via-teal-900 to-cyan-900 p-8 rounded-lg shadow-2xl min-h-screen-dvh">
             <h2 className="text-3xl font-bold mb-6 text-white">💰 Cost Comparison Table</h2>
             <p className="text-lg text-white/80 mb-6">
               Compare the net price and financial aid across schools. This demonstrates EFC calculation, merit aid estimation, and 4-year cost projection.
@@ -924,7 +924,7 @@ function TestComponentsContent() {
         )}
 
         {currentTest === 'notifications' && (
-          <div className="bg-gradient-to-br from-amber-900 via-orange-900 to-yellow-900 p-8 rounded-lg shadow-2xl min-h-screen">
+          <div className="bg-gradient-to-br from-amber-900 via-orange-900 to-yellow-900 p-8 rounded-lg shadow-2xl min-h-screen-dvh">
             <h2 className="text-3xl font-bold mb-6 text-white">🔔 Notification System</h2>
             <p className="text-lg text-white/80 mb-8">
               A comprehensive toast notification system with 4 types, queue management, multiple positions, and smooth animations.
@@ -1076,7 +1076,7 @@ function TestComponentsContent() {
         )}
 
         {currentTest === 'statusBadge' && (
-          <div className="bg-gradient-to-br from-pink-900 via-rose-900 to-purple-900 p-8 rounded-lg shadow-2xl min-h-screen">
+          <div className="bg-gradient-to-br from-pink-900 via-rose-900 to-purple-900 p-8 rounded-lg shadow-2xl min-h-screen-dvh">
             <h2 className="text-3xl font-bold mb-6 text-white">🏷️ Status Badge Component</h2>
             <p className="text-lg text-white/80 mb-8">
               Reusable badge component with 8 variants, 3 sizes, and optional icons. Perfect for classifications, statuses, and labels.

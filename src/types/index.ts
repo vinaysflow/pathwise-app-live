@@ -37,6 +37,19 @@ export type {
 
 export { normalizeSchool } from './School.types';
 
+// Fit Score Types
+export type {
+  FitDimension,
+  FitFactor,
+  DimensionScore,
+  SchoolFitScore,
+  ClassificationExplanation,
+  FitWeights,
+  StudentFitProfile,
+} from './FitScore.types';
+
+export { DEFAULT_FIT_WEIGHTS } from './FitScore.types';
+
 // Goal Validation + Exploration Types
 export * from './ValidationResult.types';
 export * from './ExplorationProfile.types';

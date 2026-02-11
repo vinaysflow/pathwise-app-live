@@ -21,7 +21,7 @@ const Sidebar = () => {
   ];
 
   return (
-    <aside className="w-64 bg-white/10 backdrop-blur-lg border-r border-white/20 min-h-screen">
+    <aside className="w-64 bg-white/10 backdrop-blur-lg border-r border-white/20 min-h-screen-dvh">
       <div className="p-6">
         {/* Logo/Brand */}
         <div className="mb-8">

@@ -1,7 +1,11 @@
 // MOBILE-READY: Platform-agnostic profile access
-// This hook is the SINGLE SOURCE OF TRUTH for reading profile data
+// This hook is the SINGLE SOURCE OF TRUTH for reading profile data.
+//
+// Data priority: AuthContext (Supabase row) → localStorage cache → empty
+// AuthContext is always refreshed on login and after profile edits.
 
 import { useState, useEffect } from 'react';
+import { useAuth } from '../contexts/AuthContext';
 import { storageAdapter } from '../lib/storage';
 
 // Normalized profile shape - what consumers receive
@@ -188,6 +192,73 @@ export const cleanOrphanProfileKeys = () => {
   });
 };
 
+/**
+ * Normalize a raw profile object (from AuthContext or localStorage) to NormalizedProfile.
+ */
+function normalizeFromRaw(raw: Record<string, any>): NormalizedProfile {
+  if (!raw) return {};
+
+  const { major, majors } = normalizeMajor(raw);
+  const location = normalizeLocation(raw);
+  const { gpa, gpaRange } = normalizeGPA(raw);
+  const testScores = normalizeTestScores(raw);
+  const budget = normalizeBudget(raw);
+  const gpaRangeData =
+    raw.gpa_range && typeof raw.gpa_range === 'object' ? raw.gpa_range : null;
+  const testScoreRangeData =
+    raw.test_score_range && typeof raw.test_score_range === 'object' ? raw.test_score_range : null;
+
+  return {
+    // Identity
+    fullName: raw.full_name || raw.fullName || raw.name,
+    grade: raw.grade,
+    graduationYear:
+      typeof raw.graduation_year === 'number'
+        ? raw.graduation_year
+        : typeof raw.graduationYear === 'number'
+          ? raw.graduationYear
+          : undefined,
+    highSchool: raw.high_school || raw.highSchool || raw.school,
+
+    // Location
+    ...location,
+
+    // Academics
+    gpa,
+    gpaRange,
+    gpaRangeData,
+    ...testScores,
+    testScoreRangeData,
+
+    // Program preferences
+    major,
+    majors,
+    careerPath: raw.careerPath || raw.career_path,
+    interests: Array.isArray(raw.interests) ? raw.interests : raw.interests ? [raw.interests] : undefined,
+
+    // Financial
+    budget,
+    familyIncome: raw.family_income || raw.familyIncome,
+
+    // Preferences
+    preferredSize: raw.preferredSize || raw.preferred_size || raw.school_size_preference,
+    locationPreferences: raw.locationPreferences || raw.location_preferences || raw.location_preference
+      ? [raw.location_preference]
+      : undefined,
+
+    // Flags
+    firstGeneration: raw.firstGeneration || raw.first_generation,
+    profileComplete: raw.profile_complete || raw.profileComplete,
+    quickProfile: raw.quick_profile || raw.quickProfile,
+
+    // Debug
+    _raw: raw,
+  };
+}
+
+/**
+ * Load profile from localStorage cache (fallback when AuthContext is unavailable).
+ */
 function loadProfile(): NormalizedProfile {
   try {
     cleanOrphanProfileKeys();
@@ -195,107 +266,66 @@ function loadProfile(): NormalizedProfile {
     if (!stored) return {};
 
     const raw = JSON.parse(stored);
-
-    const { major, majors } = normalizeMajor(raw);
-    const location = normalizeLocation(raw);
-    const { gpa, gpaRange } = normalizeGPA(raw);
-    const testScores = normalizeTestScores(raw);
-    const budget = normalizeBudget(raw);
-    const gpaRangeData =
-      raw.gpa_range && typeof raw.gpa_range === 'object' ? raw.gpa_range : null;
-    const testScoreRangeData =
-      raw.test_score_range && typeof raw.test_score_range === 'object' ? raw.test_score_range : null;
-
-    if (import.meta.env.DEV) {
-      console.log('🔍 useProfile raw:', {
-        major: raw.major,
-        specific_major: raw.specific_major,
-        interests: raw.interests,
-        intendedMajors: raw.intendedMajors,
-      });
-    }
-
-    const normalizedProfile: NormalizedProfile = {
-      // Identity
-      fullName: raw.full_name || raw.fullName || raw.name,
-      grade: raw.grade,
-      graduationYear:
-        typeof raw.graduation_year === 'number'
-          ? raw.graduation_year
-          : typeof raw.graduationYear === 'number'
-            ? raw.graduationYear
-            : undefined,
-      highSchool: raw.high_school || raw.highSchool || raw.school,
-
-      // Location
-      ...location,
-
-      // Academics
-      gpa,
-      gpaRange,
-      gpaRangeData,
-      ...testScores,
-      testScoreRangeData,
-
-      // Program preferences
-      major,
-      majors,
-      careerPath: raw.careerPath || raw.career_path,
-      interests: Array.isArray(raw.interests) ? raw.interests : raw.interests ? [raw.interests] : undefined,
-
-      // Financial
-      budget,
-      familyIncome: raw.family_income || raw.familyIncome,
-
-      // Preferences
-      preferredSize: raw.preferredSize || raw.preferred_size,
-      locationPreferences: raw.locationPreferences || raw.location_preferences,
-
-      // Flags
-      firstGeneration: raw.firstGeneration || raw.first_generation,
-      profileComplete: raw.profile_complete || raw.profileComplete,
-      quickProfile: raw.quick_profile || raw.quickProfile,
-
-      // Debug
-      _raw: raw,
-    };
-    if (import.meta.env.DEV) {
-      console.log('🎯 useProfile normalized major:', normalizedProfile.major);
-    }
-    return normalizedProfile;
+    return normalizeFromRaw(raw);
   } catch (error) {
-    console.warn('Failed to load profile:', error);
+    console.warn('Failed to load profile from localStorage:', error);
     return {};
   }
 }
 
 /**
- * Main hook for accessing normalized profile data
+ * Main hook for accessing normalized profile data.
+ *
+ * Reads from AuthContext first (the canonical Supabase row), falling back
+ * to localStorage cache when AuthContext hasn't loaded yet.
+ * This ensures the profile is always fresh after edits.
  */
 export function useProfile(): {
   profile: NormalizedProfile;
   isLoading: boolean;
   reload: () => void;
 } {
-  const [profile, setProfile] = useState<NormalizedProfile>(() => loadProfile());
-  const [isLoading, setIsLoading] = useState(false);
+  // AuthContext holds the canonical Supabase row
+  let authProfile: Record<string, any> | null = null;
+  try {
+    const auth = useAuth();
+    authProfile = auth.profile;
+  } catch {
+    // useProfile may be called outside AuthProvider (tests, etc.) — fall back to localStorage
+  }
+
+  const [profile, setProfile] = useState<NormalizedProfile>(() => {
+    if (authProfile) return normalizeFromRaw(authProfile);
+    return loadProfile(); // localStorage fallback
+  });
+  const [isLoading, setIsLoading] = useState(!authProfile);
+
+  // Re-derive whenever AuthContext profile changes
+  useEffect(() => {
+    if (authProfile) {
+      setProfile(normalizeFromRaw(authProfile));
+      setIsLoading(false);
+    }
+  }, [authProfile]);
 
   const reload = () => {
-    setProfile(loadProfile());
+    if (authProfile) {
+      setProfile(normalizeFromRaw(authProfile));
+    } else {
+      setProfile(loadProfile());
+    }
   };
 
   useEffect(() => {
-    setProfile(loadProfile());
-    setIsLoading(false);
-
-    // Listen for storage changes (cross-tab sync)
+    // Listen for storage changes (cross-tab sync — still useful for multi-tab)
     const handleStorageChange = (event: StorageEvent) => {
-      if (event.key === PROFILE_KEY) {
+      if (event.key === PROFILE_KEY && !authProfile) {
         reload();
       }
     };
 
-    // Listen for same-tab profile updates
+    // Listen for same-tab profile updates (covers cases where AuthContext
+    // hasn't re-rendered yet but localStorage was just written)
     const handleProfileUpdated = () => {
       reload();
     };
@@ -306,7 +336,7 @@ export function useProfile(): {
       window.removeEventListener('storage', handleStorageChange);
       window.removeEventListener('profile-updated', handleProfileUpdated);
     };
-  }, []);
+  }, [authProfile]);
 
   return { profile, isLoading, reload };
 }

@@ -12,7 +12,7 @@ const PrivacyPolicyPage = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="gradient-bg min-h-screen py-12 px-4">
+    <div className="gradient-bg min-h-screen-dvh py-12 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12 fade-in">

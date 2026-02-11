@@ -8,12 +8,56 @@
 import type { StudentProfile } from '../../../types/StudentProfile.types';
 import type { School } from '../../../types/School.types';
 import type { ClassificationResult } from './types/Classification.types';
-import { normalizeSchool, getAdmissionProbability } from './utils/classificationHelpers';
+import { normalizeSchool, getAdmissionProbability, computePercentiles } from './utils/classificationHelpers';
 import {
   CLASSIFICATION_THRESHOLDS,
   DISPLAY_CONFIG,
 } from './constants/classificationConstants';
 import { logError } from '../../utils/monitoring';
+
+/**
+ * Generate a human-readable explanation for WHY a school is classified
+ * as reach/match/safety. This tells the student what factors drove the result.
+ */
+function generateClassificationReason(
+  category: string,
+  chance: number,
+  student: StudentProfile,
+  school: School
+): string {
+  try {
+    const normalized = normalizeSchool(school);
+    const { gpaPercentile, satPercentile } = computePercentiles(student, normalized);
+    const parts: string[] = [];
+
+    if (category === 'safety') {
+      if (gpaPercentile >= 75) parts.push('Your GPA is above the 75th percentile for admitted students');
+      if (satPercentile >= 75) parts.push('Your test scores are above the 75th percentile');
+      if (chance >= 85) parts.push(`High admission probability (${chance}%)`);
+      if (parts.length === 0) parts.push('Strong overall academic profile for this school');
+    } else if (category === 'reach') {
+      const acceptanceRate = normalized.acceptanceRate ?? 50;
+      if (acceptanceRate < 15) parts.push(`Highly selective school (${Math.round(acceptanceRate)}% acceptance rate)`);
+      if (gpaPercentile < 40) parts.push('Your GPA is below the typical range for admitted students');
+      if (satPercentile < 40) parts.push('Your test scores are below the typical range');
+      if (chance < 30) parts.push(`Lower admission probability (${chance}%)`);
+      if (parts.length === 0) parts.push('Competitive admission — challenging but possible');
+    } else {
+      // Match
+      if (gpaPercentile >= 50 && gpaPercentile < 75) parts.push('Your GPA is in the competitive range');
+      if (satPercentile >= 50 && satPercentile < 75) parts.push('Your test scores are in the competitive range');
+      parts.push(`Moderate admission probability (${chance}%)`);
+    }
+
+    return parts.join('. ') + '.';
+  } catch {
+    return category === 'safety'
+      ? 'Strong candidate for this school.'
+      : category === 'reach'
+        ? 'Competitive admission — challenging but possible.'
+        : 'Competitive applicant for this school.';
+  }
+}
 
 /**
  * Classifies a school for a student as Safety, Match, or Reach
@@ -82,6 +126,7 @@ export function classifySchool(
     // Elite guard: Schools below 5% acceptance are always Reach
     if (acceptanceRate < CLASSIFICATION_THRESHOLDS.eliteGuardRate) {
       const chance = getAdmissionProbability(student, normalized);
+      const reason = generateClassificationReason('reach', chance, student, school);
       return {
         label: DISPLAY_CONFIG.reach.label,
         category: DISPLAY_CONFIG.reach.category,
@@ -90,13 +135,13 @@ export function classifySchool(
           icon: DISPLAY_CONFIG.reach.icon,
         }),
         chance,
+        reason,
       };
     }
 
     // CRITICAL FIX: Auto-admit schools (95%+ acceptance) are always Safety
-    // This prevents the bug where 100% acceptance schools get classified as Match
-    // due to probability capping in the multiplier logic
     if (acceptanceRate >= 95) {
+      const safetyChance = Math.min(95, acceptanceRate);
       return {
         label: DISPLAY_CONFIG.safety.label,
         category: DISPLAY_CONFIG.safety.category,
@@ -104,7 +149,8 @@ export function classifySchool(
           color: DISPLAY_CONFIG.safety.color,
           icon: DISPLAY_CONFIG.safety.icon,
         }),
-        chance: Math.min(95, acceptanceRate), // Use actual acceptance rate, capped at 95
+        chance: safetyChance,
+        reason: `Open admissions school (${Math.round(acceptanceRate)}% acceptance rate).`,
       };
     }
 
@@ -122,6 +168,7 @@ export function classifySchool(
           icon: DISPLAY_CONFIG.safety.icon,
         }),
         chance,
+        reason: generateClassificationReason('safety', chance, student, school),
       };
     }
 
@@ -135,6 +182,7 @@ export function classifySchool(
           icon: DISPLAY_CONFIG.match.icon,
         }),
         chance,
+        reason: generateClassificationReason('match', chance, student, school),
       };
     }
 
@@ -147,6 +195,7 @@ export function classifySchool(
         icon: DISPLAY_CONFIG.reach.icon,
       }),
       chance,
+      reason: generateClassificationReason('reach', chance, student, school),
     };
   } catch (error) {
     logError(error as Error, {

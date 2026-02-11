@@ -208,8 +208,8 @@ describe('ValueCards', () => {
       const trustSignal = screen.getByText(/proven & trusted/i);
       expect(trustSignal).toBeInTheDocument();
 
-      // Verify community mention
-      expect(screen.getByText(/growing community/i)).toBeInTheDocument();
+      // Verify student-focused copy
+      expect(screen.getByText(/navigating college admissions/i)).toBeInTheDocument();
     });
   });
 

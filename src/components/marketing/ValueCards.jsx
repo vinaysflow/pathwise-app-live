@@ -77,7 +77,7 @@ export default function ValueCards() {
     {
       icon: <AIBrainIcon />,
       headline: 'Data & AI Powered',
-      description: 'Our advanced algorithms analyze thousands of data points to find your perfect college matches with precision.',
+      description: 'Our algorithms analyze 1,000+ schools and 140+ scholarships to find your perfect college matches with precision.',
     },
     {
       icon: <DashboardIcon />,
@@ -87,7 +87,7 @@ export default function ValueCards() {
     {
       icon: <GrowthIcon />,
       headline: 'Proven & Trusted',
-      description: 'Join a growing community of students who are navigating college admissions with confidence and success.',
+      description: 'Built for students navigating college admissions. Get reach, match, and safety schools tailored to your profile.',
     },
   ];
 

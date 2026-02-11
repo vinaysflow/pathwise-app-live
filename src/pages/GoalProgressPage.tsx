@@ -156,7 +156,7 @@ export default function GoalProgressPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-black text-white p-6">
+      <div className="min-h-screen-dvh bg-gradient-to-br from-purple-900 via-blue-900 to-black text-white p-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center py-12">
             <div className="animate-spin text-4xl mb-4">⏳</div>
@@ -169,7 +169,7 @@ export default function GoalProgressPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-black text-white p-6">
+      <div className="min-h-screen-dvh bg-gradient-to-br from-purple-900 via-blue-900 to-black text-white p-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center py-12">
             <p className="text-red-400 mb-4">{error}</p>
@@ -186,7 +186,7 @@ export default function GoalProgressPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-black text-white p-6">
+    <div className="min-h-screen-dvh bg-gradient-to-br from-purple-900 via-blue-900 to-black text-white p-6">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">

@@ -34,7 +34,10 @@ export const AuthProvider = ({ children }) => {
   const [session, setSession] = useState(null);
 
   /**
-   * Fetch user profile from database
+   * Fetch user profile from database and sync to all stores.
+   *
+   * This is the SINGLE PLACE where Supabase → React state → localStorage
+   * sync happens. All other profile consumers read from AuthContext.
    */
   const fetchUserProfile = async (userId) => {
     if (!userId) return;
@@ -44,17 +47,19 @@ export const AuthProvider = ({ children }) => {
 
       if (error) {
         console.error('Error fetching profile:', error);
-        // Profile doesn't exist yet - that's okay, they'll complete it later
         setProfile(null);
         return;
       }
 
       if (data) {
+        // Store the FULL Supabase row — not a subset.
+        // This is the single source of truth for profile data.
         setProfile(data);
 
-        // Sync DB profile to localStorage for ResultsPage and ProtectedRoute
-        // This ensures multi-device users get correct data even with empty localStorage
+        // Cache to localStorage for offline / fast reload.
+        // Write the full row so downstream consumers see all fields.
         const profileForStorage = {
+          // Core fields
           grade: data.grade || data.grade_level,
           state: data.state,
           residency_country: data.residency_country || 'us',
@@ -65,20 +70,37 @@ export const AuthProvider = ({ children }) => {
           major: data.major || data.major_interests,
           profile_complete: data.profile_complete ?? data.profile_completed ?? true,
           quick_profile: data.quick_profile ?? true,
-          // Preserve any extra fields from DB
+          // Extended fields (previously missing from cache)
           extracurriculars: data.extracurriculars,
           awards: data.awards,
           first_generation: data.first_generation,
           financial_need_level: data.financial_need_level,
+          full_name: data.full_name,
+          high_school: data.high_school,
+          graduation_year: data.graduation_year,
+          sat_score: data.sat_score,
+          act_score: data.act_score,
+          intended_majors: data.intended_majors,
+          interests: data.interests,
+          test_type: data.test_type,
+          family_income: data.family_income,
+          demographics: data.demographics,
+          // Location / campus preferences
+          location_preference: data.location_preference,
+          school_size_preference: data.school_size_preference,
+          career_path: data.career_path,
+          career_earnings_goal: data.career_earnings_goal,
         };
         StorageHelper.save('profile', profileForStorage);
+
+        // Notify same-tab listeners (useProfile and others)
+        window.dispatchEvent(new Event('profile-updated'));
 
         // Set role from profile if available
         if (data.grade_level && !userRole) {
           setUserRole('student');
         }
       } else {
-        // No profile yet - that's okay
         setProfile(null);
       }
     } catch (error) {
@@ -86,6 +108,18 @@ export const AuthProvider = ({ children }) => {
       setProfile(null);
     }
   };
+
+  /**
+   * Refresh profile from Supabase.
+   *
+   * Call this after saving profile data (e.g., QuickProfilePage, ProfileSetupPage)
+   * to ensure AuthContext, localStorage, and all consumers are in sync.
+   */
+  const refreshProfile = useCallback(async () => {
+    if (user?.id) {
+      await fetchUserProfile(user.id);
+    }
+  }, [user]);
 
   // Initialize auth state
   useEffect(() => {
@@ -151,6 +185,14 @@ export const AuthProvider = ({ children }) => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, session) => {
         console.log('🔐 AuthContext: onAuthStateChange event:', event);
+
+        // Handle password recovery deep link
+        if (event === 'PASSWORD_RECOVERY') {
+          // Redirect to auth page with reset mode
+          window.location.href = '/auth?mode=reset';
+          return;
+        }
+
         if (session?.user) {
           setUser(session.user);
           setSession(session);
@@ -177,8 +219,17 @@ export const AuthProvider = ({ children }) => {
     import('@capacitor/app').then(({ App }) => {
       App.addListener('appUrlOpen', async ({ url }) => {
         if (url.includes('auth/callback')) {
+          // OAuth callback — close the in-app browser
           const { Browser } = await import('@capacitor/browser');
           await Browser.close();
+        } else if (url.includes('type=recovery') || url.includes('auth?mode=reset')) {
+          // Password reset deep link — extract tokens from hash
+          // Supabase will fire PASSWORD_RECOVERY via onAuthStateChange
+          try {
+            window.location.hash = new URL(url).hash;
+          } catch {
+            // ignore invalid URL
+          }
         }
       }).then(handle => { cleanup = handle; });
     });
@@ -332,6 +383,7 @@ export const AuthProvider = ({ children }) => {
     signOut,
     setRole,
     signInWithGoogle,
+    refreshProfile,
     isAuthenticated: !!user,
     profileCompleted: profile?.profile_complete || false, // FIX: Use 'profile_complete' not 'profile_completed'
   };

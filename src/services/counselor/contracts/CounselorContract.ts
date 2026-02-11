@@ -1,0 +1,236 @@
+/**
+ * Counselor Contract Types
+ *
+ * Shared type definitions for the Vidya counselor integration.
+ * These types define the shape of data PathWiz sends to Vidya
+ * when starting a counselor session.
+ *
+ * CONTRACT: These types must match the Zod schema in Vidya's
+ * tutor.ts route (StartSessionSchema → clientContext).
+ *
+ * Variant: COLLEGE_US (PathWiz sends CounselorClientContext)
+ */
+
+// ============================================
+// CLIENT CONTEXT (sent to Vidya per request)
+// ============================================
+
+/** Full context assembled by PathWiz and sent to Vidya */
+export interface CounselorClientContext {
+  studentContext: StudentContext;
+  applicationState: ApplicationState;
+  behavioralSignals?: BehavioralSignals;
+}
+
+/** Student profile information */
+export interface StudentContext {
+  /** Student's grade level (9-12) */
+  grade: 9 | 10 | 11 | 12;
+  /** Human-readable grade level */
+  gradeLevel: 'freshman' | 'sophomore' | 'junior' | 'senior';
+  /** GPA range [min, max] or null if unknown */
+  gpaRange: [number, number] | null;
+  /** Test score ranges or null if not taken */
+  testScoreRange: {
+    sat?: [number, number];
+    act?: [number, number];
+  } | null;
+  /** Which test the student is taking */
+  testType: 'SAT' | 'ACT' | 'Neither' | null;
+  /** US state of residence */
+  state: string | null;
+  /** Country of residency */
+  residencyCountry: string;
+  /** Areas of academic interest */
+  majorInterests: string[];
+  /** Annual budget for college or null */
+  budget: number | null;
+  /** Whether the student is first-generation college */
+  firstGeneration: boolean;
+  /** Whether the student is an international applicant */
+  internationalStatus: boolean;
+  /** Education system (e.g., "US", "IB", "A-Level") */
+  educationSystem: string | null;
+  /** Whether the student has a disability */
+  disabilityStatus: boolean;
+  /** Whether an IEP is currently active */
+  iepActive: boolean;
+  /** List of accommodations or null */
+  accommodations: string[] | null;
+}
+
+/** Current state of the student's applications */
+export interface ApplicationState {
+  /** Total number of schools on the list */
+  totalApplications: number;
+  /** Number of applications submitted */
+  submittedCount: number;
+  /** Number of reach schools */
+  reachCount: number;
+  /** Number of match schools */
+  matchCount: number;
+  /** Number of safety schools */
+  safetyCount: number;
+  /** Portfolio balance score (0-100) */
+  portfolioBalanceScore: number;
+  /** Upcoming deadlines (nearest first) */
+  upcomingDeadlines: Array<{
+    school: string;
+    date: string;
+    type: string;
+  }>;
+  /** Essays currently being worked on */
+  essaysInProgress: Array<{
+    school: string;
+    prompt: string;
+    wordCount: number;
+  }>;
+}
+
+/** Behavioral signals from user activity */
+export interface BehavioralSignals {
+  /** ISO timestamp of last activity */
+  lastActiveAt: string;
+  /** Engagement level derived from activity patterns */
+  engagementLevel: 'high' | 'medium' | 'low';
+  /** Days since the student last edited an essay, or null */
+  daysSinceLastEssayEdit: number | null;
+}
+
+// ============================================
+// ODEE CAREER CONTEXT (for reference)
+// ============================================
+
+/**
+ * Career context shape for ODEE (variant: CAREER_INDIA).
+ * Defined here for reference — ODEE implements their own assembler.
+ * These fields map to the ODEE ERD tables.
+ */
+export interface CareerContext {
+  /** Career exploration stage */
+  bucket: 'AWARENESS' | 'EXPLORATION' | 'NARROWING' | 'COMMITMENT';
+  /** Primary career goal */
+  careerGoal: string | null;
+  /** RIASEC personality profile */
+  riasecProfile: Record<string, number> | null;
+  /** Stream hint (Science, Commerce, Arts) */
+  streamHint: string | null;
+  /** Gap analysis: skills vs requirements */
+  gapAnalysis: {
+    strengths?: string[];
+    gaps?: string[];
+    recommendations?: string[];
+  } | null;
+  /** Evidence summary from exploration activities */
+  evidenceSummary: string | null;
+  /** Recent active mode events */
+  activeModeEvents: any[];
+  /** Number of careers explored */
+  careersExploredCount: number;
+  /** Family context and expectations */
+  familyContext: Record<string, any> | null;
+}
+
+// ============================================
+// SESSION REQUEST / RESPONSE TYPES
+// ============================================
+
+/** Request body for starting a counselor session */
+export interface CounselorSessionStartRequest {
+  subject: 'COUNSELING';
+  language: 'EN';
+  problemText: string;
+  clientContext: CounselorClientContext;
+  clientUserId: string;
+  variant: 'COLLEGE_US';
+}
+
+/** Response from starting a counselor session */
+export interface CounselorSessionStartResponse {
+  success: boolean;
+  session: {
+    id: string;
+    subject: string;
+    language: string;
+  };
+  messages: Array<{
+    id: string;
+    role: 'user' | 'assistant';
+    content: string;
+    metadata?: CounselorMessageMetadata;
+    timestamp: string;
+  }>;
+}
+
+/** Response from sending a counselor message */
+export interface CounselorSendMessageResponse {
+  success: boolean;
+  message: {
+    id: string;
+    role: 'assistant';
+    content: string;
+    language: string;
+    metadata?: CounselorMessageMetadata;
+    timestamp: string;
+  };
+}
+
+/** Metadata on counselor assistant messages */
+export interface CounselorMessageMetadata {
+  questionType?: string;
+  hintLevel?: number;
+  counselorIntent?: string;
+  counselorUrgency?: string;
+  counselorSuggestedFocus?: string;
+}
+
+// ============================================
+// MOCK DATA (for local development)
+// ============================================
+
+/**
+ * Returns a mock CounselorClientContext for local development.
+ * Use when VITE_USE_MOCK_COUNSELOR_CONTEXT=true.
+ */
+export function getMockCounselorContext(): CounselorClientContext {
+  return {
+    studentContext: {
+      grade: 11,
+      gradeLevel: 'junior',
+      gpaRange: [3.5, 4.0],
+      testScoreRange: { sat: [1350, 1450] },
+      testType: 'SAT',
+      state: 'California',
+      residencyCountry: 'US',
+      majorInterests: ['Computer Science', 'Data Science'],
+      budget: 50000,
+      firstGeneration: false,
+      internationalStatus: false,
+      educationSystem: 'US',
+      disabilityStatus: false,
+      iepActive: false,
+      accommodations: null,
+    },
+    applicationState: {
+      totalApplications: 8,
+      submittedCount: 0,
+      reachCount: 3,
+      matchCount: 3,
+      safetyCount: 2,
+      portfolioBalanceScore: 72,
+      upcomingDeadlines: [
+        { school: 'Stanford University', date: '2026-01-02', type: 'Regular Decision' },
+        { school: 'UC Berkeley', date: '2025-11-30', type: 'Regular Decision' },
+      ],
+      essaysInProgress: [
+        { school: 'Common App', prompt: 'Personal Statement', wordCount: 320 },
+        { school: 'Stanford', prompt: 'What matters to you?', wordCount: 0 },
+      ],
+    },
+    behavioralSignals: {
+      lastActiveAt: new Date().toISOString(),
+      engagementLevel: 'medium',
+      daysSinceLastEssayEdit: 3,
+    },
+  };
+}

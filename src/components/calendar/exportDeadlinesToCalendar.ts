@@ -4,6 +4,7 @@
  * Exports college deadlines to iCal format for calendar import
  */
 
+import { Capacitor } from '@capacitor/core';
 import type { Deadline } from './CalendarIntegration.types';
 import { ICAL_CONSTANTS, DEFAULTS } from './CalendarIntegration.types';
 
@@ -52,14 +53,30 @@ ${vevents}
 
 END:VCALENDAR`;
 
-    // Create blob and trigger download
-    const blob = new Blob([icalData], { type: 'text/calendar;charset=utf-8' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = DEFAULTS.fileDownloadName;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    if (Capacitor.isNativePlatform()) {
+      // Native: write to cache dir and open share sheet
+      const { Filesystem, Directory } = await import('@capacitor/filesystem');
+      const { Share } = await import('@capacitor/share');
+      await Filesystem.writeFile({
+        path: DEFAULTS.fileDownloadName,
+        data: icalData,
+        directory: Directory.Cache,
+      });
+      const uri = await Filesystem.getUri({
+        path: DEFAULTS.fileDownloadName,
+        directory: Directory.Cache,
+      });
+      await Share.share({ title: 'College Deadlines', url: uri.uri });
+    } else {
+      // Web: standard <a>.click() download
+      const blob = new Blob([icalData], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = DEFAULTS.fileDownloadName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
 
     console.log('📅 Calendar exported successfully');
     return true;

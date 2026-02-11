@@ -294,7 +294,7 @@ describe('InstantMatchPreview', () => {
       await userEvent.click(budgetButton);
 
       await waitFor(() => {
-        expect(screen.getByText(/Join.*students using PathWiz/)).toBeInTheDocument();
+        expect(screen.getByText(/Join students using MyPathWiz/)).toBeInTheDocument();
       }, { timeout: 2000 });
     });
 

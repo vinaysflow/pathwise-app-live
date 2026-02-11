@@ -4,6 +4,7 @@ import Sidebar from './Sidebar';
 import Header from './Header';
 import BottomTabBar from './BottomTabBar';
 import AlphaBadge from '../branding/AlphaBadge';
+import { useNetworkStatus } from '../../lib/networkStatus';
 
 /**
  * Main Layout Component (Mobile-First)
@@ -17,8 +18,10 @@ import AlphaBadge from '../branding/AlphaBadge';
  */
 
 const MainLayout = () => {
+  const { isOnline } = useNetworkStatus();
+
   return (
-    <div className="gradient-bg min-h-screen flex">
+    <div className="gradient-bg min-h-screen-dvh flex" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
       {/* Alpha Badge */}
       <AlphaBadge />
 
@@ -29,6 +32,13 @@ const MainLayout = () => {
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col overflow-hidden">
+        {/* Offline Banner */}
+        {!isOnline && (
+          <div className="bg-yellow-500/20 border-b border-yellow-500/30 px-4 py-2 text-center text-sm text-yellow-200 font-medium">
+            You're offline — some features may be unavailable
+          </div>
+        )}
+
         {/* Header - Simplified on mobile */}
         <Header />
 

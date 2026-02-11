@@ -251,6 +251,12 @@ export interface School {
   /** Whether demonstrated interest is tracked */
   demonstratedInterestTracked?: boolean;
 
+  /** CDS Section C7: Level of importance of demonstrated interest.
+   *  ~25% of schools rate this "important" or higher. */
+  demonstratedInterestImportance?: 'very_important' | 'important' | 'considered' | 'not_considered' | 'unknown';
+  /** Snake-case alias for V2 scorers */
+  demonstrated_interest_importance?: 'very_important' | 'important' | 'considered' | 'not_considered' | 'unknown';
+
   // Metadata
   /** Data source */
   dataSource?: string;
@@ -276,6 +282,26 @@ export interface School {
 
   /** Recommended next steps */
   nextSteps?: NextStep[];
+
+  // --- Classification Explainability (added at match time) ---
+
+  /** Human-readable reason for reach/match/safety classification */
+  classificationReason?: string;
+
+  /** Deal-breaker issues that forced Reach classification */
+  classificationDealBreakers?: string[];
+
+  /** Non-critical warnings about this school */
+  classificationWarnings?: string[];
+
+  /** Per-dimension fit scores with reasons and actionable advice */
+  dimensionScores?: Array<{
+    dimension: string;
+    score: number;
+    reason: string;
+    actionable?: string;
+    confidence: string;
+  }>;
 }
 
 /**

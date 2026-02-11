@@ -7,6 +7,8 @@ import { EssayReuseSuggestions } from '../components/essay/EssayReuseSuggestions
 import EmptyState from '../components/ui/EmptyState';
 import { useFeatureGate } from '../hooks/useFeatureGate';
 import { UpgradeModal } from '../components/UpgradeModal';
+import ConfirmDialog from '../components/ui/ConfirmDialog';
+import { useConfirmDialog } from '../hooks/useConfirmDialog';
 import toast from 'react-hot-toast';
 
 /**
@@ -25,6 +27,7 @@ const STATUS_OPTIONS = [
 ];
 
 const EssaysPage = () => {
+  const { dialogProps, showConfirm } = useConfirmDialog();
   const { user } = useAuth();
   const [essays, setEssays] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -175,21 +178,25 @@ const EssaysPage = () => {
     }
   };
 
-  const handleDeleteEssay = async (essayId) => {
-    if (!confirm('Are you sure you want to delete this essay? This cannot be undone.')) {
-      return;
-    }
-
-    try {
-      setUpdating(essayId);
-      await EssayService.delete(essayId);
-      await loadEssays();
-    } catch (err) {
-      console.error('Failed to delete essay:', err);
-      toast.error('Failed to delete essay');
-    } finally {
-      setUpdating(null);
-    }
+  const handleDeleteEssay = (essayId) => {
+    showConfirm({
+      title: 'Delete Essay',
+      message: 'Are you sure you want to delete this essay? This cannot be undone.',
+      confirmLabel: 'Delete',
+      variant: 'danger',
+      onConfirm: async () => {
+        try {
+          setUpdating(essayId);
+          await EssayService.delete(essayId);
+          await loadEssays();
+        } catch (err) {
+          console.error('Failed to delete essay:', err);
+          toast.error('Failed to delete essay');
+        } finally {
+          setUpdating(null);
+        }
+      },
+    });
   };
 
   const handleStartEditing = (essay) => {
@@ -314,6 +321,7 @@ const EssaysPage = () => {
 
   return (
     <div className="fade-in">
+      <ConfirmDialog {...dialogProps} />
       <UpgradeModal
         isOpen={showUpgrade}
         onClose={() => setShowUpgrade(false)}

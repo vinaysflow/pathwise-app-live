@@ -41,37 +41,15 @@ if (!supabaseAnonKey) {
  * - Authentication
  * - Storage (future)
  */
-// On native, store auth tokens in Capacitor Preferences (secure, durable).
-// On web, leave undefined so Supabase uses its default localStorage behavior.
-const authStorage = Capacitor.isNativePlatform()
-  ? (() => {
-      // Lazy-load Preferences to avoid bundling on web
-      const getPrefs = () => import('@capacitor/preferences').then((m) => m.Preferences);
-      return {
-        getItem: async (key: string) => {
-          const Preferences = await getPrefs();
-          const { value } = await Preferences.get({ key });
-          return value;
-        },
-        setItem: async (key: string, value: string) => {
-          const Preferences = await getPrefs();
-          await Preferences.set({ key, value });
-        },
-        removeItem: async (key: string) => {
-          const Preferences = await getPrefs();
-          await Preferences.remove({ key });
-        },
-      };
-    })()
-  : undefined;
-
+// Use default localStorage for auth token storage on all platforms.
+// Android WebView supports localStorage natively, so no custom storage needed.
+// Capacitor Preferences was causing auth operations to hang on Android.
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: !Capacitor.isNativePlatform(),
     flowType: 'pkce',
-    ...(authStorage && { storage: authStorage }),
   }
 });
 

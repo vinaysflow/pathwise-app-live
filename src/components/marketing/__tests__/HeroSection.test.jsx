@@ -23,7 +23,7 @@ describe('HeroSection', () => {
       renderWithProviders(<HeroSection onCTAClick={mockOnCTAClick} />);
 
       // Looking for key phrases in the subtitle
-      expect(screen.getByText(/ai-powered|personalized|college matching/i)).toBeInTheDocument();
+      expect(screen.getByText(/1,000\+ colleges/i)).toBeInTheDocument();
     });
 
     it('should render the Try it for FREE CTA button', () => {
@@ -147,7 +147,7 @@ describe('HeroSection', () => {
 
       const heroSection = container.querySelector('section');
       // Should use full viewport height or min-height
-      expect(heroSection.className).toMatch(/min-h-screen|h-screen/);
+      expect(heroSection.className).toMatch(/min-h-screen-dvh|h-screen/);
     });
   });
 

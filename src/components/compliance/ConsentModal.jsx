@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { storageAdapter } from '../../lib/storage';
+import { storageAdapter, sessionAdapter } from '../../lib/storage';
 
 /**
  * Consent Modal - FERPA/Data Collection Consent
@@ -45,7 +45,7 @@ const ConsentModal = ({ onConsent }) => {
   const handleExit = () => {
     // Clear all storage and reload
     storageAdapter.clear();
-    sessionStorage.clear();
+    sessionAdapter.clear();
     window.location.reload();
   };
 

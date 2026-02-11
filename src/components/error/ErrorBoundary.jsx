@@ -75,7 +75,7 @@ class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       // Fallback UI
       return (
-        <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-black flex items-center justify-center p-4">
+        <div className="min-h-screen-dvh bg-gradient-to-br from-purple-900 via-blue-900 to-black flex items-center justify-center p-4">
           <div className="glass rounded-2xl p-8 max-w-2xl w-full border-2 border-red-500/30 bg-red-500/5">
             {/* Error Icon */}
             <div className="text-center mb-6">

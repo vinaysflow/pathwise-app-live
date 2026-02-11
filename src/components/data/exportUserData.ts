@@ -4,6 +4,7 @@
  * Exports complete user profile to JSON file for backup
  */
 
+import { Capacitor } from '@capacitor/core';
 import type { UserData } from './DataManagement.types';
 import { STORAGE_KEYS, EXPORT_CONFIG } from './DataManagement.types';
 import { storageAdapter } from '../../lib/storage';
@@ -16,7 +17,7 @@ import { storageAdapter } from '../../lib/storage';
  *
  * @returns boolean - True if export successful, false on error
  */
-export function exportUserData(): boolean {
+export async function exportUserData(): Promise<boolean> {
   try {
     // Collect data from localStorage
     const userData: UserData = {
@@ -41,19 +42,33 @@ export function exportUserData(): boolean {
     // Convert to formatted JSON
     const jsonData = JSON.stringify(userData, null, 2);
 
-    // Create blob and download link
-    const blob = new Blob([jsonData], { type: 'application/json' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-
-    // Generate filename with current date
     const dateStr = new Date().toISOString().split('T')[0];
-    link.download = `${EXPORT_CONFIG.FILE_PREFIX}-${dateStr}${EXPORT_CONFIG.FILE_EXTENSION}`;
+    const filename = `${EXPORT_CONFIG.FILE_PREFIX}-${dateStr}${EXPORT_CONFIG.FILE_EXTENSION}`;
 
-    // Trigger download
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    if (Capacitor.isNativePlatform()) {
+      // Native: write to cache dir and open share sheet
+      const { Filesystem, Directory } = await import('@capacitor/filesystem');
+      const { Share } = await import('@capacitor/share');
+      await Filesystem.writeFile({
+        path: filename,
+        data: jsonData,
+        directory: Directory.Cache,
+      });
+      const uri = await Filesystem.getUri({
+        path: filename,
+        directory: Directory.Cache,
+      });
+      await Share.share({ title: 'PathWise Backup', url: uri.uri });
+    } else {
+      // Web: standard <a>.click() download
+      const blob = new Blob([jsonData], { type: 'application/json' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
 
     console.log('💾 User data exported successfully');
     return true;

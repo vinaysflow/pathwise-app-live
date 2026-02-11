@@ -285,11 +285,12 @@ export function computePercentiles(student: StudentProfile, school: School): Per
   const gpaPercentile = gpa != null ? calculatePercentile(gpa, schoolGpa25, schoolGpa75) : null;
   const satPercentile = sat != null ? calculatePercentile(sat, schoolSat25, schoolSat75) : null;
 
-  // Overall: average of available dimensions, or neutral 50 if neither is present.
-  // This ensures underclassmen without GPA/SAT are not penalised.
+  // Overall: WEIGHTED average of available dimensions, or neutral 50 if neither is present.
+  // Research-backed 65/35 GPA:SAT split — GPA is a stronger predictor of college
+  // graduation and AOs weight it more heavily than test scores.
   let overallPercentile: number;
   if (gpaPercentile != null && satPercentile != null) {
-    overallPercentile = (gpaPercentile + satPercentile) / 2;
+    overallPercentile = (gpaPercentile * 0.65) + (satPercentile * 0.35);
   } else if (gpaPercentile != null) {
     overallPercentile = gpaPercentile;
   } else if (satPercentile != null) {

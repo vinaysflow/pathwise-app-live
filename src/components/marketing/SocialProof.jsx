@@ -40,6 +40,9 @@ export default function SocialProof() {
     }
   ];
 
+  // TODO: Sync testimonials with pitch deck (~/Downloads/MyPathWiz_pitchdeck).
+  // Replace quote/author/school with real quotes when available.
+  // See INVESTOR_READY_CHECKLIST.md for details.
   const testimonials = [
     {
       id: 1,

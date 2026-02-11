@@ -381,7 +381,7 @@ const InstantMatchPreview = ({ onSignupClick }) => {
                 <div key={i} className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 border-2 border-gray-900" />
               ))}
             </div>
-            <span>Join 10,247 students using PathWiz</span>
+            <span>Join students using MyPathWiz</span>
           </div>
         </div>
 

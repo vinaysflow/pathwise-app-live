@@ -13,7 +13,7 @@ export default function MarketingFooter() {
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-gray-500">
           {/* Copyright */}
           <div>
-            © 2025 PathWiz. All rights reserved.
+            © 2025 MyPathWiz. All rights reserved.
           </div>
 
           {/* Links */}

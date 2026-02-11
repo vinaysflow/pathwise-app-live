@@ -24,6 +24,23 @@ export interface ClassificationResult {
   icon?: string;
   /** Admission probability percentage (0-100) */
   chance?: number;
+
+  // --- Explainability (enriched when includeDisplay is true) ---
+
+  /** Human-readable reason for the classification (e.g., "Your GPA is above the 75th percentile") */
+  reason?: string;
+  /** Deal-breaker issues that force a Reach classification */
+  dealBreakers?: string[];
+  /** Non-critical warnings about this school */
+  warnings?: string[];
+  /** Per-dimension score breakdown for the UI */
+  dimensionScores?: Array<{
+    dimension: string;
+    score: number;
+    reason: string;
+    actionable?: string;
+    confidence: string;
+  }>;
 }
 
 /**

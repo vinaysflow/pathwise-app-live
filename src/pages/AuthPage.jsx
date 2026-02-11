@@ -90,7 +90,7 @@ const AuthPage = () => {
   };
 
   return (
-    <div className="gradient-bg min-h-screen flex items-center justify-center p-4 md:p-6">
+    <div className="gradient-bg min-h-screen-dvh flex items-center justify-center p-4 md:p-6">
       <div className="glass rounded-xl md:rounded-2xl p-6 md:p-8 max-w-md w-full fade-in">
         {/* Header */}
         <div className="text-center mb-6 md:mb-8">

@@ -10,7 +10,7 @@ export default function HeroSection({ onCTAClick = null }) {
 
   return (
     <section
-      className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12 bg-gradient-to-br from-purple-600 via-blue-500 to-pink-500 transition-all duration-700 overflow-hidden"
+      className="relative min-h-screen-dvh flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12 bg-gradient-to-br from-purple-600 via-blue-500 to-pink-500 transition-all duration-700 overflow-hidden"
       style={{
         backgroundImage: `
           url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E"),
@@ -26,8 +26,8 @@ export default function HeroSection({ onCTAClick = null }) {
 
         {/* Subtitle / Value Proposition */}
         <p className="text-xl sm:text-2xl text-white/90 mb-10 max-w-3xl mx-auto leading-relaxed">
-          Data & AI powered personalized college matching that levels the playing field.
-          Get expert guidance without the $18,000 consultant price tag.
+          MyPathWiz matches you to 1,000+ colleges and 140+ scholarships
+          by fit and financial aid — without the $18K consultant.
         </p>
 
         {/* CTA Button */}

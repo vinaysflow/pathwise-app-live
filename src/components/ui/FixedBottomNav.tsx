@@ -59,7 +59,7 @@ const FixedBottomNav: React.FC<FixedBottomNavProps> = ({
       data-testid="fixed-bottom-nav"
       className="fixed bottom-0 left-0 right-0 w-full bg-white/5 backdrop-blur-lg border-t border-white/20 z-40"
     >
-      <div className="max-w-4xl mx-auto px-4 py-4 pb-safe">
+      <div className="max-w-4xl mx-auto px-4 py-4 pb-safe-bottom">
         {/* Progress Indicator */}
         {showProgress && (
           <div className="text-center mb-3">

@@ -19,6 +19,70 @@ import { useStatePersistence } from './useStatePersistence';
 import { useProfile } from './useProfile';
 import { useFeatureGate } from './useFeatureGate';
 import toast from 'react-hot-toast';
+import { calculateSchoolFit } from '../services/matching/FitScoreService';
+import { explainClassification, getQuickExplainer } from '../services/matching/ExplainabilityService';
+
+/** Map budget preference string OR numeric value to income bracket for FitScoreService.
+ *  Handles:
+ *    - Numeric values from applyBudgetMap (20000, 35000, 60000)
+ *    - Original string values from profile forms ('low', 'medium', 'high')
+ *    - Descriptive budget strings ('under 20k', '$20K-$50K', etc.)
+ */
+function mapBudgetToIncome(budget) {
+  if (budget == null) return null;
+
+  // Handle numeric budget values (after applyBudgetMap converts strings to numbers)
+  if (typeof budget === 'number') {
+    if (budget <= 25000) return 'low';
+    if (budget <= 55000) return 'middle';
+    return 'high';
+  }
+
+  const b = String(budget).toLowerCase();
+  if (b === 'low' || b.includes('under') || b.includes('0-30') || b.includes('need aid')) return 'low';
+  if (b === 'medium' || b === 'moderate' || b.includes('mid') || b.includes('30') || b.includes('48')) return 'middle';
+  if (b === 'high' || b.includes('75') || b.includes('110') || b.includes('no limit') || b.includes('full pay')) return 'high';
+  return null;
+}
+
+/** Compute extracurricular strength score (0-100) from EC array.
+ *  Uses the actual fields stored by ActivitiesInput (role, hours_per_week,
+ *  weeks_per_year, years) and StudentProfile types (hasLeadershipRole,
+ *  hoursPerWeek, weeksPerYear, yearsOfParticipation, awardsReceived).
+ */
+function computeECScore(extracurriculars) {
+  if (!Array.isArray(extracurriculars) || extracurriculars.length === 0) return 0;
+
+  let score = 0;
+
+  // 1. Base points for number of activities (up to 30 for 3+)
+  score += Math.min(extracurriculars.length * 10, 30);
+
+  for (const ec of extracurriculars) {
+    // 2. Leadership bonus (up to 15 per activity, max 30 total across all)
+    const role = String(ec.role || ec.leadershipTitle || '').toLowerCase();
+    const hasLeadership = ec.hasLeadershipRole ||
+      role.includes('president') || role.includes('captain') ||
+      role.includes('lead') || role.includes('founder') ||
+      role.includes('director') || role.includes('editor') ||
+      role.includes('chair') || role.includes('head');
+    if (hasLeadership) score += 15;
+
+    // 3. Time commitment: hours_per_week * weeks_per_year * years
+    const hours = Number(ec.hours_per_week || ec.hoursPerWeek || 0);
+    const weeks = Number(ec.weeks_per_year || ec.weeksPerYear || 0);
+    const years = Number(ec.years || ec.yearsOfParticipation || 0);
+    const commitment = hours * weeks * years;
+    // Up to 5 points per activity for strong commitment (500+ hours total)
+    score += Math.min(commitment / 100, 5);
+
+    // 4. Awards bonus (up to 5 per activity)
+    const awards = ec.awardsReceived || [];
+    if (awards.length > 0) score += Math.min(awards.length * 2.5, 5);
+  }
+
+  return Math.min(Math.round(score), 100);
+}
 
 /**
  * useResults — Custom hook encapsulating all business logic for the Results page.
@@ -31,7 +95,7 @@ import toast from 'react-hot-toast';
  *  - Action handlers (add to apps, view details, compare)
  */
 export function useResults() {
-  const { user } = useAuth();
+  const { user, profile: authProfile } = useAuth();
   const navigate = useNavigate();
 
   // --------------- State ---------------
@@ -139,66 +203,51 @@ export function useResults() {
   };
 
   const getUserProfile = async () => {
-    // 1. Check localStorage first (fastest path)
-    const rangeProfile = StorageHelper.load('profile');
+    const budgetMap = { 'low': 20000, 'medium': 35000, 'high': 60000 };
 
-    if (rangeProfile) {
-      const matchingProfile = convertProfileForMatching(rangeProfile);
-
-      const budgetMap = { 'low': 20000, 'medium': 35000, 'high': 60000 };
-      if (matchingProfile.budget && typeof matchingProfile.budget === 'string') {
-        matchingProfile.budget = budgetMap[matchingProfile.budget] || matchingProfile.budget;
+    const applyBudgetMap = (profile) => {
+      if (profile.budget && typeof profile.budget === 'string') {
+        profile.budget = budgetMap[profile.budget] || profile.budget;
       }
+      return profile;
+    };
 
-      return matchingProfile;
+    // 1. AuthContext profile (canonical Supabase row — freshest source)
+    if (authProfile) {
+      const matchingProfile = convertProfileForMatching(authProfile);
+      return applyBudgetMap(matchingProfile);
     }
 
-    // 2. localStorage empty — try database (new device, cleared cache)
+    // 2. localStorage cache (offline / AuthContext still loading)
+    const rangeProfile = StorageHelper.load('profile');
+    if (rangeProfile) {
+      const matchingProfile = convertProfileForMatching(rangeProfile);
+      return applyBudgetMap(matchingProfile);
+    }
+
+    // 3. Direct DB fetch (new device, everything empty)
     if (user?.id) {
       try {
         const { data, error } = await getProfileFromDB(user.id);
-
         if (data && !error) {
-          const profileForStorage = {
-            grade: data.grade || data.grade_level,
-            state: data.state,
-            residency_country: data.residency_country || 'us',
-            residency_region: data.residency_region,
-            gpa_range: data.gpa_range,
-            test_score_range: data.test_score_range,
-            budget: data.budget,
-            major: data.major || data.major_interests,
-            profile_complete: data.profile_complete ?? true,
-            quick_profile: data.quick_profile ?? true,
-            extracurriculars: data.extracurriculars,
-            awards: data.awards,
-            first_generation: data.first_generation,
-            financial_need_level: data.financial_need_level,
-          };
-          StorageHelper.save('profile', profileForStorage);
-
-          const matchingProfile = convertProfileForMatching(profileForStorage);
-          const budgetMap = { 'low': 20000, 'medium': 35000, 'high': 60000 };
-          if (matchingProfile.budget && typeof matchingProfile.budget === 'string') {
-            matchingProfile.budget = budgetMap[matchingProfile.budget] || matchingProfile.budget;
-          }
-          return matchingProfile;
+          const matchingProfile = convertProfileForMatching(data);
+          return applyBudgetMap(matchingProfile);
         }
       } catch (err) {
         console.error('Failed to fetch profile from DB:', err);
       }
     }
 
-    // 3. Last resort fallback
-    console.warn('Using fallback profile — localStorage and DB both empty');
+    // 4. Last resort fallback
+    console.warn('Using fallback profile — all sources empty');
     return {
-      gpa: parseFloat(user?.gpa) || 3.5,
-      satScore: user?.sat_score ? parseInt(user.sat_score) : null,
-      actScore: user?.act_score ? parseInt(user.act_score) : null,
-      major: user?.intended_majors || user?.interests || [],
-      homeState: user?.home_state || user?.state || 'CA',
-      preferredSize: user?.school_size_preference || 'any',
-      budget: user?.budget || 35000
+      gpa: 3.5,
+      satScore: null,
+      actScore: null,
+      major: [],
+      homeState: 'CA',
+      preferredSize: 'any',
+      budget: 35000
     };
   };
 
@@ -265,11 +314,31 @@ export function useResults() {
     const qualifiedSchools = relevantSchoolsAfterSeminaryFilter.filter(s => computeDataQuality(s).hasMinimumData);
     console.log(`📊 [Data Quality Gate] ${relevantSchoolsAfterSeminaryFilter.length} → ${qualifiedSchools.length} schools (removed ${relevantSchoolsAfterSeminaryFilter.length - qualifiedSchools.length} with no data)`);
 
+    // Build StudentFitProfile for the new 5-dimension fit scoring system
+    const studentFitProfile = {
+      gpa: matchingProfile.gpa ?? null,
+      satScore: matchingProfile.satScore || null,
+      actScore: matchingProfile.actScore || null,
+      apCourseCount: matchingProfile.apCourseCount || profile?.ap_courses?.length || 0,
+      extracurricularScore: computeECScore(matchingProfile.extracurriculars || matchingProfile.ecDepth || []),
+      familyIncome: mapBudgetToIncome(matchingProfile.budget || matchingProfile.familyIncome),
+      budgetPreference: matchingProfile.budget || null,
+      preferredSize: matchingProfile.preferredSize || matchingProfile.schoolSizePreference || null,
+      preferredLocale: matchingProfile.locationPreference || null,
+      homeState: matchingProfile.homeState || matchingProfile.state || null,
+      maxDistanceMiles: matchingProfile.maxDistance || null,
+    };
+
     // STEP 1: Calculate match scores using Enhanced 3-dimension system
     const scoredSchools = await Promise.all(
       qualifiedSchools.map(async (school) => {
         const threeDimMatch = await ThreeDimensionMatchService.calculateMatch(matchingProfile, school);
         const classification = classifySchool(matchingProfile, school, true);
+
+        // New 5-dimension fit scoring + explainability
+        const fitScore = calculateSchoolFit(studentFitProfile, school);
+        const explanation = explainClassification(fitScore, studentFitProfile);
+        const quickExplainer = getQuickExplainer(fitScore);
 
         let bucketReason = '';
         if (classification.category === 'safety') {
@@ -279,6 +348,21 @@ export function useResults() {
         } else {
           bucketReason = `Lower admission probability (${classification.chance}%) - challenging but possible`;
         }
+
+        // Build per-dimension breakdown for explainability
+        const dimensionScores = [
+          { dimension: 'Admission', ...threeDimMatch.admissionFit },
+          { dimension: 'Major', ...threeDimMatch.majorFit },
+          { dimension: 'Financial', ...threeDimMatch.financialFit },
+          { dimension: 'Culture', ...(threeDimMatch.cultureFit || {}) },
+          { dimension: 'Outcomes', ...(threeDimMatch.outcomesFit || {}) },
+        ].map(d => ({
+          dimension: d.dimension,
+          score: d.score ?? 0,
+          reason: d.reason ?? '',
+          actionable: d.actionable,
+          confidence: d.confidence ?? 'none',
+        }));
 
         return {
           ...school,
@@ -292,17 +376,29 @@ export function useResults() {
           admissionFitDetail: threeDimMatch.admissionFit,
           majorFitDetail: threeDimMatch.majorFit,
           financialFitDetail: threeDimMatch.financialFit,
+          cultureFit: threeDimMatch.cultureFit?.score ?? 0,
+          cultureFitDetail: threeDimMatch.cultureFit,
+          outcomesFit: threeDimMatch.outcomesFit?.score ?? 0,
+          outcomesFitDetail: threeDimMatch.outcomesFit,
           dealBreakers: threeDimMatch.dealBreakers,
           warnings: threeDimMatch.warnings,
           category: classification.category,
           admissionProbability: classification.chance,
           classificationLabel: classification.label,
+          // Explainability — "HERE'S WHY this school is a reach for you"
+          classificationReason: classification.reason || bucketReason,
+          classificationDealBreakers: threeDimMatch.dealBreakers,
+          classificationWarnings: threeDimMatch.warnings,
+          dimensionScores,
           bucketReason: bucketReason,
           threeDimBucketReason: threeDimMatch.bucketReason,
           bucketFactors: threeDimMatch.bucketFactors,
           weights: threeDimMatch.weights,
-          outcomesFit: isNaN(threeDimMatch.financialFit.score) ? 0 : threeDimMatch.financialFit.score,
-          programFit: isNaN(threeDimMatch.majorFit.score) ? 0 : threeDimMatch.majorFit.score
+          programFit: isNaN(threeDimMatch.majorFit.score) ? 0 : threeDimMatch.majorFit.score,
+          // 5-dimension fit score + explainability
+          fitScore,
+          explanation,
+          quickExplainer,
         };
       })
     );

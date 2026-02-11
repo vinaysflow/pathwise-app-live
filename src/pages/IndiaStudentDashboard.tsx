@@ -65,7 +65,7 @@ const IndiaStudentDashboard: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-black p-8">
+      <div className="min-h-screen-dvh bg-gradient-to-br from-purple-900 via-blue-900 to-black p-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-white text-2xl font-bold mb-8">Loading...</div>
         </div>
@@ -74,7 +74,7 @@ const IndiaStudentDashboard: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-black p-8">
+    <div className="min-h-screen-dvh bg-gradient-to-br from-purple-900 via-blue-900 to-black p-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">

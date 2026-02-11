@@ -156,7 +156,7 @@ const MobileWelcomeScreen: React.FC = () => {
   const slide = SLIDES[page];
 
   return (
-    <div className="gradient-bg min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden"
+    <div className="gradient-bg min-h-screen-dvh flex flex-col items-center justify-center px-6 overflow-hidden"
          style={{ paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
 
       {/* Carousel area */}

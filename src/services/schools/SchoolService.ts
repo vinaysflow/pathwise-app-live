@@ -104,14 +104,16 @@ function normalizeSchoolData(row: any): School {
     avg_net_price: row.avg_net_price ?? null, // ✅ V2 scorers
     averageNetPriceByIncome: row.average_net_price_by_income ?? null, // Traditional scorers
     average_net_price_by_income: row.average_net_price_by_income ?? null, // ✅ V2 scorers
+    pell_grant_rate: row.pell_grant_rate ?? null, // ✅ FitScoreService Financial Fit — from enrichment script
     needBlindAdmissions: null, // Not in actual schema
     meritAidAvailable: null, // Not in actual schema
 
     // Academic Info - HYBRID NAMING
     ranking: row.ranking,
-    size: row.size ?? (row.total_students ?
-      (row.total_students < 5000 ? 'small' :
-       row.total_students < 15000 ? 'medium' : 'large') : null),
+    size: row.size ?? (row.enrollment ?? row.total_students ?
+      ((row.enrollment ?? row.total_students) < 5000 ? 'small' :
+       (row.enrollment ?? row.total_students) < 15000 ? 'medium' : 'large') : null),
+    enrollment: row.enrollment ?? row.total_students ?? null, // ✅ Numeric undergrad count for FitScoreService culture fit
     strengths: row.strengths ?? null, // Already shared name
     programs: row.programs ?? null, // Already shared name (JSONB)
     culture: null, // Not in actual schema
@@ -135,6 +137,14 @@ function normalizeSchoolData(row: any): School {
     median_earnings_6_yrs: row.median_earnings_6_yrs ?? null, // ✅ V2 scorers
     median_earnings_8_yrs: row.median_earnings_8_yrs ?? null, // ✅ V2 scorers
     median_earnings_10_yrs: row.median_earnings_10_yrs ?? null, // ✅ V2 scorers
+    median_debt_completers: row.median_debt_completers ?? null, // ✅ FitScoreService Outcomes Fit — from enrichment script
+
+    // Demonstrated Interest (CDS Section C7)
+    demonstratedInterestImportance: row.demonstrated_interest_importance ?? 'unknown',
+    demonstrated_interest_importance: row.demonstrated_interest_importance ?? 'unknown',
+    demonstratedInterestTracked: row.demonstrated_interest_importance
+      ? row.demonstrated_interest_importance !== 'not_considered' && row.demonstrated_interest_importance !== 'unknown'
+      : null,
 
     // Metadata
     dataSource: 'College Scorecard',

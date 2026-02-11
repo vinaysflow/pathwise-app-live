@@ -128,7 +128,7 @@ const TestProfileForm: React.FC = () => {
   };
 
   return (
-    <div className="gradient-bg min-h-screen flex flex-col items-center justify-start p-4 pb-32 pt-8">
+    <div className="gradient-bg min-h-screen-dvh flex flex-col items-center justify-start p-4 pb-32 pt-8">
       <div style={{
         maxWidth: '800px',
         width: '100%',

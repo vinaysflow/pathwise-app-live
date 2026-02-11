@@ -12,8 +12,10 @@ import type { StudentProfile, School } from '../types';
  */
 const ACADEMIC_FIT_CONFIG = {
   // Maximum points per category
-  SAT_MAX_POINTS: 15,
-  GPA_MAX_POINTS: 10,
+  // Research-backed 2:1 GPA:SAT ratio — 79.2% of AOs rate GPA "considerably
+  // important" vs 55.7% for test scores.  GPA also better predicts graduation.
+  GPA_MAX_POINTS: 18,
+  SAT_MAX_POINTS: 9,
   ADMISSION_PROBABILITY_MAX_POINTS: 5,
 
   // SAT difference thresholds (in points from midpoint)
@@ -21,22 +23,22 @@ const ACADEMIC_FIT_CONFIG = {
   SAT_GOOD_THRESHOLD: 100,
   SAT_FAIR_THRESHOLD: 200,
 
-  // SAT scoring tiers
-  SAT_EXCELLENT_POINTS: 15,
-  SAT_GOOD_POINTS: 12,
-  SAT_FAIR_POINTS: 8,
-  SAT_POOR_POINTS: 4,
+  // SAT scoring tiers (scaled to 9-point max)
+  SAT_EXCELLENT_POINTS: 9,
+  SAT_GOOD_POINTS: 7,
+  SAT_FAIR_POINTS: 5,
+  SAT_POOR_POINTS: 2,
 
   // GPA difference thresholds
   GPA_EXCELLENT_THRESHOLD: 0.1,
   GPA_GOOD_THRESHOLD: 0.2,
   GPA_FAIR_THRESHOLD: 0.3,
 
-  // GPA scoring tiers
-  GPA_EXCELLENT_POINTS: 10,
-  GPA_GOOD_POINTS: 8,
-  GPA_FAIR_POINTS: 5,
-  GPA_POOR_POINTS: 2,
+  // GPA scoring tiers (scaled to 18-point max)
+  GPA_EXCELLENT_POINTS: 18,
+  GPA_GOOD_POINTS: 14,
+  GPA_FAIR_POINTS: 9,
+  GPA_POOR_POINTS: 4,
 
   // Admission rate thresholds (as percentage)
   ADMISSION_HIGH_THRESHOLD: 80,
@@ -52,9 +54,9 @@ const ACADEMIC_FIT_CONFIG = {
 /**
  * Calculates academic fit score between student and school
  *
- * Evaluates three factors:
- * 1. SAT score match (15 points max) - Compares student SAT to school's 25th-75th percentile range
- * 2. GPA match (10 points max) - Compares student GPA to school's 25th-75th percentile range
+ * Evaluates three factors (research-backed 2:1 GPA:SAT weighting):
+ * 1. GPA match (18 points max) - Compares student GPA to school's 25th-75th percentile range
+ * 2. SAT score match (9 points max) - Compares student SAT to school's 25th-75th percentile range
  * 3. Admission probability (5 points max) - Based on school's acceptance rate
  *
  * @param student - Student academic profile
@@ -137,16 +139,16 @@ export function calculateAcademicFit(student: StudentProfile, school: School): n
       console.log('  SAT matching skipped - missing data');
     }
 
-    // GPA matching (10 points normally, 25 points if test-optional)
+    // GPA matching (18 points normally, 27 points if test-optional)
     if (student.gpa && school.gpa25 && school.gpa75) {
       const gpaMid = (school.gpa25 + school.gpa75) / 2;
 
-      // If test-optional, reallocate SAT points (15) to GPA weight (25 total)
-      const gpaWeight = hasTestScore ? 1 : 2.5;
+      // If test-optional, reallocate SAT points (9) to GPA weight (27 total)
+      const gpaWeight = hasTestScore ? 1 : 1.5;
 
       // If student is above 75th percentile, treat as safety school (still good fit)
       if (student.gpa > school.gpa75) {
-        score += ACADEMIC_FIT_CONFIG.GPA_GOOD_POINTS * gpaWeight; // 8 points (or 20 if test-optional)
+        score += ACADEMIC_FIT_CONFIG.GPA_GOOD_POINTS * gpaWeight; // 14 points (or 21 if test-optional)
         console.log('  GPA matching - Above range (safety):', student.gpa, '>', school.gpa75);
       } else {
         const gpaDiff = Math.abs(student.gpa - gpaMid);

@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Capacitor } from '@capacitor/core';
 import { AuthProvider } from './contexts/AuthContext';
 import { Toaster } from 'react-hot-toast';
+import { NetworkStatusProvider } from './lib/networkStatus';
 
 // Layout
 import MainLayout from './components/layout/MainLayout';
@@ -62,6 +63,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <NetworkStatusProvider>
       <AuthProvider>
         <Toaster
           position="bottom-center"
@@ -91,7 +93,7 @@ function App() {
           }}
         />
         <Suspense fallback={
-          <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-black text-white flex items-center justify-center">
+          <div className="min-h-screen-dvh bg-gradient-to-br from-purple-900 via-blue-900 to-black text-white flex items-center justify-center">
             <div className="text-center">
               <div className="animate-spin text-4xl mb-4">⏳</div>
               <p className="text-white/70">Loading...</p>
@@ -180,6 +182,7 @@ function App() {
           </Routes>
         </Suspense>
       </AuthProvider>
+      </NetworkStatusProvider>
     </BrowserRouter>
   );
 }

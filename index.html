@@ -86,7 +86,9 @@
         }
         
         // Generate or retrieve user identifier for repeat user detection
+        // Gate behind !window.Capacitor — sessionStorage may not work on native
         const getUserId = () => {
+            if (window.Capacitor) return 'native_user';
             let userId = sessionStorage.getItem('pathwise_user_id');
             if (!userId) {
                 userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
@@ -351,7 +353,7 @@
         }
     </style>
 </head>
-<body class="gradient-bg min-h-screen">
+<body class="gradient-bg min-h-screen-dvh">
     <div id="root"></div>
 
     <!-- React App Entry Point -->

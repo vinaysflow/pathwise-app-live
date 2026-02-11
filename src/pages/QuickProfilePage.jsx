@@ -5,6 +5,8 @@ import { supabase } from '../lib/supabase';
 import { StorageHelper } from '../utils/storage';
 import { StartFreshService } from '../services/data/StartFreshService';
 import { isGpaRequired } from '../utils/gradeUtils';
+import ConfirmDialog from '../components/ui/ConfirmDialog';
+import { useConfirmDialog } from '../hooks/useConfirmDialog';
 
 /**
  * Quick Profile Page - Lightweight onboarding
@@ -19,8 +21,9 @@ import { isGpaRequired } from '../utils/gradeUtils';
  */
 
 export default function QuickProfilePage() {
+  const { dialogProps, showConfirm } = useConfirmDialog();
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, refreshProfile } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [startingFresh, setStartingFresh] = useState(false);
@@ -208,10 +211,12 @@ export default function QuickProfilePage() {
         return;
       }
 
-      // Also save to localStorage as backup
-      StorageHelper.save('profile', profileData);
+      // Refresh AuthContext profile from Supabase (single source of truth).
+      // This also writes to localStorage and dispatches 'profile-updated'.
+      await refreshProfile();
+
       if (import.meta.env.DEV) {
-        console.log('[DEBUG][QuickProfile] storage_saved', {
+        console.log('[DEBUG][QuickProfile] profile refreshed from Supabase', {
           hasGrade: !!profileData?.grade,
           hasGpaRange: !!profileData?.gpa_range,
           hasTestRange: !!profileData?.test_score_range,
@@ -244,7 +249,7 @@ export default function QuickProfilePage() {
   // Email capture modal removed (auth required)
 
 
-  const handleStartFresh = async () => {
+  const handleStartFresh = () => {
     if (!ENABLE_START_FRESH) {
       return;
     }
@@ -254,47 +259,45 @@ export default function QuickProfilePage() {
       return;
     }
 
-    // Confirm with user
-    const confirmed = window.confirm(
-      '⚠️ This will delete ALL your data (applications, essays, profile, etc.) and start completely fresh.\n\n' +
-      'This action cannot be undone.\n\n' +
-      'Are you sure you want to continue?'
-    );
+    showConfirm({
+      title: 'Start Fresh',
+      message:
+        'This will delete ALL your data (applications, essays, profile, etc.) and start completely fresh.\n\nThis action cannot be undone.\n\nAre you sure you want to continue?',
+      confirmLabel: 'Start Fresh',
+      variant: 'warning',
+      onConfirm: async () => {
+        try {
+          setStartingFresh(true);
 
-    if (!confirmed) {
-      return;
-    }
+          // Call the safe cleanup service
+          const result = await StartFreshService.startFresh(user.id);
 
-    try {
-      setStartingFresh(true);
+          // Reset local state to re-render QuickProfile without full reload
+          setFormData({
+            residency_country: 'us',
+            grade: '',
+            state: '',
+            residency_region: '',
+            gpa_range: null,
+            test_score_range: null,
+            budget: '',
+            major_interests: []
+          });
+          setError(null);
+          setStartingFresh(false);
 
-      // Call the safe cleanup service
-      const result = await StartFreshService.startFresh(user.id);
-
-
-      // Reset local state to re-render QuickProfile without full reload
-      setFormData({
-        residency_country: 'us',
-        grade: '',
-        state: '',
-        residency_region: '',
-        gpa_range: null,
-        test_score_range: null,
-        budget: '',
-        major_interests: []
-      });
-      setError(null);
-      setStartingFresh(false);
-
-    } catch (error) {
-      console.error('❌ Start Fresh failed:', error);
-      setError('Something went wrong. Please try refreshing the page manually.');
-      setStartingFresh(false);
-    }
+        } catch (error) {
+          console.error('❌ Start Fresh failed:', error);
+          setError('Something went wrong. Please try refreshing the page manually.');
+          setStartingFresh(false);
+        }
+      },
+    });
   };
 
   return (
-    <div className="gradient-bg min-h-screen flex items-center justify-center p-4 md:p-6">
+    <div className="gradient-bg min-h-screen-dvh flex items-center justify-center p-4 md:p-6">
+      <ConfirmDialog {...dialogProps} />
       <div className="glass rounded-2xl p-6 md:p-8 max-w-4xl w-full">
         {/* Header */}
         <div className="text-center mb-6 md:mb-8">

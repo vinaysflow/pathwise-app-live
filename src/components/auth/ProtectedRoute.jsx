@@ -45,7 +45,7 @@ const ProtectedRoute = ({
   // Loading state
   if (loading) {
     return (
-      <div className="gradient-bg min-h-screen flex items-center justify-center">
+      <div className="gradient-bg min-h-screen-dvh flex items-center justify-center">
         <div className="glass rounded-xl p-8 text-center">
           <div className="animate-spin text-6xl mb-4">⏳</div>
           <p className="text-white text-lg">Loading...</p>
@@ -98,7 +98,7 @@ export const PublicOnlyRoute = ({ children, redirectTo = '/dashboard' }) => {
 
   if (loading) {
     return (
-      <div className="gradient-bg min-h-screen flex items-center justify-center">
+      <div className="gradient-bg min-h-screen-dvh flex items-center justify-center">
         <div className="glass rounded-xl p-8 text-center">
           <div className="animate-spin text-6xl mb-4">⏳</div>
           <p className="text-white text-lg">Loading...</p>

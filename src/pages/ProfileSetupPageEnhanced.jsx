@@ -6,6 +6,8 @@ import { StorageHelper } from '../utils/storage';
 import { useProfile } from '../hooks/useProfile';
 import ActivitiesInput from '../components/profile/ActivitiesInput';
 import AwardsInput from '../components/profile/AwardsInput';
+import ConfirmDialog from '../components/ui/ConfirmDialog';
+import { useConfirmDialog } from '../hooks/useConfirmDialog';
 import { MarketConfig } from '../config/market';
 import { isUnderclassman } from '../utils/gradeUtils';
 
@@ -19,7 +21,8 @@ import { isUnderclassman } from '../utils/gradeUtils';
  */
 
 export default function ProfileSetupPageEnhanced() {
-  const { user, profile } = useAuth();
+  const { dialogProps, showConfirm } = useConfirmDialog();
+  const { user, profile, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -401,8 +404,8 @@ export default function ProfileSetupPageEnhanced() {
           console.warn('⚠️ Failed to mark profile complete:', completeError);
         }
 
-        // Save to localStorage as cache
-        StorageHelper.save('profile', profileData);
+        // Refresh AuthContext from Supabase (also caches to localStorage)
+        await refreshProfile();
 
         navigate(nextPath);
 
@@ -427,15 +430,22 @@ export default function ProfileSetupPageEnhanced() {
   const availableMajors = getAvailableMajors();
 
   const handleStartFresh = () => {
-    if (window.confirm('Are you sure you want to start fresh? This will clear all your saved data.')) {
-      StorageHelper.clear();
-      window.location.href = '/';
-    }
+    showConfirm({
+      title: 'Start Fresh',
+      message: 'Are you sure you want to start fresh? This will clear all your saved data.',
+      confirmLabel: 'Start Fresh',
+      variant: 'warning',
+      onConfirm: () => {
+        StorageHelper.clear();
+        window.location.href = '/';
+      },
+    });
   };
 
   return (
     <>
-      <div className="gradient-bg min-h-screen flex items-center justify-center p-4 md:p-6">
+      <ConfirmDialog {...dialogProps} />
+      <div className="gradient-bg min-h-screen-dvh flex items-center justify-center p-4 md:p-6">
         <div className="glass rounded-2xl p-6 md:p-8 max-w-4xl w-full">
           {/* Header */}
           <div className="text-center mb-6 md:mb-8">

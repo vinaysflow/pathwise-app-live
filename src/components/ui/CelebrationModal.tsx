@@ -156,7 +156,7 @@ const CelebrationModal: React.FC<CelebrationModalProps> = ({
         onClick={handleBackdropClick}
       >
         {/* Modal */}
-        <div className="flex items-center justify-center min-h-screen p-4">
+        <div className="flex items-center justify-center min-h-screen-dvh p-4">
           <div
             role="dialog"
             aria-modal="true"

@@ -1,7 +1,7 @@
 /**
- * Enhanced Three-Dimension Match Score Service
+ * Multi-Dimension Match Score Service
  * 
- * Calculates match score based on 3 core dimensions with:
+ * Calculates match score based on 5 dimensions with:
  * 1. Weighted scoring based on student priorities
  * 2. Deal-breaker logic (minimum thresholds)
  * 3. Confidence scores for missing data
@@ -9,9 +9,11 @@
  * 5. Enhanced explainability with actionable insights
  * 
  * Dimensions:
- * 1. Admission Fit (0-100%) - How likely you are to get in
- * 2. Major Fit (0-100%) - How well the school fits your major/career goals
- * 3. Financial Fit (0-100%) - How affordable it is
+ * 1. Admission Fit (0-100%) — How likely you are to get in
+ * 2. Major Fit (0-100%)     — How well the school fits your major/career goals
+ * 3. Financial Fit (0-100%) — How affordable it is
+ * 4. Culture Fit (0-100%)   — Campus size, location, diversity alignment
+ * 5. Outcomes Fit (0-100%)  — Graduation rate, earnings, debt-to-earnings ROI
  */
 
 import type { StudentProfile, School } from './types/MatchingAlgorithm.types';
@@ -51,10 +53,12 @@ export interface DimensionScore {
 }
 
 export interface EnhancedThreeDimensionMatchResult {
-  // Individual dimension scores with confidence
+  // Individual dimension scores with confidence (5 dimensions)
   admissionFit: DimensionScore;
   majorFit: DimensionScore;
   financialFit: DimensionScore;
+  cultureFit: DimensionScore;
+  outcomesFit: DimensionScore;
   
   // Weighted average (based on student priorities)
   weightedScore: number;     // 0-100%
@@ -80,6 +84,8 @@ export interface EnhancedThreeDimensionMatchResult {
     admission: number;
     major: number;
     financial: number;
+    culture: number;
+    outcomes: number;
   };
   
   // Breakdown for UI
@@ -87,6 +93,8 @@ export interface EnhancedThreeDimensionMatchResult {
     admissionFit: { score: number; percentage: number; label: string; confidence: string };
     majorFit: { score: number; percentage: number; label: string; confidence: string };
     financialFit: { score: number; percentage: number; label: string; confidence: string };
+    cultureFit: { score: number; percentage: number; label: string; confidence: string };
+    outcomesFit: { score: number; percentage: number; label: string; confidence: string };
   };
 }
 
@@ -99,7 +107,7 @@ export class ThreeDimensionMatchService {
     school: School
   ): Promise<EnhancedThreeDimensionMatchResult> {
    try {
-    // Calculate weights based on student priorities
+    // Calculate weights based on student priorities (5 dimensions)
     const weights = this.calculateWeights(student);
 
     // Check if school has real program data (vs null / [] placeholder)
@@ -109,12 +117,6 @@ export class ThreeDimensionMatchService {
     const admissionFit = this.calculateAdmissionFit(student, school);
     
     // 2. Major Fit (0-100%)
-    // Skip the expensive major-fit calculation when the school has no program
-    // data — we cannot distinguish "program not offered" from "data missing",
-    // so assign a neutral score with confidence 'none'.
-    // Module D: When program data is missing and student HAS a major, penalize
-    // (score 30) instead of staying neutral (score 50). If the student hasn't
-    // selected a major, remain neutral since there's nothing to penalize against.
     const majorFit: DimensionScore = schoolHasProgramData
       ? await this.calculateMajorFit(student, school)
       : {
@@ -125,73 +127,82 @@ export class ThreeDimensionMatchService {
     
     // 3. Financial Fit (0-100%)
     const financialFit = this.calculateFinancialFit(student, school);
+
+    // 4. Culture Fit (0-100%) — campus size, location, diversity, student-faculty ratio
+    const cultureFit = this.calculateCultureFit(student, school);
+
+    // 5. Outcomes Fit (0-100%) — graduation rate, earnings, debt-to-earnings
+    const outcomesFit = this.calculateOutcomesFit(student, school);
     
-    // Calculate weighted and average scores with NaN guards
+    // NaN guards
     const admissionScore = isNaN(admissionFit.score) || !isFinite(admissionFit.score) ? 0 : admissionFit.score;
     const majorScore = isNaN(majorFit.score) || !isFinite(majorFit.score) ? 0 : majorFit.score;
     const financialScore = isNaN(financialFit.score) || !isFinite(financialFit.score) ? 0 : financialFit.score;
+    const cultureScore = isNaN(cultureFit.score) || !isFinite(cultureFit.score) ? 0 : cultureFit.score;
+    const outcomesScore = isNaN(outcomesFit.score) || !isFinite(outcomesFit.score) ? 0 : outcomesFit.score;
 
     // Module D: When program data is missing, keep 40% of major weight as a
     // penalty signal (when the student has a major) instead of fully zeroing it.
-    // This ensures the student's interest is reflected in the score.
-    let effectiveWeights = weights;
+    let effectiveWeights = { ...weights };
     if (!schoolHasProgramData) {
       const majorPenaltyWeight = student.major ? weights.major * 0.4 : 0;
       const redistributable = weights.major - majorPenaltyWeight;
-      const totalNonMajor = weights.admission + weights.financial;
-      effectiveWeights = {
-        admission: weights.admission + (totalNonMajor > 0 ? redistributable * (weights.admission / totalNonMajor) : redistributable / 2),
-        major: majorPenaltyWeight,
-        financial: weights.financial + (totalNonMajor > 0 ? redistributable * (weights.financial / totalNonMajor) : redistributable / 2),
-      };
+      const totalNonMajor = weights.admission + weights.financial + weights.culture + weights.outcomes;
+      if (totalNonMajor > 0) {
+        effectiveWeights.admission += redistributable * (weights.admission / totalNonMajor);
+        effectiveWeights.financial += redistributable * (weights.financial / totalNonMajor);
+        effectiveWeights.culture += redistributable * (weights.culture / totalNonMajor);
+        effectiveWeights.outcomes += redistributable * (weights.outcomes / totalNonMajor);
+      }
+      effectiveWeights.major = majorPenaltyWeight;
     }
     
     const weightedScore = Math.round(
       admissionScore * effectiveWeights.admission +
       majorScore * effectiveWeights.major +
-      financialScore * effectiveWeights.financial
+      financialScore * effectiveWeights.financial +
+      cultureScore * effectiveWeights.culture +
+      outcomesScore * effectiveWeights.outcomes
     );
     
-    // Include major in averages when: (a) school has program data, or
-    // (b) school has no program data BUT student has a major (penalty is active).
-    // Exclude major only when no program data AND no major selected.
+    // Include major in averages when school has program data OR student has a major
     const includeMajorInAverages = schoolHasProgramData || !!student.major;
-    const averageScore = includeMajorInAverages
-      ? Math.round((admissionScore + majorScore + financialScore) / 3)
-      : Math.round((admissionScore + financialScore) / 2);
+    const coreScores = includeMajorInAverages
+      ? [admissionScore, majorScore, financialScore, cultureScore, outcomesScore]
+      : [admissionScore, financialScore, cultureScore, outcomesScore];
+    const averageScore = Math.round(coreScores.reduce((a, b) => a + b, 0) / coreScores.length);
     
-    // Module G: Confidence discount - penalize schools where most dimensions
-    // lack data so they rank below schools with similar raw scores but better data.
-    const confidenceLevels = [admissionFit.confidence, majorFit.confidence, financialFit.confidence];
+    // Module G: Confidence discount — penalize schools where most dimensions lack data
+    const confidenceLevels = [
+      admissionFit.confidence, majorFit.confidence, financialFit.confidence,
+      cultureFit.confidence, outcomesFit.confidence
+    ];
     const noneCount = confidenceLevels.filter(c => c === 'none').length;
     const lowCount = confidenceLevels.filter(c => c === 'low').length;
 
     let confidenceDiscount = 1.0;
-    if (noneCount >= 2) confidenceDiscount = 0.80;            // 2+ unknown dimensions: -20%
-    else if (noneCount === 1 && lowCount >= 1) confidenceDiscount = 0.88; // 1 unknown + 1 low: -12%
-    else if (noneCount === 1) confidenceDiscount = 0.92;      // 1 unknown: -8%
-    else if (lowCount >= 2) confidenceDiscount = 0.90;        // 2+ low: -10%
+    if (noneCount >= 3) confidenceDiscount = 0.75;
+    else if (noneCount >= 2) confidenceDiscount = 0.82;
+    else if (noneCount === 1 && lowCount >= 1) confidenceDiscount = 0.88;
+    else if (noneCount === 1) confidenceDiscount = 0.92;
+    else if (lowCount >= 2) confidenceDiscount = 0.90;
 
     const discountedWeightedScore = Math.round(weightedScore * confidenceDiscount);
     const discountedAverageScore = Math.round(averageScore * confidenceDiscount);
 
-    // Final guard - ensure scores are valid numbers
     const finalWeightedScore = isNaN(discountedWeightedScore) || !isFinite(discountedWeightedScore) ? 0 : discountedWeightedScore;
     const finalAverageScore = isNaN(discountedAverageScore) || !isFinite(discountedAverageScore) ? 0 : discountedAverageScore;
     
-    // Identify deal-breakers and warnings
+    // Identify deal-breakers and warnings (still uses core 3 — culture/outcomes can't be deal-breakers)
     const dealBreakers = this.identifyDealBreakers(admissionFit, majorFit, financialFit, student);
     const warnings = this.identifyWarnings(admissionFit, majorFit, financialFit, student);
     
-    // Calculate bucket factors with NaN guards
-    const scoresToCompare = includeMajorInAverages
-      ? [admissionScore, majorScore, financialScore]
-      : [admissionScore, financialScore];
+    // Bucket factors — use all available dimensions
     const bucketFactors = {
       average: finalAverageScore,
       weighted: finalWeightedScore,
-      minimums: Math.min(...scoresToCompare),
-      consistency: 100 - (Math.max(...scoresToCompare) - Math.min(...scoresToCompare))
+      minimums: Math.min(...coreScores),
+      consistency: 100 - (Math.max(...coreScores) - Math.min(...coreScores))
     };
     
     // Determine bucket with explainability
@@ -205,13 +216,14 @@ export class ThreeDimensionMatchService {
       dealBreakers
     );
     
-    // Assign letter grade
     const letterGrade = this.getLetterGrade(finalWeightedScore);
     
     return {
       admissionFit: { ...admissionFit, score: admissionScore },
       majorFit: { ...majorFit, score: majorScore },
       financialFit: { ...financialFit, score: financialScore },
+      cultureFit: { ...cultureFit, score: cultureScore },
+      outcomesFit: { ...outcomesFit, score: outcomesScore },
       weightedScore: finalWeightedScore,
       averageScore: finalAverageScore,
       letterGrade,
@@ -239,17 +251,30 @@ export class ThreeDimensionMatchService {
           percentage: financialFit.score,
           label: this.getFitLabel(financialFit.score, 'Financial'),
           confidence: financialFit.confidence
+        },
+        cultureFit: {
+          score: cultureFit.score,
+          percentage: cultureFit.score,
+          label: this.getFitLabel(cultureFit.score, 'Culture'),
+          confidence: cultureFit.confidence
+        },
+        outcomesFit: {
+          score: outcomesFit.score,
+          percentage: outcomesFit.score,
+          label: this.getFitLabel(outcomesFit.score, 'Outcomes'),
+          confidence: outcomesFit.confidence
         }
       }
     };
    } catch (err) {
-    // One bad school must not crash the entire Promise.all scoring loop.
     console.error(`⚠️ calculateMatch failed for school "${school?.name ?? 'unknown'}":`, err);
     const fallback: DimensionScore = { score: 0, confidence: 'low', reason: 'Scoring error' };
     return {
       admissionFit: fallback,
       majorFit: fallback,
       financialFit: fallback,
+      cultureFit: fallback,
+      outcomesFit: fallback,
       weightedScore: 0,
       averageScore: 0,
       letterGrade: 'F',
@@ -258,67 +283,88 @@ export class ThreeDimensionMatchService {
       bucket: 'match',
       bucketReason: 'Default bucket (scoring error)',
       bucketFactors: { average: 0, weighted: 0, minimums: 0, consistency: 100 },
-      weights: { admission: 0.33, major: 0.33, financial: 0.34 },
+      weights: { admission: 0.25, major: 0.25, financial: 0.25, culture: 0.13, outcomes: 0.12 },
       breakdown: {
         admissionFit: { score: 0, percentage: 0, label: 'Unknown', confidence: 'low' },
         majorFit: { score: 0, percentage: 0, label: 'Unknown', confidence: 'low' },
         financialFit: { score: 0, percentage: 0, label: 'Unknown', confidence: 'low' },
+        cultureFit: { score: 0, percentage: 0, label: 'Unknown', confidence: 'low' },
+        outcomesFit: { score: 0, percentage: 0, label: 'Unknown', confidence: 'low' },
       },
     };
    }
   }
   
   /**
-   * Calculate weights based on student priorities
+   * Calculate weights based on student priorities (5 dimensions)
    */
   private static calculateWeights(student: StudentProfile): {
     admission: number;
     major: number;
     financial: number;
+    culture: number;
+    outcomes: number;
   } {
-    // Default: Equal weighting
-    let weights = { admission: 0.33, major: 0.33, financial: 0.34 };
+    // Default: Core 3 still dominate; culture & outcomes are secondary
+    let weights = {
+      admission: 0.25,
+      major: 0.25,
+      financial: 0.25,
+      culture: 0.13,
+      outcomes: 0.12,
+    };
     
     const familyIncome = parseFinancialValue(student.familyIncome);
     const budget = parseFinancialValue(student.budget);
     const hasMajor = !!student.major;
     const careerEarningsGoal = student.careerEarningsGoal || 0;
+    const hasLocationPref = !!(student.locationPreference || student.location_preference);
+    const hasSizePref = !!(student.preferredSize || student.schoolSizePreference || student.school_size_preference);
     
     // Low-income: Financial matters more
     if (familyIncome > 0 && familyIncome < 48000) {
-      weights.financial = 0.50;
-      weights.admission = 0.25;
-      weights.major = 0.25;
-    }
-    
-    // High career goals: Major matters more
-    if (careerEarningsGoal > 100000) {
-      weights.major = 0.50;
-      weights.admission = 0.25;
-      weights.financial = 0.25;
-    }
-    
-    // Undecided major: Major matters less
-    if (!hasMajor) {
-      weights.major = 0.20;
-      weights.admission = 0.40;
       weights.financial = 0.40;
+      weights.admission = 0.22;
+      weights.major = 0.18;
+      weights.culture = 0.10;
+      weights.outcomes = 0.10;
+    }
+    
+    // High career goals: Major and outcomes matter more
+    if (careerEarningsGoal > 100000) {
+      weights.major = 0.35;
+      weights.outcomes = 0.20;
+      weights.admission = 0.20;
+      weights.financial = 0.15;
+      weights.culture = 0.10;
+    }
+    
+    // Undecided major: Major matters less, culture and outcomes fill the gap
+    if (!hasMajor) {
+      weights.major = 0.10;
+      weights.admission = 0.30;
+      weights.financial = 0.30;
+      weights.culture = 0.15;
+      weights.outcomes = 0.15;
     }
     
     // Strict budget: Financial matters more
     if (budget > 0 && budget < 30000) {
-      weights.financial = Math.max(weights.financial, 0.45);
-      // Rebalance others
-      const remaining = 1 - weights.financial;
-      weights.admission = remaining * 0.6;
-      weights.major = remaining * 0.4;
+      weights.financial = Math.max(weights.financial, 0.40);
+    }
+    
+    // Strong campus preferences: Culture matters more
+    if (hasLocationPref && hasSizePref) {
+      weights.culture = Math.max(weights.culture, 0.18);
     }
     
     // Normalize to ensure sum = 1
-    const sum = weights.admission + weights.major + weights.financial;
+    const sum = weights.admission + weights.major + weights.financial + weights.culture + weights.outcomes;
     weights.admission /= sum;
     weights.major /= sum;
     weights.financial /= sum;
+    weights.culture /= sum;
+    weights.outcomes /= sum;
     
     return weights;
   }
@@ -627,6 +673,289 @@ export class ThreeDimensionMatchService {
       bucket: 'match',
       bucketReason: 'Moderate fit across dimensions'
     };
+  }
+  
+  // ====================================================================
+  // Culture Fit — campus size, urbanity, geographic, diversity
+  // ====================================================================
+  
+  /**
+   * Calculate Culture Fit (0-100) with confidence and explainability.
+   *
+   * Sub-factors (equal 25-point slices):
+   *  1. Campus size match        (25 pts)
+   *  2. Location/urbanity match  (25 pts)
+   *  3. Geographic proximity     (25 pts)  — in-state or same region
+   *  4. Diversity / first-gen    (25 pts)
+   */
+  private static calculateCultureFit(
+    student: StudentProfile,
+    school: School
+  ): DimensionScore {
+    let score = 0;
+    let dataPoints = 0;
+    const reasons: string[] = [];
+
+    // --- 1. Campus size match (25 pts) ---
+    const preferredSize = student.preferredSize || student.schoolSizePreference || student.school_size_preference;
+    const schoolSize = (school as any).size;
+
+    if (preferredSize && schoolSize) {
+      dataPoints++;
+      const sizeNorm = typeof schoolSize === 'string' ? schoolSize.toLowerCase() : '';
+      const prefNorm = typeof preferredSize === 'string' ? preferredSize.toLowerCase() : '';
+
+      if (sizeNorm === prefNorm) {
+        score += 25; // Perfect match
+        reasons.push(`Campus size matches your preference (${prefNorm})`);
+      } else if (
+        (prefNorm === 'medium') || // Medium-pref students tolerate all sizes
+        (prefNorm === 'small' && sizeNorm === 'medium') ||
+        (prefNorm === 'large' && sizeNorm === 'medium')
+      ) {
+        score += 15; // Close match
+      } else {
+        score += 5; // Mismatch
+        reasons.push(`Campus size (${sizeNorm}) differs from your preference (${prefNorm})`);
+      }
+    } else {
+      score += 15; // Neutral when no preference
+    }
+
+    // --- 2. Location/urbanity match (25 pts) ---
+    const locPref = student.locationPreference || student.location_preference;
+    const schoolLocale = (school as any).locale || (school as any).urban_type || '';
+
+    if (locPref && schoolLocale) {
+      dataPoints++;
+      // Scorecard locale codes: 11-13 = City, 21-23 = Suburb, 31-33 = Town, 41-43 = Rural
+      const localeNum = parseInt(String(schoolLocale));
+      let schoolUrbanity = 'unknown';
+      if (!isNaN(localeNum)) {
+        if (localeNum <= 13) schoolUrbanity = 'urban';
+        else if (localeNum <= 23) schoolUrbanity = 'suburban';
+        else if (localeNum <= 33) schoolUrbanity = 'suburban'; // Towns ≈ suburban
+        else schoolUrbanity = 'rural';
+      } else {
+        schoolUrbanity = String(schoolLocale).toLowerCase();
+      }
+
+      if (schoolUrbanity === locPref) {
+        score += 25;
+        reasons.push(`${schoolUrbanity.charAt(0).toUpperCase() + schoolUrbanity.slice(1)} location matches your preference`);
+      } else if (
+        (locPref === 'suburban' && (schoolUrbanity === 'urban' || schoolUrbanity === 'rural')) ||
+        (schoolUrbanity === 'suburban')
+      ) {
+        score += 15; // Suburban is a reasonable middle ground
+      } else {
+        score += 5;
+      }
+    } else {
+      score += 15; // Neutral
+    }
+
+    // --- 3. Geographic proximity (25 pts) ---
+    const studentState = (student.homeState || student.state || '').toUpperCase();
+    const schoolState = ((school as any).stateCode || (school as any).state_code || (school as any).state || '').toUpperCase();
+
+    if (studentState && schoolState) {
+      dataPoints++;
+      if (studentState === schoolState) {
+        score += 25; // In-state
+        reasons.push('In-state school');
+      } else {
+        // Same region gets partial credit
+        const REGIONS: Record<string, string[]> = {
+          northeast: ['CT','DE','MA','MD','ME','NH','NJ','NY','PA','RI','VT','DC'],
+          southeast: ['AL','AR','FL','GA','KY','LA','MS','NC','SC','TN','VA','WV'],
+          midwest: ['IA','IL','IN','KS','MI','MN','MO','ND','NE','OH','SD','WI'],
+          west: ['AK','AZ','CA','CO','HI','ID','MT','NM','NV','OR','UT','WA','WY'],
+          southwest: ['OK','TX'],
+        };
+        const studentRegion = Object.entries(REGIONS).find(([, states]) => states.includes(studentState))?.[0];
+        const schoolRegion = Object.entries(REGIONS).find(([, states]) => states.includes(schoolState))?.[0];
+
+        if (studentRegion && studentRegion === schoolRegion) {
+          score += 15; // Same region
+        } else {
+          score += 8; // Different region
+        }
+      }
+    } else {
+      score += 15; // Neutral
+    }
+
+    // --- 4. Diversity / first-gen alignment (25 pts) ---
+    const firstGen = student.firstGeneration || student.firstGen || student.first_generation;
+    const schoolFirstGenShare = (school as any).first_generation_share;
+    const schoolPellRate = (school as any).pell_grant_rate;
+
+    if (firstGen && (schoolFirstGenShare || schoolPellRate)) {
+      dataPoints++;
+      // First-gen students benefit from schools with strong first-gen/Pell populations
+      const fgShare = schoolFirstGenShare || 0;
+      const pellRate = schoolPellRate || 0;
+      const supportScore = (fgShare + pellRate) / 2; // 0-1 scale
+
+      if (supportScore >= 0.30) {
+        score += 25;
+        reasons.push(`Strong first-generation student support (${Math.round(fgShare * 100)}% first-gen)`);
+      } else if (supportScore >= 0.15) {
+        score += 18;
+      } else {
+        score += 10;
+        reasons.push('Lower first-generation representation');
+      }
+    } else if (!firstGen) {
+      // Non-first-gen: give moderate score (this dimension is less relevant)
+      score += 18;
+    } else {
+      score += 15; // Neutral — no data
+    }
+
+    // Confidence
+    let confidence: 'high' | 'medium' | 'low' | 'none' = 'none';
+    if (dataPoints >= 3) confidence = 'high';
+    else if (dataPoints >= 2) confidence = 'medium';
+    else if (dataPoints >= 1) confidence = 'low';
+
+    const reason = reasons.length > 0 ? reasons.join('. ') : 'Limited culture fit data available';
+
+    return { score, confidence, reason };
+  }
+
+  // ====================================================================
+  // Outcomes Fit — graduation rate, earnings, debt-to-earnings
+  // ====================================================================
+
+  /**
+   * Calculate Outcomes Fit (0-100) with confidence and explainability.
+   *
+   * Sub-factors:
+   *  1. Graduation rate vs national avg        (35 pts)
+   *  2. Earnings vs student's career goal      (35 pts)
+   *  3. Debt-to-earnings ratio                 (30 pts)
+   */
+  private static calculateOutcomesFit(
+    student: StudentProfile,
+    school: School
+  ): DimensionScore {
+    let score = 0;
+    let dataPoints = 0;
+    const reasons: string[] = [];
+
+    // National averages for context
+    const NATIONAL_AVG_GRAD_RATE = 0.63; // 63% six-year graduation rate
+    const NATIONAL_AVG_EARNINGS = 48000;  // Median 6-year post-enrollment earnings
+    const GOOD_DEBT_TO_EARNINGS = 0.10;   // 10% of annual earnings
+    const BAD_DEBT_TO_EARNINGS = 0.20;    // 20% of annual earnings
+
+    // --- 1. Graduation rate (35 pts) ---
+    const gradRate = (school as any).six_year_graduation_rate ??
+      ((school as any).sixYearGraduationRate ? (school as any).sixYearGraduationRate / 100 : null) ??
+      (school as any).four_year_graduation_rate ??
+      ((school as any).fourYearGraduationRate ? (school as any).fourYearGraduationRate / 100 : null);
+
+    if (gradRate != null && gradRate > 0) {
+      dataPoints++;
+      const rate = gradRate > 1 ? gradRate / 100 : gradRate; // Normalize to 0-1
+
+      if (rate >= 0.85) {
+        score += 35;
+        reasons.push(`Excellent graduation rate (${Math.round(rate * 100)}%)`);
+      } else if (rate >= 0.70) {
+        score += 28;
+        reasons.push(`Strong graduation rate (${Math.round(rate * 100)}%)`);
+      } else if (rate >= NATIONAL_AVG_GRAD_RATE) {
+        score += 20;
+        reasons.push(`Above-average graduation rate (${Math.round(rate * 100)}%)`);
+      } else if (rate >= 0.45) {
+        score += 12;
+        reasons.push(`Below-average graduation rate (${Math.round(rate * 100)}%)`);
+      } else {
+        score += 5;
+        reasons.push(`Low graduation rate (${Math.round(rate * 100)}%) — investigate retention support`);
+      }
+    } else {
+      score += 18; // Neutral when no data
+    }
+
+    // --- 2. Earnings vs career goal (35 pts) ---
+    const medianEarnings = (school as any).median_earnings_6_yrs ??
+      (school as any).median_earnings_8_yrs ??
+      (school as any).median_earnings_10_yrs;
+    const careerGoal = student.careerEarningsGoal || 0;
+
+    if (medianEarnings && medianEarnings > 0) {
+      dataPoints++;
+
+      if (careerGoal > 0) {
+        // Compare to student's career earnings goal
+        const ratio = medianEarnings / careerGoal;
+        if (ratio >= 0.8) {
+          score += 35;
+          reasons.push(`Median earnings ($${medianEarnings.toLocaleString()}) align well with your career goal`);
+        } else if (ratio >= 0.6) {
+          score += 25;
+        } else if (ratio >= 0.4) {
+          score += 15;
+          reasons.push(`Median earnings ($${medianEarnings.toLocaleString()}) below your career goal`);
+        } else {
+          score += 8;
+        }
+      } else {
+        // No career goal — compare to national average
+        if (medianEarnings >= NATIONAL_AVG_EARNINGS * 1.3) {
+          score += 35;
+          reasons.push(`High post-graduation earnings ($${medianEarnings.toLocaleString()})`);
+        } else if (medianEarnings >= NATIONAL_AVG_EARNINGS) {
+          score += 25;
+        } else if (medianEarnings >= NATIONAL_AVG_EARNINGS * 0.7) {
+          score += 15;
+        } else {
+          score += 8;
+          reasons.push(`Below-average post-graduation earnings ($${medianEarnings.toLocaleString()})`);
+        }
+      }
+    } else {
+      score += 18; // Neutral
+    }
+
+    // --- 3. Debt-to-earnings ratio (30 pts) ---
+    const medianDebt = (school as any).median_debt_completers;
+
+    if (medianDebt && medianDebt > 0 && medianEarnings && medianEarnings > 0) {
+      dataPoints++;
+      // Annual debt payment ≈ debt / 10 (standard 10-year repayment)
+      const annualPayment = medianDebt / 10;
+      const debtToEarnings = annualPayment / medianEarnings;
+
+      if (debtToEarnings <= GOOD_DEBT_TO_EARNINGS) {
+        score += 30;
+        reasons.push(`Low debt-to-earnings ratio (${Math.round(debtToEarnings * 100)}%)`);
+      } else if (debtToEarnings <= 0.15) {
+        score += 22;
+      } else if (debtToEarnings <= BAD_DEBT_TO_EARNINGS) {
+        score += 14;
+        reasons.push(`Moderate debt burden (${Math.round(debtToEarnings * 100)}% of earnings)`);
+      } else {
+        score += 5;
+        reasons.push(`High debt-to-earnings ratio (${Math.round(debtToEarnings * 100)}%) — consider ROI carefully`);
+      }
+    } else {
+      score += 15; // Neutral
+    }
+
+    // Confidence
+    let confidence: 'high' | 'medium' | 'low' | 'none' = 'none';
+    if (dataPoints >= 3) confidence = 'high';
+    else if (dataPoints >= 2) confidence = 'medium';
+    else if (dataPoints >= 1) confidence = 'low';
+
+    const reason = reasons.length > 0 ? reasons.join('. ') : 'Limited outcomes data available';
+
+    return { score, confidence, reason };
   }
   
   /**

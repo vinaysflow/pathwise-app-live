@@ -46,7 +46,7 @@ export default function AppPreview() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            See PathWiz in Action
+            See MyPathWiz in Action
           </h2>
           <p className="text-xl text-gray-600 dark:text-white/70 max-w-2xl mx-auto">
             Real results from students just like you
