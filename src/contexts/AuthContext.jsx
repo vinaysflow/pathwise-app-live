@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabase';
 import {
   getUserProfile,
   createUserProfile,
+  ensureProfileExists,
   checkProfileCompletion,
 } from '../services/profileService';
 import { StorageHelper } from '../utils/storage';
@@ -39,11 +40,26 @@ export const AuthProvider = ({ children }) => {
    * This is the SINGLE PLACE where Supabase → React state → localStorage
    * sync happens. All other profile consumers read from AuthContext.
    */
-  const fetchUserProfile = async (userId) => {
+  const fetchUserProfile = async (userId, userMeta) => {
     if (!userId) return;
 
     try {
-      const { data, error } = await getUserProfile(userId);
+      let { data, error } = await getUserProfile(userId);
+
+      // If no profile row exists and we have user metadata, create one.
+      // This covers OAuth sign-ups (Google, etc.) where Supabase creates
+      // auth.users but no public.users row exists yet.
+      if (!error && !data && userMeta?.email) {
+        console.log('📝 AuthContext: No profile found, creating for user', userId);
+        const result = await ensureProfileExists(userId, {
+          email: userMeta.email,
+          fullName: userMeta.fullName || null,
+        });
+        if (result.error) {
+          console.error('Error ensuring profile exists:', result.error);
+        }
+        data = result.data;
+      }
 
       if (error) {
         console.error('Error fetching profile:', error);
@@ -117,7 +133,7 @@ export const AuthProvider = ({ children }) => {
    */
   const refreshProfile = useCallback(async () => {
     if (user?.id) {
-      await fetchUserProfile(user.id);
+      await fetchUserProfile(user.id, { email: user.email });
     }
   }, [user]);
 
@@ -157,7 +173,10 @@ export const AuthProvider = ({ children }) => {
           }
 
           // Fetch profile in background (non-blocking)
-          fetchUserProfile(session.user.id).catch(err =>
+          fetchUserProfile(session.user.id, {
+            email: session.user.email,
+            fullName: session.user.user_metadata?.full_name || session.user.user_metadata?.name,
+          }).catch(err =>
             console.warn('⚠️ Profile fetch error (non-fatal):', err)
           );
         } else {
@@ -197,7 +216,11 @@ export const AuthProvider = ({ children }) => {
           setUser(session.user);
           setSession(session);
           // Background profile fetch (non-blocking)
-          fetchUserProfile(session.user.id).catch(() => {});
+          // Pass user metadata so ensureProfileExists can create a row for OAuth users
+          fetchUserProfile(session.user.id, {
+            email: session.user.email,
+            fullName: session.user.user_metadata?.full_name || session.user.user_metadata?.name,
+          }).catch(() => {});
         } else {
           setUser(null);
           setSession(null);
@@ -253,7 +276,7 @@ export const AuthProvider = ({ children }) => {
 
       // Fetch user profile from public.users
       if (data.user) {
-        await fetchUserProfile(data.user.id);
+        await fetchUserProfile(data.user.id, { email: data.user.email });
       }
 
       // Load user role from profile or localStorage
@@ -302,7 +325,7 @@ export const AuthProvider = ({ children }) => {
         }
 
         // Fetch the newly created profile
-        await fetchUserProfile(data.user.id);
+        await fetchUserProfile(data.user.id, { email: data.user.email });
       }
 
       setUser(data.user);

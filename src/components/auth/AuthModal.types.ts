@@ -68,6 +68,12 @@ export interface AuthModalProps {
    * @param user - The authenticated user
    */
   onAuthSuccess?: (user: AuthResult['user']) => void;
+
+  /**
+   * Optional callback for Google OAuth sign-in
+   * If not provided, the Google SSO button will not be rendered
+   */
+  onSignInWithGoogle?: () => Promise<{ data?: unknown; error?: { message: string } | null }>;
 }
 
 /**

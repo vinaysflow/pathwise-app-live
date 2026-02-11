@@ -127,6 +127,38 @@ export const checkProfileCompletion = async (userId) => {
 };
 
 /**
+ * Ensure a profile row exists in public.users for the given user.
+ *
+ * Idempotent: if the row already exists it is returned as-is.
+ * If it does not exist, a new row is created via createUserProfile (upsert).
+ *
+ * This is the safety-net for OAuth sign-ups (Google, Apple, etc.) where
+ * Supabase creates the auth.users row but no public.users row is made
+ * automatically.
+ *
+ * @param {string} userId - User's auth ID
+ * @param {{ email?: string, fullName?: string }} meta - Optional user metadata
+ * @returns {Promise<{data: Object|null, error: Error|null, created: boolean}>}
+ */
+export const ensureProfileExists = async (userId, { email, fullName } = {}) => {
+  try {
+    const { data: existing, error: fetchError } = await getUserProfile(userId);
+    if (fetchError) return { data: null, error: fetchError, created: false };
+    if (existing) return { data: existing, error: null, created: false };
+
+    // No row exists — create one
+    const { data, error } = await createUserProfile(userId, {
+      email: email || null,
+      full_name: fullName || null,
+    });
+    return { data, error, created: true };
+  } catch (error) {
+    console.error('Error ensuring profile exists:', error);
+    return { data: null, error, created: false };
+  }
+};
+
+/**
  * Mark profile as completed
  * @param {string} userId - User's auth ID
  * @returns {Promise<{data: Object|null, error: Error|null}>}

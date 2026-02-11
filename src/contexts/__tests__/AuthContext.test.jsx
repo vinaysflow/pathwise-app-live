@@ -29,7 +29,11 @@ vi.mock('../../lib/supabase', () => ({
           maybeSingle: vi.fn(() => Promise.resolve({ data: null, error: null }))
         }))
       })),
-      upsert: vi.fn(() => Promise.resolve({ error: null })),
+      upsert: vi.fn(() => ({
+        select: vi.fn(() => ({
+          maybeSingle: vi.fn(() => Promise.resolve({ data: null, error: null }))
+        }))
+      })),
       update: vi.fn(() => ({
         eq: vi.fn(() => Promise.resolve({ error: null }))
       }))
@@ -309,7 +313,327 @@ describe('AuthContext - Real Authentication Only', () => {
     });
   });
 
-describe('Local Profile Migration', () => {
+  describe('Google OAuth Sign In', () => {
+    it('should call supabase.auth.signInWithOAuth with provider google', async () => {
+      supabase.auth.getSession.mockResolvedValue({ data: { session: null }, error: null });
+      supabase.auth.signInWithOAuth.mockResolvedValue({
+        data: { url: 'https://accounts.google.com/o/oauth2/auth?...' },
+        error: null,
+      });
+
+      const { result } = renderHook(() => useAuth(), {
+        wrapper: ({ children }) => <AuthProvider>{children}</AuthProvider>,
+      });
+
+      await waitFor(() => expect(result.current.loading).toBe(false));
+
+      let googleResult;
+      await act(async () => {
+        googleResult = await result.current.signInWithGoogle();
+      });
+
+      expect(supabase.auth.signInWithOAuth).toHaveBeenCalledWith({
+        provider: 'google',
+        options: expect.objectContaining({
+          redirectTo: expect.any(String),
+        }),
+      });
+      expect(googleResult.data).toBeDefined();
+      expect(googleResult.error).toBeNull();
+    });
+
+    it('should pass redirectTo with window.location.origin on web', async () => {
+      supabase.auth.getSession.mockResolvedValue({ data: { session: null }, error: null });
+      supabase.auth.signInWithOAuth.mockResolvedValue({
+        data: { url: 'https://accounts.google.com/...' },
+        error: null,
+      });
+
+      const { result } = renderHook(() => useAuth(), {
+        wrapper: ({ children }) => <AuthProvider>{children}</AuthProvider>,
+      });
+
+      await waitFor(() => expect(result.current.loading).toBe(false));
+
+      await act(async () => {
+        await result.current.signInWithGoogle();
+      });
+
+      expect(supabase.auth.signInWithOAuth).toHaveBeenCalledWith({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/profile-setup`,
+        },
+      });
+    });
+
+    it('should return error when Google OAuth fails', async () => {
+      supabase.auth.getSession.mockResolvedValue({ data: { session: null }, error: null });
+      supabase.auth.signInWithOAuth.mockResolvedValue({
+        data: null,
+        error: { message: 'OAuth provider not configured' },
+      });
+
+      const { result } = renderHook(() => useAuth(), {
+        wrapper: ({ children }) => <AuthProvider>{children}</AuthProvider>,
+      });
+
+      await waitFor(() => expect(result.current.loading).toBe(false));
+
+      let googleResult;
+      await act(async () => {
+        googleResult = await result.current.signInWithGoogle();
+      });
+
+      expect(googleResult.error).toBeDefined();
+      expect(googleResult.error.message).toBe('OAuth provider not configured');
+    });
+
+    it('should return data with redirect URL on success', async () => {
+      const mockUrl = 'https://accounts.google.com/o/oauth2/auth?client_id=xxx';
+      supabase.auth.getSession.mockResolvedValue({ data: { session: null }, error: null });
+      supabase.auth.signInWithOAuth.mockResolvedValue({
+        data: { url: mockUrl, provider: 'google' },
+        error: null,
+      });
+
+      const { result } = renderHook(() => useAuth(), {
+        wrapper: ({ children }) => <AuthProvider>{children}</AuthProvider>,
+      });
+
+      await waitFor(() => expect(result.current.loading).toBe(false));
+
+      let googleResult;
+      await act(async () => {
+        googleResult = await result.current.signInWithGoogle();
+      });
+
+      expect(googleResult.data.url).toBe(mockUrl);
+    });
+  });
+
+  describe('Ensure Profile Exists (OAuth auto-create)', () => {
+    // Helper: create a supabase.from mock that supports both SELECT and UPSERT chains.
+    // SELECT: .from('users').select('*').eq('id', ...).maybeSingle()
+    // UPSERT: .from('users').upsert({...}).select().maybeSingle()
+    const createFromMock = ({ selectData = null, upsertData = null } = {}) => {
+      const upsertMaybeSingle = vi.fn(() => Promise.resolve({
+        data: upsertData,
+        error: null,
+      }));
+      const upsertSelect = vi.fn(() => ({ maybeSingle: upsertMaybeSingle }));
+      const upsertFn = vi.fn(() => ({ select: upsertSelect }));
+
+      const selectMaybeSingle = vi.fn(() => Promise.resolve({
+        data: selectData,
+        error: null,
+      }));
+      const selectEq = vi.fn(() => ({
+        single: selectMaybeSingle,
+        maybeSingle: selectMaybeSingle,
+      }));
+      const selectFn = vi.fn(() => ({ eq: selectEq }));
+
+      return {
+        fromMock: vi.fn(() => ({
+          select: selectFn,
+          upsert: upsertFn,
+          update: vi.fn(() => ({ eq: vi.fn(() => Promise.resolve({ error: null })) })),
+        })),
+        upsertFn,
+        upsertMaybeSingle,
+        selectMaybeSingle,
+      };
+    };
+
+    it('should create profile via ensureProfileExists when onAuthStateChange fires SIGNED_IN with no existing row', async () => {
+      const newProfile = {
+        id: 'google-user-1',
+        email: 'google@example.com',
+        full_name: 'Google User',
+        profile_complete: false,
+      };
+
+      // First call to getUserProfile returns null; upsert creates the row
+      const { fromMock, upsertFn, upsertMaybeSingle } = createFromMock({
+        selectData: null,
+        upsertData: newProfile,
+      });
+      supabase.from.mockImplementation(fromMock);
+
+      let authChangeCallback;
+      supabase.auth.onAuthStateChange.mockImplementation((callback) => {
+        authChangeCallback = callback;
+        return { data: { subscription: { unsubscribe: vi.fn() } } };
+      });
+      supabase.auth.getSession.mockResolvedValue({ data: { session: null }, error: null });
+
+      const { result } = renderHook(() => useAuth(), {
+        wrapper: ({ children }) => <AuthProvider>{children}</AuthProvider>,
+      });
+
+      await waitFor(() => expect(result.current.loading).toBe(false));
+
+      // Simulate Google OAuth callback firing SIGNED_IN
+      const oauthSession = {
+        user: {
+          id: 'google-user-1',
+          email: 'google@example.com',
+          user_metadata: { full_name: 'Google User' },
+        },
+        access_token: 'oauth-token',
+      };
+
+      await act(async () => {
+        await authChangeCallback('SIGNED_IN', oauthSession);
+      });
+
+      // Verify upsert was called (profile was created)
+      expect(upsertFn).toHaveBeenCalledWith(
+        expect.objectContaining({
+          id: 'google-user-1',
+          email: 'google@example.com',
+          full_name: 'Google User',
+        }),
+        expect.objectContaining({ onConflict: 'id' })
+      );
+    });
+
+    it('should NOT call upsert when onAuthStateChange fires SIGNED_IN and profile already exists', async () => {
+      const existingProfile = {
+        id: 'existing-user-1',
+        email: 'existing@example.com',
+        full_name: 'Existing User',
+        profile_complete: true,
+      };
+
+      const { fromMock, upsertFn } = createFromMock({
+        selectData: existingProfile,
+        upsertData: null,
+      });
+      supabase.from.mockImplementation(fromMock);
+
+      let authChangeCallback;
+      supabase.auth.onAuthStateChange.mockImplementation((callback) => {
+        authChangeCallback = callback;
+        return { data: { subscription: { unsubscribe: vi.fn() } } };
+      });
+      supabase.auth.getSession.mockResolvedValue({ data: { session: null }, error: null });
+
+      const { result } = renderHook(() => useAuth(), {
+        wrapper: ({ children }) => <AuthProvider>{children}</AuthProvider>,
+      });
+
+      await waitFor(() => expect(result.current.loading).toBe(false));
+
+      const session = {
+        user: { id: 'existing-user-1', email: 'existing@example.com' },
+        access_token: 'token',
+      };
+
+      await act(async () => {
+        await authChangeCallback('SIGNED_IN', session);
+      });
+
+      // upsert should NOT have been called
+      expect(upsertFn).not.toHaveBeenCalled();
+    });
+
+    it('should create profile during initializeAuth when session exists but no profile row', async () => {
+      const newProfile = {
+        id: 'returning-oauth-1',
+        email: 'returning@example.com',
+        profile_complete: false,
+      };
+
+      const { fromMock, upsertFn } = createFromMock({
+        selectData: null,
+        upsertData: newProfile,
+      });
+      supabase.from.mockImplementation(fromMock);
+
+      const session = {
+        user: {
+          id: 'returning-oauth-1',
+          email: 'returning@example.com',
+          user_metadata: { name: 'Returning User' },
+        },
+        access_token: 'token',
+      };
+
+      supabase.auth.getSession.mockResolvedValue({ data: { session }, error: null });
+
+      renderHook(() => useAuth(), {
+        wrapper: ({ children }) => <AuthProvider>{children}</AuthProvider>,
+      });
+
+      // Wait for profile fetch + auto-create to complete
+      await waitFor(() => {
+        expect(upsertFn).toHaveBeenCalled();
+      });
+
+      expect(upsertFn).toHaveBeenCalledWith(
+        expect.objectContaining({
+          id: 'returning-oauth-1',
+          email: 'returning@example.com',
+        }),
+        expect.objectContaining({ onConflict: 'id' })
+      );
+    });
+
+    it('should not double-create profile during email signUp flow', async () => {
+      const createdProfile = {
+        id: 'email-user-1',
+        email: 'signup@example.com',
+        full_name: null,
+        profile_complete: false,
+      };
+
+      // After signUp creates the row, getUserProfile should find it
+      const selectMaybeSingle = vi.fn()
+        // First call during signUp's createUserProfile (upsert creates the row)
+        // Second call during fetchUserProfile finds the row
+        .mockResolvedValue({ data: createdProfile, error: null });
+
+      const upsertFn = vi.fn(() => ({
+        select: vi.fn(() => ({ maybeSingle: vi.fn(() => Promise.resolve({ data: createdProfile, error: null })) })),
+      }));
+
+      supabase.from.mockImplementation(() => ({
+        select: vi.fn(() => ({
+          eq: vi.fn(() => ({
+            single: selectMaybeSingle,
+            maybeSingle: selectMaybeSingle,
+          })),
+        })),
+        upsert: upsertFn,
+        update: vi.fn(() => ({ eq: vi.fn(() => Promise.resolve({ error: null })) })),
+      }));
+
+      supabase.auth.getSession.mockResolvedValue({ data: { session: null }, error: null });
+      supabase.auth.signUp.mockResolvedValue({
+        data: { user: { id: 'email-user-1', email: 'signup@example.com' }, session: {} },
+        error: null,
+      });
+
+      const { result } = renderHook(() => useAuth(), {
+        wrapper: ({ children }) => <AuthProvider>{children}</AuthProvider>,
+      });
+
+      await waitFor(() => expect(result.current.loading).toBe(false));
+
+      await act(async () => {
+        await result.current.signUp('signup@example.com', 'password123');
+      });
+
+      // signUp's explicit createUserProfile calls upsert once.
+      // fetchUserProfile afterward should find the row and NOT call upsert again.
+      // Total upsert calls = 1 (from signUp only).
+      expect(upsertFn).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('Local Profile Migration', () => {
     it('should migrate stored profile data on sign in', async () => {
       // Setup: stored profile exists in localStorage (from before auth required)
       const storedProfile = {

@@ -699,6 +699,137 @@ describe('AuthModal', () => {
     });
   });
 
+  describe('Google SSO Button', () => {
+    const mockOnSignInWithGoogle = vi.fn<[], Promise<{ data?: unknown; error?: { message: string } | null }>>();
+
+    beforeEach(() => {
+      mockOnSignInWithGoogle.mockResolvedValue({ data: { url: 'https://google.com' }, error: null });
+    });
+
+    it('renders Google button when onSignInWithGoogle is provided', () => {
+      render(
+        <AuthModal
+          show={true}
+          onClose={mockOnClose}
+          onSignUp={mockOnSignUp}
+          onSignIn={mockOnSignIn}
+          onSignInWithGoogle={mockOnSignInWithGoogle}
+        />
+      );
+
+      const googleButton = screen.getByTestId('google-signin-button');
+      expect(googleButton).toBeInTheDocument();
+      expect(googleButton).toHaveTextContent('Google');
+    });
+
+    it('does not render Google button when onSignInWithGoogle is not provided', () => {
+      render(
+        <AuthModal
+          show={true}
+          onClose={mockOnClose}
+          onSignUp={mockOnSignUp}
+          onSignIn={mockOnSignIn}
+        />
+      );
+
+      expect(screen.queryByTestId('google-signin-button')).not.toBeInTheDocument();
+    });
+
+    it('calls onSignInWithGoogle when Google button is clicked', async () => {
+      render(
+        <AuthModal
+          show={true}
+          onClose={mockOnClose}
+          onSignUp={mockOnSignUp}
+          onSignIn={mockOnSignIn}
+          onSignInWithGoogle={mockOnSignInWithGoogle}
+        />
+      );
+
+      const googleButton = screen.getByTestId('google-signin-button');
+      fireEvent.click(googleButton);
+
+      await waitFor(() => {
+        expect(mockOnSignInWithGoogle).toHaveBeenCalledTimes(1);
+      });
+    });
+
+    it('shows loading state on Google button', async () => {
+      mockOnSignInWithGoogle.mockImplementation(
+        () => new Promise((resolve) => setTimeout(() => resolve({ data: {}, error: null }), 500))
+      );
+
+      render(
+        <AuthModal
+          show={true}
+          onClose={mockOnClose}
+          onSignUp={mockOnSignUp}
+          onSignIn={mockOnSignIn}
+          onSignInWithGoogle={mockOnSignInWithGoogle}
+        />
+      );
+
+      const googleButton = screen.getByTestId('google-signin-button');
+      fireEvent.click(googleButton);
+
+      expect(googleButton).toHaveTextContent('Signing in...');
+      expect(googleButton).toBeDisabled();
+    });
+
+    it('displays error when Google sign-in fails', async () => {
+      mockOnSignInWithGoogle.mockResolvedValue({
+        data: null,
+        error: { message: 'Google OAuth failed' },
+      });
+
+      render(
+        <AuthModal
+          show={true}
+          onClose={mockOnClose}
+          onSignUp={mockOnSignUp}
+          onSignIn={mockOnSignIn}
+          onSignInWithGoogle={mockOnSignInWithGoogle}
+        />
+      );
+
+      const googleButton = screen.getByTestId('google-signin-button');
+      fireEvent.click(googleButton);
+
+      await waitFor(() => {
+        expect(screen.getByText('Google OAuth failed')).toBeInTheDocument();
+      });
+    });
+
+    it('renders OR divider when Google button is present', () => {
+      render(
+        <AuthModal
+          show={true}
+          onClose={mockOnClose}
+          onSignUp={mockOnSignUp}
+          onSignIn={mockOnSignIn}
+          onSignInWithGoogle={mockOnSignInWithGoogle}
+        />
+      );
+
+      expect(screen.getByText('or')).toBeInTheDocument();
+    });
+
+    it('Google button has correct aria-label', () => {
+      render(
+        <AuthModal
+          show={true}
+          onClose={mockOnClose}
+          onSignUp={mockOnSignUp}
+          onSignIn={mockOnSignIn}
+          onSignInWithGoogle={mockOnSignInWithGoogle}
+        />
+      );
+
+      const googleButton = screen.getByTestId('google-signin-button');
+      expect(googleButton).toHaveAttribute('aria-label', 'Continue with Google');
+    });
+  });
+
   describe('Constants', () => {
     it('exports AUTH_CONSTANTS with correct values', () => {
       expect(AUTH_CONSTANTS.MIN_PASSWORD_LENGTH).toBe(6);
