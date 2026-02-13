@@ -321,7 +321,7 @@ export function useResults() {
       actScore: matchingProfile.actScore || null,
       apCourseCount: matchingProfile.apCourseCount || profile?.ap_courses?.length || 0,
       extracurricularScore: computeECScore(matchingProfile.extracurriculars || matchingProfile.ecDepth || []),
-      familyIncome: mapBudgetToIncome(matchingProfile.budget || matchingProfile.familyIncome),
+      familyIncome: mapBudgetToIncome(matchingProfile.budget || matchingProfile.familyIncome || matchingProfile.family_income),
       budgetPreference: matchingProfile.budget || null,
       preferredSize: matchingProfile.preferredSize || matchingProfile.schoolSizePreference || null,
       preferredLocale: matchingProfile.locationPreference || null,

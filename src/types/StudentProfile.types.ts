@@ -323,6 +323,16 @@ export function normalizeStudentProfile(profile: any): StudentProfile {
     normalized.highSchool = profile.high_school;
   }
   
+  // Map family_income to familyIncome
+  if (profile.family_income !== undefined && normalized.familyIncome === undefined) {
+    normalized.familyIncome = profile.family_income;
+  }
+
+  // Map location_preference to locationPreference
+  if (profile.location_preference && !profile.locationPreference) {
+    normalized.locationPreference = profile.location_preference;
+  }
+
   // Map financial_need_level to financialNeedLevel
   if (profile.financial_need_level && !profile.financialNeedLevel) {
     normalized.financialNeedLevel = profile.financial_need_level;
