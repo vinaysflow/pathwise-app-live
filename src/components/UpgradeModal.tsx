@@ -8,7 +8,7 @@ import { useAuth } from '../contexts/AuthContext';
 interface UpgradeModalProps {
   isOpen: boolean;
   onClose: () => void;
-  feature?: 'schools' | 'scholarships' | 'essays' | 'comparison' | 'aiCoaching';
+  feature?: 'schools' | 'scholarships' | 'essays' | 'comparison' | 'aiCoaching' | 'counselor';
   currentCount?: number;
   limit?: number;
 }
@@ -33,6 +33,10 @@ const FEATURE_MESSAGES = {
   aiCoaching: {
     title: 'Unlock personalized AI coaching',
     description: 'Get guidance tailored to your goals'
+  },
+  counselor: {
+    title: "You've reached your daily counselor limit",
+    description: 'Upgrade to Premium for 30 AI counselor sessions per day'
   }
 };
 

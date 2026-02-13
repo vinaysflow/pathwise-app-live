@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { SchoolService } from '../services/schools';
@@ -8,6 +8,9 @@ import ConfirmDialog from '../components/ui/ConfirmDialog';
 import { useConfirmDialog } from '../hooks/useConfirmDialog';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
+import { useVidFeatureFlag } from '../hooks/useVidFeatureFlag';
+import ErrorBoundary from '../components/error/ErrorBoundary';
+import VidExecutionCoach from '../components/vid/companions/VidExecutionCoach';
 
 const STATUS_OPTIONS = [
   { value: 'not_started', label: 'Not Started' },
@@ -28,6 +31,7 @@ const ApplicationsPage = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { dialogProps, showConfirm } = useConfirmDialog();
+  const { vidEnabled } = useVidFeatureFlag();
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -276,6 +280,19 @@ const ApplicationsPage = () => {
     return deadline >= now && deadline <= weekFromNow;
   }).length;
 
+  // Vid: derive application state for VidExecutionCoach
+  const vidApplicationState = useMemo(() => ({
+    totalApplications: totalApps,
+    submittedCount,
+    upcomingDeadlines: applications
+      .filter(app => app.deadline)
+      .map(app => ({
+        school: app.schoolData?.name || app.school_name || 'Unknown',
+        date: app.deadline,
+        type: app.status || 'not_started',
+      })),
+  }), [applications, totalApps, submittedCount]);
+
   // Loading state
   if (loading) {
     return (
@@ -371,6 +388,16 @@ const ApplicationsPage = () => {
           </div>
         )}
       </div>
+
+      {/* Vid AI Counselor — Execution Coach for application tracking */}
+      {vidEnabled && (
+        <ErrorBoundary fallback={null}>
+          <VidExecutionCoach
+            applicationState={vidApplicationState}
+            onAskVid={() => {}}
+          />
+        </ErrorBoundary>
+      )}
     </div>
   );
 };

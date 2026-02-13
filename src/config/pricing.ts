@@ -9,7 +9,8 @@ export const PRICING = {
       scholarships: 5,
       essays: 'view-only' as const,
       comparison: false,
-      aiCoaching: 'templates-only' as const
+      aiCoaching: 'templates-only' as const,
+      counselor: 5
     },
     features: [
       'Up to 5 schools in your list',
@@ -29,7 +30,8 @@ export const PRICING = {
       scholarships: Infinity,
       essays: 'full-ai-feedback' as const,
       comparison: true,
-      aiCoaching: 'full' as const
+      aiCoaching: 'full' as const,
+      counselor: 30
     },
     features: [
       'More than 2000 schools',
@@ -54,7 +56,8 @@ export const PRICING = {
       scholarships: Infinity,
       essays: 'full-ai-feedback' as const,
       comparison: true,
-      aiCoaching: 'full' as const
+      aiCoaching: 'full' as const,
+      counselor: 30
     },
     features: [
       'Everything in Premium Monthly',

@@ -19,6 +19,11 @@ import type {
   StudentContext,
   ApplicationState,
   BehavioralSignals,
+  ExplorationContext,
+  MatchingIntelligence,
+  GoalProgress,
+  ScholarshipContext,
+  IdentityGraphSummary,
 } from './contracts/CounselorContract';
 import { getMockCounselorContext } from './contracts/CounselorContract';
 
@@ -42,13 +47,23 @@ export class ContextAssemblerService {
       return getMockCounselorContext();
     }
 
-    // Fetch all data in parallel
+    // Fetch all data in parallel (existing V1 fetchers — DO NOT MODIFY)
     const [profile, applications, essaysInProgress, recentActivity] = await Promise.all([
       this.fetchProfile(userId),
       this.fetchApplicationState(userId),
       this.fetchEssaysInProgress(userId),
       this.fetchBehavioralSignals(userId),
     ]);
+
+    // Enriched context (V2) — all optional, all isolated
+    const [exploration, matching, goals, scholarships, graph] =
+      await Promise.allSettled([
+        this.fetchExplorationContext(userId),
+        this.fetchMatchingIntelligence(userId),
+        this.fetchGoalProgress(userId),
+        this.fetchScholarshipContext(userId),
+        this.fetchGraphSummary(userId),
+      ]);
 
     return {
       studentContext: profile,
@@ -57,6 +72,12 @@ export class ContextAssemblerService {
         essaysInProgress,
       },
       behavioralSignals: recentActivity,
+      // V2 enriched context — undefined if fetch failed
+      explorationContext: exploration.status === 'fulfilled' ? exploration.value : undefined,
+      matchingIntelligence: matching.status === 'fulfilled' ? matching.value : undefined,
+      goalProgress: goals.status === 'fulfilled' ? goals.value : undefined,
+      scholarshipContext: scholarships.status === 'fulfilled' ? scholarships.value : undefined,
+      graphSummary: graph.status === 'fulfilled' ? graph.value : undefined,
     };
   }
 
@@ -235,6 +256,221 @@ export class ContextAssemblerService {
       };
     } catch {
       return undefined;
+    }
+  }
+
+  // ============================================
+  // ENRICHED CONTEXT FETCHERS (V2)
+  // Each has its own try/catch → returns undefined on failure.
+  // ============================================
+
+  /**
+   * Fetch exploration context from localStorage (underclassmen assessment results).
+   */
+  private static async fetchExplorationContext(_userId: string): Promise<ExplorationContext | undefined> {
+    try {
+      if (typeof localStorage === 'undefined') return undefined;
+
+      const raw = localStorage.getItem('underclassmen_assessment_results');
+      if (!raw) return undefined;
+
+      const data = JSON.parse(raw);
+      return {
+        assessmentCompleted: data.completed ?? false,
+        riasecScores: data.riasecScores ?? undefined,
+        topInterests: Array.isArray(data.topInterests) ? data.topInterests : [],
+        explorationProfile: data.explorationProfile ?? undefined,
+      };
+    } catch {
+      return undefined;
+    }
+  }
+
+  /**
+   * Fetch matching intelligence from list_schools (classified schools with fit data).
+   */
+  private static async fetchMatchingIntelligence(userId: string): Promise<MatchingIntelligence | undefined> {
+    try {
+      const { data: listSchools, error } = await supabase
+        .from('list_schools')
+        .select(`
+          id,
+          school_id,
+          school_name,
+          category,
+          fit_score,
+          dimension_scores,
+          deal_breakers,
+          smart_explanation,
+          median_earnings_10yr,
+          college_lists!inner(user_id)
+        `)
+        .eq('college_lists.user_id', userId);
+
+      if (error || !listSchools || listSchools.length === 0) return undefined;
+
+      // Sort by fit_score descending and pick top 5
+      const sorted = [...listSchools]
+        .filter((s: any) => s.fit_score != null)
+        .sort((a: any, b: any) => (b.fit_score ?? 0) - (a.fit_score ?? 0))
+        .slice(0, 5);
+
+      if (sorted.length === 0) return undefined;
+
+      const topSchools = sorted.map((s: any) => ({
+        schoolName: s.school_name || 'Unknown',
+        schoolId: s.school_id || s.id,
+        classification: this.mapCategory(s.category),
+        fitScore: s.fit_score ?? 0,
+        dimensions: s.dimension_scores ?? {},
+        dealBreakers: Array.isArray(s.deal_breakers) ? s.deal_breakers : [],
+        explanation: s.smart_explanation || '',
+        medianEarnings10yr: s.median_earnings_10yr ?? undefined,
+      }));
+
+      // Compute portfolio balance and grade
+      const allSchools = listSchools;
+      const hasReach = allSchools.some((s: any) => s.category === 'reach');
+      const hasMatch = allSchools.some((s: any) => s.category === 'match' || s.category === 'target');
+      const hasSafety = allSchools.some((s: any) => s.category === 'safety' || s.category === 'likely');
+      const balanceScore = (hasReach ? 33 : 0) + (hasMatch ? 34 : 0) + (hasSafety ? 33 : 0);
+      const grade = balanceScore === 100 ? 'A' : balanceScore >= 67 ? 'B' : balanceScore >= 33 ? 'C' : 'D';
+
+      return {
+        topSchools,
+        portfolioBalanceScore: balanceScore,
+        portfolioGrade: grade,
+      };
+    } catch {
+      return undefined;
+    }
+  }
+
+  /**
+   * Fetch goal progress from user_goals table.
+   */
+  private static async fetchGoalProgress(userId: string): Promise<GoalProgress | undefined> {
+    try {
+      const { data: goals, error } = await supabase
+        .from('user_goals')
+        .select('*')
+        .eq('user_id', userId);
+
+      if (error || !goals || goals.length === 0) return undefined;
+
+      const active = goals.filter((g: any) => g.status !== 'completed' && g.status !== 'cancelled');
+      const completed = goals.filter((g: any) => g.status === 'completed');
+
+      // Detect stalled goals (not updated in 14+ days)
+      const twoWeeksAgo = Date.now() - 14 * 24 * 60 * 60 * 1000;
+      const stalled = active
+        .filter((g: any) => g.updated_at && new Date(g.updated_at).getTime() < twoWeeksAgo)
+        .map((g: any) => g.target_school_name || g.title || g.id);
+
+      const activeGoals = active.slice(0, 10).map((g: any) => ({
+        id: g.id,
+        title: g.target_school_name || g.title || 'Goal',
+        category: g.priority || 'general',
+        progress: g.progress?.completionPercentage ?? 0,
+        nextAction: g.action_plan?.items?.[0]?.title || 'Review goal',
+        dueDate: g.deadline ?? undefined,
+      }));
+
+      const totalGoals = goals.length;
+      const completedCount = completed.length;
+      const overallProgress = totalGoals > 0
+        ? Math.round((completedCount / totalGoals) * 100)
+        : 0;
+
+      return {
+        activeGoals,
+        completedGoalCount: completedCount,
+        stalledGoals: stalled,
+        overallProgress,
+      };
+    } catch {
+      return undefined;
+    }
+  }
+
+  /**
+   * Fetch scholarship context from scholarship_applications.
+   */
+  private static async fetchScholarshipContext(userId: string): Promise<ScholarshipContext | undefined> {
+    try {
+      const { data: apps, error } = await supabase
+        .from('scholarship_applications')
+        .select('id, scholarship_name, amount, deadline, match_score, status')
+        .eq('user_id', userId)
+        .order('match_score', { ascending: false });
+
+      if (error || !apps || apps.length === 0) return undefined;
+
+      const totalAid = apps.reduce((sum: number, a: any) => sum + (a.amount ?? 0), 0);
+
+      // Find nearest deadline among non-submitted
+      const pending = apps.filter((a: any) => a.status !== 'submitted' && a.deadline);
+      const nearestDeadline = pending.length > 0
+        ? pending.sort((a: any, b: any) => (a.deadline > b.deadline ? 1 : -1))[0].deadline
+        : undefined;
+
+      const topMatches = apps.slice(0, 5).map((a: any) => ({
+        name: a.scholarship_name || 'Scholarship',
+        amount: a.amount ?? 0,
+        deadline: a.deadline || '',
+        matchScore: a.match_score ?? 0,
+      }));
+
+      return {
+        matchedCount: apps.length,
+        totalPotentialAid: totalAid,
+        nearestDeadline,
+        topMatches,
+      };
+    } catch {
+      return undefined;
+    }
+  }
+
+  /**
+   * Fetch Identity Graph V0 summary from users.behavioral_profile JSONB.
+   */
+  private static async fetchGraphSummary(userId: string): Promise<IdentityGraphSummary | undefined> {
+    try {
+      const { data, error } = await supabase
+        .from('users')
+        .select('behavioral_profile')
+        .eq('id', userId)
+        .maybeSingle();
+
+      if (error || !data || !data.behavioral_profile) return undefined;
+
+      const bp = data.behavioral_profile;
+
+      // Only return if there's meaningful data
+      if (typeof bp !== 'object' || Object.keys(bp).length === 0) return undefined;
+
+      return {
+        engagementScore: bp.engagementScore ?? 0,
+        lastCounselorAt: bp.lastCounselorAt ?? undefined,
+        topicsDiscussed: Array.isArray(bp.topicsDiscussed) ? bp.topicsDiscussed : [],
+        procrastinationSignals: Array.isArray(bp.procrastinationSignals) ? bp.procrastinationSignals : [],
+        nudgePreference: bp.nudgePreference ?? 'gentle',
+        interactionCount: bp.interactionCount ?? 0,
+      };
+    } catch {
+      return undefined;
+    }
+  }
+
+  // ── Enriched context helpers ─────────────────────────────
+
+  private static mapCategory(category: string): 'reach' | 'match' | 'safety' {
+    switch (category) {
+      case 'reach': return 'reach';
+      case 'match': case 'target': return 'match';
+      case 'safety': case 'likely': return 'safety';
+      default: return 'match';
     }
   }
 

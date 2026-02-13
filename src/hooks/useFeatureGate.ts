@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { useSubscription } from './useSubscription';
 
-type GatedFeature = 'schools' | 'scholarships' | 'essays' | 'comparison' | 'aiCoaching';
+type GatedFeature = 'schools' | 'scholarships' | 'essays' | 'comparison' | 'aiCoaching' | 'counselor';
 
 interface GateResult {
   allowed: boolean;
@@ -56,10 +56,26 @@ export function useFeatureGate() {
           allowed: false,
           reason: 'Full AI coaching requires Premium'
         };
+      case 'counselor':
+        return {
+          allowed: false,
+          reason: 'AI Counselor requires Premium'
+        };
       default:
         return { allowed: true };
     }
   }, [isPremium]);
+
+  const checkCounselorLimit = useCallback((currentDailyCount: number): GateResult => {
+    const limit = limits.counselor as number;
+    const allowed = currentDailyCount < limit;
+    return {
+      allowed,
+      reason: allowed ? undefined : `Daily counselor limit reached (${limit} messages/day)`,
+      limit,
+      current: currentDailyCount
+    };
+  }, [limits]);
 
   return {
     tier,
@@ -67,6 +83,7 @@ export function useFeatureGate() {
     limits,
     checkSchoolLimit,
     checkScholarshipLimit,
+    checkCounselorLimit,
     canAccessFeature
   };
 }

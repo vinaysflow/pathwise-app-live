@@ -10,6 +10,9 @@ import { logError } from '../utils/monitoring';
 import { useBatchSchoolEarnings } from '../hooks/useSchoolEarnings';
 import { useProfile } from '../hooks/useProfile';
 import { isUnderclassman as checkIsUnderclassman } from '../utils/gradeUtils';
+import { useVidFeatureFlag } from '../hooks/useVidFeatureFlag';
+import ErrorBoundary from '../components/error/ErrorBoundary';
+import VidExploreCompanion from '../components/vid/companions/VidExploreCompanion';
 
 const ASSESSMENT_RESULTS_KEY = 'underclassmen_assessment_results';
 
@@ -28,6 +31,7 @@ export default function UnderclassmenExplorePage() {
   const normalizedGrade = String(grade).toLowerCase();
   const isUnderclassman = checkIsUnderclassman(normalizedGrade);
   const country = profile.residency_country || profile.residencyCountry || 'US';
+  const { vidEnabled } = useVidFeatureFlag();
 
   const hasExploration = !!explorationProfile;
   const hasGoals = savedGoals.length > 0 || (profile.goalSettingComplete && !hasExploration);
@@ -176,6 +180,13 @@ export default function UnderclassmenExplorePage() {
             onClose={() => setShowAssessment(false)}
             onComplete={handleAssessmentComplete}
           />
+        )}
+
+        {/* Vid AI Counselor — Explore Companion for grades 9-10 */}
+        {vidEnabled && (
+          <ErrorBoundary fallback={null}>
+            <VidExploreCompanion onAskVid={() => {}} />
+          </ErrorBoundary>
         )}
       </div>
     </div>

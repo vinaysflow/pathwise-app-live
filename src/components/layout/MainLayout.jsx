@@ -5,6 +5,9 @@ import Header from './Header';
 import BottomTabBar from './BottomTabBar';
 import AlphaBadge from '../branding/AlphaBadge';
 import { useNetworkStatus } from '../../lib/networkStatus';
+import { useVidFeatureFlag } from '../../hooks/useVidFeatureFlag';
+import ErrorBoundary from '../error/ErrorBoundary';
+import VidChatWidget from '../vid/VidChatWidget';
 
 /**
  * Main Layout Component (Mobile-First)
@@ -19,6 +22,7 @@ import { useNetworkStatus } from '../../lib/networkStatus';
 
 const MainLayout = () => {
   const { isOnline } = useNetworkStatus();
+  const { vidEnabled } = useVidFeatureFlag();
 
   return (
     <div className="gradient-bg min-h-screen-dvh flex" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
@@ -52,6 +56,13 @@ const MainLayout = () => {
         {/* Bottom Tab Bar - Only visible on mobile */}
         <BottomTabBar />
       </div>
+
+      {/* Vid AI Counselor — persistent floating widget */}
+      {vidEnabled && (
+        <ErrorBoundary fallback={null}>
+          <VidChatWidget />
+        </ErrorBoundary>
+      )}
     </div>
   );
 };

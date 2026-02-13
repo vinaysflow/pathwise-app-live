@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import Modal from '../ui/Modal';
 import { ScholarshipMatchingService } from '../../services/scholarships/ScholarshipMatchingService';
+import { useVidFeatureFlag } from '../../hooks/useVidFeatureFlag';
+import ErrorBoundary from '../error/ErrorBoundary';
 
 /**
  * School Detail Modal Component (Gen Alpha Optimized)
@@ -13,6 +15,7 @@ import { ScholarshipMatchingService } from '../../services/scholarships/Scholars
  */
 const SchoolDetailModal = ({ school, userProfile, scholarships, isOpen, onClose }) => {
   const [activeTab, setActiveTab] = useState('scholarships'); // 'scholarships' | 'stats' | 'timeline'
+  const { vidEnabled } = useVidFeatureFlag();
 
   // Calculate percentile position
   const calculatePercentile = (value, min, max) => {
@@ -381,6 +384,22 @@ const SchoolDetailModal = ({ school, userProfile, scholarships, isOpen, onClose 
               <p className="text-white/70 text-sm">Scholarship application timeline coming soon!</p>
             </div>
           </div>
+        )}
+
+        {/* Vid AI Counselor — per-school prompt */}
+        {vidEnabled && (
+          <ErrorBoundary fallback={null}>
+            <div className="mt-4 pt-4 border-t border-white/10">
+              <button
+                data-testid="ask-vid-school"
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/30 rounded-xl text-sm text-purple-200 transition-colors"
+                onClick={() => {}}
+              >
+                <span>💬</span>
+                <span>Ask Vid about {school?.name || 'this school'}</span>
+              </button>
+            </div>
+          </ErrorBoundary>
         )}
       </div>
     </Modal>

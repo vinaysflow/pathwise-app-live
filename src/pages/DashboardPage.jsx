@@ -16,6 +16,11 @@ import { IndiaTestTimelineService } from '../services/india/IndiaTestTimelineSer
 import { IndiaAlertsService } from '../services/india/IndiaAlertsService';
 import { GoalService } from '../services/goals/GoalService';
 import GoalProgressCard from '../components/goals/GoalProgressCard';
+import { useVidFeatureFlag } from '../hooks/useVidFeatureFlag';
+import ErrorBoundary from '../components/error/ErrorBoundary';
+import VidExploreCompanion from '../components/vid/companions/VidExploreCompanion';
+import VidStrategicAdvisor from '../components/vid/companions/VidStrategicAdvisor';
+import VidExecutionCoach from '../components/vid/companions/VidExecutionCoach';
 
 /**
  * Dashboard Page - Real Supabase Data
@@ -30,6 +35,7 @@ const DashboardPage = () => {
   const { profile: normalizedProfile } = useProfile();
   const { checkSchoolLimit } = useFeatureGate();
   const rawProfile = normalizedProfile?._raw;
+  const { vidEnabled } = useVidFeatureFlag();
 
   // State for real data
   const [applications, setApplications] = useState([]);
@@ -798,6 +804,33 @@ const DashboardPage = () => {
           <p className="text-white/60 text-xs md:text-sm">Calculate your costs</p>
         </button>
       </div>
+
+      {/* Vid AI Counselor — grade-appropriate companion card */}
+      {vidEnabled && (() => {
+        const gradeNum = parseInt(normalizedProfile?.grade, 10);
+        if (gradeNum >= 9 && gradeNum <= 10) {
+          return (
+            <ErrorBoundary fallback={null}>
+              <VidExploreCompanion onAskVid={() => {}} />
+            </ErrorBoundary>
+          );
+        }
+        if (gradeNum === 11) {
+          return (
+            <ErrorBoundary fallback={null}>
+              <VidStrategicAdvisor onAskVid={() => {}} />
+            </ErrorBoundary>
+          );
+        }
+        if (gradeNum === 12) {
+          return (
+            <ErrorBoundary fallback={null}>
+              <VidExecutionCoach onAskVid={() => {}} />
+            </ErrorBoundary>
+          );
+        }
+        return null;
+      })()}
     </div>
   );
 };

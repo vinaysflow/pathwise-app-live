@@ -5,6 +5,10 @@ import SchoolSection from '../components/results/SchoolSection';
 import SchoolDetailModal from '../components/results/SchoolDetailModal';
 import EnhancementEngagementCard from '../components/engagement/EnhancementEngagementCard';
 import { UpgradeModal } from '../components/UpgradeModal';
+import { useVidFeatureFlag } from '../hooks/useVidFeatureFlag';
+import ErrorBoundary from '../components/error/ErrorBoundary';
+import VidStrategicAdvisor from '../components/vid/companions/VidStrategicAdvisor';
+import VidExecutionCoach from '../components/vid/companions/VidExecutionCoach';
 
 /**
  * Results Page - Matched Schools Display
@@ -22,6 +26,7 @@ import { UpgradeModal } from '../components/UpgradeModal';
  */
 const ResultsPage = () => {
   const navigate = useNavigate();
+  const { vidEnabled } = useVidFeatureFlag();
 
   const {
     // Data
@@ -288,6 +293,26 @@ const ResultsPage = () => {
           onClose={() => setSelectedSchool(null)}
         />
       )}
+
+      {/* Vid AI Counselor — grade-conditional companion */}
+      {vidEnabled && (() => {
+        const gradeNum = parseInt(normalizedProfile?.grade, 10);
+        if (gradeNum === 11) {
+          return (
+            <ErrorBoundary fallback={null}>
+              <VidStrategicAdvisor onAskVid={() => {}} />
+            </ErrorBoundary>
+          );
+        }
+        if (gradeNum === 12) {
+          return (
+            <ErrorBoundary fallback={null}>
+              <VidExecutionCoach onAskVid={() => {}} />
+            </ErrorBoundary>
+          );
+        }
+        return null;
+      })()}
     </div>
   );
 };

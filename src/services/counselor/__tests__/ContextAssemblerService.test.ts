@@ -214,4 +214,281 @@ describe('ContextAssemblerService', () => {
       vi.stubEnv('VITE_USE_MOCK_COUNSELOR_CONTEXT', 'false');
     });
   });
+
+  // ============================================
+  // V2 ENRICHED CONTEXT TESTS
+  // ============================================
+
+  describe('enriched context (V2 fetchers)', () => {
+    // Helper: set up comprehensive mock routing for both V1 and V2 queries
+    function setupFullMock(options: {
+      userGoals?: any[] | null;
+      userGoalsError?: any;
+      scholarshipApps?: any[] | null;
+      scholarshipError?: any;
+      behavioralProfile?: any;
+      behavioralProfileError?: any;
+      listSchoolsV2?: any[] | null;
+      listSchoolsV2Error?: any;
+    } = {}) {
+      // Track which select columns are requested per table
+      mockSupabase.from.mockImplementation((table: string) => {
+        if (table === 'users') {
+          return {
+            select: vi.fn((cols: string) => {
+              // V2: behavioral_profile fetch
+              if (cols && cols.includes('behavioral_profile')) {
+                return {
+                  eq: vi.fn(() => ({
+                    maybeSingle: vi.fn().mockResolvedValue({
+                      data: options.behavioralProfileError
+                        ? null
+                        : options.behavioralProfile !== undefined
+                          ? { behavioral_profile: options.behavioralProfile }
+                          : null,
+                      error: options.behavioralProfileError ?? null,
+                    }),
+                  })),
+                };
+              }
+              // V1: profile fetch (select '*') or behavioral signals (select 'updated_at, last_active_at')
+              return {
+                eq: vi.fn(() => ({
+                  maybeSingle: vi.fn().mockResolvedValue({ data: mockUserRow, error: null }),
+                  order: vi.fn(() => ({
+                    limit: vi.fn(() => ({
+                      maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
+                    })),
+                  })),
+                })),
+              };
+            }),
+          };
+        }
+        if (table === 'list_schools') {
+          return {
+            select: vi.fn((cols: string) => {
+              // V2: matching intelligence fetch (has fit_score columns)
+              if (cols && cols.includes('fit_score')) {
+                return {
+                  eq: vi.fn().mockResolvedValue({
+                    data: options.listSchoolsV2Error ? null : (options.listSchoolsV2 ?? null),
+                    error: options.listSchoolsV2Error ?? null,
+                  }),
+                };
+              }
+              // V1: application state fetch
+              return {
+                eq: vi.fn().mockResolvedValue({
+                  data: mockListSchools,
+                  error: null,
+                }),
+              };
+            }),
+          };
+        }
+        if (table === 'essays') {
+          return {
+            select: vi.fn(() => ({
+              eq: vi.fn(() => ({
+                in: vi.fn(() => ({
+                  order: vi.fn(() => ({
+                    limit: vi.fn().mockResolvedValue({ data: mockEssays, error: null }),
+                  })),
+                })),
+                order: vi.fn(() => ({
+                  limit: vi.fn(() => ({
+                    maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
+                  })),
+                })),
+              })),
+            })),
+          };
+        }
+        if (table === 'user_goals') {
+          return {
+            select: vi.fn(() => ({
+              eq: vi.fn().mockResolvedValue({
+                data: options.userGoalsError ? null : (options.userGoals ?? null),
+                error: options.userGoalsError ?? null,
+              }),
+            })),
+          };
+        }
+        if (table === 'scholarship_applications') {
+          return {
+            select: vi.fn(() => ({
+              eq: vi.fn(() => ({
+                order: vi.fn().mockResolvedValue({
+                  data: options.scholarshipError ? null : (options.scholarshipApps ?? null),
+                  error: options.scholarshipError ?? null,
+                }),
+              })),
+            })),
+          };
+        }
+        // Fallback
+        return {
+          select: vi.fn(() => ({
+            eq: vi.fn(() => ({
+              maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
+            })),
+          })),
+        };
+      });
+    }
+
+    // ── Test 1: REGRESSION — all V2 fetchers fail, V1 still correct ──
+
+    it('V1 fields are correct even when all V2 fetchers fail', async () => {
+      setupFullMock({
+        userGoalsError: { message: 'fail' },
+        scholarshipError: { message: 'fail' },
+        behavioralProfileError: { message: 'fail' },
+        listSchoolsV2Error: { message: 'fail' },
+      });
+
+      const ctx = await ContextAssemblerService.assembleContext('user-123');
+
+      // V1 fields intact
+      expect(ctx.studentContext).toBeDefined();
+      expect(ctx.studentContext.grade).toBe(11);
+      expect(ctx.studentContext.state).toBe('California');
+      expect(ctx.applicationState).toBeDefined();
+      expect(ctx.applicationState.totalApplications).toBe(3);
+
+      // V2 fields are undefined (failed gracefully)
+      expect(ctx.explorationContext).toBeUndefined();
+      expect(ctx.matchingIntelligence).toBeUndefined();
+      expect(ctx.goalProgress).toBeUndefined();
+      expect(ctx.scholarshipContext).toBeUndefined();
+      expect(ctx.graphSummary).toBeUndefined();
+    });
+
+    // ── Test 2: ISOLATION — one V2 fetcher fails, others succeed ─────
+
+    it('partial V2 population when one fetcher fails', async () => {
+      setupFullMock({
+        userGoals: [
+          { id: 'g1', user_id: 'user-123', target_school_name: 'MIT', priority: 'reach', status: 'active', progress: { completionPercentage: 40 }, action_plan: { items: [{ title: 'Finish essay' }] }, updated_at: new Date().toISOString() },
+        ],
+        scholarshipError: { message: 'network error' }, // This one fails
+        behavioralProfile: {
+          engagementScore: 72,
+          topicsDiscussed: ['essays', 'testing'],
+          procrastinationSignals: [],
+          nudgePreference: 'gentle',
+          interactionCount: 5,
+        },
+      });
+
+      const ctx = await ContextAssemblerService.assembleContext('user-123');
+
+      // goalProgress should be populated
+      expect(ctx.goalProgress).toBeDefined();
+      expect(ctx.goalProgress?.activeGoals).toHaveLength(1);
+      expect(ctx.goalProgress?.activeGoals[0].title).toBe('MIT');
+
+      // scholarshipContext should be undefined (failed)
+      expect(ctx.scholarshipContext).toBeUndefined();
+
+      // graphSummary should be populated
+      expect(ctx.graphSummary).toBeDefined();
+      expect(ctx.graphSummary?.engagementScore).toBe(72);
+      expect(ctx.graphSummary?.nudgePreference).toBe('gentle');
+    });
+
+    // ── Test 3: HAPPY PATH — all V2 fetchers succeed ─────────────────
+
+    it('all V2 fields populated when all fetchers succeed', async () => {
+      setupFullMock({
+        userGoals: [
+          { id: 'g1', user_id: 'user-123', target_school_name: 'Stanford', priority: 'reach', status: 'active', progress: { completionPercentage: 60 }, action_plan: { items: [{ title: 'Schedule visit' }] }, updated_at: new Date().toISOString() },
+          { id: 'g2', user_id: 'user-123', target_school_name: 'MIT', priority: 'reach', status: 'completed', progress: { completionPercentage: 100 }, action_plan: { items: [] }, updated_at: new Date().toISOString() },
+        ],
+        scholarshipApps: [
+          { id: 's1', scholarship_name: 'STEM Award', amount: 10000, deadline: '2026-04-01', match_score: 90, status: 'pending' },
+          { id: 's2', scholarship_name: 'Community Grant', amount: 5000, deadline: '2026-03-15', match_score: 75, status: 'pending' },
+        ],
+        behavioralProfile: {
+          engagementScore: 85,
+          lastCounselorAt: '2026-02-09T10:00:00Z',
+          topicsDiscussed: ['school research', 'essay strategy'],
+          procrastinationSignals: ['delayed essay start'],
+          nudgePreference: 'direct',
+          interactionCount: 15,
+        },
+        listSchoolsV2: [
+          { id: '1', school_id: 'stanford-001', school_name: 'Stanford', category: 'reach', fit_score: 78, dimension_scores: { academic: 70, financial: 60 }, deal_breakers: [], smart_explanation: 'Strong STEM fit', median_earnings_10yr: 120000, college_lists: { user_id: 'user-123' } },
+          { id: '2', school_id: 'mit-001', school_name: 'MIT', category: 'reach', fit_score: 82, dimension_scores: { academic: 75, financial: 55 }, deal_breakers: [], smart_explanation: 'Top CS program', median_earnings_10yr: 130000, college_lists: { user_id: 'user-123' } },
+        ],
+      });
+
+      const ctx = await ContextAssemblerService.assembleContext('user-123');
+
+      // goalProgress
+      expect(ctx.goalProgress).toBeDefined();
+      expect(ctx.goalProgress?.activeGoals).toHaveLength(1);
+      expect(ctx.goalProgress?.completedGoalCount).toBe(1);
+      expect(ctx.goalProgress?.overallProgress).toBe(50); // 1 of 2 completed
+
+      // scholarshipContext
+      expect(ctx.scholarshipContext).toBeDefined();
+      expect(ctx.scholarshipContext?.matchedCount).toBe(2);
+      expect(ctx.scholarshipContext?.totalPotentialAid).toBe(15000);
+      expect(ctx.scholarshipContext?.topMatches).toHaveLength(2);
+
+      // graphSummary
+      expect(ctx.graphSummary).toBeDefined();
+      expect(ctx.graphSummary?.engagementScore).toBe(85);
+      expect(ctx.graphSummary?.nudgePreference).toBe('direct');
+      expect(ctx.graphSummary?.interactionCount).toBe(15);
+
+      // matchingIntelligence
+      expect(ctx.matchingIntelligence).toBeDefined();
+      expect(ctx.matchingIntelligence?.topSchools).toHaveLength(2);
+      expect(ctx.matchingIntelligence?.topSchools[0].schoolName).toBe('MIT'); // sorted by fitScore desc
+      expect(ctx.matchingIntelligence?.portfolioGrade).toBeDefined();
+    });
+
+    // ── Test 4: SNAPSHOT REGRESSION — V1 fields unchanged ────────────
+
+    it('original 4 fetchers produce identical output shape as before V2', async () => {
+      setupFullMock(); // No V2 data — all return null/undefined
+
+      const ctx = await ContextAssemblerService.assembleContext('user-123');
+
+      // V1 StudentContext shape
+      expect(ctx.studentContext).toMatchObject({
+        grade: 11,
+        gradeLevel: 'junior',
+        gpaRange: [3.5, 4.0],
+        testType: 'SAT',
+        state: 'California',
+        residencyCountry: 'US',
+        majorInterests: ['Computer Science', 'Data Science'],
+        budget: 50000,
+        firstGeneration: false,
+        internationalStatus: false,
+        educationSystem: 'US',
+        disabilityStatus: false,
+        iepActive: false,
+      });
+
+      // V1 ApplicationState shape
+      expect(ctx.applicationState.totalApplications).toBe(3);
+      expect(ctx.applicationState.reachCount).toBe(1);
+      expect(ctx.applicationState.matchCount).toBe(1);
+      expect(ctx.applicationState.safetyCount).toBe(1);
+      expect(Array.isArray(ctx.applicationState.essaysInProgress)).toBe(true);
+      expect(Array.isArray(ctx.applicationState.upcomingDeadlines)).toBe(true);
+
+      // V2 fields all undefined
+      expect(ctx.explorationContext).toBeUndefined();
+      expect(ctx.matchingIntelligence).toBeUndefined();
+      expect(ctx.goalProgress).toBeUndefined();
+      expect(ctx.scholarshipContext).toBeUndefined();
+      expect(ctx.graphSummary).toBeUndefined();
+    });
+  });
 });
