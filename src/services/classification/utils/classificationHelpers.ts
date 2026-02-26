@@ -18,6 +18,8 @@ import { calculateRigorBoost } from './rigorBoost';
 import { calculateEssayBoost, type EssayAnalysisData } from './essayBoost';
 import { calculateDemographicBoost } from './demographicBoost';
 
+const devLog = (...args: unknown[]) => { if (import.meta.env.DEV) console.log(...args); };
+
 /**
  * Normalizes school data to use consistent property names
  *
@@ -247,7 +249,7 @@ export function computePercentiles(student: StudentProfile, school: School): Per
     schoolSat75 = estimatedSat75;
 
     // Always log when using estimated SAT for debugging
-    console.log(`📊 [SAT Estimation] ${school?.name || 'Unknown School'}: ${tier} → SAT ${estimatedSat25}-${estimatedSat75} (acceptance: ${acceptanceRate.toFixed(1)}%)`);
+    devLog(`📊 [SAT Estimation] ${school?.name || 'Unknown School'}: ${tier} → SAT ${estimatedSat25}-${estimatedSat75} (acceptance: ${acceptanceRate.toFixed(1)}%)`);
   }
 
   // CRITICAL FIX: Always use tier-based GPA estimation since 0% of schools have GPA data
@@ -277,7 +279,7 @@ export function computePercentiles(student: StudentProfile, school: School): Per
 
     // Debug logging when using estimated GPA (sample 5% of schools in DEV mode)
     if (import.meta.env.DEV && Math.random() < 0.05) {
-      console.log(`📊 Using estimated GPA for ${school?.name}: ${schoolGpa25}-${schoolGpa75} (${acceptanceRate}% acceptance)`);
+      devLog(`📊 Using estimated GPA for ${school?.name}: ${schoolGpa25}-${schoolGpa75} (${acceptanceRate}% acceptance)`);
     }
   }
 
@@ -301,7 +303,7 @@ export function computePercentiles(student: StudentProfile, school: School): Per
 
   // Debug logging (development only)
   if (import.meta.env.DEV && Math.random() < 0.05) {
-    console.log('📊 Percentile Debug:', {
+    devLog('📊 Percentile Debug:', {
       student: { gpa, sat },
       school: {
         gpa25: schoolGpa25?.toFixed(2),
@@ -402,7 +404,7 @@ export function getAdmissionProbability(student: StudentProfile, school: School)
 
     // Debug logging (development only)
     if (import.meta.env.DEV && Math.random() < 0.1) {
-      console.log('🎯 Activity Boost:', {
+      devLog('🎯 Activity Boost:', {
         school: normalized.name || 'Unknown',
         tier: activityResult.tier,
         averageScore: activityResult.averageImpactScore.toFixed(1),
@@ -421,7 +423,7 @@ export function getAdmissionProbability(student: StudentProfile, school: School)
 
     // Debug logging (development only)
     if (import.meta.env.DEV && Math.random() < 0.1) {
-      console.log('📚 Rigor Boost:', {
+      devLog('📚 Rigor Boost:', {
         school: normalized.name || 'Unknown',
         apIBCount: rigorResult.apIBCount,
         courseRigor: rigorResult.courseRigor,
@@ -445,7 +447,7 @@ export function getAdmissionProbability(student: StudentProfile, school: School)
 
     // Debug logging (development only)
     if (import.meta.env.DEV && Math.random() < 0.1 && essayResult.applies) {
-      console.log('✍️ Essay Boost:', {
+      devLog('✍️ Essay Boost:', {
         school: normalized.name || 'Unknown',
         tier: essayResult.tier,
         compositeScore: essayResult.compositeScore.toFixed(1),
@@ -463,7 +465,7 @@ export function getAdmissionProbability(student: StudentProfile, school: School)
 
     // Debug logging (development only)
     if (import.meta.env.DEV && Math.random() < 0.1) {
-      console.log('👥 Demographic Boost:', {
+      devLog('👥 Demographic Boost:', {
         school: normalized.name || 'Unknown',
         firstGen: demographicResult.breakdown.firstGen > 0,
         geographic: demographicResult.breakdown.geographic,
@@ -485,7 +487,7 @@ export function getAdmissionProbability(student: StudentProfile, school: School)
     // Debug logging (development only)
     const finalChance = Math.round(adjusted * 100);
     if (import.meta.env.DEV && Math.random() < 0.05) {
-      console.log('🎯 Admission Probability Debug:', {
+      devLog('🎯 Admission Probability Debug:', {
         school: normalized.name || 'Unknown',
         baseRate: (baseRate * 100).toFixed(1) + '%',
         percentile: Math.round(overallPercentile),

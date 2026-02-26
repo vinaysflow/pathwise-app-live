@@ -24,8 +24,12 @@ import type {
   GoalProgress,
   ScholarshipContext,
   IdentityGraphSummary,
+  UnderclassmanContext,
+  CounselingPreferences,
 } from './contracts/CounselorContract';
 import { getMockCounselorContext } from './contracts/CounselorContract';
+import { getGradeMessaging } from '../../utils/gradeMessaging';
+import { deriveCounselingStage } from './CounselingStageService';
 
 // ============================================
 // SERVICE
@@ -43,7 +47,7 @@ export class ContextAssemblerService {
   static async assembleContext(userId: string): Promise<CounselorClientContext> {
     // Mock mode for local development
     if (import.meta.env.VITE_USE_MOCK_COUNSELOR_CONTEXT === 'true') {
-      console.log('[ContextAssembler] Using mock context');
+      if (import.meta.env.DEV) console.log('[ContextAssembler] Using mock context');
       return getMockCounselorContext();
     }
 
@@ -55,29 +59,82 @@ export class ContextAssemblerService {
       this.fetchBehavioralSignals(userId),
     ]);
 
+    // ── Grade-conditional V2 fetching ──
+    const grade = profile.grade;
+    const isUnderclassman = grade <= 10;
+
+    // Build V2 fetch list based on grade:
+    // - Grade 9: skip matchingIntelligence and scholarships (irrelevant)
+    // - Grade 10: skip scholarships
+    // - Grade 11-12: fetch everything
+    const v2Fetchers: [
+      Promise<ExplorationContext | undefined>,
+      Promise<MatchingIntelligence | undefined>,
+      Promise<GoalProgress | undefined>,
+      Promise<ScholarshipContext | undefined>,
+      Promise<IdentityGraphSummary | undefined>,
+    ] = [
+      this.fetchExplorationContext(userId),
+      grade === 9
+        ? Promise.resolve(undefined)
+        : this.fetchMatchingIntelligence(userId),
+      this.fetchGoalProgress(userId),
+      isUnderclassman
+        ? Promise.resolve(undefined)
+        : this.fetchScholarshipContext(userId),
+      this.fetchGraphSummary(userId),
+    ];
+
     // Enriched context (V2) — all optional, all isolated
     const [exploration, matching, goals, scholarships, graph] =
-      await Promise.allSettled([
-        this.fetchExplorationContext(userId),
-        this.fetchMatchingIntelligence(userId),
-        this.fetchGoalProgress(userId),
-        this.fetchScholarshipContext(userId),
-        this.fetchGraphSummary(userId),
-      ]);
+      await Promise.allSettled(v2Fetchers);
+
+    // ── Build counseling preferences from gradeMessaging ──
+    const gradeStr = `${grade}th` as '9th' | '10th' | '11th';
+    const country = (profile.residencyCountry === 'India' ? 'India' : 'US') as 'US' | 'India';
+    const messaging = getGradeMessaging(grade === 12 ? '12th' : gradeStr, country);
+    const counselingPreferences: CounselingPreferences = {
+      tone: messaging.validationTone,
+      showAlternatives: messaging.showAlternatives,
+      emphasizeTimeline: messaging.emphasizeTimeline,
+      yearsRemaining: messaging.yearsRemaining,
+    };
+
+    // ── Build underclassman context for grades 9-10 ──
+    const underclassmanContext = isUnderclassman
+      ? this.buildUnderclassmanContext(grade, profile)
+      : undefined;
+
+    // ── Derive counseling stage (grades 9-11; grade 12 → undefined, server-derived) ──
+    const resolvedGoalProgress = goals.status === 'fulfilled' ? goals.value : undefined;
+    const resolvedExploration = exploration.status === 'fulfilled' ? exploration.value : undefined;
+    const resolvedMatching = matching.status === 'fulfilled' ? matching.value : undefined;
+    const counselingStage = deriveCounselingStage({
+      grade,
+      assessmentCompleted: resolvedExploration?.assessmentCompleted ?? false,
+      goalCount: resolvedGoalProgress?.activeGoals?.length ?? 0,
+      currentMonth: new Date().getMonth() + 1,  // 1-indexed
+      testScoresAvailable: profile.testScoreRange !== null,
+      collegeListSize: resolvedMatching?.topSchools?.length ?? 0,
+    });
 
     return {
       studentContext: profile,
-      applicationState: {
-        ...applications,
-        essaysInProgress,
-      },
+      // Omit applicationState for grades 9-10 (irrelevant, saves tokens, avoids LLM confusion)
+      applicationState: isUnderclassman
+        ? undefined
+        : { ...applications, essaysInProgress },
       behavioralSignals: recentActivity,
-      // V2 enriched context — undefined if fetch failed
-      explorationContext: exploration.status === 'fulfilled' ? exploration.value : undefined,
-      matchingIntelligence: matching.status === 'fulfilled' ? matching.value : undefined,
-      goalProgress: goals.status === 'fulfilled' ? goals.value : undefined,
+      // V2 enriched context — undefined if fetch failed or skipped
+      explorationContext: resolvedExploration,
+      matchingIntelligence: resolvedMatching,
+      goalProgress: resolvedGoalProgress,
       scholarshipContext: scholarships.status === 'fulfilled' ? scholarships.value : undefined,
       graphSummary: graph.status === 'fulfilled' ? graph.value : undefined,
+      // V3 grade-aware context
+      underclassmanContext,
+      counselingPreferences,
+      counselingStage,
     };
   }
 
@@ -271,15 +328,34 @@ export class ContextAssemblerService {
     try {
       if (typeof localStorage === 'undefined') return undefined;
 
-      const raw = localStorage.getItem('underclassmen_assessment_results');
+      // StorageHelper uses 'pathwise-' prefix — try both keyed and prefixed
+      const raw =
+        localStorage.getItem('pathwise-underclassmen_assessment_results') ||
+        localStorage.getItem('underclassmen_assessment_results');
       if (!raw) return undefined;
 
       const data = JSON.parse(raw);
+      if (!data || typeof data !== 'object') return undefined;
+
+      // Map MicroAssessmentResult fields → ExplorationContext contract
+      // MicroAssessmentResult has: { grade, academicReadiness, testPrep, activities,
+      //   careerMajor, collegeReadiness, overallScore, strengths, weaknesses, actionPlan, timeline }
+      // ExplorationContext expects: { assessmentCompleted, riasecScores?, topInterests, explorationProfile? }
       return {
-        assessmentCompleted: data.completed ?? false,
-        riasecScores: data.riasecScores ?? undefined,
-        topInterests: Array.isArray(data.topInterests) ? data.topInterests : [],
-        explorationProfile: data.explorationProfile ?? undefined,
+        assessmentCompleted: true,
+        riasecScores: undefined, // RIASEC not implemented yet — undefined, not fake data
+        topInterests: [
+          ...(Array.isArray(data.careerMajor?.interests) ? data.careerMajor.interests : []),
+          ...(Array.isArray(data.careerMajor?.careerPathways) ? data.careerMajor.careerPathways : []),
+        ].filter((item): item is string => typeof item === 'string').slice(0, 10),
+        explorationProfile: {
+          strengthAreas: Array.isArray(data.strengths) ? data.strengths : [],
+          growthAreas: Array.isArray(data.weaknesses) ? data.weaknesses : [],
+          suggestedActivities: [
+            ...(Array.isArray(data.activities?.recommendations) ? data.activities.recommendations : []),
+            ...(Array.isArray(data.activities?.activityStrategy) ? data.activities.activityStrategy : []),
+          ].filter((item): item is string => typeof item === 'string').slice(0, 5),
+        },
       };
     } catch {
       return undefined;
@@ -472,6 +548,47 @@ export class ContextAssemblerService {
       case 'safety': case 'likely': return 'safety';
       default: return 'match';
     }
+  }
+
+  /**
+   * Build underclassman-specific context for grades 9-10.
+   * Uses data already available in the profile — no additional DB queries.
+   */
+  private static buildUnderclassmanContext(
+    grade: 9 | 10 | 11 | 12,
+    profile: StudentContext,
+  ): UnderclassmanContext {
+    const ctx: UnderclassmanContext = {};
+
+    if (grade === 9) {
+      // Grade 9: focus on course rigor and activity breadth
+      ctx.courseRigor = {
+        currentHonorsAP: 0,           // Will be enriched when course data is available
+        availableNext: [],             // Will be enriched when course catalog is available
+      };
+      ctx.activityBreadth = {
+        count: 0,                      // Will be enriched when activity tracking is available
+        categories: [],
+      };
+    }
+
+    if (grade === 10) {
+      // Grade 10: PSAT awareness and activity depth
+      const hasTestScores = profile.testScoreRange !== null;
+      ctx.psatStatus = hasTestScores ? 'completed' : 'not-taken';
+      ctx.psatScore = undefined;       // PSAT-specific score not yet tracked separately
+      ctx.activityDepth = {
+        activities: [],                // Will be enriched when activity tracking is available
+        leadershipRoles: 0,
+      };
+      ctx.collegePreferences = {
+        size: undefined,
+        location: undefined,
+        vibe: undefined,
+      };
+    }
+
+    return ctx;
   }
 
   // ============================================

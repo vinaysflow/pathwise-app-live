@@ -3,6 +3,24 @@ import { cleanup } from '@testing-library/react'
 import '@testing-library/jest-dom'
 import { toHaveNoViolations } from 'jest-axe'
 
+// ---------------------------------------------------------------------------
+// Global auto-mock: prevent cascading failures from the transitive chain
+// useProfile.ts -> SyncService.ts -> supabase.ts that was introduced when
+// useProfile gained a SyncService import. Mocking SyncService cuts the chain
+// so supabase.ts is never loaded via this path.
+// Per-file vi.mock() calls in individual test files override this automatically.
+// ---------------------------------------------------------------------------
+
+vi.mock('../src/services/sync/SyncService', () => ({
+  syncService: {
+    write: vi.fn(() => Promise.resolve({})),
+    read: vi.fn(() => Promise.resolve(null)),
+    readMany: vi.fn(() => Promise.resolve([])),
+    invalidate: vi.fn(),
+    clearAll: vi.fn(),
+  },
+}))
+
 // Extend vitest matchers with jest-axe
 expect.extend(toHaveNoViolations)
 

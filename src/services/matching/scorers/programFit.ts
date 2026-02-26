@@ -9,6 +9,8 @@
 import type { StudentProfile, School } from '../types';
 import { FIELD_RELATIONSHIPS } from '../constants';
 
+const devLog = (...args: unknown[]) => { if (import.meta.env.DEV) console.log(...args); };
+
 /**
  * Scoring weights and thresholds for program fit calculation
  */
@@ -62,16 +64,16 @@ export function calculateProgramFit(student: StudentProfile, school: School): nu
   try {
     let score = 0;
 
-    console.log('🔍 ProgramFit Debug for', school.name);
-    console.log('  Student majors:', student.major);
-    console.log('  School strengths:', school.strengths);
-    console.log('  Career outcomes:', school.careerOutcomes);
+    devLog('🔍 ProgramFit Debug for', school.name);
+    devLog('  Student majors:', student.major);
+    devLog('  School strengths:', school.strengths);
+    devLog('  Career outcomes:', school.careerOutcomes);
 
     // CRITICAL FIX: Handle missing strengths data gracefully
     // Schools without strengths data get a neutral score (5 points) instead of 0
     // This prevents excluding good schools just because data is missing
     if (student.major && (!school.strengths || !Array.isArray(school.strengths) || school.strengths.length === 0)) {
-      console.log('  ⚠️  Missing strengths data - giving neutral score of 5 points');
+      devLog('  ⚠️  Missing strengths data - giving neutral score of 5 points');
       score += 5; // Neutral score - keeps school above threshold
     }
     // Enhanced major availability in school strengths (10 points)
@@ -91,7 +93,7 @@ export function calculateProgramFit(student: StudentProfile, school: School): nu
         );
         if (exactMatch) {
           majorMatches++;
-          console.log(`  ✅ Exact match for ${studentMajor}`);
+          devLog(`  ✅ Exact match for ${studentMajor}`);
         } else {
           // Check for related field matches (50% credit)
           const relatedMatch = school.strengths!.some((strength) =>
@@ -101,9 +103,9 @@ export function calculateProgramFit(student: StudentProfile, school: School): nu
           );
           if (relatedMatch) {
             partialMatches++;
-            console.log(`  🔶 Related field match for ${studentMajor}`);
+            devLog(`  🔶 Related field match for ${studentMajor}`);
           } else {
-            console.log(`  ❌ No match for ${studentMajor}`);
+            devLog(`  ❌ No match for ${studentMajor}`);
           }
         }
       });
@@ -111,20 +113,20 @@ export function calculateProgramFit(student: StudentProfile, school: School): nu
       // Calculate score: exact matches get full points, partial matches get half
       const totalMatches =
         majorMatches + partialMatches * PROGRAM_FIT_CONFIG.RELATED_FIELD_MULTIPLIER;
-      console.log('  Major matches found:', majorMatches, 'exact,', partialMatches, 'partial');
+      devLog('  Major matches found:', majorMatches, 'exact,', partialMatches, 'partial');
       score += Math.min(
         PROGRAM_FIT_CONFIG.MAJOR_MATCH_MAX_POINTS,
         totalMatches * PROGRAM_FIT_CONFIG.POINTS_PER_MAJOR_MATCH
       );
     } else {
-      console.log('  Major matching skipped - missing data');
+      devLog('  Major matching skipped - missing data');
     }
 
     // Program-specific earnings (10 points) - Use existing data structure
     if (student.major && school.careerOutcomes && school.careerOutcomes.medianStartingSalary) {
       const earningsGoal = student.careerEarningsGoal || PROGRAM_FIT_CONFIG.DEFAULT_CAREER_GOAL;
       const ratio = school.careerOutcomes.medianStartingSalary / earningsGoal;
-      console.log(
+      devLog(
         '  Salary ratio:',
         ratio,
         'Goal:',
@@ -141,10 +143,10 @@ export function calculateProgramFit(student: StudentProfile, school: School): nu
         score += PROGRAM_FIT_CONFIG.SALARY_FAIR_POINTS;
       }
     } else {
-      console.log('  Earnings matching skipped - missing data');
+      devLog('  Earnings matching skipped - missing data');
     }
 
-    console.log('  Final ProgramFit score:', score);
+    devLog('  Final ProgramFit score:', score);
     return Math.min(
       PROGRAM_FIT_CONFIG.MAJOR_MATCH_MAX_POINTS + PROGRAM_FIT_CONFIG.SALARY_MAX_POINTS,
       score

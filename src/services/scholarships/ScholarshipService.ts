@@ -14,7 +14,7 @@ export class ScholarshipService {
    * @returns Promise<any[]> - All 142 scholarships from database
    */
   static async getAll() {
-    console.log('🎓 Fetching scholarships...');
+    if (import.meta.env.DEV) console.log('🎓 Fetching scholarships...');
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
     const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -37,7 +37,7 @@ export class ScholarshipService {
       }
 
       const data = await response.json();
-      console.log('✅ Got', data.length, 'scholarships');
+      if (import.meta.env.DEV) console.log('✅ Got', data.length, 'scholarships');
       return data;
     } catch (err) {
       console.error('💥 Exception fetching scholarships:', err);

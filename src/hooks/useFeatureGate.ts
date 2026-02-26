@@ -13,6 +13,21 @@ interface GateResult {
 export function useFeatureGate() {
   const { limits, isPremium, tier } = useSubscription();
 
+  // DEV ONLY: bypass all payment gates when VITE_DEV_BYPASS_GATES=true
+  // This flag is set in .env.development and is never loaded during `vite build` (production).
+  if (import.meta.env.VITE_DEV_BYPASS_GATES === 'true') {
+    const unlocked: GateResult = { allowed: true, reason: undefined, limit: Infinity, current: 0 };
+    return {
+      tier: 'premium' as const,
+      isPremium: true,
+      limits,
+      checkSchoolLimit: () => unlocked,
+      checkScholarshipLimit: () => unlocked,
+      checkCounselorLimit: () => unlocked,
+      canAccessFeature: () => unlocked,
+    };
+  }
+
   const checkSchoolLimit = useCallback((currentCount: number): GateResult => {
     if (isPremium) return { allowed: true };
 

@@ -13,6 +13,8 @@ import type {
   MatchResult
 } from './types/Scholarship.types';
 
+const devLog = (...args: unknown[]) => { if (import.meta.env.DEV) devLog(...args); };
+
 /**
  * Calculate scholarship match score for a student
  *
@@ -175,7 +177,7 @@ export const getScholarshipsForSchool = (
 ): number => {
   try {
     if (debug) {
-      console.log('🔍 getScholarshipsForSchool DEBUG:', {
+      devLog('🔍 getScholarshipsForSchool DEBUG:', {
         schoolName,
         homeState: studentProfile.homeState,
         gpa: studentProfile.gpa,
@@ -197,14 +199,14 @@ export const getScholarshipsForSchool = (
         // Don't show state-specific scholarships if student hasn't selected a home state
         if (!studentProfile.homeState || studentProfile.homeState === '') {
           if (debug && scholarship.name.includes('Cal Grant')) {
-            console.log(`❌ Rejecting ${scholarship.name} - no home state selected`);
+            devLog(`❌ Rejecting ${scholarship.name} - no home state selected`);
           }
           return false;
         }
 
         const stateMatch = scholarship.stateRestrictions.includes(studentProfile.homeState);
         if (debug && scholarship.name.includes('Cal Grant')) {
-          console.log(`🔍 Cal Grant check: ${scholarship.name} requires ${scholarship.stateRestrictions.join(', ')}, student from ${studentProfile.homeState}, match: ${stateMatch}`);
+          devLog(`🔍 Cal Grant check: ${scholarship.name} requires ${scholarship.stateRestrictions.join(', ')}, student from ${studentProfile.homeState}, match: ${stateMatch}`);
         }
         return stateMatch;
       }
@@ -214,9 +216,9 @@ export const getScholarshipsForSchool = (
     });
 
     if (debug) {
-      console.log(`  Found ${relevantScholarships.length} relevant scholarships (school + state)`);
+      devLog(`  Found ${relevantScholarships.length} relevant scholarships (school + state)`);
       relevantScholarships.slice(0, 3).forEach(s => {
-        console.log(`    - ${s.name} (${s.type})`);
+        devLog(`    - ${s.name} (${s.type})`);
       });
     }
 
@@ -224,15 +226,15 @@ export const getScholarshipsForSchool = (
     const matchingScholarships = relevantScholarships.filter(scholarship => {
       const matchResult = calculateScholarshipMatch(scholarship, studentProfile);
       if (debug && matchResult.score > 50) {
-        console.log(`    ✅ ${scholarship.name}: ${matchResult.score}%`);
+        devLog(`    ✅ ${scholarship.name}: ${matchResult.score}%`);
       } else if (debug && matchResult.score > 0) {
-        console.log(`    ❌ ${scholarship.name}: ${matchResult.score}% (below 50% threshold)`);
+        devLog(`    ❌ ${scholarship.name}: ${matchResult.score}% (below 50% threshold)`);
       }
       return matchResult.score > 50; // Only count scholarships with >50% match
     });
 
     if (debug) {
-      console.log(`  ${matchingScholarships.length} scholarships matched with >50% score`);
+      devLog(`  ${matchingScholarships.length} scholarships matched with >50% score`);
     }
 
     return matchingScholarships.length;
@@ -261,7 +263,7 @@ export const findScholarshipMatches = (
     const matchedSchoolsList = matchedSchools ? Object.values(matchedSchools).flat() : [];
     const matchedSchoolNames = matchedSchoolsList.map((s: any) => s.name);
 
-    console.log('🔍 Scholarship filtering DEBUG:', {
+    devLog('🔍 Scholarship filtering DEBUG:', {
       studentHomeState: studentProfile.homeState,
       matchedSchoolNames: matchedSchoolNames.slice(0, 3),
       totalScholarships: SCHOLARSHIPS.length
@@ -279,14 +281,14 @@ export const findScholarshipMatches = (
         // Don't show state-specific scholarships if student hasn't selected a home state
         if (!studentProfile.homeState || studentProfile.homeState === '') {
           if (scholarship.name.includes('Cal Grant')) {
-            console.log(`❌ Rejecting ${scholarship.name} - no home state selected`);
+            devLog(`❌ Rejecting ${scholarship.name} - no home state selected`);
           }
           return false;
         }
 
         const stateMatch = scholarship.stateRestrictions.includes(studentProfile.homeState);
         if (!stateMatch && scholarship.name.includes('Cal Grant')) {
-          console.log(`❌ Rejecting ${scholarship.name} - student from ${studentProfile.homeState}, scholarship requires ${scholarship.stateRestrictions.join(', ')}`);
+          devLog(`❌ Rejecting ${scholarship.name} - student from ${studentProfile.homeState}, scholarship requires ${scholarship.stateRestrictions.join(', ')}`);
         }
         return stateMatch;
       }
@@ -301,10 +303,10 @@ export const findScholarshipMatches = (
       return false;
     });
 
-    console.log(`✅ Filtered to ${relevantScholarships.length} relevant scholarships`);
+    devLog(`✅ Filtered to ${relevantScholarships.length} relevant scholarships`);
     const calGrants = relevantScholarships.filter(s => s.name.includes('Cal Grant'));
     if (calGrants.length > 0) {
-      console.log(`⚠️  Cal Grants found: ${calGrants.map(s => s.name).join(', ')}`);
+      devLog(`⚠️  Cal Grants found: ${calGrants.map(s => s.name).join(', ')}`);
     }
 
     const scholarshipMatches = relevantScholarships
@@ -386,7 +388,7 @@ export const findScholarshipMatches = (
     const stateCount = relevantScholarships.filter(s => s.stateRestrictions && s.stateRestrictions.length > 0).length;
     const schoolCount = relevantScholarships.filter(s => s.schoolRestrictions && s.schoolRestrictions.length > 0).length;
 
-    console.log(`💰 Scholarship Filtering Results:`, {
+    devLog(`💰 Scholarship Filtering Results:`, {
       totalScholarships: SCHOLARSHIPS.length,
       relevantScholarships: relevantScholarships.length,
       matched: scholarshipMatches.length,

@@ -7,6 +7,8 @@
 
 import type { StudentProfile, School } from '../types';
 
+const devLog = (...args: unknown[]) => { if (import.meta.env.DEV) console.log(...args); };
+
 /**
  * Scoring weights and thresholds for campus fit calculation
  */
@@ -46,25 +48,25 @@ export function calculateCampusFit(student: StudentProfile, school: School): num
   try {
     let score = 0;
 
-    console.log('🔍 CampusFit Debug for', school.name);
-    console.log('  Student preferred size:', student.preferredSize, 'School size:', school.size);
-    console.log('  Student preferred class size:', student.preferredClassSize);
-    console.log('  School student faculty ratio:', school.studentFacultyRatio);
-    console.log('  Student first generation:', student.firstGeneration);
-    console.log('  School demographics:', school.demographics);
+    devLog('🔍 CampusFit Debug for', school.name);
+    devLog('  Student preferred size:', student.preferredSize, 'School size:', school.size);
+    devLog('  Student preferred class size:', student.preferredClassSize);
+    devLog('  School student faculty ratio:', school.studentFacultyRatio);
+    devLog('  Student first generation:', student.firstGeneration);
+    devLog('  School demographics:', school.demographics);
 
     // Campus size preference (5 points)
     if (student.preferredSize === school.size) {
-      console.log('  Size match! +5 points');
+      devLog('  Size match! +5 points');
       score += CAMPUS_FIT_CONFIG.SIZE_MAX_POINTS;
     } else {
-      console.log('  No size match');
+      devLog('  No size match');
     }
 
     // Student-faculty ratio (5 points) - Use existing data structure
     if (school.studentFacultyRatio && typeof school.studentFacultyRatio === 'number') {
       const ratio = school.studentFacultyRatio;
-      console.log(
+      devLog(
         '  Faculty ratio check:',
         ratio,
         'vs class size preference:',
@@ -89,7 +91,7 @@ export function calculateCampusFit(student: StudentProfile, school: School): num
         score += CAMPUS_FIT_CONFIG.FACULTY_RATIO_MAX_POINTS;
       }
     } else {
-      console.log('  Faculty ratio matching skipped - missing data');
+      devLog('  Faculty ratio matching skipped - missing data');
     }
 
     // First-generation support (5 points) - Use existing data structure
@@ -99,13 +101,13 @@ export function calculateCampusFit(student: StudentProfile, school: School): num
       school.demographics.firstGeneration &&
       school.demographics.firstGeneration > CAMPUS_FIT_CONFIG.FIRST_GEN_THRESHOLD
     ) {
-      console.log('  First generation support match! +5 points');
+      devLog('  First generation support match! +5 points');
       score += CAMPUS_FIT_CONFIG.FIRST_GEN_MAX_POINTS;
     } else {
-      console.log('  No first generation support match');
+      devLog('  No first generation support match');
     }
 
-    console.log('  Final CampusFit score:', score);
+    devLog('  Final CampusFit score:', score);
     return Math.min(
       CAMPUS_FIT_CONFIG.SIZE_MAX_POINTS +
         CAMPUS_FIT_CONFIG.FACULTY_RATIO_MAX_POINTS +

@@ -14,6 +14,8 @@
 
 import { supabase } from '../../lib/supabase';
 
+const devLog = (...args: unknown[]) => { if (import.meta.env.DEV) devLog(...args); };
+
 export interface NotificationSchedule {
   id?: string;
   userId: string;
@@ -55,7 +57,7 @@ export class NotificationScheduler {
     applicationId: string,
     deadline: Date
   ): Promise<void> {
-    console.log(`📅 Scheduling notifications for application ${applicationId}`);
+    devLog(`📅 Scheduling notifications for application ${applicationId}`);
 
     try {
       // Get user preferences
@@ -68,7 +70,7 @@ export class NotificationScheduler {
       });
 
       if (tiers.length === 0) {
-        console.log('⏭️  User has all notification tiers disabled');
+        devLog('⏭️  User has all notification tiers disabled');
         return;
       }
 
@@ -92,7 +94,7 @@ export class NotificationScheduler {
       });
 
       if (schedules.length === 0) {
-        console.log('⏭️  No future notification dates (deadline may have passed)');
+        devLog('⏭️  No future notification dates (deadline may have passed)');
         return;
       }
 
@@ -109,7 +111,7 @@ export class NotificationScheduler {
         throw error;
       }
 
-      console.log(`✅ Scheduled ${schedules.length} notifications for application ${applicationId}`);
+      devLog(`✅ Scheduled ${schedules.length} notifications for application ${applicationId}`);
     } catch (error) {
       console.error('❌ Error in scheduleForApplication:', error);
       throw error;
@@ -125,7 +127,7 @@ export class NotificationScheduler {
     deadline: Date,
     value: number
   ): Promise<void> {
-    console.log(`📅 Scheduling notifications for scholarship ${scholarshipId} ($${value})`);
+    devLog(`📅 Scheduling notifications for scholarship ${scholarshipId} ($${value})`);
 
     try {
       // Get user preferences
@@ -136,7 +138,7 @@ export class NotificationScheduler {
       const valuePrefKey = `notify_${tier}_value` as keyof typeof prefs;
 
       if (prefs[valuePrefKey] === false) {
-        console.log(`⏭️  User has disabled ${tier}-value scholarship notifications`);
+        devLog(`⏭️  User has disabled ${tier}-value scholarship notifications`);
         return;
       }
 
@@ -147,7 +149,7 @@ export class NotificationScheduler {
       });
 
       if (tiers.length === 0) {
-        console.log('⏭️  User has all notification tiers disabled');
+        devLog('⏭️  User has all notification tiers disabled');
         return;
       }
 
@@ -171,7 +173,7 @@ export class NotificationScheduler {
       });
 
       if (schedules.length === 0) {
-        console.log('⏭️  No future notification dates (deadline may have passed)');
+        devLog('⏭️  No future notification dates (deadline may have passed)');
         return;
       }
 
@@ -188,7 +190,7 @@ export class NotificationScheduler {
         throw error;
       }
 
-      console.log(`✅ Scheduled ${schedules.length} notifications for scholarship ${scholarshipId}`);
+      devLog(`✅ Scheduled ${schedules.length} notifications for scholarship ${scholarshipId}`);
     } catch (error) {
       console.error('❌ Error in scheduleForScholarship:', error);
       throw error;
@@ -202,7 +204,7 @@ export class NotificationScheduler {
     applicationId: string,
     newDeadline: Date
   ): Promise<void> {
-    console.log(`🔄 Rescheduling notifications for application ${applicationId}`);
+    devLog(`🔄 Rescheduling notifications for application ${applicationId}`);
 
     try {
       // Get existing schedule to find user_id
@@ -215,7 +217,7 @@ export class NotificationScheduler {
         .single();
 
       if (fetchError || !existing) {
-        console.log('⚠️  No existing schedule found, creating new one');
+        devLog('⚠️  No existing schedule found, creating new one');
         // This shouldn't happen, but handle gracefully
         return;
       }
@@ -233,7 +235,7 @@ export class NotificationScheduler {
       // Create new schedule with updated deadline
       await this.scheduleForApplication(userId, applicationId, newDeadline);
 
-      console.log(`✅ Rescheduled notifications for application ${applicationId}`);
+      devLog(`✅ Rescheduled notifications for application ${applicationId}`);
     } catch (error) {
       console.error('❌ Error in rescheduleForApplication:', error);
       throw error;
@@ -248,7 +250,7 @@ export class NotificationScheduler {
     newDeadline: Date,
     value: number
   ): Promise<void> {
-    console.log(`🔄 Rescheduling notifications for scholarship ${scholarshipId}`);
+    devLog(`🔄 Rescheduling notifications for scholarship ${scholarshipId}`);
 
     try {
       // Get existing schedule to find user_id
@@ -261,7 +263,7 @@ export class NotificationScheduler {
         .single();
 
       if (fetchError || !existing) {
-        console.log('⚠️  No existing schedule found');
+        devLog('⚠️  No existing schedule found');
         return;
       }
 
@@ -278,7 +280,7 @@ export class NotificationScheduler {
       // Create new schedule with updated deadline
       await this.scheduleForScholarship(userId, scholarshipId, newDeadline, value);
 
-      console.log(`✅ Rescheduled notifications for scholarship ${scholarshipId}`);
+      devLog(`✅ Rescheduled notifications for scholarship ${scholarshipId}`);
     } catch (error) {
       console.error('❌ Error in rescheduleForScholarship:', error);
       throw error;
@@ -289,7 +291,7 @@ export class NotificationScheduler {
    * Cancel all notifications for an application (when deleted)
    */
   static async cancelScheduleForApplication(applicationId: string): Promise<void> {
-    console.log(`🗑️  Canceling notifications for application ${applicationId}`);
+    devLog(`🗑️  Canceling notifications for application ${applicationId}`);
 
     try {
       const { error } = await supabase
@@ -304,7 +306,7 @@ export class NotificationScheduler {
         throw error;
       }
 
-      console.log(`✅ Canceled notifications for application ${applicationId}`);
+      devLog(`✅ Canceled notifications for application ${applicationId}`);
     } catch (error) {
       console.error('❌ Error in cancelScheduleForApplication:', error);
       throw error;
@@ -315,7 +317,7 @@ export class NotificationScheduler {
    * Cancel all notifications for a scholarship (when removed from user)
    */
   static async cancelScheduleForScholarship(scholarshipId: string, userId: string): Promise<void> {
-    console.log(`🗑️  Canceling notifications for scholarship ${scholarshipId}`);
+    devLog(`🗑️  Canceling notifications for scholarship ${scholarshipId}`);
 
     try {
       const { error } = await supabase
@@ -331,7 +333,7 @@ export class NotificationScheduler {
         throw error;
       }
 
-      console.log(`✅ Canceled notifications for scholarship ${scholarshipId}`);
+      devLog(`✅ Canceled notifications for scholarship ${scholarshipId}`);
     } catch (error) {
       console.error('❌ Error in cancelScheduleForScholarship:', error);
       throw error;

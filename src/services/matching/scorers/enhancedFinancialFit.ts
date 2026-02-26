@@ -109,7 +109,7 @@ export function calculateEnhancedFinancialFit(
     const internationalFee = (school as any).international_fee || 
                             (school.type?.toLowerCase() === 'public' ? 10000 : 5000);
     netPrice += internationalFee;
-    console.log('  International student - added international fee:', internationalFee);
+    if (import.meta.env.DEV) console.log('  International student - added international fee:', internationalFee);
   }
 
   // Step 3: Score affordability (0-20 points)

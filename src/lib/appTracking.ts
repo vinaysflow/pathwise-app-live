@@ -26,11 +26,11 @@ export async function initTracking(): Promise<void> {
       const { status } = await AppTrackingTransparency.requestPermission();
 
       if (status === 'authorized') {
-        console.log('[ATT] Tracking authorized');
+        if (import.meta.env.DEV) console.log('[ATT] Tracking authorized');
       } else {
         // User denied — disable GA via its built-in opt-out mechanism
         (window as any)[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
-        console.log('[ATT] Tracking denied, GA disabled');
+        if (import.meta.env.DEV) console.log('[ATT] Tracking denied, GA disabled');
       }
     }
     // On Android: GA runs as-is (no ATT equivalent required)

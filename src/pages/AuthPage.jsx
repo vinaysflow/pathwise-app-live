@@ -63,9 +63,7 @@ const AuthPage = () => {
         // New users need to complete QuickProfile first
         navigate('/profile-setup');
       } else {
-        // Returning users go to dashboard
-        // ProtectedRoute will redirect to /profile-setup if profile is still incomplete
-        navigate('/dashboard');
+        navigate(result.profileComplete ? '/dashboard' : '/profile-setup');
       }
     } catch (err) {
       setError(err.message);

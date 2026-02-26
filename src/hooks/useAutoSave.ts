@@ -47,7 +47,7 @@ export function useAutoSave(
     // Set new timeout to save after delay
     timeoutRef.current = setTimeout(() => {
       saveProfileDraft(data);
-      console.log('Auto-saved profile data');
+      if (import.meta.env.DEV) console.log('Auto-saved profile data');
     }, delay);
 
     // Cleanup on unmount or data change
@@ -64,7 +64,7 @@ export function useAutoSave(
       clearTimeout(timeoutRef.current);
     }
     saveProfileDraft(data);
-    console.log('Manually saved profile data');
+    if (import.meta.env.DEV) console.log('Manually saved profile data');
   };
 
   return { saveNow };

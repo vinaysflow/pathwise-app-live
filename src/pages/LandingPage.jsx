@@ -46,7 +46,7 @@ const LandingPage = () => {
     // Check for ?reset query param to clear session (for testing)
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('reset') === 'true') {
-      console.log('🔄 Resetting session...');
+      if (import.meta.env.DEV) console.log('🔄 Resetting session...');
       sessionAdapter.clear();
       storageAdapter.clear();
       // Remove query param and reload

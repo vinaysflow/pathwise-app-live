@@ -16,7 +16,7 @@ gtag('config', 'G-7Z6Q0EVL69');
 // SKIP native init on Android to avoid blank screen
 // initTracking, initPushNotifications, initAppLifecycle are deferred
 if (Capacitor.isNativePlatform()) {
-  console.log('[main] Native platform detected, skipping heavy init');
+  if (import.meta.env.DEV) console.log('[main] Native platform detected, skipping heavy init');
 }
 
 // Render the app - hydrate storage first but with aggressive error handling

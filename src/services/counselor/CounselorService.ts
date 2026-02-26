@@ -91,6 +91,8 @@ export class CounselorService {
    * Check if the counselor service is available.
    */
   static isConfigured(): boolean {
+    // In development, Vidya API accepts unauthenticated requests
+    if (import.meta.env.DEV) return true;
     const apiKey = import.meta.env[this.API_KEY_ENV];
     return !!apiKey && apiKey.length > 0;
   }
@@ -258,9 +260,13 @@ export class CounselorService {
     return import.meta.env[this.API_URL_ENV] || this.DEFAULT_API_URL;
   }
 
-  private static getApiKey(): string {
+  private static getApiKey(): string | null {
     const key = import.meta.env[this.API_KEY_ENV];
     if (!key) {
+      // In development, Vidya API allows unauthenticated requests
+      if (import.meta.env.DEV) {
+        return null;
+      }
       throw new Error('Vidya API key not configured (VITE_VIDYA_API_KEY)');
     }
     return key;
@@ -272,13 +278,19 @@ export class CounselorService {
   ): Promise<Response> {
     const apiKey = this.getApiKey();
 
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      ...(options.headers as Record<string, string> || {}),
+    };
+    // Only send Authorization header if we have a key.
+    // Vidya API allows unauthenticated requests in dev mode.
+    if (apiKey) {
+      headers['Authorization'] = `Bearer ${apiKey}`;
+    }
+
     const response = await fetch(url, {
       ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`,
-        ...(options.headers || {}),
-      },
+      headers,
       signal: options.signal || AbortSignal.timeout(30000),
     });
 

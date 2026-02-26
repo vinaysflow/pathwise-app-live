@@ -7,6 +7,8 @@
 
 import type { StudentProfile, School } from '../types';
 
+const devLog = (...args: unknown[]) => { if (import.meta.env.DEV) console.log(...args); };
+
 /**
  * Scoring weights and thresholds for outcomes fit calculation
  */
@@ -56,16 +58,16 @@ export function calculateOutcomesFit(student: StudentProfile, school: School): n
   try {
     let score = 0;
 
-    console.log('🔍 OutcomesFit Debug for', school.name);
-    console.log('  Four year graduation rate:', school.fourYearGraduationRate);
-    console.log('  Career outcomes:', school.careerOutcomes);
-    console.log('  Average net price:', school.averageNetPrice);
-    console.log('  Tuition:', school.tuition);
+    devLog('🔍 OutcomesFit Debug for', school.name);
+    devLog('  Four year graduation rate:', school.fourYearGraduationRate);
+    devLog('  Career outcomes:', school.careerOutcomes);
+    devLog('  Average net price:', school.averageNetPrice);
+    devLog('  Tuition:', school.tuition);
 
     // Graduation rate (5 points) - Use existing data structure
     if (school.fourYearGraduationRate && typeof school.fourYearGraduationRate === 'number') {
       const gradRate = school.fourYearGraduationRate / 100;
-      console.log('  Graduation rate (decimal):', gradRate);
+      devLog('  Graduation rate (decimal):', gradRate);
 
       if (gradRate >= OUTCOMES_FIT_CONFIG.GRADUATION_RATE_EXCELLENT_THRESHOLD) {
         score += OUTCOMES_FIT_CONFIG.GRADUATION_RATE_EXCELLENT_POINTS;
@@ -75,7 +77,7 @@ export function calculateOutcomesFit(student: StudentProfile, school: School): n
         score += OUTCOMES_FIT_CONFIG.GRADUATION_RATE_ACCEPTABLE_POINTS;
       }
     } else {
-      console.log('  Graduation rate matching skipped - missing data');
+      devLog('  Graduation rate matching skipped - missing data');
     }
 
     // ROI calculation (5 points) - Use existing data structure
@@ -88,7 +90,7 @@ export function calculateOutcomesFit(student: StudentProfile, school: School): n
       if (netPrice && netPrice > 0) {
         const roi =
           (school.careerOutcomes.medianStartingSalary - netPrice * 4) / (netPrice * 4);
-        console.log(
+        devLog(
           '  ROI calculation:',
           roi,
           'Salary:',
@@ -106,10 +108,10 @@ export function calculateOutcomesFit(student: StudentProfile, school: School): n
         }
       }
     } else {
-      console.log('  ROI matching skipped - missing data');
+      devLog('  ROI matching skipped - missing data');
     }
 
-    console.log('  Final OutcomesFit score:', score);
+    devLog('  Final OutcomesFit score:', score);
     return Math.min(
       OUTCOMES_FIT_CONFIG.GRADUATION_RATE_MAX_POINTS + OUTCOMES_FIT_CONFIG.ROI_MAX_POINTS,
       score

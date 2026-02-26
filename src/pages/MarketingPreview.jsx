@@ -50,7 +50,7 @@ export default function MarketingPreview() {
   // Redirect existing users to dashboard
   useEffect(() => {
     if (user) {
-      console.log('🔄 Existing user detected, redirecting to dashboard...');
+      if (import.meta.env.DEV) console.log('🔄 Existing user detected, redirecting to dashboard...');
       navigate('/dashboard');
     }
   }, [user, navigate]);
@@ -69,12 +69,12 @@ export default function MarketingPreview() {
   const handleOnboardingComplete = () => {
     // Prevent multiple calls
     if (onboardingCompleteRef.current) {
-      console.log('⚠️ Onboarding already processed, skipping...');
+      if (import.meta.env.DEV) console.log('⚠️ Onboarding already processed, skipping...');
       return;
     }
     onboardingCompleteRef.current = true;
 
-    console.log('✅ Onboarding complete, navigating to auth...');
+    if (import.meta.env.DEV) console.log('✅ Onboarding complete, navigating to auth...');
     try {
       // Close modal
       setShowOnboarding(false);

@@ -229,18 +229,18 @@ const TestE2EFlow = () => {
     const student = studentProfiles[selectedStudent].profile;
     const school = schools[selectedSchool].data;
 
-    console.log('🧪 E2E Test: Calculating match scores...');
-    console.log('Student Profile:', student);
-    console.log('School Data:', school);
+    if (import.meta.env.DEV) console.log('🧪 E2E Test: Calculating match scores...');
+    if (import.meta.env.DEV) console.log('Student Profile:', student);
+    if (import.meta.env.DEV) console.log('School Data:', school);
 
     try {
       const results = calculateEnhancedMatchWithV2(student, school);
-      console.log('✅ Calculation successful!');
-      console.log('Results:', results);
+      if (import.meta.env.DEV) console.log('✅ Calculation successful!');
+      if (import.meta.env.DEV) console.log('Results:', results);
 
       // Validation checks
       const validationResults = validateResults(results);
-      console.log('Validation:', validationResults);
+      if (import.meta.env.DEV) console.log('Validation:', validationResults);
 
       setCalculatedResults({
         ...results,
@@ -277,7 +277,7 @@ const TestE2EFlow = () => {
 
   const handleDimensionClick = (dimension) => {
     setClickedDimension(dimension);
-    console.log(`📊 User clicked dimension: ${dimension}`);
+    if (import.meta.env.DEV) console.log(`📊 User clicked dimension: ${dimension}`);
     setTimeout(() => setClickedDimension(null), 2000);
   };
 

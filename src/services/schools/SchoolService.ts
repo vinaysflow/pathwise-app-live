@@ -12,6 +12,8 @@ import { supabase } from '../../lib/supabase';
 import { SCHOOL_DATABASE } from '../../data/schools';
 import type { School } from '../../types/School.types';
 
+const devLog = (...args: unknown[]) => { if (import.meta.env.DEV) console.log(...args); };
+
 export function normalizeAcceptanceRate(rawRate: number | null | undefined): number | null {
   if (rawRate == null) return null;
   if (!Number.isFinite(rawRate) || rawRate < 0) return null;
@@ -47,7 +49,7 @@ function normalizeSchoolData(row: any): School {
 
   // Debug logging to verify SAT score combination (only for schools with reading data)
   if (row.sat_25th_reading) {
-    console.log(`SAT mapping for ${row.name}: ${row.sat_25th_reading} + ${row.sat_25th_math ?? 'MISSING'} = ${sat25Combined} (75th: ${row.sat_75th_reading ?? 'MISSING'} + ${row.sat_75th_math ?? 'MISSING'} = ${sat75Combined})`);
+    devLog(`SAT mapping for ${row.name}: ${row.sat_25th_reading} + ${row.sat_25th_math ?? 'MISSING'} = ${sat25Combined} (75th: ${row.sat_75th_reading ?? 'MISSING'} + ${row.sat_75th_math ?? 'MISSING'} = ${sat75Combined})`);
   }
 
   return {
@@ -169,7 +171,7 @@ export class SchoolService {
    * ```
    */
   static async getAll(): Promise<School[]> {
-    console.log('🚀 FETCHING ALL SCHOOLS WITH PAGINATION');
+    devLog('🚀 FETCHING ALL SCHOOLS WITH PAGINATION');
 
     try {
       const allSchools: any[] = [];
@@ -178,7 +180,7 @@ export class SchoolService {
       let hasMore = true;
 
       while (hasMore) {
-        console.log(`📦 Fetching batch starting at offset ${offset}...`);
+        devLog(`📦 Fetching batch starting at offset ${offset}...`);
 
         const { data, error } = await supabase
           .from('schools')
@@ -193,25 +195,25 @@ export class SchoolService {
 
         if (!data || data.length === 0) {
           hasMore = false;
-          console.log('✅ No more schools to fetch');
+          devLog('✅ No more schools to fetch');
         } else {
-          console.log(`✅ Fetched ${data.length} schools in this batch`);
+          devLog(`✅ Fetched ${data.length} schools in this batch`);
           allSchools.push(...data);
 
           // If we got less than BATCH_SIZE, we've reached the end
           if (data.length < BATCH_SIZE) {
             hasMore = false;
-            console.log('✅ Reached end of schools');
+            devLog('✅ Reached end of schools');
           } else {
             offset += BATCH_SIZE;
           }
         }
       }
 
-      console.log(`✅ SUCCESS! Got ${allSchools.length} total schools`);
+      devLog(`✅ SUCCESS! Got ${allSchools.length} total schools`);
 
       if (allSchools.length === 0 && (import.meta.env.VITE_USE_LOCAL_SCHOOLS === 'true' || import.meta.env.DEV)) {
-        console.log('🧪 Using local school dataset fallback (empty remote)');
+        devLog('🧪 Using local school dataset fallback (empty remote)');
         return SCHOOL_DATABASE;
       }
 
@@ -221,7 +223,7 @@ export class SchoolService {
     } catch (err) {
       console.error('❌ FETCH FAILED:', err);
       if (import.meta.env.VITE_USE_LOCAL_SCHOOLS === 'true') {
-        console.log('🧪 Using local school dataset fallback');
+        devLog('🧪 Using local school dataset fallback');
         return SCHOOL_DATABASE;
       }
       throw err;

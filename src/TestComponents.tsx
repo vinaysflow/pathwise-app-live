@@ -24,6 +24,8 @@ import type { Scholarship } from './components/scholarships/ScholarshipCard.type
 import type { School } from './components/schools/SchoolCard.types'
 import type { Outcome } from './components/visualizations/ScattergramChart.types'
 
+const devLog = (...args: unknown[]) => { if (import.meta.env.DEV) devLog(...args); };
+
 // Inner component that uses the notifications hook
 function TestComponentsContent() {
   const notifications = useNotifications()
@@ -118,7 +120,7 @@ function TestComponentsContent() {
     setTimeout(() => {
       setFeedbackSubmitting(false)
       setFeedbackSubmitted(true)
-      console.log('Feedback submitted:', feedbackData)
+      devLog('Feedback submitted:', feedbackData)
       setTimeout(() => {
         setShowFeedbackModal(false)
         setFeedbackSubmitted(false)
@@ -318,11 +320,11 @@ function TestComponentsContent() {
             show={true}
             onClose={() => setCurrentTest(null)}
             onSignUp={async (email: string, password: string) => {
-              console.log('Sign up:', email)
+              devLog('Sign up:', email)
               return { success: true, user: { email, id: '123' } }
             }}
             onSignIn={async (email: string, password: string) => {
-              console.log('Sign in:', email)
+              devLog('Sign in:', email)
               return { success: true, user: { email, id: '123' } }
             }}
             onAuthSuccess={(user: any) => {
@@ -349,7 +351,7 @@ function TestComponentsContent() {
               onPrevStep={() => setProfileStep(prev => Math.max(prev - 1, 1))}
               onSubmit={() => {
                 setLoading(true)
-                console.log('Profile data:', formData)
+                devLog('Profile data:', formData)
                 setTimeout(() => {
                   setLoading(false)
                   alert('Profile complete! Check console. ✅')
@@ -400,7 +402,7 @@ function TestComponentsContent() {
                 computePercentiles={() => ({ gpaPercentile: 85, satPercentile: 75, overallPercentile: 80 })}
                 onCardClick={(school) => alert(`✅ Card clicked: ${school.name}`)}
                 onAddToApplications={(school, insights) => {
-                  console.log('Adding school with insights:', school, insights);
+                  devLog('Adding school with insights:', school, insights);
                   alert(`✅ Added ${school.name} to applications!`);
                 }}
                 generateInsights={(school, major) => ({
@@ -561,10 +563,10 @@ function TestComponentsContent() {
               {/* Data Management Component */}
               <DataManagement
                 onDataExported={() => {
-                  console.log('✅ Data exported successfully');
+                  devLog('✅ Data exported successfully');
                 }}
                 onDataImported={() => {
-                  console.log('✅ Data imported successfully');
+                  devLog('✅ Data imported successfully');
                   alert('Data imported! Your profile has been restored.');
                 }}
               />
@@ -764,8 +766,8 @@ function TestComponentsContent() {
                 ]}
                 showMore={showMoreSchools}
                 setShowMore={setShowMoreSchools}
-                addToApplications={(school) => console.log('Added to applications:', school.name)}
-                setSelectedSchool={(school) => console.log('Selected school:', school.name)}
+                addToApplications={(school) => devLog('Added to applications:', school.name)}
+                setSelectedSchool={(school) => devLog('Selected school:', school.name)}
                 getScholarshipsForSchool={(schoolName) => {
                   // Mock scholarship count
                   if (schoolName === 'UC Berkeley') return 5;
@@ -791,8 +793,8 @@ function TestComponentsContent() {
                     { type: 'text', text: 'Visit campus' }
                   ]
                 })}
-                setSmartInsightsData={(data) => console.log('Smart insights:', data)}
-                setShowSmartInsights={(show) => console.log('Show insights modal:', show)}
+                setSmartInsightsData={(data) => devLog('Smart insights:', data)}
+                setShowSmartInsights={(show) => devLog('Show insights modal:', show)}
                 initialDisplayCount={3}
               />
 

@@ -70,7 +70,7 @@ export async function exportUserData(): Promise<boolean> {
       document.body.removeChild(link);
     }
 
-    console.log('💾 User data exported successfully');
+    if (import.meta.env.DEV) console.log('💾 User data exported successfully');
     return true;
   } catch (error) {
     console.error('❌ Error exporting user data:', error);

@@ -7,6 +7,7 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { storageAdapter } from '../lib/storage';
+import { syncService } from '../services/sync/SyncService';
 
 // Normalized profile shape - what consumers receive
 export interface NormalizedProfile {
@@ -186,7 +187,7 @@ export const cleanOrphanProfileKeys = () => {
   const orphanKeys = ['mypathwiz_profile', 'userProfile', 'profile'];
   orphanKeys.forEach((key) => {
     if (storageAdapter.getItem(key)) {
-      console.log(`🧹 Removing orphan key: ${key}`);
+      if (import.meta.env.DEV) console.log(`🧹 Removing orphan key: ${key}`);
       storageAdapter.removeItem(key);
     }
   });
@@ -287,9 +288,11 @@ export function useProfile(): {
 } {
   // AuthContext holds the canonical Supabase row
   let authProfile: Record<string, any> | null = null;
+  let userId: string | null = null;
   try {
     const auth = useAuth();
     authProfile = auth.profile;
+    userId = auth.user?.id ?? null;
   } catch {
     // useProfile may be called outside AuthProvider (tests, etc.) — fall back to localStorage
   }
@@ -308,9 +311,46 @@ export function useProfile(): {
     }
   }, [authProfile]);
 
+  // When AuthContext hasn't loaded yet, try SyncService (cache then Supabase)
+  useEffect(() => {
+    if (authProfile || !userId) return;
+    let cancelled = false;
+
+    syncService
+      .read<Record<string, unknown>>('users', { column: 'id', value: userId }, {
+        cacheKey: `sync_profile_${userId}`,
+        select: '*',
+        maxAgeMs: 5 * 60 * 1000,
+      })
+      .then((data) => {
+        if (!cancelled && data) {
+          setProfile(normalizeFromRaw(data as Record<string, any>));
+          setIsLoading(false);
+        } else if (!cancelled) {
+          setIsLoading(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setIsLoading(false);
+      });
+
+    return () => { cancelled = true; };
+  }, [userId, authProfile]);
+
   const reload = () => {
     if (authProfile) {
       setProfile(normalizeFromRaw(authProfile));
+    } else if (userId) {
+      syncService.invalidate(`sync_profile_${userId}`);
+      syncService
+        .read<Record<string, unknown>>('users', { column: 'id', value: userId }, {
+          cacheKey: `sync_profile_${userId}`,
+          select: '*',
+        })
+        .then((data) => {
+          if (data) setProfile(normalizeFromRaw(data as Record<string, any>));
+        })
+        .catch(() => {});
     } else {
       setProfile(loadProfile());
     }

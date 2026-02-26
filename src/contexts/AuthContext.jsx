@@ -9,6 +9,7 @@ import {
 import { StorageHelper } from '../utils/storage';
 import { storageAdapter } from '../lib/storage';
 import { Capacitor } from '@capacitor/core';
+import { syncService } from '../services/sync/SyncService';
 
 /**
  * Authentication Context
@@ -50,7 +51,7 @@ export const AuthProvider = ({ children }) => {
       // This covers OAuth sign-ups (Google, etc.) where Supabase creates
       // auth.users but no public.users row exists yet.
       if (!error && !data && userMeta?.email) {
-        console.log('📝 AuthContext: No profile found, creating for user', userId);
+        if (import.meta.env.DEV) console.log('📝 AuthContext: No profile found, creating for user', userId);
         const result = await ensureProfileExists(userId, {
           email: userMeta.email,
           fullName: userMeta.fullName || null,
@@ -63,11 +64,21 @@ export const AuthProvider = ({ children }) => {
 
       if (error) {
         console.error('Error fetching profile:', error);
+        // #region agent log
+        if (import.meta.env.DEV) {
+          fetch('http://127.0.0.1:7248/ingest/854e919d-df9e-41b4-a378-b144cc183895',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AuthContext.jsx:64',message:'Profile fetch ERROR',data:{error:error?.message||String(error)},timestamp:Date.now(),hypothesisId:'D'})}).catch(()=>{});
+        }
+        // #endregion
         setProfile(null);
         return;
       }
 
       if (data) {
+        // #region agent log
+        if (import.meta.env.DEV) {
+          fetch('http://127.0.0.1:7248/ingest/854e919d-df9e-41b4-a378-b144cc183895',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AuthContext.jsx:70',message:'Profile fetch SUCCESS',data:{profile_complete:data.profile_complete,profile_completed:data.profile_completed,quick_profile:data.quick_profile,grade:data.grade,gpa_range:data.gpa_range,hasData:!!data},timestamp:Date.now(),hypothesisId:'A,B'})}).catch(()=>{});
+        }
+        // #endregion
         // Store the FULL Supabase row — not a subset.
         // This is the single source of truth for profile data.
         setProfile(data);
@@ -116,6 +127,7 @@ export const AuthProvider = ({ children }) => {
         if (data.grade_level && !userRole) {
           setUserRole('student');
         }
+        return data;
       } else {
         setProfile(null);
       }
@@ -140,7 +152,7 @@ export const AuthProvider = ({ children }) => {
   // Initialize auth state
   useEffect(() => {
     let mounted = true;
-    console.log('🔐 AuthContext: Starting initialization...');
+    if (import.meta.env.DEV) console.log('🔐 AuthContext: Starting initialization...');
 
     // Safety net: never let loading hang more than 8 seconds
     const loadingTimeout = setTimeout(() => {
@@ -152,9 +164,9 @@ export const AuthProvider = ({ children }) => {
 
     const initializeAuth = async () => {
       try {
-        console.log('🔐 AuthContext: Calling getSession...');
+        if (import.meta.env.DEV) console.log('🔐 AuthContext: Calling getSession...');
         const { data: { session }, error } = await supabase.auth.getSession();
-        console.log('🔐 AuthContext: getSession returned', { hasSession: !!session, error: error?.message });
+        if (import.meta.env.DEV) console.log('🔐 AuthContext: getSession returned', { hasSession: !!session, error: error?.message });
 
         if (error) {
           throw error;
@@ -169,7 +181,7 @@ export const AuthProvider = ({ children }) => {
           if (mounted) {
             setLoading(false);
             clearTimeout(loadingTimeout);
-            console.log('✅ AuthContext: Initialization complete (authenticated)');
+            if (import.meta.env.DEV) console.log('✅ AuthContext: Initialization complete (authenticated)');
           }
 
           // Fetch profile in background (non-blocking)
@@ -185,7 +197,7 @@ export const AuthProvider = ({ children }) => {
           if (mounted) {
             setLoading(false);
             clearTimeout(loadingTimeout);
-            console.log('✅ AuthContext: Initialization complete (no session)');
+            if (import.meta.env.DEV) console.log('✅ AuthContext: Initialization complete (no session)');
           }
         }
       } catch (error) {
@@ -203,7 +215,7 @@ export const AuthProvider = ({ children }) => {
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, session) => {
-        console.log('🔐 AuthContext: onAuthStateChange event:', event);
+        if (import.meta.env.DEV) console.log('🔐 AuthContext: onAuthStateChange event:', event);
 
         // Handle password recovery deep link
         if (event === 'PASSWORD_RECOVERY') {
@@ -271,12 +283,23 @@ export const AuthProvider = ({ children }) => {
 
       if (error) throw error;
 
+      // #region agent log
+      if (import.meta.env.DEV) {
+        fetch('http://127.0.0.1:7248/ingest/854e919d-df9e-41b4-a378-b144cc183895',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AuthContext.jsx:signIn:280',message:'signIn: about to setUser (profile still null)',data:{userId:data.user?.id,profileIsNull:true},timestamp:Date.now(),hypothesisId:'E'})}).catch(()=>{});
+      }
+      // #endregion
       setUser(data.user);
       setSession(data.session);
 
       // Fetch user profile from public.users
+      let profileData = null;
       if (data.user) {
-        await fetchUserProfile(data.user.id, { email: data.user.email });
+        profileData = await fetchUserProfile(data.user.id, { email: data.user.email });
+        // #region agent log
+        if (import.meta.env.DEV) {
+          fetch('http://127.0.0.1:7248/ingest/854e919d-df9e-41b4-a378-b144cc183895',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AuthContext.jsx:signIn:286',message:'signIn: fetchUserProfile completed',data:{userId:data.user?.id},timestamp:Date.now(),hypothesisId:'E'})}).catch(()=>{});
+        }
+        // #endregion
       }
 
       // Load user role from profile or localStorage
@@ -285,7 +308,7 @@ export const AuthProvider = ({ children }) => {
         setUserRole(savedRole);
       }
 
-      return { data, error: null };
+      return { data, error: null, profileComplete: !!profileData?.profile_complete };
     } catch (error) {
       console.error('Sign in error:', error);
       return { data: null, error };
@@ -343,8 +366,11 @@ export const AuthProvider = ({ children }) => {
    */
   const signOut = useCallback(async () => {
     try {
+      const userId = user?.id;
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
+
+      if (userId) syncService.clearAll(userId);
 
       setUser(null);
       setSession(null);
@@ -356,7 +382,7 @@ export const AuthProvider = ({ children }) => {
       console.error('Sign out error:', error);
       return { error };
     }
-  }, []);
+  }, [user]);
 
   /**
    * Set user role (student/parent/counselor)
@@ -408,7 +434,9 @@ export const AuthProvider = ({ children }) => {
     signInWithGoogle,
     refreshProfile,
     isAuthenticated: !!user,
-    profileCompleted: profile?.profile_complete || false, // FIX: Use 'profile_complete' not 'profile_completed'
+    // #region agent log
+    profileCompleted: (() => { const val = profile?.profile_complete || false; if (import.meta.env.DEV) { fetch('http://127.0.0.1:7248/ingest/854e919d-df9e-41b4-a378-b144cc183895',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AuthContext.jsx:411',message:'profileCompleted value',data:{profileCompleteRaw:profile?.profile_complete,profileCompletedRaw:profile?.profile_completed,quickProfile:profile?.quick_profile,computed:val,profileIsNull:profile===null},timestamp:Date.now(),hypothesisId:'A'})}).catch(()=>{}); } return val; })(),
+    // #endregion
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

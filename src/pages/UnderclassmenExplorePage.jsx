@@ -6,6 +6,7 @@ import { SchoolCard } from '../components/schools/SchoolCard';
 import Grade9Assessment from '../components/assessments/Grade9Assessment';
 import Grade10Assessment from '../components/assessments/Grade10Assessment';
 import Grade11Assessment from '../components/assessments/Grade11Assessment';
+import AssessmentResults from '../components/assessments/AssessmentResults';
 import { logError } from '../utils/monitoring';
 import { useBatchSchoolEarnings } from '../hooks/useSchoolEarnings';
 import { useProfile } from '../hooks/useProfile';
@@ -13,18 +14,22 @@ import { isUnderclassman as checkIsUnderclassman } from '../utils/gradeUtils';
 import { useVidFeatureFlag } from '../hooks/useVidFeatureFlag';
 import ErrorBoundary from '../components/error/ErrorBoundary';
 import VidExploreCompanion from '../components/vid/companions/VidExploreCompanion';
+import { useAuth } from '../contexts/AuthContext';
+import { ApplicationsService } from '../services/applications/ApplicationsService';
+import { syncService } from '../services/sync/SyncService';
+import { ActionPlanService } from '../services/assessment/ActionPlanService';
+import toast from 'react-hot-toast';
 
 const ASSESSMENT_RESULTS_KEY = 'underclassmen_assessment_results';
 
 export default function UnderclassmenExplorePage() {
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const profile = useMemo(() => StorageHelper.load('profile') || {}, []);
   const { profile: normalizedProfile } = useProfile();
-  const explorationProfile = useMemo(
-    () => profile.explorationProfile || StorageHelper.load('exploration_profile') || null,
-    [profile]
-  );
+  const [explorationFromDB, setExplorationFromDB] = useState(null);
+  const explorationProfile = profile.explorationProfile || explorationFromDB || null;
   const savedGoals = useMemo(() => StorageHelper.load('goals') || [], []);
 
   const grade = profile.grade || '12th';
@@ -39,6 +44,9 @@ export default function UnderclassmenExplorePage() {
   const [matchedSchools, setMatchedSchools] = useState([]);
   const [loading, setLoading] = useState(hasExploration || hasGoals);
   const [showAssessment, setShowAssessment] = useState(false);
+  const [assessmentResult, setAssessmentResult] = useState(null);
+  const [showResults, setShowResults] = useState(false);
+  const [addingSchool, setAddingSchool] = useState(null);
 
   useEffect(() => {
     let isActive = true;
@@ -81,51 +89,180 @@ export default function UnderclassmenExplorePage() {
     };
   }, [hasExploration, hasGoals, explorationProfile, profile, savedGoals]);
 
+  // Load previously saved assessment results (if user returns to this page)
+  useEffect(() => {
+    if (user?.id) {
+      syncService
+        .readMany('user_assessments', { column: 'user_id', value: user.id }, {
+          cacheKey: `sync_assessments_${user.id}`,
+          select: '*',
+          orderBy: { column: 'assessed_at', ascending: false },
+          limit: 1,
+        })
+        .then((rows) => {
+          if (rows?.[0]?.raw_result) {
+            setAssessmentResult(rows[0].raw_result);
+          }
+        })
+        .catch(() => {});
+      return;
+    }
+    // Fallback: localStorage for logged-out or legacy data
+    try {
+      const saved = StorageHelper.load(ASSESSMENT_RESULTS_KEY);
+      if (saved && typeof saved === 'object' && saved.grade) {
+        setAssessmentResult(saved);
+      }
+    } catch { /* silently ignore */ }
+  }, [user?.id]);
+
+  // Fallback: read exploration profile from Supabase when localStorage profile doesn't have it
+  useEffect(() => {
+    if (!user?.id || profile.explorationProfile) return;
+
+    syncService
+      .read('user_exploration', { column: 'user_id', value: user.id }, {
+        cacheKey: `sync_exploration_${user.id}`,
+        select: '*',
+      })
+      .then((data) => {
+        if (data?.exploration_data && typeof data.exploration_data === 'object' &&
+            data.exploration_data.academicInterests) {
+          setExplorationFromDB(data.exploration_data);
+        }
+      })
+      .catch(() => {});
+  }, [user?.id, profile.explorationProfile]);
+
+  // Write-through: sync profile.explorationProfile to Supabase when available
+  useEffect(() => {
+    if (!user?.id || !profile.explorationProfile) return;
+
+    syncService.write('user_exploration', {
+      user_id: user.id,
+      exploration_stage: 'goal_set',
+      interests: profile.explorationProfile.academicInterests ?? [],
+      exploration_data: profile.explorationProfile,
+    }, {
+      onConflict: 'user_id',
+      cacheKey: `sync_exploration_${user.id}`,
+    }).catch(() => {});
+  }, [user?.id, profile.explorationProfile]);
+
   if (!isUnderclassman) {
     return <Navigate to="/results" replace />;
   }
 
-  const handleAssessmentComplete = (result) => {
-    if (!result || typeof result !== 'object') {
-      return;
+  const handleStartExploring = async () => {
+    if (user?.id) {
+      try {
+        await syncService.write('user_exploration', {
+          user_id: user.id,
+          exploration_stage: 'in_progress',
+          interests: [],
+          exploration_data: { startedAt: new Date().toISOString() },
+        }, {
+          onConflict: 'user_id',
+          cacheKey: `sync_exploration_${user.id}`,
+        });
+      } catch (err) {
+        if (import.meta.env.DEV) console.error('[Explore] exploration init failed:', err);
+      }
     }
-    StorageHelper.save(ASSESSMENT_RESULTS_KEY, result);
-    setShowAssessment(false);
+    navigate('/goals/new');
   };
 
-  const handleAddToApplications = (school, insights) => {
-    if (!school) return;
-    const existingApps = StorageHelper.load('applications') || [];
-    const schoolId = school.id ?? school.name;
+  const handleAssessmentComplete = async (result) => {
+    if (!result || typeof result !== 'object') return;
 
-    const alreadyAdded = existingApps.some((app) => {
-      const appId = app.school_id ?? app.school_name;
-      return appId === schoolId || app.school_name === school.name;
-    });
+    setAssessmentResult(result);
+    setShowAssessment(false);
+    setShowResults(true);
 
-    if (alreadyAdded) return;
-
-    const newApp = {
-      id: `app-${Date.now()}`,
-      school_id: school.id,
-      school_name: school.name,
-      status: 'not_started',
-      progress_percentage: 0,
-      created_at: new Date().toISOString(),
-      category: school.category || 'match',
-      admission_probability: school.admissionProbability || 50,
-      insights: insights || null,
-      school: {
-        id: school.id,
-        name: school.name,
-        state: school.stateCode,
-        acceptance_rate: school.acceptanceRate,
-        tuition_in_state: school.tuitionInState,
-        category: school.category || 'match'
+    if (user?.id) {
+      try {
+        await syncService.write('user_assessments', {
+          user_id: user.id,
+          grade_at_assessment: profile?.grade ?? 'unknown',
+          assessment_type: 'quick',
+          academic_score: result.academicReadiness?.score ?? null,
+          career_score: result.careerMajor?.score ?? null,
+          activity_score: result.activities?.score ?? null,
+          overall_score: result.overallScore ?? null,
+          strengths: result.strengths ?? [],
+          growth_areas: result.weaknesses ?? [],
+          action_items: result.actionPlan ?? [],
+          raw_result: result,
+          behavioral_metadata: {},
+        }, {
+          cacheKey: `sync_assessments_${user.id}`,
+        });
+        syncService.invalidate(`sync_assessments_${user.id}`);
+      } catch (err) {
+        if (import.meta.env.DEV) console.error('[Explore] assessment save failed:', err);
       }
-    };
 
-    StorageHelper.save('applications', [...existingApps, newApp]);
+      try {
+        const plan = ActionPlanService.generate({
+          grade: profile?.grade ?? '9th',
+          ...result,
+        });
+
+        await syncService.write('user_action_plans', {
+          user_id: user.id,
+          grade: String(profile?.grade ?? '9th'),
+          plan_title: plan.plan_title,
+          plan_summary: plan.plan_summary,
+          priority_actions: plan.priority_actions,
+          overall_score: plan.overall_score,
+          last_generated_at: new Date().toISOString(),
+        }, {
+          onConflict: 'user_id',
+          cacheKey: `sync_action_plan_${user.id}`,
+        });
+      } catch (err) {
+        if (import.meta.env.DEV) console.error('[ActionPlan] generation/save failed:', err);
+      }
+    }
+  };
+
+  const handleAddToApplications = async (school, insights) => {
+    if (!school || !user?.id) return;
+    if (addingSchool) return;
+
+    setAddingSchool(school.id ?? school.name);
+    try {
+      await ApplicationsService.create({
+        user_id: user.id,
+        school_id: school.id || school.name,
+        school_name: school.name,
+        status: 'not_started',
+        progress_percentage: 0,
+        category: school.category || 'match',
+        admission_probability: school.admissionProbability || 50,
+        match_score_at_add: school.matchScore || 0,
+        classification_at_add: school.category || 'match',
+      });
+
+      syncService.invalidate(`sync_applications_${user.id}`);
+
+      toast.success(`${school.name} added to applications!`, {
+        duration: 2500,
+        icon: '\u2713',
+      });
+    } catch (error) {
+      const isDuplicate = error?.message?.includes('409') ||
+        error?.message?.includes('duplicate') ||
+        error?.message?.includes('unique');
+      if (isDuplicate) {
+        toast('Already in your applications', { icon: '\u2139\uFE0F', duration: 2000 });
+      } else {
+        if (import.meta.env.DEV) console.error('[Explore] addApplication failed:', error);
+        toast.error('Failed to add school. Please try again.', { duration: 3000 });
+      }
+    } finally {
+      setAddingSchool(null);
+    }
   };
 
   const generateInsights = (school, major) => ({
@@ -134,6 +271,27 @@ export default function UnderclassmenExplorePage() {
     admission_probability: school?.admissionProbability,
     source: 'exploration'
   });
+
+  // Build exploration context for VidExploreCompanion from assessment data
+  const explorationContextForVid = useMemo(() => {
+    if (!assessmentResult) return undefined;
+    return {
+      assessmentCompleted: true,
+      riasecScores: undefined,
+      topInterests: [
+        ...(Array.isArray(assessmentResult?.careerMajor?.interests) ? assessmentResult.careerMajor.interests : []),
+        ...(Array.isArray(assessmentResult?.careerMajor?.careerPathways) ? assessmentResult.careerMajor.careerPathways : []),
+      ].filter(Boolean).slice(0, 10),
+      explorationProfile: {
+        strengthAreas: Array.isArray(assessmentResult?.strengths) ? assessmentResult.strengths : [],
+        growthAreas: Array.isArray(assessmentResult?.weaknesses) ? assessmentResult.weaknesses : [],
+        suggestedActivities: [
+          ...(Array.isArray(assessmentResult?.activities?.recommendations) ? assessmentResult.activities.recommendations : []),
+          ...(Array.isArray(assessmentResult?.activities?.activityStrategy) ? assessmentResult.activities.activityStrategy : []),
+        ].filter(Boolean).slice(0, 5),
+      },
+    };
+  }, [assessmentResult]);
 
   return (
     <div className="min-h-screen-dvh bg-gradient-to-br from-purple-900 via-blue-900 to-black text-white p-4 md:p-6">
@@ -146,6 +304,24 @@ export default function UnderclassmenExplorePage() {
           explorationProfile={explorationProfile}
         />
 
+        {/* Assessment results banner — appears when results exist and not viewing full results */}
+        {!showResults && assessmentResult && (
+          <div className="mb-4 p-4 glass rounded-xl border border-purple-500/30 flex items-center justify-between">
+            <div>
+              <div className="font-semibold text-white">Assessment Complete ✓</div>
+              <div className="text-sm text-white/60">
+                Score: {assessmentResult.overallScore ?? '—'}/100
+              </div>
+            </div>
+            <button
+              onClick={() => setShowResults(true)}
+              className="px-4 py-2 bg-purple-500/20 text-purple-300 rounded-lg hover:bg-purple-500/30 transition-colors text-sm"
+            >
+              View Results
+            </button>
+          </div>
+        )}
+
         {loading ? (
           <LoadingState />
         ) : hasExploration && !hasGoals ? (
@@ -156,20 +332,37 @@ export default function UnderclassmenExplorePage() {
             normalizedProfile={normalizedProfile}
             grade={grade}
             country={country}
-            onSetGoals={() => navigate('/goals')}
+            onSetGoals={() => navigate('/goals/new')}
             onTakeAssessment={() => setShowAssessment(true)}
             onAddToApplications={handleAddToApplications}
             generateInsights={generateInsights}
           />
         ) : hasGoals ? (
-          <GoalBasedView goals={savedGoals} profile={profile} grade={grade} country={country} />
+          <GoalBasedView goals={savedGoals} profile={profile} grade={grade} country={country} onAddGoal={() => navigate('/goals/new')} />
         ) : (
           <WelcomeView
             grade={grade}
             country={country}
-            onExplore={() => navigate('/goals')}
+            onExplore={handleStartExploring}
             onTakeAssessment={() => setShowAssessment(true)}
           />
+        )}
+
+        {/* Full assessment results view */}
+        {showResults && assessmentResult && (
+          <div className="mt-6">
+            <AssessmentResults
+              result={assessmentResult}
+              currentProfile={normalizedProfile || profile || undefined}
+              onClose={() => setShowResults(false)}
+              onViewActionPlan={() => navigate('/goals/new', {
+                state: {
+                  fromAssessment: true,
+                  assessmentResult: assessmentResult,
+                },
+              })}
+            />
+          </div>
         )}
 
         {showAssessment && (
@@ -185,7 +378,10 @@ export default function UnderclassmenExplorePage() {
         {/* Vid AI Counselor — Explore Companion for grades 9-10 */}
         {vidEnabled && (
           <ErrorBoundary fallback={null}>
-            <VidExploreCompanion onAskVid={() => {}} />
+            <VidExploreCompanion
+              explorationContext={explorationContextForVid}
+              onAskVid={(prompt) => { if (import.meta.env.DEV) console.log('[Vid] Ask:', prompt); }}
+            />
           </ErrorBoundary>
         )}
       </div>
@@ -404,7 +600,7 @@ function ExplorationBasedView({
   );
 }
 
-function GoalBasedView({ goals }) {
+function GoalBasedView({ goals, onAddGoal }) {
   return (
     <div className="space-y-6">
       {goals.map((goal, index) => {
@@ -465,9 +661,7 @@ function GoalBasedView({ goals }) {
       })}
 
       <button
-        onClick={() => {
-          navigate('/goals');
-        }}
+        onClick={onAddGoal}
         className="w-full p-4 rounded-xl border border-dashed border-white/30 hover:border-white/50 transition-colors"
       >
         <span className="text-white/60">+ Add Another Goal</span>

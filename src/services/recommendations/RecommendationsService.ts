@@ -9,6 +9,8 @@
 
 import { getAuthHeaders } from '../../lib/getAuthHeaders';
 
+const devLog = (...args: unknown[]) => { if (import.meta.env.DEV) console.log(...args); };
+
 export interface RecommendationRecord {
   id: string;
   user_id: string;
@@ -34,7 +36,7 @@ export class RecommendationsService {
    * Get all recommendations for a user
    */
   static async getAll(userId: string): Promise<RecommendationRecord[]> {
-    console.log('📋 Fetching recommendations for user:', userId);
+    devLog('📋 Fetching recommendations for user:', userId);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
     const url = `${SUPABASE_URL}/rest/v1/user_recommendations?user_id=eq.${userId}&select=*&order=created_at.desc`;
@@ -43,7 +45,7 @@ export class RecommendationsService {
       const headers = await getAuthHeaders();
       const response = await fetch(url, { headers });
 
-      console.log('📡 Response:', response.status);
+      devLog('📡 Response:', response.status);
 
       if (!response.ok) {
         const error = await response.text();
@@ -52,7 +54,7 @@ export class RecommendationsService {
       }
 
       const data = await response.json();
-      console.log('✅ Got', data.length, 'recommendations');
+      devLog('✅ Got', data.length, 'recommendations');
       return data;
 
     } catch (err) {
@@ -65,7 +67,7 @@ export class RecommendationsService {
    * Get a single recommendation by ID
    */
   static async getById(id: string): Promise<RecommendationRecord | null> {
-    console.log('🔍 Fetching recommendation:', id);
+    devLog('🔍 Fetching recommendation:', id);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
     const url = `${SUPABASE_URL}/rest/v1/user_recommendations?id=eq.${id}&select=*`;
@@ -81,7 +83,7 @@ export class RecommendationsService {
       }
 
       const data = await response.json();
-      console.log('✅ Got recommendation:', data[0] || 'not found');
+      devLog('✅ Got recommendation:', data[0] || 'not found');
       return data[0] || null;
 
     } catch (err) {
@@ -94,7 +96,7 @@ export class RecommendationsService {
    * Create a new recommendation
    */
   static async create(recommendation: Partial<RecommendationRecord>): Promise<RecommendationRecord> {
-    console.log('➕ Creating recommendation:', recommendation);
+    devLog('➕ Creating recommendation:', recommendation);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
@@ -129,7 +131,7 @@ export class RecommendationsService {
       }
 
       const data = await response.json();
-      console.log('✅ Created recommendation:', data[0]);
+      devLog('✅ Created recommendation:', data[0]);
       return data[0];
 
     } catch (err) {
@@ -142,7 +144,7 @@ export class RecommendationsService {
    * Update a recommendation
    */
   static async update(id: string, updates: Partial<RecommendationRecord>): Promise<RecommendationRecord> {
-    console.log('✏️ Updating recommendation:', id, updates);
+    devLog('✏️ Updating recommendation:', id, updates);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
@@ -166,7 +168,7 @@ export class RecommendationsService {
       }
 
       const data = await response.json();
-      console.log('✅ Updated recommendation:', data[0]);
+      devLog('✅ Updated recommendation:', data[0]);
       return data[0];
 
     } catch (err) {
@@ -179,7 +181,7 @@ export class RecommendationsService {
    * Delete a recommendation
    */
   static async delete(id: string): Promise<void> {
-    console.log('🗑️ Deleting recommendation:', id);
+    devLog('🗑️ Deleting recommendation:', id);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
@@ -198,7 +200,7 @@ export class RecommendationsService {
         throw new Error(`Failed to delete recommendation: ${response.status}`);
       }
 
-      console.log('✅ Deleted recommendation');
+      devLog('✅ Deleted recommendation');
 
     } catch (err) {
       console.error('❌ Failed to delete recommendation:', err);
@@ -210,7 +212,7 @@ export class RecommendationsService {
    * Get recommendations by status
    */
   static async getByStatus(userId: string, status: string): Promise<RecommendationRecord[]> {
-    console.log('🔍 Fetching recommendations by status:', status);
+    devLog('🔍 Fetching recommendations by status:', status);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
     const url = `${SUPABASE_URL}/rest/v1/user_recommendations?user_id=eq.${userId}&status=eq.${status}&select=*&order=created_at.desc`;
@@ -226,7 +228,7 @@ export class RecommendationsService {
       }
 
       const data = await response.json();
-      console.log('✅ Got', data.length, 'recommendations with status:', status);
+      devLog('✅ Got', data.length, 'recommendations with status:', status);
       return data;
 
     } catch (err) {

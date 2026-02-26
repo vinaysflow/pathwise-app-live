@@ -35,6 +35,25 @@ vi.mock('../../components/schools/SchoolCard', () => ({
   ),
 }));
 
+vi.mock('../../contexts/AuthContext', () => ({
+  useAuth: () => ({ user: { id: 'test-user-123' } }),
+}));
+
+vi.mock('../../lib/supabase', () => ({
+  supabase: {
+    from: vi.fn(() => ({
+      update: vi.fn(() => ({
+        eq: vi.fn(() => ({
+          then: vi.fn((cb: any) => { cb({ error: null }); return { catch: vi.fn() }; }),
+        })),
+      })),
+      upsert: vi.fn(() => ({
+        then: vi.fn((cb: any) => { cb({ error: null }); return { catch: vi.fn() }; }),
+      })),
+    })),
+  },
+}));
+
 const renderPage = () =>
   render(
     <BrowserRouter>

@@ -32,7 +32,7 @@ const ConsentModal = ({ onConsent }) => {
     // If user is logged in, also save to Supabase
     if (user) {
       // This will be handled by the backend
-      console.log('✅ Consent saved for user:', user.email);
+      if (import.meta.env.DEV) console.log('✅ Consent saved for user:', user.email);
     }
 
     onConsent();

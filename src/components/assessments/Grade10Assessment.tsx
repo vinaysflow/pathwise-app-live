@@ -16,8 +16,14 @@ const Grade10Assessment: React.FC<Grade10AssessmentProps> = ({
   onCancel
 }) => {
   const [currentStep, setCurrentStep] = useState(1);
+  const [noGpaYet, setNoGpaYet] = useState(
+    studentProfile.gpa_range?.min === null && studentProfile.gpa_range?.max === null
+  );
   const [formData, setFormData] = useState({
-    gpa: studentProfile.gpa || '',
+    gpa: studentProfile.gpa
+      || (studentProfile.gpa_range?.min != null
+          ? (studentProfile.gpa_range.min + studentProfile.gpa_range.max) / 2
+          : ''),
     apCourses: studentProfile.apCourses || [],
     activities: studentProfile.extracurriculars || [],
     leadershipRoles: studentProfile.leadershipRoles || [],
@@ -70,7 +76,7 @@ const Grade10Assessment: React.FC<Grade10AssessmentProps> = ({
   const canProceed = () => {
     switch (currentStep) {
       case 1:
-        return formData.gpa !== '';
+        return noGpaYet || formData.gpa !== '';
       case 2:
         return formData.testType !== '' && formData.targetTestScore !== '';
       case 3:
@@ -119,7 +125,7 @@ const Grade10Assessment: React.FC<Grade10AssessmentProps> = ({
 
             <div>
               <label className="block text-white/90 mb-2 font-medium">
-                Current GPA <span className="text-red-400">*</span>
+                Current GPA {!noGpaYet && <span className="text-red-400">*</span>}
               </label>
               <input
                 type="number"
@@ -128,9 +134,22 @@ const Grade10Assessment: React.FC<Grade10AssessmentProps> = ({
                 step="0.1"
                 value={formData.gpa}
                 onChange={(e) => updateFormData('gpa', parseFloat(e.target.value) || '')}
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                disabled={noGpaYet}
+                className={`w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 ${noGpaYet ? 'opacity-50 cursor-not-allowed' : ''}`}
                 placeholder="e.g., 3.7"
               />
+              <label className="flex items-center gap-2 mt-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={noGpaYet}
+                  onChange={(e) => {
+                    setNoGpaYet(e.target.checked);
+                    if (e.target.checked) updateFormData('gpa', '');
+                  }}
+                  className="w-4 h-4 rounded border-white/30 bg-white/10 text-blue-500 focus:ring-blue-500"
+                />
+                <span className="text-white/70 text-sm">I don't have a GPA yet</span>
+              </label>
             </div>
 
             <div>

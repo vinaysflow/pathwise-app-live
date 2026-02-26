@@ -106,9 +106,9 @@ const ProfileSetupPage = () => {
     setLoading(true);
     setError(null);
 
-    console.log('🚀 Profile submit started');
-    console.log('👤 User:', user);
-    console.log('📊 Form data:', formData);
+    if (import.meta.env.DEV) console.log('🚀 Profile submit started');
+    if (import.meta.env.DEV) console.log('👤 User:', user);
+    if (import.meta.env.DEV) console.log('📊 Form data:', formData);
 
     // Prepare profile data
     const profileData = {

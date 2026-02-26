@@ -25,6 +25,8 @@ import { classifySchool } from '../classification/classifySchool';
 import { identifyPortfolioGaps } from './portfolioRecommendationEngine';
 import type { PortfolioBalance } from '../classification/types/Classification.types';
 
+const devLog = (...args: unknown[]) => { if (import.meta.env.DEV) console.log(...args); };
+
 /**
  * Cross-referenced recommendation result
  * This is the unique value proposition!
@@ -121,8 +123,8 @@ export async function generateCrossReferencedRecommendations(
 ): Promise<CrossReferencedRecommendation[]> {
   const finalConfig = { ...DEFAULT_CONFIG, ...config };
 
-  console.log('🔗 Generating Cross-Referenced Recommendations...');
-  console.log(`   Schools: ${schools.length}, Scholarships: ${scholarships.length}`);
+  devLog('🔗 Generating Cross-Referenced Recommendations...');
+  devLog(`   Schools: ${schools.length}, Scholarships: ${scholarships.length}`);
 
   // Step 1: Initialize scholarship matcher
   const scholarshipMatcher = new ScholarshipMatcher();
@@ -150,10 +152,10 @@ export async function generateCrossReferencedRecommendations(
     return deadline >= today;
   });
 
-  console.log(`   Active Scholarships (not expired): ${activeScholarships.length}/${scholarships.length}`);
+  devLog(`   Active Scholarships (not expired): ${activeScholarships.length}/${scholarships.length}`);
 
   const allMatchedScholarships = scholarshipMatcher.matchScholarships(student, activeScholarships);
-  console.log(`   Matched Scholarships: ${allMatchedScholarships.length}`);
+  devLog(`   Matched Scholarships: ${allMatchedScholarships.length}`);
 
   // Step 3: For each school, calculate combined recommendation
   const recommendations: CrossReferencedRecommendation[] = [];
@@ -326,7 +328,7 @@ export async function generateCrossReferencedRecommendations(
   // Step 6: Apply max recommendations limit
   const finalRecommendations = filteredRecommendations.slice(0, finalConfig.maxRecommendations);
 
-  console.log(`   Final Recommendations: ${finalRecommendations.length}`);
+  devLog(`   Final Recommendations: ${finalRecommendations.length}`);
   return finalRecommendations;
 }
 
@@ -514,11 +516,11 @@ function applyPortfolioFiltering(
 ): CrossReferencedRecommendation[] {
   const gaps = identifyPortfolioGaps(portfolioBalance);
 
-  console.log(`   Portfolio gaps: ${gaps.safety}S, ${gaps.match}M, ${gaps.reach}R`);
+  devLog(`   Portfolio gaps: ${gaps.safety}S, ${gaps.match}M, ${gaps.reach}R`);
 
   // If no gaps, return all recommendations
   if (gaps.safety <= 0 && gaps.match <= 0 && gaps.reach <= 0) {
-    console.log('   ✅ Portfolio is balanced - no filtering needed');
+    devLog('   ✅ Portfolio is balanced - no filtering needed');
     return recommendations;
   }
 
@@ -536,7 +538,7 @@ function applyPortfolioFiltering(
     }
   }
 
-  console.log(`   Prioritized: ${prioritized.length}, Other: ${other.length}`);
+  devLog(`   Prioritized: ${prioritized.length}, Other: ${other.length}`);
 
   // Return prioritized first, then others
   return [...prioritized, ...other];

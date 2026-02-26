@@ -1,8 +1,12 @@
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
+import { useProfile } from '../../hooks/useProfile';
 
 /**
  * Bottom Tab Bar Component (Apple iOS Pattern)
+ *
+ * Grade-aware: underclassmen see Explore + Goals tabs,
+ * seniors see Matches + Apps tabs.
  *
  * Mobile-first navigation following Apple Human Interface Guidelines:
  * - Always visible at bottom on mobile (<768px)
@@ -10,58 +14,32 @@ import { NavLink, useLocation } from 'react-router-dom';
  * - Active state with icon + color change
  * - 48px height for proper touch targets
  * - Safe area insets for iPhone home indicator
- *
- * Pattern used by: Apple Music, App Store, Instagram, Duolingo
  */
 
 const BottomTabBar = () => {
   const location = useLocation();
+  const { profile } = useProfile();
+  const grade = String(profile?.grade || '12').toLowerCase();
+  const isUnderclassman = ['9', '9th', '10', '10th', '11', '11th'].includes(grade);
 
-  // Primary navigation items (5 max per Apple guidelines)
-  const tabs = [
-    {
-      path: '/dashboard',
-      icon: '📊',
-      label: 'Home',
-      matchPaths: ['/dashboard']
-    },
-    {
-      path: '/results',
-      icon: '🎯',
-      label: 'Matches',
-      matchPaths: ['/results']
-    },
-    {
-      path: '/schools',
-      icon: '🏫',
-      label: 'Schools',
-      matchPaths: ['/schools']
-    },
-    {
-      path: '/applications',
-      icon: '📝',
-      label: 'Apps',
-      matchPaths: ['/applications']
-    },
-    {
-      path: '/more',
-      icon: '⚙️',
-      label: 'More',
-      matchPaths: [
-        '/more',
-        '/essays',
-        '/financial-aid',
-        '/scholarships',
-        '/recommendations',
-        '/settings'
-      ]
-    }
+  const seniorTabs = [
+    { path: '/dashboard', icon: '📊', label: 'Home', matchPaths: ['/dashboard'] },
+    { path: '/results', icon: '🎯', label: 'Matches', matchPaths: ['/results'] },
+    { path: '/schools', icon: '🏫', label: 'Schools', matchPaths: ['/schools'] },
+    { path: '/applications', icon: '📝', label: 'Apps', matchPaths: ['/applications'] },
+    { path: '/more', icon: '⚙️', label: 'More', matchPaths: ['/more', '/essays', '/financial-aid', '/scholarships', '/recommendations', '/settings'] },
   ];
 
-  // Check if tab is active
-  const isActive = (tab) => {
-    return tab.matchPaths.some(path => location.pathname.startsWith(path));
-  };
+  const underclassmanTabs = [
+    { path: '/dashboard', icon: '📊', label: 'Home', matchPaths: ['/dashboard'] },
+    { path: '/explore', icon: '🧭', label: 'Explore', matchPaths: ['/explore'] },
+    { path: '/goals', icon: '🎯', label: 'Goals', matchPaths: ['/goals'] },
+    { path: '/schools', icon: '🏫', label: 'Schools', matchPaths: ['/schools'] },
+    { path: '/more', icon: '⚙️', label: 'More', matchPaths: ['/more', '/scholarships', '/settings'] },
+  ];
+
+  const tabs = isUnderclassman ? underclassmanTabs : seniorTabs;
+  const isActive = (tab) => tab.matchPaths.some(path => location.pathname.startsWith(path));
 
   return (
     <>
@@ -73,9 +51,7 @@ const BottomTabBar = () => {
         className="fixed bottom-0 left-0 right-0 z-50 md:hidden"
         role="navigation"
         aria-label="Primary navigation"
-        style={{
-          paddingBottom: 'env(safe-area-inset-bottom, 0px)' // iPhone home indicator
-        }}
+        style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >
         {/* Glass morphism background */}
         <div className="bg-white/10 backdrop-blur-xl border-t border-white/20">
@@ -83,7 +59,6 @@ const BottomTabBar = () => {
           <div className="flex items-center justify-around h-16">
             {tabs.map((tab) => {
               const active = isActive(tab);
-
               return (
                 <NavLink
                   key={tab.path}

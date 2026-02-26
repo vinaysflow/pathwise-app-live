@@ -118,7 +118,7 @@ const TestProfileForm: React.FC = () => {
     }
 
     alert('Profile form completed! Check console for data.');
-    console.log('Profile Data:', formData);
+    if (import.meta.env.DEV) console.log('Profile Data:', formData);
   };
 
   // Check if current step is valid

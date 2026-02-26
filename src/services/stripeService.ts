@@ -43,7 +43,7 @@ export const createCheckoutSession = async (
       console.error('No active session:', sessionError?.message);
       return { error: 'Please sign in again to continue' };
     }
-    console.log('Session valid, user:', sessionData.session.user.id);
+    if (import.meta.env.DEV) console.log('Session valid, user:', sessionData.session.user.id);
 
     const { data, error: fnError } = await supabase.functions.invoke(
       'create-checkout-session',

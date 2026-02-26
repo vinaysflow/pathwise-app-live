@@ -7,6 +7,8 @@
 
 import type { StudentProfile, School } from '../types';
 
+const devLog = (...args: unknown[]) => { if (import.meta.env.DEV) devLog(...args); };
+
 /**
  * Scoring weights and thresholds for academic fit calculation
  */
@@ -77,12 +79,12 @@ export function calculateAcademicFit(student: StudentProfile, school: School): n
                                    (student as any).residency_country !== 'US' && 
                                    (student as any).residency_country !== student.homeState;
 
-    console.log('🔍 AcademicFit Debug for', school.name);
-    console.log('  Student SAT:', student.satScore, 'Student GPA:', student.gpa);
-    console.log('  School SAT25:', school.sat25, 'SAT75:', school.sat75);
-    console.log('  School GPA25:', school.gpa25, 'GPA75:', school.gpa75);
-    console.log('  School acceptance rate:', school.ar || school.acceptanceRate);
-    console.log('  International student:', isInternationalStudent);
+    devLog('🔍 AcademicFit Debug for', school.name);
+    devLog('  Student SAT:', student.satScore, 'Student GPA:', student.gpa);
+    devLog('  School SAT25:', school.sat25, 'SAT75:', school.sat75);
+    devLog('  School GPA25:', school.gpa25, 'GPA75:', school.gpa75);
+    devLog('  School acceptance rate:', school.ar || school.acceptanceRate);
+    devLog('  International student:', isInternationalStudent);
     
     // For international students, check TOEFL/IELTS requirements
     if (isInternationalStudent) {
@@ -97,17 +99,17 @@ export function calculateAcademicFit(student: StudentProfile, school: School): n
       // If TOEFL/IELTS is required but student hasn't provided scores, reduce score slightly
       // (Don't penalize too heavily - they may be planning to take it)
       if (toeflRequired && !studentToefl && !studentIelts) {
-        console.log('  ⚠️  TOEFL/IELTS required but not provided - minor penalty');
+        devLog('  ⚠️  TOEFL/IELTS required but not provided - minor penalty');
         score -= 2; // Small penalty (2 points out of 30)
       } else if (toeflRequired && studentToefl && studentToefl < toeflMinScore) {
-        console.log(`  ⚠️  TOEFL score ${studentToefl} below required ${toeflMinScore} - penalty`);
+        devLog(`  ⚠️  TOEFL score ${studentToefl} below required ${toeflMinScore} - penalty`);
         score -= 3; // Larger penalty for below minimum
       } else if (ieltsRequired && studentIelts && studentIelts < ieltsMinScore) {
-        console.log(`  ⚠️  IELTS score ${studentIelts} below required ${ieltsMinScore} - penalty`);
+        devLog(`  ⚠️  IELTS score ${studentIelts} below required ${ieltsMinScore} - penalty`);
         score -= 3;
       } else if ((toeflRequired && studentToefl && studentToefl >= toeflMinScore) ||
                  (ieltsRequired && studentIelts && studentIelts >= ieltsMinScore)) {
-        console.log('  ✅ TOEFL/IELTS requirement met');
+        devLog('  ✅ TOEFL/IELTS requirement met');
         // No penalty, continue with normal scoring
       }
     }
@@ -120,10 +122,10 @@ export function calculateAcademicFit(student: StudentProfile, school: School): n
       // If student is above 75th percentile, treat as safety school (still good fit)
       if (student.satScore > school.sat75) {
         score += ACADEMIC_FIT_CONFIG.SAT_GOOD_POINTS; // 12 points for safety school
-        console.log('  SAT matching - Above range (safety):', student.satScore, '>', school.sat75);
+        devLog('  SAT matching - Above range (safety):', student.satScore, '>', school.sat75);
       } else {
         const scoreDiff = Math.abs(student.satScore - satMid);
-        console.log('  SAT matching - Mid:', satMid, 'Diff:', scoreDiff);
+        devLog('  SAT matching - Mid:', satMid, 'Diff:', scoreDiff);
 
         if (scoreDiff <= ACADEMIC_FIT_CONFIG.SAT_EXCELLENT_THRESHOLD) {
           score += ACADEMIC_FIT_CONFIG.SAT_EXCELLENT_POINTS;
@@ -136,7 +138,7 @@ export function calculateAcademicFit(student: StudentProfile, school: School): n
         }
       }
     } else {
-      console.log('  SAT matching skipped - missing data');
+      devLog('  SAT matching skipped - missing data');
     }
 
     // GPA matching (18 points normally, 27 points if test-optional)
@@ -149,10 +151,10 @@ export function calculateAcademicFit(student: StudentProfile, school: School): n
       // If student is above 75th percentile, treat as safety school (still good fit)
       if (student.gpa > school.gpa75) {
         score += ACADEMIC_FIT_CONFIG.GPA_GOOD_POINTS * gpaWeight; // 14 points (or 21 if test-optional)
-        console.log('  GPA matching - Above range (safety):', student.gpa, '>', school.gpa75);
+        devLog('  GPA matching - Above range (safety):', student.gpa, '>', school.gpa75);
       } else {
         const gpaDiff = Math.abs(student.gpa - gpaMid);
-        console.log('  GPA matching - Mid:', gpaMid, 'Diff:', gpaDiff);
+        devLog('  GPA matching - Mid:', gpaMid, 'Diff:', gpaDiff);
 
         if (gpaDiff <= ACADEMIC_FIT_CONFIG.GPA_EXCELLENT_THRESHOLD) {
           score += ACADEMIC_FIT_CONFIG.GPA_EXCELLENT_POINTS * gpaWeight;
@@ -165,9 +167,9 @@ export function calculateAcademicFit(student: StudentProfile, school: School): n
         }
       }
 
-      console.log('  GPA weight multiplier:', gpaWeight, '(test-optional:', !hasTestScore, ')');
+      devLog('  GPA weight multiplier:', gpaWeight, '(test-optional:', !hasTestScore, ')');
     } else {
-      console.log('  GPA matching skipped - missing data');
+      devLog('  GPA matching skipped - missing data');
     }
 
     // Admission probability (5 points)
@@ -178,7 +180,7 @@ export function calculateAcademicFit(student: StudentProfile, school: School): n
         : null;
     if (typeof normalizedAcceptanceRate === 'number' && normalizedAcceptanceRate > 0) {
       const admissionRate = normalizedAcceptanceRate;
-      console.log('  Admission rate (percent):', admissionRate);
+      devLog('  Admission rate (percent):', admissionRate);
 
       if (admissionRate >= ACADEMIC_FIT_CONFIG.ADMISSION_HIGH_THRESHOLD) {
         score += ACADEMIC_FIT_CONFIG.ADMISSION_HIGH_POINTS;
@@ -188,10 +190,10 @@ export function calculateAcademicFit(student: StudentProfile, school: School): n
         score += ACADEMIC_FIT_CONFIG.ADMISSION_LOW_POINTS;
       }
     } else {
-      console.log('  Admission rate matching skipped - missing data');
+      devLog('  Admission rate matching skipped - missing data');
     }
 
-    console.log('  Final AcademicFit score:', score);
+    devLog('  Final AcademicFit score:', score);
     return Math.min(ACADEMIC_FIT_CONFIG.SAT_MAX_POINTS + ACADEMIC_FIT_CONFIG.GPA_MAX_POINTS + ACADEMIC_FIT_CONFIG.ADMISSION_PROBABILITY_MAX_POINTS, score);
   } catch (error) {
     console.warn('Error in calculateAcademicFit:', (error as Error).message);

@@ -172,7 +172,7 @@ export const StorageHelper = {
       }
 
       storageAdapter.setItem(`${storageKey}-updated`, new Date().toISOString());
-      console.log(`💾 Saved to localStorage: ${key}`, data);
+      if (import.meta.env.DEV) console.log(`💾 Saved to localStorage: ${key}`, data);
       if (key === 'profile') {
         window.dispatchEvent(new Event('profile-updated'));
       }
@@ -194,7 +194,7 @@ export const StorageHelper = {
       const data = storageAdapter.getItem(storageKey);
 
       if (!data) {
-        console.log(`📦 No data found in localStorage for: ${key}`);
+        if (import.meta.env.DEV) console.log(`📦 No data found in localStorage for: ${key}`);
         return null;
       }
 
@@ -203,7 +203,7 @@ export const StorageHelper = {
       const jsonData = isCompressed ? decompress(data) : data;
 
       const parsed = JSON.parse(jsonData);
-      console.log(`📦 Loaded from localStorage: ${key}`, parsed);
+      if (import.meta.env.DEV) console.log(`📦 Loaded from localStorage: ${key}`, parsed);
       return parsed;
     } catch (error) {
       console.error(`❌ Failed to load from localStorage: ${key}`, error);
@@ -396,7 +396,7 @@ export const StorageHelper = {
       storageAdapter.removeItem(`${storageKey}-updated`);
       storageAdapter.removeItem(`${storageKey}-compressed`);
       storageAdapter.removeItem(`${storageKey}-original-size`);
-      console.log(`🗑️ Removed from localStorage: ${key}`);
+      if (import.meta.env.DEV) console.log(`🗑️ Removed from localStorage: ${key}`);
     } catch (error) {
       console.error(`❌ Failed to remove from localStorage: ${key}`, error);
     }
@@ -416,7 +416,7 @@ export const StorageHelper = {
       }
 
       keys.forEach(key => storageAdapter.removeItem(key));
-      console.log(`🧹 Cleared ${keys.length} items from localStorage`);
+      if (import.meta.env.DEV) console.log(`🧹 Cleared ${keys.length} items from localStorage`);
     } catch (error) {
       console.error('❌ Failed to clear localStorage', error);
     }

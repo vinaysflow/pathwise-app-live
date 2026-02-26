@@ -73,6 +73,48 @@ export const createUserProfile = async (userId, profileData = {}) => {
 };
 
 /**
+ * Create or update a user profile with the full field set.
+ *
+ * Used by QuickProfilePage and any flow that needs to write the complete
+ * set of profile fields in a single upsert. Missing fields are omitted
+ * from the write so existing DB values are preserved on partial updates.
+ *
+ * @param {string} userId - User's auth ID
+ * @param {Object} profileData - Profile fields to write
+ * @returns {Promise<{data: Object|null, error: Error|null}>}
+ */
+export const createOrUpdateProfile = async (userId, profileData = {}) => {
+  try {
+    const row = { id: userId, updated_at: new Date().toISOString() };
+
+    if (profileData.email) row.email = profileData.email;
+    if (profileData.full_name) row.full_name = profileData.full_name;
+    if (profileData.grade) row.grade = profileData.grade;
+    if (profileData.state) row.state = profileData.state;
+    if (profileData.residency_country) row.residency_country = profileData.residency_country;
+    if (profileData.residency_region !== undefined) row.residency_region = profileData.residency_region;
+    if (profileData.gpa_range !== undefined) row.gpa_range = profileData.gpa_range;
+    if (profileData.test_score_range !== undefined) row.test_score_range = profileData.test_score_range;
+    if (profileData.budget) row.budget = profileData.budget;
+    if (profileData.major) row.major = profileData.major;
+    if (profileData.profile_complete !== undefined) row.profile_complete = profileData.profile_complete;
+    if (profileData.quick_profile !== undefined) row.quick_profile = profileData.quick_profile;
+
+    const { data, error } = await supabase
+      .from('users')
+      .upsert(row, { onConflict: 'id', ignoreDuplicates: false })
+      .select()
+      .maybeSingle();
+
+    if (error) throw error;
+    return { data, error: null };
+  } catch (error) {
+    console.error('Error saving user profile:', error);
+    return { data: null, error };
+  }
+};
+
+/**
  * Update user profile
  * @param {string} userId - User's auth ID
  * @param {Object} updates - Fields to update

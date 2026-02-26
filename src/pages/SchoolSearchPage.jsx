@@ -45,13 +45,13 @@ const SchoolSearchPage = () => {
 
   const fetchSchools = async () => {
     try {
-      console.log('🔍 SchoolSearchPage: Starting to fetch schools...');
+      if (import.meta.env.DEV) console.log('🔍 SchoolSearchPage: Starting to fetch schools...');
       setLoading(true);
 
-      console.log('🔍 SchoolSearchPage: Calling SchoolService.getAll()...');
+      if (import.meta.env.DEV) console.log('🔍 SchoolSearchPage: Calling SchoolService.getAll()...');
       const data = await SchoolService.getAll();
 
-      console.log('✅ SchoolSearchPage: Received schools data:', data?.length, 'schools');
+      if (import.meta.env.DEV) console.log('✅ SchoolSearchPage: Received schools data:', data?.length, 'schools');
       setSchools(data);
       setFilteredSchools(data);
       setError(null);
@@ -59,7 +59,7 @@ const SchoolSearchPage = () => {
       console.error('❌ SchoolSearchPage: Error fetching schools:', err);
       setError('Failed to load schools. Please try again.');
     } finally {
-      console.log('🏁 SchoolSearchPage: Setting loading to false');
+      if (import.meta.env.DEV) console.log('🏁 SchoolSearchPage: Setting loading to false');
       setLoading(false);
     }
   };
@@ -86,7 +86,7 @@ const SchoolSearchPage = () => {
         return;
       }
 
-      console.log('📡 Saving with token...');
+      if (import.meta.env.DEV) console.log('📡 Saving with token...');
 
       const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/rest/v1/list_schools`, {
         method: 'POST',
@@ -102,7 +102,7 @@ const SchoolSearchPage = () => {
         })
       });
 
-      console.log('📡 Response:', response.status);
+      if (import.meta.env.DEV) console.log('📡 Response:', response.status);
 
       if (response.ok) {
         setSavedSchools(prev => new Set([...prev, schoolId]));
@@ -146,7 +146,7 @@ const SchoolSearchPage = () => {
     try {
       setAddingApplication(schoolId);
 
-      console.log('➕ Adding to applications:', school.name);
+      if (import.meta.env.DEV) console.log('➕ Adding to applications:', school.name);
 
       // Classify school for portfolio balance tracking
       const profile = StorageHelper.load('profile') || {};

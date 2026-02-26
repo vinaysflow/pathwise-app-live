@@ -56,16 +56,16 @@ export function generateSmartRecommendations(
 ): SmartRecommendations {
   const { portfolioBalance, student, applications, allSchools } = input;
 
-  console.log('<� Generating Smart Recommendations...');
-  console.log(`=� Current portfolio: ${portfolioBalance.safety}S ${portfolioBalance.match}M ${portfolioBalance.reach}R`);
+  if (import.meta.env.DEV) console.log('<� Generating Smart Recommendations...');
+  if (import.meta.env.DEV) console.log(`=� Current portfolio: ${portfolioBalance.safety}S ${portfolioBalance.match}M ${portfolioBalance.reach}R`);
 
   // Step 1: Identify gaps
   const gaps = identifyPortfolioGaps(portfolioBalance);
-  console.log(`=� Gaps: safety=${gaps.safety}, match=${gaps.match}, reach=${gaps.reach}`);
+  if (import.meta.env.DEV) console.log(`=� Gaps: safety=${gaps.safety}, match=${gaps.match}, reach=${gaps.reach}`);
 
   // Step 2: Check if portfolio is well-balanced
   if (gaps.safety <= 0 && gaps.match <= 0 && gaps.reach <= 0) {
-    console.log(' Portfolio is well-balanced - no recommendations needed');
+    if (import.meta.env.DEV) console.log(' Portfolio is well-balanced - no recommendations needed');
     return {
       safetyToAdd: [],
       matchToAdd: [],
@@ -90,7 +90,7 @@ export function generateSmartRecommendations(
 
   const availableSchools = classifiedSchools.filter((s) => !s.alreadyApplied);
 
-  console.log(`<� Total schools: ${allSchools.length}, Available: ${availableSchools.length}`);
+  if (import.meta.env.DEV) console.log(`<� Total schools: ${allSchools.length}, Available: ${availableSchools.length}`);
 
   // Step 4: Generate recommendations by category
   const safetyToAdd = generateCategoryRecommendations(
@@ -123,7 +123,7 @@ export function generateSmartRecommendations(
     config.maxQuickWins
   );
 
-  console.log(` Recommendations generated: ${safetyToAdd.length}S, ${matchToAdd.length}M, ${reachToReplace.length}R, ${quickWins.length}QW`);
+  if (import.meta.env.DEV) console.log(` Recommendations generated: ${safetyToAdd.length}S, ${matchToAdd.length}M, ${reachToReplace.length}R, ${quickWins.length}QW`);
 
   return {
     safetyToAdd,

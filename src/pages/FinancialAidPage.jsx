@@ -117,7 +117,7 @@ const FinancialAidPage = () => {
       );
 
       setApplications(appsWithSchoolData);
-      console.log('✅ Loaded applications with school cost data:', appsWithSchoolData);
+      if (import.meta.env.DEV) console.log('✅ Loaded applications with school cost data:', appsWithSchoolData);
 
     } catch (err) {
       console.error('Failed to load data:', err);

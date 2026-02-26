@@ -15,7 +15,7 @@ export async function initPushNotifications(): Promise<void> {
 
     const permission = await PushNotifications.requestPermissions();
     if (permission.receive !== 'granted') {
-      console.log('[Push] Permission not granted');
+      if (import.meta.env.DEV) console.log('[Push] Permission not granted');
       return;
     }
 
@@ -23,7 +23,7 @@ export async function initPushNotifications(): Promise<void> {
 
     PushNotifications.addListener('registration', (token) => {
       // Store token in Supabase for server-side push delivery
-      console.log('[Push] Registration token:', token.value);
+      if (import.meta.env.DEV) console.log('[Push] Registration token:', token.value);
       // TODO: Save token to users table or a push_tokens table
     });
 
@@ -32,13 +32,13 @@ export async function initPushNotifications(): Promise<void> {
     });
 
     PushNotifications.addListener('pushNotificationReceived', (notification) => {
-      console.log('[Push] Notification received:', notification);
+      if (import.meta.env.DEV) console.log('[Push] Notification received:', notification);
     });
 
     PushNotifications.addListener(
       'pushNotificationActionPerformed',
       (notification) => {
-        console.log('[Push] Action performed:', notification);
+        if (import.meta.env.DEV) console.log('[Push] Action performed:', notification);
       }
     );
   } catch (error) {

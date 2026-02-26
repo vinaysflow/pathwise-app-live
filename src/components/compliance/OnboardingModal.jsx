@@ -53,7 +53,7 @@ const OnboardingModal = ({ onComplete, forceShow = false }) => {
   const handleConsentGiven = () => {
     // Guard against multiple calls
     if (hasCalledComplete.current) {
-      console.log('⚠️ Consent already processed');
+      if (import.meta.env.DEV) console.log('⚠️ Consent already processed');
       return;
     }
 

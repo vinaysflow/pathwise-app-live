@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useSchoolEarnings } from '../../hooks/useSchoolEarnings';
 import { FitBreakdown } from './FitBreakdown';
 import { ClassificationExplainer } from './ClassificationExplainer';
+import { MatchFactorBreakdown } from './MatchFactorBreakdown';
+import { computeMatchFactors } from '../../services/classification';
 
 /**
  * School Card Component - P1.11 Enhanced
@@ -138,6 +140,11 @@ const SchoolCard = ({
     shouldFetchEarnings ? schoolId : undefined,
     shouldFetchEarnings ? rawScorecardId : undefined,
     shouldFetchEarnings ? resolvedMajor : undefined
+  );
+
+  const matchFactors = useMemo(
+    () => computeMatchFactors(userProfile, school),
+    [userProfile, school],
   );
 
   const displayEarnings =
@@ -507,6 +514,14 @@ const SchoolCard = ({
               </div>
             </div>
           </details>
+          )}
+
+          {/* Quick-glance match factor breakdown */}
+          {matchFactors.length > 0 && (
+            <MatchFactorBreakdown
+              factors={matchFactors}
+              classification={school.category || 'match'}
+            />
           )}
 
           {/* 5-Dimension Fit Breakdown + Classification Explainer */}

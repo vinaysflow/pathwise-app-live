@@ -3,6 +3,8 @@ import { calculateMatchScore } from '../../services/matching';
 import { classifySchool } from '../../services/classification/classifySchool';
 import { ScholarshipMatchingService } from '../../services/scholarships/ScholarshipMatchingService';
 
+const devLog = (...args) => { if (import.meta.env.DEV) devLog(...args); };
+
 /**
  * Instant Match Preview Component
  *
@@ -108,8 +110,8 @@ const InstantMatchPreview = ({ onSignupClick }) => {
         sat_score: null // Don't have this yet
       };
 
-      console.log('🔍 Quick Match Profile:', minimalProfile);
-      console.log('📚 Total schools fetched:', schools.length);
+      devLog('🔍 Quick Match Profile:', minimalProfile);
+      devLog('📚 Total schools fetched:', schools.length);
 
       // Score and classify schools
       const scoredSchools = schools
@@ -125,8 +127,8 @@ const InstantMatchPreview = ({ onSignupClick }) => {
         })
         .filter(s => s.matchScore > 40); // Lowered from 60 to 40 to show more variety
 
-      console.log('✅ Schools after scoring:', scoredSchools.length);
-      console.log('📊 Score distribution:', {
+      devLog('✅ Schools after scoring:', scoredSchools.length);
+      devLog('📊 Score distribution:', {
         max: Math.max(...scoredSchools.map(s => s.matchScore)),
         min: Math.min(...scoredSchools.map(s => s.matchScore)),
         avg: Math.round(scoredSchools.reduce((sum, s) => sum + s.matchScore, 0) / scoredSchools.length)
@@ -156,13 +158,13 @@ const InstantMatchPreview = ({ onSignupClick }) => {
         all: [...reachSchools, ...matchSchools, ...safetySchools]
       };
 
-      console.log('🎯 Final Matches:', {
+      devLog('🎯 Final Matches:', {
         reach: reachSchools.length,
         match: matchSchools.length,
         safety: safetySchools.length,
         total: previewMatches.all.length
       });
-      console.log('🏫 Sample schools:', previewMatches.all.slice(0, 3).map(s => ({
+      devLog('🏫 Sample schools:', previewMatches.all.slice(0, 3).map(s => ({
         name: s.name,
         score: s.matchScore,
         category: s.category
@@ -171,7 +173,7 @@ const InstantMatchPreview = ({ onSignupClick }) => {
       setMatches(previewMatches);
 
       // Match scholarships
-      console.log('💰 Matching scholarships...');
+      devLog('💰 Matching scholarships...');
       const matchingService = new ScholarshipMatchingService();
       const studentProfile = {
         gpa: minimalProfile.gpa,
@@ -186,7 +188,7 @@ const InstantMatchPreview = ({ onSignupClick }) => {
       // Take top 3 scholarships for preview
       const topScholarships = matchedScholarships.slice(0, 3);
 
-      console.log('💰 Scholarship matches:', {
+      devLog('💰 Scholarship matches:', {
         total: matchedScholarships.length,
         preview: topScholarships.length,
         samples: topScholarships.map(s => ({

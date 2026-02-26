@@ -201,8 +201,8 @@ describe('DashboardPage — Vid wiring', () => {
       render(<DashboardPage />);
     });
 
-    // Wait for loading to finish — "Financial Aid" button always renders after load
-    await screen.findByText('Financial Aid');
+    // Wait for loading to finish — "Dashboard" title always renders after load
+    await screen.findByText('Dashboard');
 
     expect(screen.queryByTestId('vid-explore-companion')).toBeNull();
     expect(screen.queryByTestId('vid-strategic-advisor')).toBeNull();
@@ -218,7 +218,7 @@ describe('DashboardPage — Vid wiring', () => {
     });
 
     // Wait for loading to finish
-    await screen.findByText('Financial Aid');
+    await screen.findByText('Dashboard');
 
     expect(screen.getByTestId('vid-strategic-advisor')).toBeTruthy();
     expect(screen.queryByTestId('vid-explore-companion')).toBeNull();

@@ -9,6 +9,8 @@
 
 import { getAuthHeaders } from '../../lib/getAuthHeaders';
 
+const devLog = (...args: unknown[]) => { if (import.meta.env.DEV) console.log(...args); };
+
 export interface EssayRecord {
   id: string;
   user_id: string;
@@ -33,7 +35,7 @@ export class EssayService {
    * Get all essays for a user
    */
   static async getAll(userId: string): Promise<EssayRecord[]> {
-    console.log('📝 Fetching essays for user:', userId);
+    devLog('📝 Fetching essays for user:', userId);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
     const url = `${SUPABASE_URL}/rest/v1/user_essays?user_id=eq.${userId}&select=*&order=updated_at.desc`;
@@ -42,7 +44,7 @@ export class EssayService {
       const headers = await getAuthHeaders();
       const response = await fetch(url, { headers });
 
-      console.log('📡 Response:', response.status);
+      devLog('📡 Response:', response.status);
 
       if (!response.ok) {
         const error = await response.text();
@@ -51,7 +53,7 @@ export class EssayService {
       }
 
       const data = await response.json();
-      console.log('✅ Got', data.length, 'essays');
+      devLog('✅ Got', data.length, 'essays');
       return data;
 
     } catch (err) {
@@ -64,7 +66,7 @@ export class EssayService {
    * Get a single essay by ID
    */
   static async getById(id: string): Promise<EssayRecord | null> {
-    console.log('🔍 Fetching essay:', id);
+    devLog('🔍 Fetching essay:', id);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
     const url = `${SUPABASE_URL}/rest/v1/user_essays?id=eq.${id}&select=*`;
@@ -80,7 +82,7 @@ export class EssayService {
       }
 
       const data = await response.json();
-      console.log('✅ Got essay:', data[0] || 'not found');
+      devLog('✅ Got essay:', data[0] || 'not found');
       return data[0] || null;
 
     } catch (err) {
@@ -93,7 +95,7 @@ export class EssayService {
    * Create a new essay
    */
   static async create(essay: Partial<EssayRecord>): Promise<EssayRecord> {
-    console.log('➕ Creating essay:', essay);
+    devLog('➕ Creating essay:', essay);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
@@ -130,7 +132,7 @@ export class EssayService {
       }
 
       const data = await response.json();
-      console.log('✅ Created essay:', data[0]);
+      devLog('✅ Created essay:', data[0]);
       return data[0];
 
     } catch (err) {
@@ -143,7 +145,7 @@ export class EssayService {
    * Update an essay
    */
   static async update(id: string, updates: Partial<EssayRecord>): Promise<EssayRecord> {
-    console.log('✏️ Updating essay:', id, updates);
+    devLog('✏️ Updating essay:', id, updates);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
@@ -175,7 +177,7 @@ export class EssayService {
       }
 
       const data = await response.json();
-      console.log('✅ Updated essay:', data[0]);
+      devLog('✅ Updated essay:', data[0]);
       return data[0];
 
     } catch (err) {
@@ -188,7 +190,7 @@ export class EssayService {
    * Delete an essay
    */
   static async delete(id: string): Promise<void> {
-    console.log('🗑️ Deleting essay:', id);
+    devLog('🗑️ Deleting essay:', id);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
@@ -207,7 +209,7 @@ export class EssayService {
         throw new Error(`Failed to delete essay: ${response.status}`);
       }
 
-      console.log('✅ Deleted essay');
+      devLog('✅ Deleted essay');
 
     } catch (err) {
       console.error('❌ Failed to delete essay:', err);
@@ -219,7 +221,7 @@ export class EssayService {
    * Get essays for a specific application
    */
   static async getByApplication(applicationId: string): Promise<EssayRecord[]> {
-    console.log('📝 Fetching essays for application:', applicationId);
+    devLog('📝 Fetching essays for application:', applicationId);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
     const url = `${SUPABASE_URL}/rest/v1/user_essays?application_id=eq.${applicationId}&select=*&order=updated_at.desc`;
@@ -235,7 +237,7 @@ export class EssayService {
       }
 
       const data = await response.json();
-      console.log('✅ Got', data.length, 'essays for application');
+      devLog('✅ Got', data.length, 'essays for application');
       return data;
 
     } catch (err) {

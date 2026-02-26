@@ -38,14 +38,14 @@ const ApplicationsPage = () => {
   const [expandedApps, setExpandedApps] = useState(new Set());
   const [updating, setUpdating] = useState(null);
 
-  console.log('🔍 ApplicationsPage: USER CHECK:', {
+  if (import.meta.env.DEV) console.log('🔍 ApplicationsPage: USER CHECK:', {
     hasUser: !!user,
     userId: user?.id,
     userEmail: user?.email
   });
 
   useEffect(() => {
-    console.log('🔄 ApplicationsPage: useEffect triggered, user:', user);
+    if (import.meta.env.DEV) console.log('🔄 ApplicationsPage: useEffect triggered, user:', user);
 
     const fetchApplications = async () => {
       try {
@@ -66,7 +66,7 @@ const ApplicationsPage = () => {
 
           if (schoolIds.length > 0) {
             try {
-              console.log('🏫 Fetching school data for cost calculations:', schoolIds.length, 'schools');
+              if (import.meta.env.DEV) console.log('🏫 Fetching school data for cost calculations:', schoolIds.length, 'schools');
 
               // For now, we'll fetch schools individually (can be optimized later)
               const schoolPromises = schoolIds.map(async (schoolId) => {
@@ -169,7 +169,7 @@ const ApplicationsPage = () => {
   const doRemoveApplication = async (appId, schoolName, category) => {
     try {
       setUpdating(appId);
-      console.log(`🗑️ Removing application: ${schoolName} (ID: ${appId}, Category: ${category})`);
+      if (import.meta.env.DEV) console.log(`🗑️ Removing application: ${schoolName} (ID: ${appId}, Category: ${category})`);
 
       await ApplicationsService.delete(appId);
 
@@ -184,7 +184,7 @@ const ApplicationsPage = () => {
         icon: '🗑️',
       });
 
-      console.log(`✅ ${schoolName} successfully removed. Portfolio balance will update automatically.`);
+      if (import.meta.env.DEV) console.log(`✅ ${schoolName} successfully removed. Portfolio balance will update automatically.`);
 
     } catch (err) {
       console.error('Failed to remove application:', err);

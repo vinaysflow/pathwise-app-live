@@ -9,6 +9,8 @@ import type { StudentProfile, School } from '../types';
 import { mapIncomeLevel } from '../utils/incomeMapping';
 import { parseBudget } from '../utils/budgetParsing';
 
+const devLog = (...args: unknown[]) => { if (import.meta.env.DEV) console.log(...args); };
+
 /**
  * Scoring weights and thresholds for financial fit calculation
  */
@@ -65,17 +67,17 @@ export function calculateFinancialFit(student: StudentProfile, school: School): 
     let score = 0;
 
     const studentBudget = parseBudget(student.budget);
-    console.log('  Budget parsing:', student.budget, '→', studentBudget);
+    devLog('  Budget parsing:', student.budget, '→', studentBudget);
 
     // Income-based net price matching (15 points) - Use existing data structure
     if (school.averageNetPriceByIncome && student.familyIncome) {
       const incomeLevel = mapIncomeLevel(student.familyIncome);
-      console.log('  Income mapping:', student.familyIncome, '→', incomeLevel);
-      console.log('  Available income brackets:', Object.keys(school.averageNetPriceByIncome));
+      devLog('  Income mapping:', student.familyIncome, '→', incomeLevel);
+      devLog('  Available income brackets:', Object.keys(school.averageNetPriceByIncome));
       const netPrice = school.averageNetPriceByIncome[incomeLevel];
       if (netPrice && netPrice > 0) {
         const affordabilityRatio = studentBudget / netPrice;
-        console.log('  Detailed financial data - Net price:', netPrice, 'Affordability ratio:', affordabilityRatio);
+        devLog('  Detailed financial data - Net price:', netPrice, 'Affordability ratio:', affordabilityRatio);
 
         if (affordabilityRatio >= FINANCIAL_FIT_CONFIG.AFFORDABILITY_EXCELLENT_THRESHOLD) {
           score += FINANCIAL_FIT_CONFIG.AFFORDABILITY_EXCELLENT_POINTS;
@@ -87,7 +89,7 @@ export function calculateFinancialFit(student: StudentProfile, school: School): 
           score += FINANCIAL_FIT_CONFIG.AFFORDABILITY_POOR_POINTS;
         }
       } else {
-        console.log('  No net price data for income level:', incomeLevel);
+        devLog('  No net price data for income level:', incomeLevel);
       }
     } else if (school.tuitionInState || school.tuitionOutState || school.averageNetPrice || school.tuition) {
       // FALLBACK: Smart pricing based on school type and data availability
@@ -127,7 +129,7 @@ export function calculateFinancialFit(student: StudentProfile, school: School): 
       }
 
       const affordabilityRatio = studentBudget / cost;
-      console.log(`  Fallback financial data - Method: ${pricingMethod}, Cost: $${cost.toLocaleString()}, Affordability ratio: ${affordabilityRatio.toFixed(4)}`);
+      devLog(`  Fallback financial data - Method: ${pricingMethod}, Cost: $${cost.toLocaleString()}, Affordability ratio: ${affordabilityRatio.toFixed(4)}`);
 
       if (affordabilityRatio >= 1.5) {
         score += FINANCIAL_FIT_CONFIG.AFFORDABILITY_EXCELLENT_POINTS;
@@ -141,7 +143,7 @@ export function calculateFinancialFit(student: StudentProfile, school: School): 
         score += FINANCIAL_FIT_CONFIG.AFFORDABILITY_POOR_POINTS;
       }
     } else {
-      console.log('  No financial data available for school');
+      devLog('  No financial data available for school');
     }
 
     // Debt-to-earnings ratio (5 points) - FIXED with realistic thresholds
@@ -151,7 +153,7 @@ export function calculateFinancialFit(student: StudentProfile, school: School): 
       const totalCost = school.averageNetPrice * 4; // 4 years of net price
       const salary = school.careerOutcomes.medianStartingSalary;
       const debtRatio = totalCost / salary;
-      console.log('  Debt-to-earnings ratio:', debtRatio, 'Total cost:', totalCost, 'Salary:', salary);
+      devLog('  Debt-to-earnings ratio:', debtRatio, 'Total cost:', totalCost, 'Salary:', salary);
 
       // FIXED thresholds to be realistic
       if (debtRatio < FINANCIAL_FIT_CONFIG.DEBT_RATIO_EXCELLENT_THRESHOLD) {
@@ -170,14 +172,14 @@ export function calculateFinancialFit(student: StudentProfile, school: School): 
                                    (student as any).residency_country !== student.homeState;
     
     if (student.homeState === school.stateCode && !isInternationalStudent) {
-      console.log('  In-state bonus! +5 points');
+      devLog('  In-state bonus! +5 points');
       score += FINANCIAL_FIT_CONFIG.IN_STATE_BONUS_POINTS;
     } else if (isInternationalStudent) {
-      console.log('  International student - no in-state bonus');
+      devLog('  International student - no in-state bonus');
       // International students are always out-of-state, so no bonus
     }
 
-    console.log('  Final FinancialFit score:', score);
+    devLog('  Final FinancialFit score:', score);
     return Math.min(
       FINANCIAL_FIT_CONFIG.AFFORDABILITY_MAX_POINTS +
         FINANCIAL_FIT_CONFIG.DEBT_RATIO_MAX_POINTS +

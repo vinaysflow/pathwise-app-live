@@ -7,8 +7,8 @@
  * 3. Requirements Roadmap (requirements, gaps, action plan)
  */
 
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { StorageHelper } from '../utils/storage';
 import { useProfile } from '../hooks/useProfile';
@@ -32,7 +32,7 @@ import type {
 } from '../types/GoalTypes';
 import type { StudentProfile } from '../types/StudentProfile.types';
 import type { School } from '../types/School.types';
-import type { ExplorationProfile } from '../types/ExplorationProfile.types';
+import type { ExplorationProfile, AcademicInterest, Activity } from '../types/ExplorationProfile.types';
 import type { ValidationResult } from '../types/ValidationResult.types';
 
 type FlowMode = 'choice' | 'goal-driven' | 'exploration';
@@ -41,6 +41,20 @@ type ExplorationStep = 'interest-exploration' | 'current-state' | 'roadmap';
 
 export default function GoalSettingPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const navState = location.state as {
+    fromAssessment?: boolean;
+    assessmentResult?: {
+      grade?: number;
+      overallScore?: number;
+      strengths?: string[];
+      weaknesses?: string[];
+      careerMajor?: { interests?: string[]; careerPathways?: string[] };
+      activities?: { recommendations?: string[] };
+      testPrep?: { score?: number; testType?: string };
+      academicReadiness?: { score?: number; currentGPA?: number };
+    };
+  } | null;
   const { user } = useAuth();
   const { profile: normalizedProfile } = useProfile();
   const rawProfile = normalizedProfile?._raw || {};
@@ -94,6 +108,62 @@ export default function GoalSettingPage() {
 
   // Exploration data for 9th grade
   const [explorationData, setExplorationData] = useState<ExplorationProfile | null>(null);
+
+  // Pre-populate from assessment results when navigating from "View Action Plan"
+  useEffect(() => {
+    if (!navState?.fromAssessment || !navState.assessmentResult) return;
+
+    const result = navState.assessmentResult;
+
+    // Valid AcademicInterest values for filtering
+    const VALID_INTERESTS = new Set<string>([
+      'science', 'technology', 'engineering', 'math', 'business', 'art',
+      'music', 'writing', 'health', 'law', 'social', 'environment',
+      'education', 'languages', 'history', 'philosophy',
+    ]);
+
+    // Map assessment interests to valid AcademicInterest values
+    const mappedInterests = [
+      ...(Array.isArray(result.careerMajor?.interests) ? result.careerMajor.interests : []),
+      ...(Array.isArray(result.careerMajor?.careerPathways) ? result.careerMajor.careerPathways : []),
+    ]
+      .map((s) => String(s).toLowerCase())
+      .filter((s) => VALID_INTERESTS.has(s)) as AcademicInterest[];
+
+    // Auto-select exploration flow (not goal-driven)
+    setFlowMode('exploration');
+
+    // Only set exploration data and skip interest step if we have meaningful data
+    if (mappedInterests.length > 0 || (Array.isArray(result.strengths) && result.strengths.length > 0)) {
+      const assessmentExplorationData: ExplorationProfile = {
+        academicInterests: mappedInterests.slice(0, 5),
+        campusEnvironment: 'any',
+        campusSize: 'any',
+        activities: [],
+        careerCuriosity: Array.isArray(result.careerMajor?.careerPathways) ? result.careerMajor.careerPathways : [],
+        learningStyle: 'mixed',
+        completedAt: new Date().toISOString(),
+        version: 1,
+      };
+
+      setExplorationData(assessmentExplorationData);
+      // Skip interest exploration step — go directly to current state
+      setExplorationStep('current-state');
+    }
+
+    // Pre-populate current state data if available
+    if (result.academicReadiness?.currentGPA || result.testPrep?.score) {
+      setCurrentStateData((prev) => ({
+        ...prev,
+        hasProxyData: true,
+        gpa: result.academicReadiness?.currentGPA ?? prev.gpa,
+        practiceTestScore: result.testPrep?.score ?? prev.practiceTestScore,
+      }));
+    }
+
+    // Clear the navigation state so refresh doesn't re-trigger
+    window.history.replaceState({}, document.title);
+  }, []); // Empty deps — run once on mount only
 
   // Step 1a: Interest Exploration Complete (exploration path)
   const handleInterestExplorationComplete = (data: ExplorationProfile) => {

@@ -73,15 +73,17 @@ export const SchoolCard: React.FC<SchoolCardProps> = ({
     shouldFetchEarnings ? resolvedMajor : undefined
   );
 
-  console.log('SchoolCard debug:', {
-    studentMajor,
-    studentDataMajor: studentData?.major,
-    resolvedMajor,
-    scorecardId,
-    shouldFetchEarnings,
-    prefetchedEarnings,
-    earnings
-  });
+  if (import.meta.env.DEV) {
+    console.log('SchoolCard debug:', {
+      studentMajor,
+      studentDataMajor: studentData?.major,
+      resolvedMajor,
+      scorecardId,
+      shouldFetchEarnings,
+      prefetchedEarnings,
+      earnings
+    });
+  }
 
   const displayEarnings =
     prefetchedEarnings ||

@@ -202,11 +202,13 @@ export function calculateActivityBoost(
             impactScores.push(breakdown.totalScore);
             
             if (import.meta.env.MODE === 'test') {
-              console.log('Successfully scored activity:', {
-                name: normalized.name,
-                category: normalized.category,
-                totalScore: breakdown.totalScore,
-              });
+              if (import.meta.env.DEV) {
+                console.log('Successfully scored activity:', {
+                  name: normalized.name,
+                  category: normalized.category,
+                  totalScore: breakdown.totalScore,
+                });
+              }
             }
           } else {
             // Log if breakdown is invalid

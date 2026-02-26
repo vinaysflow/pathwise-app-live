@@ -78,7 +78,7 @@ END:VCALENDAR`;
       document.body.removeChild(link);
     }
 
-    console.log('📅 Calendar exported successfully');
+    if (import.meta.env.DEV) console.log('📅 Calendar exported successfully');
     return true;
   } catch (error) {
     console.error('❌ Error exporting calendar:', error);

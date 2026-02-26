@@ -37,7 +37,7 @@ export function useStatePersistence(key, state, restoreCallback) {
         const saved = sessionAdapter.getItem(storageKey);
         if (saved) {
           const parsedState = JSON.parse(saved);
-          console.log(`🔄 Restoring state for ${key}:`, parsedState);
+          if (import.meta.env.DEV) console.log(`🔄 Restoring state for ${key}:`, parsedState);
           restoreCallback(parsedState);
         }
       } catch (err) {
@@ -51,13 +51,13 @@ export function useStatePersistence(key, state, restoreCallback) {
     const handleVisibilityChange = () => {
       if (document.hidden) {
         try {
-          console.log(`💾 Saving state for ${key}:`, state);
+          if (import.meta.env.DEV) console.log(`💾 Saving state for ${key}:`, state);
           sessionAdapter.setItem(storageKey, JSON.stringify(state));
         } catch (err) {
           console.error(`❌ Failed to save state for ${key}:`, err);
         }
       } else {
-        console.log(`👀 Page visible again for ${key}`);
+        if (import.meta.env.DEV) console.log(`👀 Page visible again for ${key}`);
       }
     };
 
@@ -73,7 +73,7 @@ export function useStatePersistence(key, state, restoreCallback) {
     return () => {
       try {
         sessionAdapter.removeItem(storageKey);
-        console.log(`🧹 Cleared state for ${key}`);
+        if (import.meta.env.DEV) console.log(`🧹 Cleared state for ${key}`);
       } catch (err) {
         console.error(`❌ Failed to clear state for ${key}:`, err);
       }

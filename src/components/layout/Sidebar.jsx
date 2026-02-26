@@ -1,14 +1,20 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import { useProfile } from '../../hooks/useProfile';
 
 /**
  * Sidebar Navigation Component
  *
- * Provides main navigation links with icons and active state styling
+ * Grade-aware: underclassmen (9-11) see Explore + Goals,
+ * seniors (12) see Applications + Essays.
  */
 
 const Sidebar = () => {
-  const navItems = [
+  const { profile } = useProfile();
+  const grade = String(profile?.grade || '12').toLowerCase();
+  const isUnderclassman = ['9', '9th', '10', '10th', '11', '11th'].includes(grade);
+
+  const seniorItems = [
     { path: '/dashboard', icon: '📊', label: 'Dashboard' },
     { path: '/results', icon: '🎯', label: 'My Matches' },
     { path: '/schools', icon: '🏫', label: 'Schools' },
@@ -16,22 +22,29 @@ const Sidebar = () => {
     { path: '/essays', icon: '✍️', label: 'Essays' },
     { path: '/financial-aid', icon: '💰', label: 'Financial Aid' },
     { path: '/scholarships', icon: '🎓', label: 'Scholarships' },
-    { path: '/recommendations', icon: '💌', label: 'Recommendations' },
     { path: '/settings', icon: '⚙️', label: 'Settings' },
   ];
+
+  const underclassmanItems = [
+    { path: '/dashboard', icon: '📊', label: 'Dashboard' },
+    { path: '/explore', icon: '🧭', label: 'Explore' },
+    { path: '/goals', icon: '🎯', label: 'My Goals' },
+    { path: '/schools', icon: '🏫', label: 'Schools' },
+    { path: '/scholarships', icon: '🎓', label: 'Scholarships' },
+    { path: '/settings', icon: '⚙️', label: 'Settings' },
+  ];
+
+  const navItems = isUnderclassman ? underclassmanItems : seniorItems;
 
   return (
     <aside className="w-64 bg-white/10 backdrop-blur-lg border-r border-white/20 min-h-screen-dvh">
       <div className="p-6">
-        {/* Logo/Brand */}
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-white flex items-center gap-2">
             🎓 MyPathWiz
           </h1>
           <p className="text-white/60 text-sm mt-1">College Planning</p>
         </div>
-
-        {/* Navigation Links */}
         <nav className="space-y-2">
           {navItems.map((item) => (
             <NavLink

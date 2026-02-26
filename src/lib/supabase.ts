@@ -94,11 +94,11 @@ export async function testConnection(): Promise<boolean> {
       return false;
     }
 
-    console.log('✅ Supabase connection successful!');
+    if (import.meta.env.DEV) console.log('✅ Supabase connection successful!');
     if (data && data.length > 0) {
-      console.log(`   Found ${data.length} school(s) in database`);
+      if (import.meta.env.DEV) console.log(`   Found ${data.length} school(s) in database`);
     } else {
-      console.log('   ℹ️ Schools table is empty. Run scripts/loadSchoolsToSupabase.js to populate.');
+      if (import.meta.env.DEV) console.log('   ℹ️ Schools table is empty. Run scripts/loadSchoolsToSupabase.js to populate.');
     }
 
     return true;

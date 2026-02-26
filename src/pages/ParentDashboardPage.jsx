@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { StorageHelper } from '../utils/storage';
+import { useAuth } from '../contexts/AuthContext';
+import { syncService } from '../services/sync/SyncService';
 import { useProfile } from '../hooks/useProfile';
 import { MarketConfig } from '../config/market';
 import { TimelineManager } from '../services/timeline/core/TimelineManager';
@@ -14,10 +15,30 @@ import { TimelineManager } from '../services/timeline/core/TimelineManager';
  */
 const ParentDashboardPage = () => {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [testEvents, setTestEvents] = useState([]);
+  const [applications, setApplications] = useState([]);
+  const [appsLoading, setAppsLoading] = useState(true);
 
   const { profile } = useProfile();
-  const applications = useMemo(() => StorageHelper.load('applications') || [], []);
+
+  useEffect(() => {
+    if (!user?.id) { setAppsLoading(false); return; }
+
+    syncService
+      .readMany('user_applications', { column: 'user_id', value: user.id }, {
+        cacheKey: `sync_applications_${user.id}`,
+        select: '*',
+        orderBy: { column: 'created_at', ascending: false },
+      })
+      .then((data) => {
+        setApplications(data ?? []);
+        setAppsLoading(false);
+      })
+      .catch(() => {
+        setAppsLoading(false);
+      });
+  }, [user?.id]);
 
   // Guard: only meaningful for India demo market
   if (!MarketConfig.isIndia) {
@@ -76,13 +97,21 @@ const ParentDashboardPage = () => {
 
       {/* Progress summary */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-        <div className="glass rounded-xl p-5 md:p-6">
-          <div className="text-3xl mb-2">✅</div>
-          <div className="text-white font-semibold text-base md:text-lg">Progress</div>
-          <div className="text-white/70 text-sm mt-1">
-            Applications: {applications.length} • Reach/Match/Safety: {reachCount}/{matchCount}/{safetyCount}
+        {appsLoading ? (
+          <div className="glass rounded-xl p-5 md:p-6 animate-pulse">
+            <div className="h-8 w-8 bg-white/10 rounded mb-2" />
+            <div className="h-4 bg-white/10 rounded w-3/4 mb-2" />
+            <div className="h-3 bg-white/10 rounded w-1/2" />
           </div>
-        </div>
+        ) : (
+          <div className="glass rounded-xl p-5 md:p-6">
+            <div className="text-3xl mb-2">✅</div>
+            <div className="text-white font-semibold text-base md:text-lg">Progress</div>
+            <div className="text-white/70 text-sm mt-1">
+              Applications: {applications.length} • Reach/Match/Safety: {reachCount}/{matchCount}/{safetyCount}
+            </div>
+          </div>
+        )}
 
         <div className="glass rounded-xl p-5 md:p-6">
           <div className="text-3xl mb-2">💰</div>

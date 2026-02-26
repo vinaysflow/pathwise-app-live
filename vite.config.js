@@ -32,6 +32,6 @@ export default defineConfig(({ mode }) => ({
     sourcemap: mode !== 'production',
   },
   esbuild: {
-    drop: mode === 'production' ? ['console', 'debugger'] : [],
+    drop: mode === 'production' ? ['debugger'] : [],
   },
 }))

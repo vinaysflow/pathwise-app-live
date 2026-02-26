@@ -10,6 +10,8 @@ import { useFeatureGate } from '../hooks/useFeatureGate';
 import { UpgradeModal } from '../components/UpgradeModal';
 import { useNavigate } from 'react-router-dom';
 
+const devLog = (...args) => { if (import.meta.env.DEV) devLog(...args); };
+
 /**
  * Scholarships Page - Find and track scholarship opportunities
  *
@@ -33,12 +35,12 @@ const ScholarshipsPage = () => {
   useEffect(() => {
     const fetchAndMatchScholarships = async () => {
       try {
-        console.log('📚 ScholarshipsPage: Fetching scholarships...');
+        devLog('📚 ScholarshipsPage: Fetching scholarships...');
         setLoading(true);
 
         // 1. Fetch all scholarships
         const scholarships = await ScholarshipService.getAll();
-        console.log('✅ Got', scholarships.length, 'scholarships');
+        devLog('✅ Got', scholarships.length, 'scholarships');
         setAllScholarships(scholarships);
 
         // 2. Get student profile (from AuthContext or useProfile)
@@ -53,14 +55,14 @@ const ScholarshipsPage = () => {
           ? normalizedFields.homeState
           : fallbackProfile.state || fallbackProfile.homeState;
 
-        console.log('✅ Loaded profile for matching:', {
+        devLog('✅ Loaded profile for matching:', {
           hasGPA: !!normalizedFields?.gpa,
           hasMajor: !!resolvedMajor,
           hasState: !!resolvedHomeState
         });
 
         if (!hasNormalizedProfile && !profile) {
-          console.log('⚠️ No profile found - showing all scholarships');
+          devLog('⚠️ No profile found - showing all scholarships');
           setMatchedBundle({
             likelyAid: { total: 0, items: [] },
             priorityApplications: { total: 0, items: [] },
@@ -76,7 +78,7 @@ const ScholarshipsPage = () => {
         let selectedSchools = [];
         if (user?.id) {
           applications = await ApplicationsService.getAll(user.id);
-          console.log('✅ Got', applications.length, 'applications');
+          devLog('✅ Got', applications.length, 'applications');
 
           // 4. Enrich applications with school details
           if (applications.length > 0) {
@@ -91,7 +93,7 @@ const ScholarshipsPage = () => {
               state: school.state
             }));
 
-            console.log('✅ Enriched with', selectedSchools.length, 'school details');
+            devLog('✅ Enriched with', selectedSchools.length, 'school details');
           }
         }
 
@@ -132,14 +134,14 @@ const ScholarshipsPage = () => {
           }))
         };
 
-        console.log('🎯 Running matching algorithm with profile:', {
+        devLog('🎯 Running matching algorithm with profile:', {
           major: completeProfile.major || completeProfile.specific_major,
           homeState: completeProfile.homeState || completeProfile.state,
           schools: selectedSchools.length,
           gpa: completeProfile.gpa,
           allProfileKeys: Object.keys(completeProfile)
         });
-        console.log('🔍 Full profile for debugging:', completeProfile);
+        devLog('🔍 Full profile for debugging:', completeProfile);
 
         // 6. Run matching algorithm
         const bundle = ScholarshipMatchingService.matchToProfile(
@@ -156,13 +158,13 @@ const ScholarshipsPage = () => {
           ];
         }
 
-        console.log('✅ Matching complete:', {
+        devLog('✅ Matching complete:', {
           likelyAid: bundle.likelyAid.items.length,
           priority: bundle.priorityApplications.items.length,
           reach: bundle.reachOpportunities.items.length,
           total: bundle.allMatches.length
         });
-        console.log('📊 Bundle details:', {
+        devLog('📊 Bundle details:', {
           likelyTotal: bundle.likelyAid.total,
           priorityTotal: bundle.priorityApplications.total,
           reachTotal: bundle.reachOpportunities.total,

@@ -18,6 +18,7 @@ import { GoalService } from '../services/goals/GoalService';
 import GoalProgressCard from '../components/goals/GoalProgressCard';
 import { useVidFeatureFlag } from '../hooks/useVidFeatureFlag';
 import ErrorBoundary from '../components/error/ErrorBoundary';
+import { GuidanceCard } from '../components/dashboard/GuidanceCard';
 import VidExploreCompanion from '../components/vid/companions/VidExploreCompanion';
 import VidStrategicAdvisor from '../components/vid/companions/VidStrategicAdvisor';
 import VidExecutionCoach from '../components/vid/companions/VidExecutionCoach';
@@ -37,6 +38,10 @@ const DashboardPage = () => {
   const rawProfile = normalizedProfile?._raw;
   const { vidEnabled } = useVidFeatureFlag();
 
+  // Grade-aware dashboard
+  const grade = String(normalizedProfile?.grade || '12').toLowerCase();
+  const isUnderclassman = ['9', '9th', '10', '10th', '11', '11th'].includes(grade);
+
   // State for real data
   const [applications, setApplications] = useState([]);
   const [essays, setEssays] = useState([]);
@@ -48,6 +53,7 @@ const DashboardPage = () => {
   const [indiaAlerts, setIndiaAlerts] = useState([]);
   const [goals, setGoals] = useState([]);
   const [goalsLoading, setGoalsLoading] = useState(true);
+  const [assessmentResult, setAssessmentResult] = useState(null);
 
   /**
    * Handle adding a school from portfolio recommendations
@@ -151,6 +157,25 @@ const DashboardPage = () => {
 
     loadGoals();
   }, [user]);
+
+  // Load assessment results for underclassmen dashboard
+  useEffect(() => {
+    if (!isUnderclassman) return;
+    try {
+      // Try both prefixed and unprefixed keys (StorageHelper adds 'pathwise-' prefix)
+      const raw =
+        localStorage.getItem('pathwise-underclassmen_assessment_results') ||
+        localStorage.getItem('underclassmen_assessment_results');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && parsed.grade) {
+          setAssessmentResult(parsed);
+        }
+      }
+    } catch {
+      // silently ignore — localStorage may be empty or malformed
+    }
+  }, [isUnderclassman]);
 
   // India test events
   useEffect(() => {
@@ -277,6 +302,60 @@ const DashboardPage = () => {
     },
   ];
 
+  // Build exploration context for VidExploreCompanion from assessment data
+  const explorationContext = useMemo(() => {
+    if (!assessmentResult) return undefined;
+    return {
+      assessmentCompleted: true,
+      riasecScores: undefined,
+      topInterests: [
+        ...(Array.isArray(assessmentResult.careerMajor?.interests) ? assessmentResult.careerMajor.interests : []),
+        ...(Array.isArray(assessmentResult.careerMajor?.careerPathways) ? assessmentResult.careerMajor.careerPathways : []),
+      ].filter(Boolean).slice(0, 10),
+      explorationProfile: {
+        strengthAreas: Array.isArray(assessmentResult.strengths) ? assessmentResult.strengths : [],
+        growthAreas: Array.isArray(assessmentResult.weaknesses) ? assessmentResult.weaknesses : [],
+        suggestedActivities: [
+          ...(Array.isArray(assessmentResult.activities?.recommendations) ? assessmentResult.activities.recommendations : []),
+          ...(Array.isArray(assessmentResult.activities?.activityStrategy) ? assessmentResult.activities.activityStrategy : []),
+        ].filter(Boolean).slice(0, 5),
+      },
+    };
+  }, [assessmentResult]);
+
+  // Build applicationState for VidExecutionCoach from existing dashboard data
+  const applicationState = useMemo(() => {
+    if (applications.length === 0) return undefined;
+    return {
+      totalApplications: applications.length,
+      submittedCount: applications.filter(a => a.status === 'submitted').length,
+      upcomingDeadlines: applications
+        .filter(a => a.deadline)
+        .map(a => ({ school: a.school_name || 'Unknown', date: a.deadline, type: 'application' }))
+        .slice(0, 5),
+      essaysInProgress: (essays || [])
+        .filter(e => e.status === 'draft' || e.status === 'in_progress')
+        .map(e => ({ school: e.school_name || 'Unknown', prompt: e.prompt || '', wordCount: e.word_count || 0 }))
+        .slice(0, 5),
+    };
+  }, [applications, essays]);
+
+  // Build goalProgress for VidStrategicAdvisor
+  const goalProgress = useMemo(() => {
+    if (goals.length === 0) return undefined;
+    const stalled = goals.filter(g => {
+      const lastUpdate = g.updated_at || g.created_at;
+      if (!lastUpdate) return false;
+      const daysSince = Math.floor((Date.now() - new Date(lastUpdate).getTime()) / (1000 * 60 * 60 * 24));
+      return daysSince > 7;
+    });
+    return {
+      totalGoals: goals.length,
+      completedGoals: goals.filter(g => g.status === 'completed').length,
+      stalledGoals: stalled.map(g => g.title || g.target_school || 'Unnamed goal'),
+    };
+  }, [goals]);
+
   // Loading state
   if (loading) {
     return (
@@ -348,7 +427,7 @@ const DashboardPage = () => {
       />
 
       {/* Summary Banner (from alpha) */}
-      {totalApplications > 0 && (
+      {!isUnderclassman && totalApplications > 0 && (
         <div className="glass rounded-xl p-4 md:p-5 border-2 border-purple-500/30">
           <div className="flex flex-wrap items-center justify-center gap-3 md:gap-6 text-center">
             <div className="flex items-center gap-2">
@@ -414,6 +493,7 @@ const DashboardPage = () => {
       </div>
 
       {/* Stats Grid with Real Data */}
+      {!isUnderclassman && (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
         {stats.map((stat, idx) => (
           <Link
@@ -441,8 +521,10 @@ const DashboardPage = () => {
           </Link>
         ))}
       </div>
+      )}
 
       {/* Portfolio Balance Widget - New Lego Brick Component */}
+      {!isUnderclassman && (
       <PortfolioBalanceCard
         portfolioBalance={portfolioBalance}
         student={
@@ -458,6 +540,7 @@ const DashboardPage = () => {
         allSchools={schools}
         onAddSchool={handleAddSchool}
       />
+      )}
 
       {/* My Goals Section */}
       {!goalsLoading && (
@@ -514,6 +597,113 @@ const DashboardPage = () => {
               )}
             </div>
           )}
+        </div>
+      )}
+
+      {/* Underclassman Dashboard Content */}
+      {isUnderclassman && (
+        <div className="space-y-4 md:space-y-6">
+          {/* Assessment Status Card */}
+          <div className="glass rounded-xl p-5 md:p-6 border border-white/10">
+            {assessmentResult ? (
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-lg font-semibold text-white flex items-center gap-2">
+                    <span>📊</span>
+                    <span>Your Assessment</span>
+                  </h3>
+                  <span className={`text-2xl font-bold ${
+                    (assessmentResult.overallScore ?? 0) >= 80 ? 'text-green-400' :
+                    (assessmentResult.overallScore ?? 0) >= 60 ? 'text-yellow-400' :
+                    'text-orange-400'
+                  }`}>
+                    {assessmentResult.overallScore ?? '—'}/100
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
+                  {[
+                    { key: 'academicReadiness', label: 'Academic', icon: '📚' },
+                    { key: 'testPrep', label: 'Test Prep', icon: '🧪' },
+                    { key: 'activities', label: 'Activities', icon: '🏆' },
+                    { key: 'careerMajor', label: 'Career', icon: '💼' },
+                    { key: 'collegeReadiness', label: 'Readiness', icon: '🎓' },
+                  ].map(({ key, label, icon }) => (
+                    <div key={key} className="bg-white/5 rounded-lg p-3 text-center">
+                      <div className="text-lg mb-1">{icon}</div>
+                      <div className="text-xs text-white/50 mb-1">{label}</div>
+                      <div className="text-lg font-semibold text-white">
+                        {assessmentResult[key]?.score ?? '—'}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                {assessmentResult.strengths?.length > 0 && (
+                  <div className="mb-3">
+                    <div className="text-xs text-white/50 mb-1">Strengths</div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {assessmentResult.strengths.slice(0, 3).map((s, i) => (
+                        <span key={i} className="px-2 py-0.5 text-xs rounded-full bg-green-500/20 text-green-300 border border-green-500/30">
+                          {s}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <button
+                  onClick={() => navigate('/explore')}
+                  className="w-full py-2.5 bg-purple-500/20 text-purple-300 rounded-lg hover:bg-purple-500/30 transition-colors text-sm font-medium"
+                >
+                  View Full Results →
+                </button>
+              </div>
+            ) : (
+              <div className="text-center py-4">
+                <div className="text-4xl mb-3">📊</div>
+                <h3 className="text-lg font-semibold text-white mb-1">Take Your Assessment</h3>
+                <p className="text-white/60 text-sm mb-4">
+                  Discover your college readiness score and get a personalized action plan
+                </p>
+                <button
+                  onClick={() => navigate('/explore')}
+                  className="px-6 py-2.5 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:from-purple-600 hover:to-pink-600 transition-colors font-medium"
+                >
+                  Start Assessment
+                </button>
+              </div>
+            )}
+          </div>
+
+          {user?.id && <GuidanceCard userId={user.id} />}
+
+          {/* Quick Actions for Underclassmen */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+            <button
+              onClick={() => navigate('/explore')}
+              className="glass rounded-xl p-5 md:p-6 hover:scale-105 transition-transform text-left active:scale-95"
+            >
+              <div className="text-2xl md:text-3xl mb-2 md:mb-3">🧭</div>
+              <h3 className="text-white font-semibold mb-1 md:mb-2 text-base md:text-lg">Explore Colleges</h3>
+              <p className="text-white/60 text-xs md:text-sm">Discover schools that match your interests</p>
+            </button>
+
+            <button
+              onClick={() => navigate('/goals/new')}
+              className="glass rounded-xl p-5 md:p-6 hover:scale-105 transition-transform text-left active:scale-95"
+            >
+              <div className="text-2xl md:text-3xl mb-2 md:mb-3">🎯</div>
+              <h3 className="text-white font-semibold mb-1 md:mb-2 text-base md:text-lg">Set Goals</h3>
+              <p className="text-white/60 text-xs md:text-sm">Target specific schools with a personalized roadmap</p>
+            </button>
+
+            <button
+              onClick={() => navigate('/schools')}
+              className="glass rounded-xl p-5 md:p-6 hover:scale-105 transition-transform text-left active:scale-95"
+            >
+              <div className="text-2xl md:text-3xl mb-2 md:mb-3">🏫</div>
+              <h3 className="text-white font-semibold mb-1 md:mb-2 text-base md:text-lg">Browse Schools</h3>
+              <p className="text-white/60 text-xs md:text-sm">Search and compare colleges</p>
+            </button>
+          </div>
         </div>
       )}
 
@@ -612,7 +802,7 @@ const DashboardPage = () => {
       )}
 
       {/* Upcoming Deadlines */}
-      {upcomingDeadlines.length > 0 && (
+      {!isUnderclassman && upcomingDeadlines.length > 0 && (
         <div className="glass rounded-xl p-5 md:p-6">
           <h2 className="text-lg md:text-xl font-bold text-white mb-4 flex items-center gap-2">
             <span>📋</span>
@@ -651,7 +841,7 @@ const DashboardPage = () => {
       )}
 
       {/* Empty state when no applications */}
-      {totalApplications === 0 && (
+      {!isUnderclassman && totalApplications === 0 && (
         <div className="glass rounded-xl p-8 md:p-12 text-center">
           <div className="text-5xl md:text-6xl mb-4">🎯</div>
           <h3 className="text-xl md:text-2xl font-bold text-white mb-2">Ready to Get Started?</h3>
@@ -676,7 +866,7 @@ const DashboardPage = () => {
       )}
 
       {/* Application Progress Overview */}
-      {applications.length > 0 && (
+      {!isUnderclassman && applications.length > 0 && (
         <div className="glass rounded-xl p-5 md:p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg md:text-xl font-bold text-white flex items-center gap-2">
@@ -776,6 +966,7 @@ const DashboardPage = () => {
       )}
 
       {/* Quick Actions */}
+      {!isUnderclassman && (
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
         <button
           onClick={() => navigate('/schools')}
@@ -804,6 +995,7 @@ const DashboardPage = () => {
           <p className="text-white/60 text-xs md:text-sm">Calculate your costs</p>
         </button>
       </div>
+      )}
 
       {/* Vid AI Counselor — grade-appropriate companion card */}
       {vidEnabled && (() => {
@@ -811,21 +1003,31 @@ const DashboardPage = () => {
         if (gradeNum >= 9 && gradeNum <= 10) {
           return (
             <ErrorBoundary fallback={null}>
-              <VidExploreCompanion onAskVid={() => {}} />
+              <VidExploreCompanion
+                explorationContext={explorationContext}
+                onAskVid={(prompt) => { if (import.meta.env.DEV) console.log('[Vid] Ask:', prompt); }}
+              />
             </ErrorBoundary>
           );
         }
         if (gradeNum === 11) {
           return (
             <ErrorBoundary fallback={null}>
-              <VidStrategicAdvisor onAskVid={() => {}} />
+              <VidStrategicAdvisor
+                goalProgress={goalProgress}
+                onAskVid={(prompt) => { if (import.meta.env.DEV) console.log('[Vid] Ask:', prompt); }}
+              />
             </ErrorBoundary>
           );
         }
         if (gradeNum === 12) {
           return (
             <ErrorBoundary fallback={null}>
-              <VidExecutionCoach onAskVid={() => {}} />
+              <VidExecutionCoach
+                applicationState={applicationState}
+                goalProgress={goalProgress}
+                onAskVid={(prompt) => { if (import.meta.env.DEV) console.log('[Vid] Ask:', prompt); }}
+              />
             </ErrorBoundary>
           );
         }

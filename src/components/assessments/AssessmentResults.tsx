@@ -35,7 +35,7 @@ const AssessmentResults: React.FC<AssessmentResultsProps> = ({
       ];
 
       // Load schools and generate projected matches
-      SchoolService.getAllSchools()
+      SchoolService.getAll()
         .then(schools => {
           const projected = generateProjectedMatches(
             currentProfile,

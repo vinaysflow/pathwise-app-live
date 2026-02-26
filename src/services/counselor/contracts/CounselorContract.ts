@@ -18,7 +18,7 @@
 /** Full context assembled by PathWiz and sent to Vidya */
 export interface CounselorClientContext {
   studentContext: StudentContext;
-  applicationState: ApplicationState;
+  applicationState?: ApplicationState;
   behavioralSignals?: BehavioralSignals;
 
   // ── Enriched Context (V2 — all optional, existing callers unaffected) ──
@@ -28,6 +28,11 @@ export interface CounselorClientContext {
   scholarshipContext?: ScholarshipContext;
   narrativeContext?: NarrativeContext;
   graphSummary?: IdentityGraphSummary;
+
+  // ── Grade-Aware Context (V3 — underclassman support) ──
+  underclassmanContext?: UnderclassmanContext;
+  counselingPreferences?: CounselingPreferences;
+  counselingStage?: string;
 }
 
 /** Student profile information */
@@ -231,6 +236,30 @@ export interface ProfileUpdateSuggestion {
   currentValue: unknown;
   suggestedValue: unknown;
   confidence: number;
+}
+
+// ============================================
+// GRADE-AWARE CONTEXT TYPES (V3)
+// ============================================
+
+/** Underclassman-specific context for grades 9-10 */
+export interface UnderclassmanContext {
+  // Grade 9 fields
+  courseRigor?: { currentHonorsAP: number; availableNext: string[] };
+  activityBreadth?: { count: number; categories: string[] };
+  // Grade 10 fields
+  psatStatus?: 'not-taken' | 'registered' | 'completed';
+  psatScore?: number;
+  activityDepth?: { activities: string[]; leadershipRoles: number };
+  collegePreferences?: { size?: string; location?: string; vibe?: string };
+}
+
+/** Counseling tone and framing preferences derived from gradeMessaging */
+export interface CounselingPreferences {
+  tone: 'encouraging' | 'realistic-optimistic' | 'strategic';
+  showAlternatives: boolean;
+  emphasizeTimeline: boolean;
+  yearsRemaining: number;
 }
 
 // ============================================

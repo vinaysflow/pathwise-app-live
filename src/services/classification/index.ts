@@ -78,6 +78,12 @@ export {
   getClassificationDescription,
 } from './utils/displayHelpers';
 
+// Match factor breakdown (quick-glance explainability)
+export {
+  computeMatchFactors,
+  type MatchFactor,
+} from './utils/matchFactors';
+
 // Constants
 export {
   ELITE_GUARD_RATE,

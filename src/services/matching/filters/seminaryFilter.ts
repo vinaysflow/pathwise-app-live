@@ -220,21 +220,21 @@ export function filterIrrelevantSchools(
 
   const major = profile.major || profile.interests;
 
-  console.log(`🔍 [Seminary Filter] Starting: ${schools.length} schools, major: ${major}`);
+  if (import.meta.env.DEV) console.log(`🔍 [Seminary Filter] Starting: ${schools.length} schools, major: ${major}`);
 
   const filtered = schools.filter(school => {
     const category = detectSchoolCategory(school.name);
     const isRelevant = isCategoryRelevantForMajor(category, major);
 
     if (!isRelevant) {
-      console.log(`❌ [Seminary Filter] Filtered: ${school.name} (${category})`);
+      if (import.meta.env.DEV) console.log(`❌ [Seminary Filter] Filtered: ${school.name} (${category})`);
     }
 
     return isRelevant;
   });
 
   const removedCount = schools.length - filtered.length;
-  console.log(`✅ [Seminary Filter] Complete: ${filtered.length} schools (removed ${removedCount})`);
+  if (import.meta.env.DEV) console.log(`✅ [Seminary Filter] Complete: ${filtered.length} schools (removed ${removedCount})`);
 
   return filtered;
 }

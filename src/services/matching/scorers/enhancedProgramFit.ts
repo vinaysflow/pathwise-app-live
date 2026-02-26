@@ -85,7 +85,7 @@ export async function calculateEnhancedProgramFit(
           const roiScore = calculateProgramROIScore(programROI);
           // Scale from 0-10 to 0-5 points (half weight)
           programROIBoost = Math.min(5, roiScore / 2);
-          console.log(`  ✅ Program ROI boost for ${major} at ${school.name}: ${programROI.lifetime_roi}, boost: ${programROIBoost}`);
+          if (import.meta.env.DEV) console.log(`  ✅ Program ROI boost for ${major} at ${school.name}: ${programROI.lifetime_roi}, boost: ${programROIBoost}`);
           break; // Use first match found
         }
       }

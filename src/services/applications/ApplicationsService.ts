@@ -10,6 +10,8 @@
 
 import { getAuthHeaders } from '../../lib/getAuthHeaders';
 
+const devLog = (...args: unknown[]) => { if (import.meta.env.DEV) console.log(...args); };
+
 /**
  * Application data from Supabase
  */
@@ -63,7 +65,7 @@ export class ApplicationsService {
    * @returns Promise<ApplicationRecord[]> - All applications for the user
    */
   static async getAll(userId: string): Promise<ApplicationRecord[]> {
-    console.log('📝 Fetching applications for user:', userId);
+    devLog('📝 Fetching applications for user:', userId);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
     const url = `${SUPABASE_URL}/rest/v1/user_applications?user_id=eq.${userId}&select=*`;
@@ -72,7 +74,7 @@ export class ApplicationsService {
       const headers = await getAuthHeaders();
       const response = await fetch(url, { headers });
 
-      console.log('📡 Response:', response.status);
+      devLog('📡 Response:', response.status);
 
       if (!response.ok) {
         const error = await response.text();
@@ -81,7 +83,7 @@ export class ApplicationsService {
       }
 
       const data = await response.json();
-      console.log('✅ Got', data.length, 'applications');
+      devLog('✅ Got', data.length, 'applications');
       return data;
 
     } catch (err) {
@@ -101,7 +103,7 @@ export class ApplicationsService {
     classification_at_add?: string;
     algorithm_version?: string;
   }): Promise<ApplicationRecord> {
-    console.log('➕ Creating application:', application);
+    devLog('➕ Creating application:', application);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
@@ -128,7 +130,7 @@ export class ApplicationsService {
       }
 
       const data = await response.json();
-      console.log('✅ Created application:', data[0]);
+      devLog('✅ Created application:', data[0]);
       return data[0];
 
     } catch (err) {
@@ -145,7 +147,7 @@ export class ApplicationsService {
    * @returns Promise<ApplicationRecord> - Updated application
    */
   static async update(id: string, updates: Partial<ApplicationRecord>): Promise<ApplicationRecord> {
-    console.log('✏️ Updating application:', id, updates);
+    devLog('✏️ Updating application:', id, updates);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
@@ -169,7 +171,7 @@ export class ApplicationsService {
       }
 
       const data = await response.json();
-      console.log('✅ Updated application:', data[0]);
+      devLog('✅ Updated application:', data[0]);
       return data[0];
 
     } catch (err) {
@@ -185,7 +187,7 @@ export class ApplicationsService {
    * @returns Promise<void>
    */
   static async delete(id: string): Promise<void> {
-    console.log('🗑️ Deleting application:', id);
+    devLog('🗑️ Deleting application:', id);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
@@ -204,7 +206,7 @@ export class ApplicationsService {
         throw new Error(`Failed to delete application: ${response.status}`);
       }
 
-      console.log('✅ Deleted application');
+      devLog('✅ Deleted application');
 
     } catch (err) {
       console.error('❌ Failed to delete application:', err);
@@ -219,7 +221,7 @@ export class ApplicationsService {
    * @returns Promise<ApplicationRecord | null> - Application or null if not found
    */
   static async getById(id: string): Promise<ApplicationRecord | null> {
-    console.log('🔍 Fetching application:', id);
+    devLog('🔍 Fetching application:', id);
 
     const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
@@ -236,7 +238,7 @@ export class ApplicationsService {
       }
 
       const data = await response.json();
-      console.log('✅ Got application:', data[0] || 'not found');
+      devLog('✅ Got application:', data[0] || 'not found');
       return data[0] || null;
 
     } catch (err) {

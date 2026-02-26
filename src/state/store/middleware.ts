@@ -158,11 +158,11 @@ export function createLoggingMiddleware(enabled: boolean = false) {
     if (!enabled) return;
 
     console.group(`[State Action] ${action.type}`);
-    console.log('Action:', action);
+    if (import.meta.env.DEV) console.log('Action:', action);
     if (previousState) {
-      console.log('Previous State:', previousState);
+      if (import.meta.env.DEV) console.log('Previous State:', previousState);
     }
-    console.log('Current State:', state);
+    if (import.meta.env.DEV) console.log('Current State:', state);
     console.groupEnd();
   };
 }

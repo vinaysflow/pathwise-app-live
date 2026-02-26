@@ -40,7 +40,7 @@ export const CalendarIntegration: React.FC<CalendarIntegrationProps> = ({
     setIsExporting(false);
 
     if (success) {
-      console.log('✅ Calendar exported successfully');
+      if (import.meta.env.DEV) console.log('✅ Calendar exported successfully');
     }
   };
 

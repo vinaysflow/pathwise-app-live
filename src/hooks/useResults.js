@@ -12,7 +12,6 @@ import { computeDataQuality } from '../services/matching/utils/dataQuality';
 import { hasProgramData } from '../services/matching/utils/dataExtractors';
 import { getUserProfile as getProfileFromDB } from '../services/profileService';
 import { logSchoolAdded, logSchoolDetailViewed } from '../utils/activityLogger';
-import { StorageHelper } from '../utils/storage';
 import { convertProfileForMatching } from '../utils/convertProfileForMatching';
 import { normalizeStudentProfile } from '../types/StudentProfile.types';
 import { useStatePersistence } from './useStatePersistence';
@@ -218,11 +217,10 @@ export function useResults() {
       return applyBudgetMap(matchingProfile);
     }
 
-    // 2. localStorage cache (offline / AuthContext still loading)
-    const rangeProfile = StorageHelper.load('profile');
-    if (rangeProfile) {
-      const matchingProfile = convertProfileForMatching(rangeProfile);
-      return applyBudgetMap(matchingProfile);
+    // 2. useProfile data (backed by SyncService cache / AuthContext / localStorage)
+    if (normalizedProfile?._raw) {
+      const matchingProfile = convertProfileForMatching(normalizedProfile._raw);
+      if (matchingProfile) return applyBudgetMap(matchingProfile);
     }
 
     // 3. Direct DB fetch (new device, everything empty)
@@ -238,17 +236,8 @@ export function useResults() {
       }
     }
 
-    // 4. Last resort fallback
-    console.warn('Using fallback profile — all sources empty');
-    return {
-      gpa: 3.5,
-      satScore: null,
-      actScore: null,
-      major: [],
-      homeState: 'CA',
-      preferredSize: 'any',
-      budget: 35000
-    };
+    // No profile available from any source
+    return null;
   };
 
   // --------------- Profile Enhancement Check ---------------
@@ -312,7 +301,7 @@ export function useResults() {
 
     // STEP 0.75: Data Quality Gate
     const qualifiedSchools = relevantSchoolsAfterSeminaryFilter.filter(s => computeDataQuality(s).hasMinimumData);
-    console.log(`📊 [Data Quality Gate] ${relevantSchoolsAfterSeminaryFilter.length} → ${qualifiedSchools.length} schools (removed ${relevantSchoolsAfterSeminaryFilter.length - qualifiedSchools.length} with no data)`);
+    if (import.meta.env.DEV) console.log(`📊 [Data Quality Gate] ${relevantSchoolsAfterSeminaryFilter.length} → ${qualifiedSchools.length} schools (removed ${relevantSchoolsAfterSeminaryFilter.length - qualifiedSchools.length} with no data)`);
 
     // Build StudentFitProfile for the new 5-dimension fit scoring system
     const studentFitProfile = {

@@ -60,7 +60,7 @@ export function importUserData(file: File): Promise<boolean> {
           storageAdapter.setItem(STORAGE_KEYS.HISTORICAL_DATA_TIMESTAMP, userData.data.historicalDataTimestamp);
         }
 
-        console.log('💾 User data imported successfully');
+        if (import.meta.env.DEV) console.log('💾 User data imported successfully');
         resolve(true);
       } catch (error) {
         console.error('❌ Error importing user data:', error);

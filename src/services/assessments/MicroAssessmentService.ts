@@ -608,7 +608,23 @@ export class MicroAssessmentService {
   }
 
   private static countAPIB(profile: any): number {
-    // Simplified - would need course data
+    if (!profile) return 0;
+    // Check multiple possible field names for AP/IB course data
+    if (Array.isArray(profile.apCourses) && profile.apCourses.length > 0) {
+      return profile.apCourses.length;
+    }
+    if (Array.isArray(profile.ap_courses) && profile.ap_courses.length > 0) {
+      return profile.ap_courses.length;
+    }
+    if (Array.isArray(profile.currentCourses)) {
+      const apCourses = profile.currentCourses.filter((c: unknown) =>
+        typeof c === 'string' && /\b(AP|IB|Advanced Placement|International Baccalaureate)\b/i.test(c)
+      );
+      if (apCourses.length > 0) return apCourses.length;
+    }
+    if (typeof profile.apIBCount === 'number') return profile.apIBCount;
+    if (typeof profile.ap_ib_count === 'number') return profile.ap_ib_count;
+    if (profile.hasHonorsAP === true) return 1;
     return 0;
   }
 
@@ -620,13 +636,71 @@ export class MicroAssessmentService {
   }
 
   private static identifySubjectStrengths(profile: any): string[] {
-    // Would analyze course grades
-    return [];
+    if (!profile) return [];
+    const keywordMap: Record<string, string> = {
+      math: 'Mathematics', calculus: 'Mathematics', algebra: 'Mathematics', statistics: 'Mathematics',
+      physics: 'Physics', mechanics: 'Physics',
+      chemistry: 'Chemistry', chem: 'Chemistry',
+      biology: 'Biology', bio: 'Biology',
+      english: 'English', literature: 'English', writing: 'English', language: 'English',
+      history: 'History', government: 'History', politics: 'History',
+      'computer science': 'Computer Science', programming: 'Computer Science', coding: 'Computer Science', cs: 'Computer Science',
+      economics: 'Economics', econ: 'Economics',
+      art: 'Art', design: 'Art', music: 'Art',
+      psychology: 'Psychology', psych: 'Psychology',
+    };
+    const subjects = new Set<string>();
+    const sources: string[] = [
+      ...(Array.isArray(profile.apCourses) ? profile.apCourses : []),
+      ...(Array.isArray(profile.ap_courses) ? profile.ap_courses : []),
+      ...(Array.isArray(profile.currentCourses) ? profile.currentCourses : []),
+      ...(Array.isArray(profile.interests) ? profile.interests : []),
+      ...(Array.isArray(profile.strongSubjects) ? profile.strongSubjects : []),
+      ...(typeof profile.intendedMajor === 'string' ? [profile.intendedMajor] : []),
+    ];
+    for (const item of sources) {
+      if (typeof item !== 'string') continue;
+      const lower = item.toLowerCase();
+      for (const [keyword, subject] of Object.entries(keywordMap)) {
+        if (lower.includes(keyword)) {
+          subjects.add(subject);
+        }
+      }
+    }
+    return Array.from(subjects).slice(0, 5);
   }
 
   private static identifySubjectWeaknesses(profile: any): string[] {
-    // Would analyze course grades
-    return [];
+    if (!profile) return [];
+    const strengths = new Set(this.identifySubjectStrengths(profile));
+    const majorRequirements: Record<string, string[]> = {
+      engineering: ['Mathematics', 'Physics'],
+      'computer science': ['Mathematics', 'Computer Science'],
+      medicine: ['Biology', 'Chemistry'],
+      premed: ['Biology', 'Chemistry'],
+      business: ['Mathematics', 'Economics'],
+      law: ['English', 'History'],
+      humanities: ['English', 'History'],
+      science: ['Mathematics', 'Physics', 'Chemistry', 'Biology'],
+    };
+    const major = (
+      profile.intendedMajor ||
+      profile.intended_major ||
+      profile.careerInterest ||
+      ''
+    ).toLowerCase();
+    let required: string[] = [];
+    for (const [key, subjects] of Object.entries(majorRequirements)) {
+      if (major.includes(key)) {
+        required = subjects;
+        break;
+      }
+    }
+    if (required.length === 0) {
+      required = ['Mathematics', 'English']; // universal defaults
+    }
+    const gaps = required.filter(s => !strengths.has(s));
+    return gaps.slice(0, 3);
   }
 
   private static generateAcademicRecommendations(
@@ -665,11 +739,35 @@ export class MicroAssessmentService {
   }
 
   private static calculateTargetScore(grade: GradeLevel, profile: any): number {
-    // Target scores based on grade
-    if (grade === 9) return 1200; // Early target
-    if (grade === 10) return 1300;
-    if (grade === 11) return 1400;
-    return 1300;
+    if (!profile) {
+      // Fallback grade-based defaults
+      if (grade === 9) return 1200;
+      if (grade === 10) return 1300;
+      return 1400;
+    }
+
+    // Priority 1: derive from goal-school SAT medians
+    const schools = profile.goals || profile.selectedSchools || profile.selected_schools;
+    if (Array.isArray(schools) && schools.length > 0) {
+      const medians = schools
+        .map((s: any) => s.satMedian ?? s.sat_median ?? s.averageSAT ?? null)
+        .filter((v: unknown): v is number => typeof v === 'number' && v >= 400);
+      if (medians.length > 0) {
+        const avg = Math.round(medians.reduce((a: number, b: number) => a + b, 0) / medians.length);
+        return Math.max(1000, Math.min(1600, avg));
+      }
+    }
+
+    // Priority 2: grade-based default adjusted by GPA
+    const baseByGrade: Record<number, number> = { 9: 1200, 10: 1300, 11: 1400 };
+    let target = baseByGrade[grade] ?? 1300;
+    const gpa = typeof profile.gpa === 'number' ? profile.gpa : null;
+    if (gpa !== null) {
+      if (gpa >= 3.8) target += 100;
+      else if (gpa >= 3.5) target += 50;
+      else if (gpa < 2.5) target -= 100;
+    }
+    return Math.max(1000, Math.min(1600, target));
   }
 
   private static assessTestReadiness(
@@ -863,11 +961,23 @@ export class MicroAssessmentService {
     grade: GradeLevel,
     profile: any
   ): 'excellent' | 'good' | 'fair' | 'poor' {
-    // Simplified assessment
+    if (!profile) return 'poor';
+
+    let signals = 0;
+    if (profile.goals || profile.academicGoals || profile.academic_goals) signals++;
+    if (profile.testScores || profile.satScore || profile.sat_score) signals++;
+    if (profile.selectedSchools || profile.selected_schools || profile.collegeList) signals++;
+    if (profile.deadlineAwareness || profile.deadline_awareness || profile.knowsDeadlines) signals++;
+
     if (grade === 11) {
-      // 11th graders should be more aware
-      return profile.timelineAwareness || 'good';
+      if (signals >= 3) return 'excellent';
+      if (signals === 2) return 'good';
+      if (signals === 1) return 'fair';
+      return 'poor';
     }
+    // Grades 9-10: lower bar — they still have time
+    if (signals >= 2) return 'good';
+    if (signals >= 1) return 'fair';
     return 'fair';
   }
 
@@ -897,8 +1007,19 @@ export class MicroAssessmentService {
   }
 
   private static assessSupportSystem(profile: any): 'strong' | 'moderate' | 'weak' {
-    // Simplified - would need more data
-    return 'moderate';
+    if (!profile) return 'weak';
+
+    let signals = 0;
+    const isFirstGen = profile.firstGeneration || profile.first_generation || profile.isFirstGen;
+    if (!isFirstGen) signals++; // not first-gen is a support signal
+    if (profile.counselorAccess || profile.has_counselor || profile.hasCounselor) signals++;
+    if (profile.parentInvolvement || profile.parent_involvement || profile.parentSupport) signals++;
+    if (profile.mentorAccess || profile.has_mentor || profile.hasMentor) signals++;
+
+    if (signals >= 3) return 'strong';
+    if (signals >= 1) return 'moderate';
+    // First-gen with zero other signals
+    return 'weak';
   }
 
   private static generateCollegeReadinessRecommendations(

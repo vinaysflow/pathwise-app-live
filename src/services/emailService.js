@@ -64,7 +64,7 @@ export const EmailService = {
 
         result = data;
         isUpdate = true;
-        console.log('📧 Email updated in Supabase:', emailData.email);
+        if (import.meta.env.DEV) console.log('📧 Email updated in Supabase:', emailData.email);
       } else {
         // Insert new record
         const { data, error } = await supabase
@@ -75,7 +75,7 @@ export const EmailService = {
         if (error) throw error;
 
         result = data;
-        console.log('📧 Email saved to Supabase:', emailData.email);
+        if (import.meta.env.DEV) console.log('📧 Email saved to Supabase:', emailData.email);
       }
 
       // Track in Google Analytics
@@ -85,7 +85,7 @@ export const EmailService = {
           event_label: 'beta_signup',
           value: isUpdate ? 0 : 1
         });
-        console.log('📊 Google Analytics: email_captured event sent');
+        if (import.meta.env.DEV) console.log('📊 Google Analytics: email_captured event sent');
       }
 
       return {
@@ -115,7 +115,7 @@ export const EmailService = {
         event_category: 'engagement',
         event_label: 'guest_mode'
       });
-      console.log('📊 Google Analytics: email_skipped event sent');
+      if (import.meta.env.DEV) console.log('📊 Google Analytics: email_skipped event sent');
     }
   }
 };

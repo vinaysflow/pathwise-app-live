@@ -73,12 +73,14 @@ export function calculatePortfolioBalance(
       return null;
     }
 
-  console.log(`📊 Calculating Portfolio Balance for ${applications.length} applications`);
-  console.log('📊 Current student profile:', {
-    gpa: student.gpa,
-    sat: student.satScore,
-    act: student.actScore,
-  });
+  if (import.meta.env.DEV) console.log(`📊 Calculating Portfolio Balance for ${applications.length} applications`);
+  if (import.meta.env.DEV) {
+    console.log('📊 Current student profile:', {
+      gpa: student.gpa,
+      sat: student.satScore,
+      act: student.actScore,
+    });
+  }
 
   // Classify or reclassify each application
   const classifiedApps: ClassifiedApplication[] = applications.map((app) => {
@@ -105,7 +107,7 @@ export function calculatePortfolioBalance(
 
       if (reclassify || !classification) {
         classification = classifySchool(student, schoolData);
-        console.log(`  📍 ${schoolData.name}: ${classification.label} (${classification.chance}%)`);
+        if (import.meta.env.DEV) console.log(`  📍 ${schoolData.name}: ${classification.label} (${classification.chance}%)`);
       }
 
       return {
@@ -133,9 +135,11 @@ export function calculatePortfolioBalance(
   ).length;
   const total = applications.length;
 
-  console.log(
-    `📊 Portfolio counts: ${reach} reach, ${match} match, ${possible} possible, ${safety} safety (${total} total)`
-  );
+  if (import.meta.env.DEV) {
+    console.log(
+      `📊 Portfolio counts: ${reach} reach, ${match} match, ${possible} possible, ${safety} safety (${total} total)`
+    );
+  }
 
   // Calculate balance score (0-100)
   let score = 0;
@@ -222,7 +226,7 @@ export function calculatePortfolioBalance(
     recommendations,
   };
 
-  console.log('📊 Portfolio Balance Result:', result);
+  if (import.meta.env.DEV) console.log('📊 Portfolio Balance Result:', result);
   return result;
   } catch (error) {
     logError(error as Error, {

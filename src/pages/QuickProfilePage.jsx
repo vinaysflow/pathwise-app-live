@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { supabase } from '../lib/supabase';
+import { createOrUpdateProfile } from '../services/profileService';
 import { StorageHelper } from '../utils/storage';
 import { StartFreshService } from '../services/data/StartFreshService';
 import { isGpaRequired } from '../utils/gradeUtils';
@@ -23,10 +23,25 @@ import { useConfirmDialog } from '../hooks/useConfirmDialog';
 export default function QuickProfilePage() {
   const { dialogProps, showConfirm } = useConfirmDialog();
   const navigate = useNavigate();
-  const { user, refreshProfile } = useAuth();
+  const { user, refreshProfile, profileCompleted, profile } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [startingFresh, setStartingFresh] = useState(false);
+
+  // If returning user already has a complete profile, skip straight to their page.
+  // This handles: Google OAuth redirectTo always landing on /profile-setup,
+  // and the race condition where profile loads AFTER the page renders.
+  useEffect(() => {
+    if (profileCompleted && profile?.grade) {
+      // #region agent log
+      if (import.meta.env.DEV) {
+        fetch('http://127.0.0.1:7248/ingest/854e919d-df9e-41b4-a378-b144cc183895',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'QuickProfilePage.jsx:useEffect',message:'Profile already complete, auto-redirecting',data:{grade:profile.grade,profileCompleted},timestamp:Date.now(),hypothesisId:'FIX'})}).catch(()=>{});
+      }
+      // #endregion
+      const destination = isGpaRequired(profile.grade) ? '/results' : '/explore';
+      navigate(destination, { replace: true });
+    }
+  }, [profileCompleted, profile, navigate]);
 
   // Feature flag for Start Fresh button (DISABLED - routing issue in production)
   const ENABLE_START_FRESH = false;
@@ -195,14 +210,11 @@ export default function QuickProfilePage() {
         return;
       }
 
-      // Save to Supabase
-      const { error: saveError } = await supabase
-        .from('users')
-        .upsert({
-          id: user.id,
-          email: user.email,
-          ...profileData
-        }, { onConflict: 'id' });
+      // Save to Supabase via profileService (single write path)
+      const { error: saveError } = await createOrUpdateProfile(user.id, {
+        email: user.email,
+        ...profileData,
+      });
 
       if (saveError) {
         console.error('Profile save error:', saveError);

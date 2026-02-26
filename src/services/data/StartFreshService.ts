@@ -15,6 +15,8 @@
 import { getAuthHeaders } from '../../lib/getAuthHeaders';
 import { storageAdapter, sessionAdapter } from '../../lib/storage';
 
+const devLog = (...args: unknown[]) => { if (import.meta.env.DEV) devLog(...args); };
+
 export interface StartFreshResult {
   storageCleared: boolean;
   databaseResults: {
@@ -82,7 +84,7 @@ export class StartFreshService {
       const count = parseInt(countResponse.headers.get('Content-Range')?.split('/')[1] || '0');
 
       if (count === 0) {
-        console.log(`  ℹ️  ${tableName}: No records to delete`);
+        devLog(`  ℹ️  ${tableName}: No records to delete`);
         return { success: true, count: 0 };
       }
 
@@ -99,7 +101,7 @@ export class StartFreshService {
         return { success: false, error: errorText };
       }
 
-      console.log(`  ✅ ${tableName}: Deleted ${count} records`);
+      devLog(`  ✅ ${tableName}: Deleted ${count} records`);
       return { success: true, count };
 
     } catch (error) {
@@ -118,7 +120,7 @@ export class StartFreshService {
    */
   private static clearStorage(): boolean {
     try {
-      console.log('🧹 Clearing storage...');
+      devLog('🧹 Clearing storage...');
 
       // PRESERVE compliance flags (age verification, consent)
       const ageVerified = sessionAdapter.getItem('age_verified');
@@ -134,14 +136,14 @@ export class StartFreshService {
       // RESTORE compliance flags (so user doesn't see consent again)
       if (ageVerified) {
         sessionAdapter.setItem('age_verified', ageVerified);
-        console.log('✅ Preserved age_verified flag');
+        devLog('✅ Preserved age_verified flag');
       }
       if (consentGiven) {
         sessionAdapter.setItem('consent_given', consentGiven);
-        console.log('✅ Preserved consent_given flag');
+        devLog('✅ Preserved consent_given flag');
       }
 
-      console.log('✅ Storage cleared successfully');
+      devLog('✅ Storage cleared successfully');
       return true;
 
     } catch (error) {
@@ -166,9 +168,9 @@ export class StartFreshService {
    * @returns Promise<StartFreshResult> - Summary of what was deleted
    */
   static async startFresh(userId: string): Promise<StartFreshResult> {
-    console.log('🧹 START FRESH initiated');
-    console.log(`   User ID: ${userId}`);
-    console.log(`   Feature enabled: ${this.ENABLED}`);
+    devLog('🧹 START FRESH initiated');
+    devLog(`   User ID: ${userId}`);
+    devLog(`   Feature enabled: ${this.ENABLED}`);
 
     if (!this.ENABLED) {
       console.warn('⚠️ Start Fresh is disabled via feature flag');
@@ -202,7 +204,7 @@ export class StartFreshService {
     };
 
     // Step 1: Try to clean database (best effort)
-    console.log('📦 Cleaning database...');
+    devLog('📦 Cleaning database...');
     for (const tableName of this.TABLES) {
       const deleteResult = await this.safeDeleteFromTable(tableName, userId);
 
@@ -218,21 +220,21 @@ export class StartFreshService {
     }
 
     // Step 2: Clear storage (ALWAYS do this, even if DB failed)
-    console.log('🗄️ Clearing local storage...');
+    devLog('🗄️ Clearing local storage...');
     result.storageCleared = this.clearStorage();
 
     // Step 3: Log final results
-    console.log('🧹 START FRESH completed');
-    console.log(`   ✅ Storage cleared: ${result.storageCleared}`);
-    console.log(`   ✅ DB tables cleaned: ${result.databaseResults.success.length}/${this.TABLES.length}`);
-    console.log(`   📊 Total records deleted: ${result.totalDeleted}`);
+    devLog('🧹 START FRESH completed');
+    devLog(`   ✅ Storage cleared: ${result.storageCleared}`);
+    devLog(`   ✅ DB tables cleaned: ${result.databaseResults.success.length}/${this.TABLES.length}`);
+    devLog(`   📊 Total records deleted: ${result.totalDeleted}`);
 
     if (result.databaseResults.failed.length > 0) {
-      console.log(`   ⚠️  Failed tables: ${result.databaseResults.failed.join(', ')}`);
+      devLog(`   ⚠️  Failed tables: ${result.databaseResults.failed.join(', ')}`);
     }
 
     if (result.errors.length > 0) {
-      console.log(`   ⚠️  Errors: ${result.errors.length}`);
+      devLog(`   ⚠️  Errors: ${result.errors.length}`);
     }
 
     return result;
