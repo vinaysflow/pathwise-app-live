@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Analytics } from '../services/analytics';
 import { useResults } from '../hooks/useResults';
 import SchoolSection from '../components/results/SchoolSection';
 import SchoolDetailModal from '../components/results/SchoolDetailModal';
@@ -46,6 +47,30 @@ const ResultsPage = () => {
     handleCompareSchool, setSelectedSchool,
     setShowUpgrade, loadDataAndMatch,
   } = useResults();
+
+  const hasTrackedRef = React.useRef(false);
+
+  React.useEffect(() => {
+    if (!loading && displaySchools && !hasTrackedRef.current) {
+      hasTrackedRef.current = true;
+      const match = displaySchools.match || [];
+      const reach = displaySchools.reach || [];
+      const safety = displaySchools.safety || [];
+      Analytics.track('Results Page Viewed', {
+        school_count: match.length + reach.length + safety.length,
+        reach_count: reach.length,
+        match_count: match.length,
+        safety_count: safety.length,
+      });
+      Analytics.timeEvent('Results Page Exited');
+    }
+  }, [loading, displaySchools]);
+
+  React.useEffect(() => {
+    return () => {
+      Analytics.track('Results Page Exited');
+    };
+  }, []);
 
   // Loading state
   if (loading) {

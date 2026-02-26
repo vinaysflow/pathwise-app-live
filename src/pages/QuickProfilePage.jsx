@@ -7,6 +7,7 @@ import { StartFreshService } from '../services/data/StartFreshService';
 import { isGpaRequired } from '../utils/gradeUtils';
 import ConfirmDialog from '../components/ui/ConfirmDialog';
 import { useConfirmDialog } from '../hooks/useConfirmDialog';
+import { Analytics } from '../services/analytics';
 
 /**
  * Quick Profile Page - Lightweight onboarding
@@ -42,6 +43,11 @@ export default function QuickProfilePage() {
       navigate(destination, { replace: true });
     }
   }, [profileCompleted, profile, navigate]);
+
+  useEffect(() => {
+    Analytics.track('Profile Setup Started');
+    Analytics.timeEvent('Profile Setup Completed');
+  }, []);
 
   // Feature flag for Start Fresh button (DISABLED - routing issue in production)
   const ENABLE_START_FRESH = false;
@@ -240,6 +246,15 @@ export default function QuickProfilePage() {
       // Navigate: 9th/10th graders → /explore (age-appropriate assessments),
       // 11th/12th graders → /results (full matching).
       const destination = isGpaRequired(profileData.grade) ? '/results' : '/explore';
+
+      Analytics.track('Profile Setup Completed', {
+        grade: profileData.grade,
+        has_gpa: !!profileData.gpa_range,
+        has_test_scores: !!profileData.test_score_range,
+        major_count: Array.isArray(profileData.major) ? profileData.major.length : 0,
+        destination,
+      });
+
       if (import.meta.env.DEV) {
         console.log('[DEBUG][QuickProfile] navigating', { path: destination, grade: profileData.grade });
       }

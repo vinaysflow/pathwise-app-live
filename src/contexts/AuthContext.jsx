@@ -10,6 +10,7 @@ import { StorageHelper } from '../utils/storage';
 import { storageAdapter } from '../lib/storage';
 import { Capacitor } from '@capacitor/core';
 import { syncService } from '../services/sync/SyncService';
+import { Analytics } from '../services/analytics';
 
 /**
  * Authentication Context
@@ -122,6 +123,47 @@ export const AuthProvider = ({ children }) => {
 
         // Notify same-tab listeners (useProfile and others)
         window.dispatchEvent(new Event('profile-updated'));
+
+        Analytics.identify(userId, {
+          $email: data?.email || userMeta?.email,
+          grade: data?.grade,
+          profile_complete: data?.profile_complete || data?.profile_completed,
+          quick_profile: data?.quick_profile,
+          created_at: data?.created_at,
+          subscription_tier: data?.subscription_tier || 'free',
+          market: import.meta.env.VITE_MARKET || 'us',
+        });
+
+        const lastVisit = localStorage.getItem('mypathwiz_last_visit');
+        const firstVisit = localStorage.getItem('mypathwiz_first_visit') || new Date().toISOString();
+
+        const now = new Date().toISOString();
+        const daysSinceLastVisit = lastVisit
+          ? Math.floor((Date.now() - new Date(lastVisit).getTime()) / 86400000)
+          : null;
+        const daysSinceFirstVisit = Math.floor((Date.now() - new Date(firstVisit).getTime()) / 86400000);
+
+        Analytics.track('Session Started', {
+          is_new_user: !lastVisit,
+          days_since_last_visit: daysSinceLastVisit,
+          days_since_first_visit: daysSinceFirstVisit,
+          grade: data?.grade,
+          profile_complete: data?.profile_complete,
+          school_count: 0,
+        });
+
+        localStorage.setItem('mypathwiz_last_visit', now);
+        if (!localStorage.getItem('mypathwiz_first_visit')) {
+          localStorage.setItem('mypathwiz_first_visit', now);
+        }
+
+        Analytics.setUserProperties({
+          last_seen: now,
+          first_seen: firstVisit,
+          grade: data?.grade,
+          profile_complete: data?.profile_complete,
+          days_active: daysSinceFirstVisit,
+        });
 
         // Set role from profile if available
         if (data.grade_level && !userRole) {
@@ -371,6 +413,7 @@ export const AuthProvider = ({ children }) => {
       if (error) throw error;
 
       if (userId) syncService.clearAll(userId);
+      Analytics.reset();
 
       setUser(null);
       setSession(null);

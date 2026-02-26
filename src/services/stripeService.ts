@@ -1,6 +1,7 @@
 import { loadStripe, Stripe } from '@stripe/stripe-js';
 import { Capacitor } from '@capacitor/core';
 import { supabase } from '../lib/supabase';
+import { Analytics } from './analytics';
 
 // ── Stripe.js (client-side redirect) ──────────────────────────────────────
 let stripePromise: Promise<Stripe | null>;
@@ -90,8 +91,17 @@ export const redirectToCheckout = async (
     throw new Error('Stripe Price ID is not configured. Please check environment variables.');
   }
 
+  Analytics.track('Checkout Started', {
+    price_id: priceId,
+    source: window.location.pathname,
+  });
+
   const result = await createCheckoutSession(priceId, userId, userEmail);
   if ('error' in result) throw new Error(result.error);
+
+  Analytics.setUserProperties({
+    last_checkout_attempt: new Date().toISOString(),
+  });
 
   // Prefer session.url (modern Stripe API) over redirectToCheckout (deprecated)
   if (result.url) {

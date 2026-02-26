@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { EssayService } from '../services/essays/EssayService';
 import { EssayAnalyzer } from '../components/essay/EssayAnalyzer';
@@ -10,6 +10,7 @@ import { UpgradeModal } from '../components/UpgradeModal';
 import ConfirmDialog from '../components/ui/ConfirmDialog';
 import { useConfirmDialog } from '../hooks/useConfirmDialog';
 import toast from 'react-hot-toast';
+import { Analytics } from '../services/analytics';
 
 /**
  * Essays Page - Essay management and tracking
@@ -52,6 +53,23 @@ const EssaysPage = () => {
   const [reuseSuggestions, setReuseSuggestions] = useState([]);
   const [showReuseSuggestions, setShowReuseSuggestions] = useState(false);
   const [checkingReuse, setCheckingReuse] = useState(false);
+
+  // Page view + dwell time tracking
+  const hasTrackedRef = useRef(false);
+  useEffect(() => {
+    if (!loading && essays && !hasTrackedRef.current) {
+      hasTrackedRef.current = true;
+      Analytics.track('Essays Page Viewed', {
+        essay_count: essays.length,
+        completed_count: essays.filter(e => e.status === 'completed').length,
+      });
+      Analytics.timeEvent('Essays Page Exited');
+    }
+  }, [loading, essays]);
+
+  useEffect(() => {
+    return () => { Analytics.track('Essays Page Exited'); };
+  }, []);
 
   // Load essays on mount
   useEffect(() => {

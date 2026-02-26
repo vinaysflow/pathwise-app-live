@@ -5,6 +5,7 @@ import { PRICING } from '../config/pricing';
 import { redirectToCheckout } from '../services/stripeService';
 import { useAuth } from '../contexts/AuthContext';
 import { useSubscription } from '../hooks/useSubscription';
+import { Analytics } from '../services/analytics';
 
 const FAQS = [
   {
@@ -27,7 +28,20 @@ const PricingPage: React.FC = () => {
   const [loading, setLoading] = React.useState<'monthly' | 'annual' | null>(null);
   const [error, setError] = React.useState<string | null>(null);
 
+  React.useEffect(() => {
+    Analytics.track('Pricing Page Viewed', {
+      source: document.referrer || 'direct',
+      utm_source: new URLSearchParams(window.location.search).get('utm_source'),
+      current_tier: tier,
+      is_premium: isPremium,
+    });
+  }, []);
+
   const handleCheckout = async (plan: 'monthly' | 'annual') => {
+    Analytics.track('Pricing Plan Selected', {
+      plan: plan === 'annual' ? 'premium_annual' : 'premium_monthly',
+    });
+
     if (!user?.id || !user?.email) {
       setError('Please sign in to upgrade');
       return;

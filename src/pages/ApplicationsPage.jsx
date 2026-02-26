@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { SchoolService } from '../services/schools';
@@ -11,6 +11,7 @@ import { useNavigate } from 'react-router-dom';
 import { useVidFeatureFlag } from '../hooks/useVidFeatureFlag';
 import ErrorBoundary from '../components/error/ErrorBoundary';
 import VidExecutionCoach from '../components/vid/companions/VidExecutionCoach';
+import { Analytics } from '../services/analytics';
 
 const STATUS_OPTIONS = [
   { value: 'not_started', label: 'Not Started' },
@@ -116,6 +117,17 @@ const ApplicationsPage = () => {
     fetchApplications();
   }, [user]);
 
+  const hasTrackedAppsRef = useRef(false);
+  useEffect(() => {
+    if (!loading && applications && !hasTrackedAppsRef.current) {
+      hasTrackedAppsRef.current = true;
+      Analytics.track('Applications Page Viewed', {
+        application_count: applications.length,
+        submitted_count: applications.filter(a => a.status === 'submitted').length,
+      });
+    }
+  }, [loading, applications]);
+
   const handleStatusChange = async (appId, newStatus) => {
     try {
       setUpdating(appId);
@@ -172,6 +184,12 @@ const ApplicationsPage = () => {
       if (import.meta.env.DEV) console.log(`🗑️ Removing application: ${schoolName} (ID: ${appId}, Category: ${category})`);
 
       await ApplicationsService.delete(appId);
+
+      Analytics.track('School Removed from List', {
+        school_name: schoolName,
+        classification: category,
+        trigger: 'manual_remove',
+      });
 
       // Update local state
       setApplications(prev => prev.filter(app => app.id !== appId));

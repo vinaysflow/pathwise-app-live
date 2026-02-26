@@ -13,6 +13,7 @@ import { hasProgramData } from '../services/matching/utils/dataExtractors';
 import { getUserProfile as getProfileFromDB } from '../services/profileService';
 import { logSchoolAdded, logSchoolDetailViewed } from '../utils/activityLogger';
 import { convertProfileForMatching } from '../utils/convertProfileForMatching';
+import { Analytics } from '../services/analytics';
 import { normalizeStudentProfile } from '../types/StudentProfile.types';
 import { useStatePersistence } from './useStatePersistence';
 import { useProfile } from './useProfile';
@@ -500,6 +501,14 @@ export function useResults() {
           })
         };
         return newState;
+      });
+
+      Analytics.track('School Added to List', {
+        school_name: school.name,
+        classification: school.category || 'match',
+        admission_probability: school.admissionProbability || 50,
+        source_page: 'results',
+        total_schools_after: applications.length + 1,
       });
 
       await logSchoolAdded(

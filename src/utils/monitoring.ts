@@ -6,6 +6,7 @@
  */
 
 import { storageAdapter } from '../lib/storage';
+import { Analytics } from '../services/analytics';
 
 interface ErrorContext {
   userId?: string;
@@ -37,12 +38,7 @@ export function logError(
     console.error('🚨 Production Error:', errorObj, context);
   }
 
-  // In production, send to error tracking service
-  // Example: Sentry.captureException(errorObj, { extra: context });
-  if (import.meta.env.PROD) {
-    // TODO: Integrate with Sentry, LogRocket, or similar
-    // Sentry.captureException(errorObj, { extra: context });
-  }
+  Analytics.track('Error', { message: errorObj.message, ...context });
   
   // Store in localStorage for debugging (both dev and prod for now)
   try {
@@ -74,12 +70,11 @@ export function logPerformance(metric: PerformanceMetric): void {
     console.log(`⏱️ Performance: ${metric.name} took ${metric.duration}ms`, metric.metadata);
   }
 
-  // In production, send to analytics service
-  // Example: analytics.track('performance', metric);
-  if (import.meta.env.PROD) {
-    // TODO: Integrate with analytics service
-    // analytics.track('performance', metric);
-  }
+  Analytics.track('performance', {
+    metric_name: metric.name,
+    duration: metric.duration,
+    ...metric.metadata,
+  });
 }
 
 /**
@@ -93,12 +88,7 @@ export function trackAction(
     console.log(`📊 Action: ${action}`, properties);
   }
 
-  // In production, send to analytics service
-  // Example: analytics.track(action, properties);
-  if (import.meta.env.PROD) {
-    // TODO: Integrate with analytics service
-    // analytics.track(action, properties);
-  }
+  Analytics.track(action, properties);
 }
 
 /**

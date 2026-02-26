@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
@@ -22,6 +22,7 @@ import { GuidanceCard } from '../components/dashboard/GuidanceCard';
 import VidExploreCompanion from '../components/vid/companions/VidExploreCompanion';
 import VidStrategicAdvisor from '../components/vid/companions/VidStrategicAdvisor';
 import VidExecutionCoach from '../components/vid/companions/VidExecutionCoach';
+import { Analytics } from '../services/analytics';
 
 /**
  * Dashboard Page - Real Supabase Data
@@ -124,6 +125,23 @@ const DashboardPage = () => {
 
     loadDashboardData();
   }, [user]);
+
+  // Dashboard page view tracking
+  const hasTrackedDashRef = useRef(false);
+  useEffect(() => {
+    if (!loading && !hasTrackedDashRef.current) {
+      hasTrackedDashRef.current = true;
+      Analytics.track('Dashboard Viewed', {
+        grade: normalizedProfile?.grade,
+        profile_complete: rawProfile?.profile_complete,
+        days_since_signup: rawProfile?.created_at
+          ? Math.floor((Date.now() - new Date(rawProfile.created_at).getTime()) / 86400000)
+          : null,
+        school_count: applications?.length || 0,
+        is_returning: true,
+      });
+    }
+  }, [loading]);
 
   // India test timeline (SAT/TOEFL) - additive, localStorage-backed
   useEffect(() => {

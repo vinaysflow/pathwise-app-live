@@ -14,6 +14,10 @@ import ProtectedRoute, { PublicOnlyRoute } from './components/auth/ProtectedRout
 // Error Boundary
 import ErrorBoundary from './components/error/ErrorBoundary';
 
+// Analytics
+import { Analytics } from './services/analytics';
+import { PageTracker } from './components/analytics/PageTracker';
+
 // Pages (lazy loaded for code splitting)
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const MarketingPreview = lazy(() => import('./pages/MarketingPreview')); // NEW: Complete marketing landing page
@@ -56,6 +60,10 @@ const MobileWelcomeScreen = lazy(() => import('./components/mobile/MobileWelcome
  */
 
 function App() {
+  React.useEffect(() => {
+    Analytics.init();
+  }, []);
+
   if (import.meta.env.DEV) {
     // eslint-disable-next-line no-console
     console.log('🌍 MarketConfig:', { market: MarketConfig.market });
@@ -63,6 +71,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <PageTracker />
       <NetworkStatusProvider>
       <AuthProvider>
         <Toaster

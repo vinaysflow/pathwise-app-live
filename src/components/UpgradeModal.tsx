@@ -4,6 +4,7 @@ import { Capacitor } from '@capacitor/core';
 import { PRICING } from '../config/pricing';
 import { redirectToCheckout } from '../services/stripeService';
 import { useAuth } from '../contexts/AuthContext';
+import { Analytics } from '../services/analytics';
 
 interface UpgradeModalProps {
   isOpen: boolean;
@@ -57,6 +58,21 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
   const [loading, setLoading] = React.useState<'monthly' | 'annual' | null>(null);
   const [error, setError] = React.useState<string | null>(null);
 
+  const hasTrackedPaywall = React.useRef(false);
+  React.useEffect(() => {
+    if (isOpen && !hasTrackedPaywall.current) {
+      hasTrackedPaywall.current = true;
+      Analytics.track('Paywall Shown', {
+        trigger: feature,
+        feature_name: feature,
+        current_usage: currentCount,
+        limit,
+        page: window.location.pathname,
+      });
+    }
+    if (!isOpen) hasTrackedPaywall.current = false;
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   // Defensive: use fallback if feature is undefined or not in FEATURE_MESSAGES
@@ -64,7 +80,21 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
   const monthlyPlan = PRICING.premium_monthly;
   const annualPlan = PRICING.premium_annual;
 
+  const handleDismiss = () => {
+    Analytics.track('Paywall Dismissed', {
+      trigger: feature,
+      feature_name: feature,
+    });
+    onClose();
+  };
+
   const handleUpgrade = async (plan: 'monthly' | 'annual') => {
+    Analytics.track('Upgrade CTA Clicked', {
+      trigger: feature,
+      source: 'paywall_modal',
+      plan: plan === 'annual' ? 'premium_annual' : 'premium_monthly',
+    });
+
     if (!user?.id || !user?.email) {
       setError('Please sign in to upgrade');
       return;
@@ -99,14 +129,14 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-        onClick={onClose}
+        onClick={handleDismiss}
       />
 
       {/* Modal */}
       <div className="relative bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-white/10">
         {/* Close button */}
         <button
-          onClick={onClose}
+          onClick={handleDismiss}
           className="absolute top-4 right-4 text-white/60 hover:text-white"
         >
           <X size={20} />

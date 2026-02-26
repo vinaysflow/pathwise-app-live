@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
 import { Capacitor } from '@capacitor/core';
+import { Analytics } from '../services/analytics';
 
 /**
  * Authentication Page
@@ -23,6 +24,12 @@ const AuthPage = () => {
   const { signIn, signUp, signInWithGoogle } = useAuth();
   const navigate = useNavigate();
 
+  useEffect(() => {
+    if (mode === 'signup') {
+      Analytics.track('Sign Up Form Viewed');
+    }
+  }, [mode]);
+
   const handleGoogleSignIn = async () => {
     setError('');
     setGoogleLoading(true);
@@ -30,6 +37,8 @@ const AuthPage = () => {
       const { error: oauthError } = await signInWithGoogle();
       if (oauthError) {
         setError(oauthError.message || 'Google sign-in is not available yet');
+      } else {
+        Analytics.track('Login Completed', { method: 'google' });
       }
     } catch (err) {
       setError(err.message || 'Google sign-in failed. Please try again.');
@@ -60,9 +69,10 @@ const AuthPage = () => {
       if (result.error) {
         setError(result.error.message);
       } else if (mode === 'signup') {
-        // New users need to complete QuickProfile first
+        Analytics.track('Sign Up Completed', { method: 'email', source: document.referrer || 'direct' });
         navigate('/profile-setup');
       } else {
+        Analytics.track('Login Completed', { method: 'email' });
         navigate(result.profileComplete ? '/dashboard' : '/profile-setup');
       }
     } catch (err) {

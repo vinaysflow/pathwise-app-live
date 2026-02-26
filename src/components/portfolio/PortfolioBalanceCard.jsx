@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import PortfolioStatBox from './PortfolioStatBox';
 import BalanceScoreDisplay from './BalanceScoreDisplay';
 import SmartRecommendations from './SmartRecommendations';
+import { Analytics } from '../../services/analytics';
 
 /**
  * PortfolioBalanceCard - Container Lego Brick Component
@@ -30,6 +31,23 @@ const PortfolioBalanceCard = ({ portfolioBalance, student, applications, allScho
   }
 
   const { safety, match, reach, possible, total, score, riskLevel, riskColor, recommendations } = portfolioBalance;
+
+  const hasTrackedRef = useRef(false);
+  useEffect(() => {
+    if (portfolioBalance && !hasTrackedRef.current) {
+      hasTrackedRef.current = true;
+      Analytics.track('Portfolio Balance Score Viewed', {
+        reach_count: reach,
+        match_count: match,
+        safety_count: safety,
+        possible_count: possible,
+        total_schools: total,
+        balance_score: score,
+        risk_level: riskLevel,
+        is_balanced: riskLevel === 'LOW RISK',
+      });
+    }
+  }, [portfolioBalance]);
 
   return (
     <div className="glass rounded-xl p-5 md:p-6">
