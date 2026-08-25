@@ -268,11 +268,11 @@ describe('ContextAssemblerService', () => {
         if (table === 'list_schools') {
           return {
             select: vi.fn((cols: string) => {
-              // V2: matching intelligence fetch (has fit_score columns)
+              // Canonical portfolio fetch includes fit_score columns
               if (cols && cols.includes('fit_score')) {
                 return {
                   eq: vi.fn().mockResolvedValue({
-                    data: options.listSchoolsV2Error ? null : (options.listSchoolsV2 ?? null),
+                    data: options.listSchoolsV2Error ? null : (options.listSchoolsV2 ?? mockListSchools),
                     error: options.listSchoolsV2Error ?? null,
                   }),
                 };
@@ -345,7 +345,6 @@ describe('ContextAssemblerService', () => {
         userGoalsError: { message: 'fail' },
         scholarshipError: { message: 'fail' },
         behavioralProfileError: { message: 'fail' },
-        listSchoolsV2Error: { message: 'fail' },
       });
 
       const ctx = await ContextAssemblerService.assembleContext('user-123');
@@ -357,9 +356,10 @@ describe('ContextAssemblerService', () => {
       expect(ctx.applicationState).toBeDefined();
       expect(ctx.applicationState.totalApplications).toBe(3);
 
-      // V2 fields are undefined (failed gracefully)
+      // Optional V2 fields fail gracefully
       expect(ctx.explorationContext).toBeUndefined();
-      expect(ctx.matchingIntelligence).toBeUndefined();
+      // Matching now derives from canonical school portfolio and should still exist
+      expect(ctx.matchingIntelligence).toBeDefined();
       expect(ctx.goalProgress).toBeUndefined();
       expect(ctx.scholarshipContext).toBeUndefined();
       expect(ctx.graphSummary).toBeUndefined();
@@ -449,6 +449,14 @@ describe('ContextAssemblerService', () => {
       expect(ctx.matchingIntelligence?.topSchools).toHaveLength(2);
       expect(ctx.matchingIntelligence?.topSchools[0].schoolName).toBe('MIT'); // sorted by fitScore desc
       expect(ctx.matchingIntelligence?.portfolioGrade).toBeDefined();
+
+      // Workstream 3/4: reverseEngineeringSnapshot, contextFreshness
+      expect(ctx.reverseEngineeringSnapshot).toBeDefined();
+      expect(ctx.reverseEngineeringSnapshot?.nextActions).toBeDefined();
+      expect(ctx.reverseEngineeringSnapshot?.confidence).toMatch(/^(high|medium|low)$/);
+      expect(ctx.contextFreshness).toBeDefined();
+      expect(ctx.contextFreshness?.lastProfileUpdateAt).toBeDefined();
+      expect(typeof ctx.contextFreshness?.isStale).toBe('boolean');
     });
 
     // ── Test 4: SNAPSHOT REGRESSION — V1 fields unchanged ────────────
@@ -483,9 +491,11 @@ describe('ContextAssemblerService', () => {
       expect(Array.isArray(ctx.applicationState.essaysInProgress)).toBe(true);
       expect(Array.isArray(ctx.applicationState.upcomingDeadlines)).toBe(true);
 
-      // V2 fields all undefined
+      // Optional V2 fields without data
       expect(ctx.explorationContext).toBeUndefined();
-      expect(ctx.matchingIntelligence).toBeUndefined();
+      // Matching derives from canonical school portfolio
+      expect(ctx.matchingIntelligence).toBeDefined();
+      expect(ctx.matchingIntelligence?.topSchools).toHaveLength(3);
       expect(ctx.goalProgress).toBeUndefined();
       expect(ctx.scholarshipContext).toBeUndefined();
       expect(ctx.graphSummary).toBeUndefined();

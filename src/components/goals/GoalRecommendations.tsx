@@ -120,7 +120,7 @@ export default function GoalRecommendations({
                 </div>
                 <div className="flex gap-2 mt-3">
                   <button
-                    onClick={() => navigate(`/schools/${rec.school.id}`)}
+                    onClick={() => navigate(`/schools?q=${encodeURIComponent(rec.school.name || '')}`)}
                     className="flex-1 px-3 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-white text-sm transition-colors"
                   >
                     View Details

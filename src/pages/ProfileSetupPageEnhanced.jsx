@@ -391,6 +391,8 @@ export default function ProfileSetupPageEnhanced() {
           demographics: profileData.demographics,
           first_generation: profileData.first_generation,
           high_school: profileData.high_school,
+          extracurriculars: profileData.extracurriculars,
+          awards: profileData.awards,
         });
 
         if (updateError) {

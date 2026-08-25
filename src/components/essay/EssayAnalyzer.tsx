@@ -26,6 +26,8 @@ import { EssayAnalyzer as EssayAnalyzerService } from '../../services/essays/cor
 import { EssayAIService } from '../../services/essays/ai/EssayAIService';
 import { CriticalReasoningService } from '../../services/essays/reasoning/CriticalReasoningService';
 import { CriticalReasoningPanel } from './CriticalReasoningPanel';
+import { VidyaCoachingPanel } from './VidyaCoachingPanel';
+import { VidyaService } from '../../services/essays/vidya';
 import type { Essay } from '../../services/essays/types/Essay.types';
 import { useFeatureGate } from '../../hooks/useFeatureGate';
 import { UpgradeModal } from '../UpgradeModal';
@@ -64,7 +66,12 @@ export const EssayAnalyzer: React.FC<EssayAnalyzerProps> = ({
   essayText,
   onTextChange,
   debounceDelay = DEFAULTS.debounceDelay,
-  minCharacters = DEFAULTS.minCharacters
+  minCharacters = DEFAULTS.minCharacters,
+  essayPrompt = '',
+  essayType = 'personal_statement',
+  wordLimit,
+  essayId,
+  binding,
 }) => {
   const [analysis, setAnalysis] = useState<EssayAnalysis | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -385,6 +392,32 @@ export const EssayAnalyzer: React.FC<EssayAnalyzerProps> = ({
               className="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg text-sm transition-colors"
             >
               Unlock Critical Reasoning
+            </button>
+          </div>
+        )
+      )}
+
+      {/* AI Coach Tab — Vidya Socratic coaching with school/prompt binding */}
+      {activeTab === 'coach' && (
+        canAccessFeature('aiCoaching').allowed ? (
+          <VidyaCoachingPanel
+            essayContent={essayText}
+            essayPrompt={essayPrompt || 'College essay'}
+            essayType={essayType}
+            wordLimit={wordLimit}
+            essayId={essayId}
+            binding={binding}
+            isEnabled={true}
+            onUpgradeClick={() => setShowUpgrade(true)}
+          />
+        ) : (
+          <div className="bg-white/5 rounded-lg p-6 text-center">
+            <p className="text-white/70 text-sm mb-2">AI Coach is a Premium feature.</p>
+            <button
+              onClick={() => setShowUpgrade(true)}
+              className="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg text-sm transition-colors"
+            >
+              Unlock AI Coach
             </button>
           </div>
         )

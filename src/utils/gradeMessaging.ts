@@ -12,6 +12,51 @@ export function getGradeMessaging(grade: string, country: 'US' | 'India'): Grade
   const isIndia = country === 'India';
 
   switch (grade) {
+    case '6th':
+      return {
+        choiceHeadline: "Let's explore what you enjoy learning",
+        choiceSubtext: isIndia
+          ? "This is a great time to build study habits and try different activities."
+          : "No pressure - focus on curiosity, good habits, and trying new activities.",
+        goalDrivenLabel: 'I am curious about a subject or career',
+        goalDrivenDesc: 'We will explore what that looks like and what skills connect to it',
+        explorationLabel: 'Help me discover what I like',
+        explorationDesc: 'Find interests through fun questions and activities',
+        validationTone: 'encouraging',
+        showAlternatives: false,
+        emphasizeTimeline: false,
+        yearsRemaining: 6
+      };
+    case '7th':
+      return {
+        choiceHeadline: "Let's build your learning foundation",
+        choiceSubtext: isIndia
+          ? "Small habits now can make a big difference later. Let's focus on growth."
+          : "This is a great year to strengthen fundamentals and explore interests.",
+        goalDrivenLabel: "I have a subject I'm excited about",
+        goalDrivenDesc: 'We will connect it to projects and activities',
+        explorationLabel: 'Help me explore options',
+        explorationDesc: 'Try different areas to see what fits',
+        validationTone: 'encouraging',
+        showAlternatives: false,
+        emphasizeTimeline: false,
+        yearsRemaining: 5
+      };
+    case '8th':
+      return {
+        choiceHeadline: "Let's get ready for high school",
+        choiceSubtext: isIndia
+          ? "This year is about building strong habits and exploring interests."
+          : "You can start shaping your interests and activities now.",
+        goalDrivenLabel: 'I want to focus on a few interests',
+        goalDrivenDesc: 'We will plan small steps to build depth',
+        explorationLabel: 'Help me explore options',
+        explorationDesc: 'Discover what you might enjoy in high school',
+        validationTone: 'encouraging',
+        showAlternatives: false,
+        emphasizeTimeline: true,
+        yearsRemaining: 4
+      };
     case '9th':
       return {
         choiceHeadline: "Let's start your college journey!",
@@ -98,12 +143,18 @@ export function getValidationMessage(
   country: 'US' | 'India',
   gaps?: GapAnalysis
 ): GradeAwareMessage {
-  const yearsRemaining = grade === '9th' ? 4 : grade === '10th' ? 3 : grade === '11th' ? 2 : 1;
+  const yearsRemaining = grade === '6th' ? 7
+    : grade === '7th' ? 6
+    : grade === '8th' ? 5
+    : grade === '9th' ? 4
+    : grade === '10th' ? 3
+    : grade === '11th' ? 2
+    : 1;
   const isIndia = country === 'India';
   const schoolName = school.name || 'this school';
 
-  // 9th Grade: Always encouraging, focus on the journey
-  if (grade === '9th') {
+  // Grades 6-9: Always encouraging, focus on the journey
+  if (grade === '6th' || grade === '7th' || grade === '8th' || grade === '9th') {
     return {
       headline: `${schoolName} is a great aspiration!`,
       subtext: `You have ${yearsRemaining} years to build toward this goal. ${

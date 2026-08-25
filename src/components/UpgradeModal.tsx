@@ -21,7 +21,7 @@ const FEATURE_MESSAGES = {
   },
   scholarships: {
     title: 'Unlock more scholarships',
-    description: 'Get access to our full scholarship database'
+    description: 'Get access to Scholarship and Grant information'
   },
   essays: {
     title: 'Get AI essay feedback',
@@ -176,26 +176,13 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
           >
             <div className="flex justify-between items-center">
               <div className="text-left">
-                <div className="flex items-center gap-2">
-                  <span className="font-semibold text-white">Annual</span>
-                  <span className="text-xs px-2 py-0.5 bg-white/20 rounded-full text-white">
-                    Save ${annualPlan.savings}
-                  </span>
-                </div>
-                <span className="text-white/80 text-sm">
-                  ${(annualPlan.price / 12).toFixed(2)}/mo
-                </span>
+                <p className="text-white/80 text-sm">
+                  ${annualPlan.price}/year for the first 500 users- yearly plan
+                </p>
               </div>
               <div className="text-right">
-                <div className="flex items-center gap-2 justify-end">
-                  <span className="text-xl font-bold text-white">
-                    ${annualPlan.price}
-                  </span>
-                  <span className="text-white/60 text-sm">/year</span>
-                  <span className="line-through text-white/40 text-sm">
-                    ${annualPlan.regularPrice}/yr
-                  </span>
-                </div>
+                <span className="text-xl font-bold text-white">${annualPlan.price}</span>
+                <span className="text-white/60 text-sm">/year</span>
               </div>
             </div>
             {loading === 'annual' && (
@@ -211,7 +198,9 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
           >
             <div className="flex justify-between items-center">
               <div className="text-left">
-                <span className="font-semibold text-white">Monthly</span>
+                <p className="text-white/80 text-sm">
+                  ${monthlyPlan.price}/month for the first 500 users- monthly plan
+                </p>
               </div>
               <div className="text-right">
                 <span className="text-xl font-bold text-white">
@@ -232,7 +221,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
         )}
 
         <div className="text-center text-sm text-yellow-400 font-medium">
-          🔥 Early adopter pricing — only for our first 100 students
+          Early adopter pricing is limited to the first 500 users.
         </div>
 
         {/* Features list */}

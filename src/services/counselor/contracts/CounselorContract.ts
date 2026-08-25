@@ -20,27 +20,62 @@ export interface CounselorClientContext {
   studentContext: StudentContext;
   applicationState?: ApplicationState;
   behavioralSignals?: BehavioralSignals;
+  schoolPortfolio?: SchoolPortfolioContext;
 
   // ── Enriched Context (V2 — all optional, existing callers unaffected) ──
   explorationContext?: ExplorationContext;
   matchingIntelligence?: MatchingIntelligence;
+  /** Retrieval adapter enrichment (pgvector/snippets); optional, ignored if empty */
+  retrievalSignals?: {
+    schoolIds?: string[];
+    promptIds?: string[];
+    snippets?: Array<{ text: string; score: number }>;
+  };
   goalProgress?: GoalProgress;
   scholarshipContext?: ScholarshipContext;
   narrativeContext?: NarrativeContext;
   graphSummary?: IdentityGraphSummary;
+  microAssessment?: MicroAssessmentSummary;
 
   // ── Grade-Aware Context (V3 — underclassman support) ──
   underclassmanContext?: UnderclassmanContext;
   counselingPreferences?: CounselingPreferences;
   counselingStage?: string;
+  /** Reverse-engineered snapshot for underclassmen (9-11): goals, gaps, next actions */
+  reverseEngineeringSnapshot?: ReverseEngineeringSnapshot;
+
+  // ── Profile evolution (Workstream 4) ──
+  /** ISO timestamp of last profile update */
+  profileUpdatedAt?: string;
+  /** Summary of recent changes (when available) */
+  profileDiffSummary?: string;
+  /** Context freshness for stale-context safeguards */
+  contextFreshness?: ContextFreshness;
+}
+
+/** Reverse-engineered snapshot: primary goal, gaps, next actions, risk flags */
+export interface ReverseEngineeringSnapshot {
+  primaryGoal?: string;
+  topGaps: string[];
+  nextActions: Array<{ action: string; timeWindow: string; whyItMatters: string }>;
+  riskFlags: string[];
+  confidence: 'high' | 'medium' | 'low';
+}
+
+/** Stale-context metadata — Vidya uses this to ask clarifying question when stale */
+export interface ContextFreshness {
+  lastProfileUpdateAt: string;
+  ageHours: number;
+  isStale: boolean;
+  staleThresholdHours: number;
 }
 
 /** Student profile information */
 export interface StudentContext {
-  /** Student's grade level (9-12) */
-  grade: 9 | 10 | 11 | 12;
+  /** Student's grade level (6-12) */
+  grade: 6 | 7 | 8 | 9 | 10 | 11 | 12;
   /** Human-readable grade level */
-  gradeLevel: 'freshman' | 'sophomore' | 'junior' | 'senior';
+  gradeLevel: 'middle_school' | 'freshman' | 'sophomore' | 'junior' | 'senior';
   /** GPA range [min, max] or null if unknown */
   gpaRange: [number, number] | null;
   /** Test score ranges or null if not taken */
@@ -176,6 +211,40 @@ export interface MatchingIntelligence {
   portfolioGrade: string;
 }
 
+/** Canonical portfolio view derived from user-added schools */
+export interface SchoolPortfolioContext {
+  tierApplied: 'free' | 'premium';
+  totalSchools: number;
+  detailedLimit: number;
+  detailedSchools: Array<{
+    schoolName: string;
+    schoolId: string;
+    classification: 'reach' | 'match' | 'safety';
+    status: string;
+    deadline?: string;
+    deadlineType?: string;
+    fitScore?: number;
+    dimensions?: Record<string, number>;
+    dealBreakers?: string[];
+    explanation?: string;
+    medianEarnings10yr?: number;
+  }>;
+  compressedRemainder?: {
+    schoolCount: number;
+    byClassification: {
+      reach: number;
+      match: number;
+      safety: number;
+    };
+    byStatus: Record<string, number>;
+    nearestDeadline?: {
+      school: string;
+      date: string;
+      type: string;
+    };
+  };
+}
+
 /** Goals and gap analysis from the GoalService */
 export interface GoalProgress {
   activeGoals: Array<{
@@ -242,8 +311,14 @@ export interface ProfileUpdateSuggestion {
 // GRADE-AWARE CONTEXT TYPES (V3)
 // ============================================
 
-/** Underclassman-specific context for grades 9-10 */
+/** Underclassman-specific context for grades 6-10 */
 export interface UnderclassmanContext {
+  // Grades 6-8 fields
+  middleSchoolContext?: {
+    studyHabits?: string[];
+    interests?: string[];
+    activitySampling?: string[];
+  };
   // Grade 9 fields
   courseRigor?: { currentHonorsAP: number; availableNext: string[] };
   activityBreadth?: { count: number; categories: string[] };
@@ -252,6 +327,19 @@ export interface UnderclassmanContext {
   psatScore?: number;
   activityDepth?: { activities: string[]; leadershipRoles: number };
   collegePreferences?: { size?: string; location?: string; vibe?: string };
+}
+
+/** Microassessment summary (schema-only; data may arrive later) */
+export interface MicroAssessmentSummary {
+  grade: 6 | 7 | 8 | 9 | 10 | 11 | 12;
+  overallScore?: number;
+  strengths?: string[];
+  weaknesses?: string[];
+  academicReadiness?: { score?: number; recommendations?: string[] };
+  testPrep?: { score?: number; recommendations?: string[] };
+  activities?: { score?: number; recommendations?: string[] };
+  careerMajor?: { score?: number; recommendations?: string[] };
+  collegeReadiness?: { score?: number; recommendations?: string[] };
 }
 
 /** Counseling tone and framing preferences derived from gradeMessaging */

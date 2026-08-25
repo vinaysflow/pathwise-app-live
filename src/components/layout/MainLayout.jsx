@@ -3,7 +3,6 @@ import { Outlet } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Header from './Header';
 import BottomTabBar from './BottomTabBar';
-import AlphaBadge from '../branding/AlphaBadge';
 import { useNetworkStatus } from '../../lib/networkStatus';
 import { useVidFeatureFlag } from '../../hooks/useVidFeatureFlag';
 import ErrorBoundary from '../error/ErrorBoundary';
@@ -26,9 +25,6 @@ const MainLayout = () => {
 
   return (
     <div className="gradient-bg min-h-screen-dvh flex" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
-      {/* Alpha Badge */}
-      <AlphaBadge />
-
       {/* Sidebar Navigation - Hidden on mobile, visible on desktop */}
       <div className="hidden lg:block">
         <Sidebar />
@@ -47,7 +43,7 @@ const MainLayout = () => {
         <Header />
 
         {/* Page Content */}
-        <main className="flex-1 overflow-y-auto p-4 md:p-6 pb-24 md:pb-6">
+        <main className="flex-1 overflow-y-auto p-4 md:p-6 pb-24 lg:pb-6">
           <div className="max-w-7xl mx-auto">
             <Outlet />
           </div>

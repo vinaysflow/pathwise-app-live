@@ -1,5 +1,6 @@
 export { VidyaService } from './VidyaService';
 export type {
+  EssayBinding,
   VidyaMessage,
   VidyaMessageMetadata,
   VidyaSession,

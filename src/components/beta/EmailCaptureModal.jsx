@@ -33,8 +33,7 @@ const EmailCaptureModal = ({ isOpen, onClose, onSuccess }) => {
           body: JSON.stringify({
             email: email.trim().toLowerCase(),
             role,
-            source: 'landing_page',
-            status: 'pending'
+            source: 'landing_page'
           })
         }
       );

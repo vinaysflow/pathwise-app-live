@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest",
+    "test:synthetic": "vitest run tests/synthetic/ src/services/intelligence/",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "test:e2e": "bash scripts/test-e2e.sh",
     "test:e2e:auto": "bash scripts/test-e2e.sh",

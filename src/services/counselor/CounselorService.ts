@@ -14,8 +14,8 @@
  *   clientContext: assembled by ContextAssemblerService
  *
  * Configuration:
- *   VITE_VIDYA_API_URL - Vidya API base URL (default: http://localhost:4000)
- *   VITE_VIDYA_API_KEY - API key obtained from Vidya admin
+ *   Uses Supabase Edge Function `vidya-proxy`
+ *   (no client-side Vidya API key required)
  */
 
 import { logError, logPerformance, startTimer } from '../../utils/monitoring';
@@ -25,6 +25,7 @@ import type {
   CounselorSendMessageResponse,
   CounselorMessageMetadata,
 } from './contracts/CounselorContract';
+import { VidyaProxyClient } from '../vidyaProxy';
 
 // ============================================
 // TYPES
@@ -67,10 +68,6 @@ export interface CounselorResult {
 // ============================================
 
 export class CounselorService {
-  // Configuration (shared with VidyaService)
-  private static readonly API_URL_ENV = 'VITE_VIDYA_API_URL';
-  private static readonly API_KEY_ENV = 'VITE_VIDYA_API_KEY';
-  private static readonly DEFAULT_API_URL = 'http://localhost:4000';
   private static readonly MAX_RETRIES = 3;
   private static readonly RETRY_DELAY = 1000;
 
@@ -91,10 +88,7 @@ export class CounselorService {
    * Check if the counselor service is available.
    */
   static isConfigured(): boolean {
-    // In development, Vidya API accepts unauthenticated requests
-    if (import.meta.env.DEV) return true;
-    const apiKey = import.meta.env[this.API_KEY_ENV];
-    return !!apiKey && apiKey.length > 0;
+    return true;
   }
 
   /**
@@ -220,10 +214,7 @@ export class CounselorService {
     if (!sessionId) return;
 
     try {
-      const url = this.getApiUrl();
-      await this.fetchWithAuth(`${url}/api/tutor/session/${sessionId}/end`, {
-        method: 'POST',
-      });
+      await VidyaProxyClient.endSession({ sessionId });
     } catch (error) {
       console.warn('Failed to end counselor session:', error);
     } finally {
@@ -256,56 +247,6 @@ export class CounselorService {
   // PRIVATE METHODS
   // ============================================
 
-  private static getApiUrl(): string {
-    return import.meta.env[this.API_URL_ENV] || this.DEFAULT_API_URL;
-  }
-
-  private static getApiKey(): string | null {
-    const key = import.meta.env[this.API_KEY_ENV];
-    if (!key) {
-      // In development, Vidya API allows unauthenticated requests
-      if (import.meta.env.DEV) {
-        return null;
-      }
-      throw new Error('Vidya API key not configured (VITE_VIDYA_API_KEY)');
-    }
-    return key;
-  }
-
-  private static async fetchWithAuth(
-    url: string,
-    options: RequestInit = {}
-  ): Promise<Response> {
-    const apiKey = this.getApiKey();
-
-    const headers: Record<string, string> = {
-      'Content-Type': 'application/json',
-      ...(options.headers as Record<string, string> || {}),
-    };
-    // Only send Authorization header if we have a key.
-    // Vidya API allows unauthenticated requests in dev mode.
-    if (apiKey) {
-      headers['Authorization'] = `Bearer ${apiKey}`;
-    }
-
-    const response = await fetch(url, {
-      ...options,
-      headers,
-      signal: options.signal || AbortSignal.timeout(30000),
-    });
-
-    if (!response.ok) {
-      const errorBody = await response.json().catch(() => ({}));
-      const error = new Error(
-        `Vidya Counselor API error: ${response.status} - ${(errorBody as any).error || response.statusText}`
-      );
-      (error as any).status = response.status;
-      throw error;
-    }
-
-    return response;
-  }
-
   private static async startSessionWithRetry(
     initialMessage: string,
     clientContext: Record<string, any>,
@@ -315,20 +256,15 @@ export class CounselorService {
 
     for (let attempt = 1; attempt <= this.MAX_RETRIES; attempt++) {
       try {
-        const url = this.getApiUrl();
-        const response = await this.fetchWithAuth(`${url}/api/tutor/session/start`, {
-          method: 'POST',
-          body: JSON.stringify({
-            subject: 'COUNSELING',
-            language: 'EN',
-            problemText: initialMessage,
-            clientContext,
-            clientUserId: userId,
-            variant: 'COLLEGE_US',
-          }),
+        return await VidyaProxyClient.startSession<CounselorSessionStartResponse>({
+          subject: 'COUNSELING',
+          language: 'EN',
+          problemText: initialMessage,
+          clientContext,
+          userId,
+          clientUserId: userId,
+          variant: 'COLLEGE_US',
         });
-
-        return (await response.json()) as CounselorSessionStartResponse;
       } catch (error) {
         lastError = error as Error;
 
@@ -358,16 +294,10 @@ export class CounselorService {
 
     for (let attempt = 1; attempt <= this.MAX_RETRIES; attempt++) {
       try {
-        const url = this.getApiUrl();
-        const response = await this.fetchWithAuth(`${url}/api/tutor/message`, {
-          method: 'POST',
-          body: JSON.stringify({
-            sessionId,
-            message,
-          }),
+        return await VidyaProxyClient.sendMessage<CounselorSendMessageResponse>({
+          sessionId,
+          message,
         });
-
-        return (await response.json()) as CounselorSendMessageResponse;
       } catch (error) {
         lastError = error as Error;
 

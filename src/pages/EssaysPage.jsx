@@ -444,6 +444,11 @@ const EssaysPage = () => {
                           essayText={editingContent}
                           onTextChange={setEditingContent}
                           minCharacters={50}
+                          essayPrompt={essay.prompt}
+                          essayType={essay.essay_type || 'personal_statement'}
+                          wordLimit={essay.word_limit}
+                          essayId={essay.id}
+                          binding={essay.application_id ? { applicationId: essay.application_id, schoolId: essay.school_id, schoolName: essay.school_name } : undefined}
                         />
                       </div>
                     </div>

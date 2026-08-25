@@ -309,7 +309,7 @@ const SettingsPage = () => {
                     ))}
                   </ul>
                   <p className="text-white/50 text-xs mt-2">
-                    ${monthlyPrice}/mo or ${annualPrice}/yr
+                    ${monthlyPrice}/mo or ${annualPrice}/yr for the first 500 users
                   </p>
                 </div>
               )}

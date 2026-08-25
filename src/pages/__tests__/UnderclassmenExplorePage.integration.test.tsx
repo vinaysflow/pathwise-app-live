@@ -16,6 +16,10 @@ const matchingMocks = vi.hoisted(() => ({
   findSchoolsByCriteria: vi.fn(),
 }));
 
+const goalServiceMocks = vi.hoisted(() => ({
+  getGoals: vi.fn(),
+}));
+
 vi.mock('../../utils/storage', () => ({
   StorageHelper: {
     load: storageMocks.load,
@@ -26,6 +30,12 @@ vi.mock('../../utils/storage', () => ({
 vi.mock('../../services/matching/EnhancedMatchingService', () => ({
   EnhancedMatchingService: {
     findSchoolsByCriteria: matchingMocks.findSchoolsByCriteria,
+  },
+}));
+
+vi.mock('../../services/goals/GoalService', () => ({
+  GoalService: {
+    getGoals: goalServiceMocks.getGoals,
   },
 }));
 
@@ -65,6 +75,7 @@ describe('UnderclassmenExplorePage Integration', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     matchingMocks.findSchoolsByCriteria.mockResolvedValue([]);
+    goalServiceMocks.getGoals.mockResolvedValue([]);
   });
 
   it('should render welcome view when no exploration or goals', async () => {
@@ -118,20 +129,19 @@ describe('UnderclassmenExplorePage Integration', () => {
         return { grade: '10th', residency_country: 'US' };
       }
       if (key === 'exploration_profile') return null;
-      if (key === 'goals') {
-        return [
-          {
-            id: 'goal-1',
-            targetSchoolName: 'Goal University',
-            targetMajor: 'Biology',
-            priority: 'dream',
-            progress: { completionPercentage: 45 },
-            actionPlan: { items: [{ task: 'Draft essay', completed: false }] },
-          },
-        ];
-      }
       return null;
     });
+
+    goalServiceMocks.getGoals.mockResolvedValue([
+      {
+        id: 'goal-1',
+        targetSchoolName: 'Goal University',
+        targetMajor: 'Biology',
+        priority: 'dream',
+        progress: { completionPercentage: 45 },
+        actionPlan: { items: [{ task: 'Draft essay', completed: false }] },
+      },
+    ]);
 
     renderPage();
     expect(await screen.findByText(/Your Goal Dashboard/i)).toBeInTheDocument();

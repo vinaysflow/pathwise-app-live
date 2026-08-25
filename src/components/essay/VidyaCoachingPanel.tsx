@@ -10,7 +10,7 @@
  */
 
 import React, { useState, useEffect, useRef } from 'react';
-import type { VidyaCoachingResult } from '../../services/essays/vidya';
+import type { VidyaCoachingResult, EssayBinding } from '../../services/essays/vidya';
 import { VidyaService } from '../../services/essays/vidya';
 
 interface VidyaCoachingPanelProps {
@@ -19,6 +19,8 @@ interface VidyaCoachingPanelProps {
   essayType?: string;
   wordLimit?: number;
   essayId?: string;
+  /** School/prompt binding for school-anchored advice */
+  binding?: EssayBinding;
   isEnabled: boolean;
   onUpgradeClick?: () => void;
 }
@@ -29,6 +31,7 @@ export const VidyaCoachingPanel: React.FC<VidyaCoachingPanelProps> = ({
   essayType = 'personal_statement',
   wordLimit,
   essayId,
+  binding,
   isEnabled,
   onUpgradeClick
 }) => {
@@ -64,7 +67,8 @@ export const VidyaCoachingPanel: React.FC<VidyaCoachingPanelProps> = ({
         essayPrompt,
         essayType,
         wordLimit,
-        essayId
+        essayId,
+        binding
       );
 
       setCoaching(result);
@@ -105,7 +109,8 @@ export const VidyaCoachingPanel: React.FC<VidyaCoachingPanelProps> = ({
           essayPrompt,
           essayType,
           wordLimit,
-          essayId
+          essayId,
+          binding
         );
         setCoaching(result);
         setConversationHistory(prev => [...prev, {

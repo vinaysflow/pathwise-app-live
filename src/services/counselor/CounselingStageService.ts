@@ -48,8 +48,8 @@ export type CounselingStage = Grade9Stage | Grade10Stage | Grade11Stage;
 // ============================================
 
 export interface StageDerivationInput {
-  /** Student's numeric grade (9-12) */
-  grade: 9 | 10 | 11 | 12;
+  /** Student's numeric grade (6-12) */
+  grade: 6 | 7 | 8 | 9 | 10 | 11 | 12;
   /** Whether the student has completed any assessment */
   assessmentCompleted: boolean;
   /** Number of active goals the student has set */
@@ -79,6 +79,10 @@ export function deriveCounselingStage(input: StageDerivationInput): CounselingSt
   const { grade, assessmentCompleted, goalCount, currentMonth } = input;
 
   switch (grade) {
+    case 6:
+    case 7:
+    case 8:
+      return undefined;
     case 9:
       return deriveGrade9Stage(assessmentCompleted, goalCount, currentMonth);
     case 10:

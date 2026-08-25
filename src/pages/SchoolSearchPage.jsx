@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { SchoolService } from '../services/schools';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { useAuth } from '../contexts/AuthContext';
@@ -19,7 +20,8 @@ import toast from 'react-hot-toast';
 const SchoolSearchPage = () => {
   const { user } = useAuth();
   const { checkSchoolLimit } = useFeatureGate();
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchParams] = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') || '');
   const [schools, setSchools] = useState([]);
   const [filteredSchools, setFilteredSchools] = useState([]);
   const [loading, setLoading] = useState(true);

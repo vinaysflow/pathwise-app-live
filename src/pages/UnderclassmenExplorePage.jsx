@@ -17,6 +17,7 @@ import VidExploreCompanion from '../components/vid/companions/VidExploreCompanio
 import { useAuth } from '../contexts/AuthContext';
 import { ApplicationsService } from '../services/applications/ApplicationsService';
 import { syncService } from '../services/sync/SyncService';
+import { GoalService } from '../services/goals/GoalService';
 import { ActionPlanService } from '../services/assessment/ActionPlanService';
 import toast from 'react-hot-toast';
 
@@ -30,7 +31,16 @@ export default function UnderclassmenExplorePage() {
   const { profile: normalizedProfile } = useProfile();
   const [explorationFromDB, setExplorationFromDB] = useState(null);
   const explorationProfile = profile.explorationProfile || explorationFromDB || null;
-  const savedGoals = useMemo(() => StorageHelper.load('goals') || [], []);
+  const [savedGoals, setSavedGoals] = useState([]);
+  useEffect(() => {
+    if (user?.id) {
+      GoalService.getGoals(user.id)
+        .then((goals) => setSavedGoals(goals || []))
+        .catch(() => setSavedGoals([]));
+    } else {
+      setSavedGoals(StorageHelper.load('goals') || []);
+    }
+  }, [user]);
 
   const grade = profile.grade || '12th';
   const normalizedGrade = String(grade).toLowerCase();
@@ -178,6 +188,12 @@ export default function UnderclassmenExplorePage() {
     setAssessmentResult(result);
     setShowAssessment(false);
     setShowResults(true);
+
+    // Persist raw result to localStorage so DashboardPage, VidChatWidget,
+    // and ContextAssemblerService can read it back synchronously.
+    try {
+      localStorage.setItem('pathwise-underclassmen_assessment_results', JSON.stringify(result));
+    } catch { /* quota exceeded or private browsing -- non-fatal */ }
 
     if (user?.id) {
       try {

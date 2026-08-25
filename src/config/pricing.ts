@@ -22,7 +22,7 @@ export const PRICING = {
   premium_monthly: {
     id: 'premium_monthly',
     name: 'Premium Monthly',
-    price: 8.99,
+    price: 5,
     period: 'month',
     stripePriceId: import.meta.env.VITE_STRIPE_PRICE_MONTHLY,
     limits: {
@@ -37,7 +37,7 @@ export const PRICING = {
       'More than 2000 schools',
       'AI essay feedback & suggestions',
       'Side-by-side school comparison',
-      'Full scholarship database',
+      'Scholarship and Grant information',
       'Personalized AI coaching',
       'Priority support'
     ]
@@ -45,12 +45,11 @@ export const PRICING = {
   premium_annual: {
     id: 'premium_annual',
     name: 'Premium Annual',
-    price: 89.99,
+    price: 50,
     period: 'year',
     stripePriceId: import.meta.env.VITE_STRIPE_PRICE_ANNUAL,
-    savings: 17.89,
-    earlyAdopterLimit: 100,
-    regularPrice: 144,
+    savings: 10,
+    earlyAdopterLimit: 500,
     limits: {
       schools: Infinity,
       scholarships: Infinity,
@@ -61,7 +60,7 @@ export const PRICING = {
     },
     features: [
       'Everything in Premium Monthly',
-      'Save $17.89/year — Early Adopter Price (first 100 students only)'
+      'Early adopter pricing: $50/year for the first 500 users'
     ]
   }
 } as const;

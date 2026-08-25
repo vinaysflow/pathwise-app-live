@@ -44,11 +44,11 @@ const BottomTabBar = () => {
   return (
     <>
       {/* Spacer to prevent content from being hidden behind fixed tab bar */}
-      <div className="h-20 md:hidden" aria-hidden="true" />
+      <div className="h-20 lg:hidden" aria-hidden="true" />
 
-      {/* Fixed Bottom Tab Bar - Only visible on mobile */}
+      {/* Fixed Bottom Tab Bar - visible on mobile + tablet */}
       <nav
-        className="fixed bottom-0 left-0 right-0 z-50 md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-50 lg:hidden"
         role="navigation"
         aria-label="Primary navigation"
         style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}

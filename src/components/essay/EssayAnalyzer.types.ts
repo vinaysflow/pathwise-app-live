@@ -24,6 +24,14 @@ export interface EssayAnalysis {
   strengths: string[];
 }
 
+/** School/prompt binding for AI coach */
+export interface EssayBindingProps {
+  schoolId?: string;
+  schoolName?: string;
+  applicationId?: string;
+  promptId?: string;
+}
+
 /**
  * EssayAnalyzer Component Props
  */
@@ -36,6 +44,12 @@ export interface EssayAnalyzerProps {
   debounceDelay?: number;
   /** Minimum character count to trigger analysis (default: 50) */
   minCharacters?: number;
+  /** Essay metadata for AI coach binding (school, prompt, application) */
+  essayPrompt?: string;
+  essayType?: string;
+  wordLimit?: number;
+  essayId?: string;
+  binding?: EssayBindingProps;
 }
 
 /**

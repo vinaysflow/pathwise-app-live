@@ -18,7 +18,7 @@ const FAQS = [
   },
   {
     question: 'Is the annual plan discounted?',
-    answer: 'Yes. The annual plan saves you about $18 per year compared to paying monthly.'
+    answer: 'Yes. During early access for the first 500 users, annual pricing is $50/year and monthly is $5/month.'
   }
 ];
 
@@ -115,7 +115,7 @@ const PricingPage: React.FC = () => {
           <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-purple-900/40 to-pink-900/40 p-6 space-y-4">
             <div className="space-y-1">
               <h2 className="text-xl font-semibold">{PRICING.premium_monthly.name}</h2>
-              <p className="text-white/60 text-sm">Full access, billed monthly.</p>
+              <p className="text-white/60 text-sm">$5/month for the first 500 users- monthly plan</p>
             </div>
             <div className="text-3xl font-bold">${PRICING.premium_monthly.price}</div>
             <div className="text-xs text-white/50">per month</div>
@@ -147,7 +147,7 @@ const PricingPage: React.FC = () => {
           <div className="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-4">
             <div className="space-y-1">
               <h2 className="text-xl font-semibold">{PRICING.premium_annual.name}</h2>
-              <p className="text-white/60 text-sm">Best value for the year.</p>
+              <p className="text-white/60 text-sm">$50/year for the first 500 users- yearly plan</p>
             </div>
             <div className="text-3xl font-bold">${PRICING.premium_annual.price}</div>
             <div className="text-xs text-white/50">per year · Save ${PRICING.premium_annual.savings}</div>

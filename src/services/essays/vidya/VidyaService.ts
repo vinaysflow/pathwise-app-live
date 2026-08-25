@@ -11,11 +11,14 @@
  * - Cost tracking (via API usage)
  * 
  * Configuration:
- *   VITE_VIDYA_API_URL - Vidya API base URL (default: http://localhost:4000)
- *   VITE_VIDYA_API_KEY - API key obtained from Vidya admin
+ *   Uses Supabase Edge Function `vidya-proxy`
+ *   (no client-side Vidya API key required)
  */
 
 import { logError, logPerformance, startTimer } from '../../../utils/monitoring';
+import { VidyaProxyClient } from '../../vidyaProxy';
+import { supabase } from '../../../lib/supabase';
+import { ContextAssemblerService } from '../../counselor';
 
 // ============================================
 // TYPES
@@ -94,15 +97,19 @@ export interface VidyaApiError {
   retryAfter?: number;
 }
 
+/** School/prompt binding for essay-anchored coaching */
+export interface EssayBinding {
+  schoolId?: string;
+  schoolName?: string;
+  applicationId?: string;
+  promptId?: string;
+}
+
 // ============================================
 // SERVICE
 // ============================================
 
 export class VidyaService {
-  // Configuration
-  private static readonly API_URL_ENV = 'VITE_VIDYA_API_URL';
-  private static readonly API_KEY_ENV = 'VITE_VIDYA_API_KEY';
-  private static readonly DEFAULT_API_URL = 'http://localhost:4000';
   private static readonly MAX_RETRIES = 3;
   private static readonly RETRY_DELAY = 1000;
 
@@ -124,8 +131,7 @@ export class VidyaService {
    * Use this to determine whether to show the Vidya coaching option.
    */
   static isConfigured(): boolean {
-    const apiKey = import.meta.env[this.API_KEY_ENV];
-    return !!apiKey && apiKey.length > 0;
+    return true;
   }
 
   /**
@@ -133,11 +139,7 @@ export class VidyaService {
    */
   static async isHealthy(): Promise<boolean> {
     try {
-      const url = this.getApiUrl();
-      const response = await fetch(`${url}/health`, { 
-        signal: AbortSignal.timeout(5000) 
-      });
-      const data = await response.json();
+      const data = await VidyaProxyClient.health();
       return data.status === 'ok';
     } catch {
       return false;
@@ -146,23 +148,25 @@ export class VidyaService {
 
   /**
    * Get Socratic coaching for an essay.
-   * 
+   *
    * This is the main integration point. It handles session management
-   * automatically — creating a new session if needed, or continuing 
+   * automatically — creating a new session if needed, or continuing
    * an existing one.
-   * 
+   *
    * @param essayContent - The current essay draft text
    * @param essayPrompt - The essay prompt/question
    * @param essayType - Type of essay (personal_statement, why_us, etc.)
    * @param wordLimit - Optional word limit
    * @param essayId - Unique ID for session tracking (reuses session if same ID)
+   * @param binding - Optional school/prompt binding for school-anchored advice
    */
   static async getCoaching(
     essayContent: string,
     essayPrompt: string,
     essayType: string = 'personal_statement',
     wordLimit?: number,
-    essayId?: string
+    essayId?: string,
+    binding?: EssayBinding
   ): Promise<VidyaCoachingResult> {
     const timer = startTimer('VidyaService.getCoaching');
 
@@ -192,12 +196,13 @@ export class VidyaService {
         return this.toCoachingResult(response.message);
       }
 
-      // Start new session
+      // Start new session (with optional school/prompt binding)
       const startResponse = await this.startSessionWithRetry(
         essayContent,
         essayPrompt,
         essayType,
-        wordLimit
+        wordLimit,
+        binding
       );
 
       // Store session ID for reuse
@@ -272,10 +277,7 @@ export class VidyaService {
    */
   static async endSession(sessionId: string): Promise<void> {
     try {
-      const url = this.getApiUrl();
-      await this.fetchWithAuth(`${url}/api/tutor/session/${sessionId}/end`, {
-        method: 'POST'
-      });
+      await VidyaProxyClient.endSession({ sessionId });
 
       // Remove from active sessions
       for (const [key, value] of this.activeSessions.entries()) {
@@ -308,50 +310,6 @@ export class VidyaService {
   // PRIVATE METHODS
   // ============================================
 
-  private static getApiUrl(): string {
-    return import.meta.env[this.API_URL_ENV] || this.DEFAULT_API_URL;
-  }
-
-  private static getApiKey(): string {
-    const key = import.meta.env[this.API_KEY_ENV];
-    if (!key) {
-      throw new Error('Vidya API key not configured (VITE_VIDYA_API_KEY)');
-    }
-    return key;
-  }
-
-  /**
-   * Fetch with API key authentication
-   */
-  private static async fetchWithAuth(
-    url: string,
-    options: RequestInit = {}
-  ): Promise<Response> {
-    const apiKey = this.getApiKey();
-
-    const response = await fetch(url, {
-      ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`,
-        ...(options.headers || {})
-      },
-      signal: options.signal || AbortSignal.timeout(30000)
-    });
-
-    if (!response.ok) {
-      const errorBody = await response.json().catch(() => ({}));
-      const error = new Error(
-        `Vidya API error: ${response.status} - ${(errorBody as VidyaApiError).error || response.statusText}`
-      );
-      (error as any).status = response.status;
-      (error as any).retryAfter = (errorBody as VidyaApiError).retryAfter;
-      throw error;
-    }
-
-    return response;
-  }
-
   /**
    * Start a session with retry logic
    */
@@ -359,26 +317,47 @@ export class VidyaService {
     essayContent: string,
     essayPrompt: string,
     essayType: string,
-    wordLimit?: number
+    wordLimit?: number,
+    binding?: EssayBinding
   ): Promise<VidyaStartSessionResponse> {
     let lastError: Error | null = null;
 
+    const payload: Record<string, unknown> = {
+      subject: 'ESSAY_WRITING',
+      language: 'EN',
+      problemText: essayContent,
+      essayType,
+      essayPromptText: essayPrompt,
+      wordLimit,
+    };
+
+    if (binding?.schoolId) {
+      payload.schoolId = binding.schoolId;
+      payload.schoolName = binding.schoolName;
+      payload.applicationId = binding.applicationId;
+      payload.promptId = binding.promptId;
+    } else if (binding || essayPrompt) {
+      if (import.meta.env.DEV) {
+        console.info('[VidyaService] binding.fallback: no schoolId present, using prompt-catalog matching');
+      }
+    }
+
+    try {
+      const { data: session } = await supabase.auth.getSession();
+      const userId = session?.session?.user?.id;
+      if (userId) {
+        const { profileUpdatedAt, contextFreshness } =
+          await ContextAssemblerService.getProfileFreshness(userId);
+        payload.profileUpdatedAt = profileUpdatedAt;
+        payload.contextFreshness = contextFreshness;
+      }
+    } catch {
+      // Non-fatal — proceed without profile freshness
+    }
+
     for (let attempt = 1; attempt <= this.MAX_RETRIES; attempt++) {
       try {
-        const url = this.getApiUrl();
-        const response = await this.fetchWithAuth(`${url}/api/tutor/session/start`, {
-          method: 'POST',
-          body: JSON.stringify({
-            subject: 'ESSAY_WRITING',
-            language: 'EN',
-            problemText: essayContent,
-            essayType,
-            essayPromptText: essayPrompt,
-            wordLimit
-          })
-        });
-
-        return await response.json() as VidyaStartSessionResponse;
+        return await VidyaProxyClient.startSession<VidyaStartSessionResponse>(payload);
       } catch (error) {
         lastError = error as Error;
 
@@ -414,16 +393,10 @@ export class VidyaService {
 
     for (let attempt = 1; attempt <= this.MAX_RETRIES; attempt++) {
       try {
-        const url = this.getApiUrl();
-        const response = await this.fetchWithAuth(`${url}/api/tutor/message`, {
-          method: 'POST',
-          body: JSON.stringify({
-            sessionId,
-            message
-          })
+        return await VidyaProxyClient.sendMessage<VidyaSendMessageResponse>({
+          sessionId,
+          message,
         });
-
-        return await response.json() as VidyaSendMessageResponse;
       } catch (error) {
         lastError = error as Error;
 
