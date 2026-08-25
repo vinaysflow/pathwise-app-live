@@ -1,247 +1,228 @@
-# 🎓 PathWise - College Application Management Platform
+# MyPathWiz
 
-> **Complete college planning and application management system built with React, TypeScript, and Supabase.**
+**AI-powered college planning for students who do not have a $30K counselor.**
 
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![React](https://img.shields.io/badge/React-18-blue.svg)](https://reactjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue.svg)](https://www.typescriptlang.org/)
-[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-green.svg)](https://supabase.com/)
+MyPathWiz matches students to colleges and scholarships, scores true net cost, and coaches essays and next steps through Vid, the in-app AI counselor. The product name is **MyPathWiz**. This repository is still named `pathwise-app` from the earlier PathWise / PathWiz engineering name.
 
-**PathWise Status: 50/50 Components (100% COMPLETE!)** 🎉
+| | |
+|---|---|
+| Version | 2.31.8 |
+| Live site | [mypathwiz.com](https://mypathwiz.com) |
+| Repo | [github.com/vinaysflow/pathwise-app-live](https://github.com/vinaysflow/pathwise-app-live) |
+| Default branch | `feature/capacitor-mobile` |
+| Stack | React 18 · Vite 5 · TypeScript · Supabase · Stripe · Capacitor 8 |
 
----
-
-## ✨ Features
-
-### 📚 Core Systems
-
-- **School Database** - Browse and search 50-1000 colleges with detailed information
-- **Financial Aid** - EFC calculator, net price estimator, FAFSA/CSS tracking
-- **Scholarships** - 51+ scholarship opportunities with eligibility tracking
-- **Recommendations** - Track teacher and counselor recommendation letters
-- **College Lists** - Smart categorization system (reach/match/safety)
-- **Applications** - Complete application tracking and management
-- **Settings** - Customizable preferences and notifications
-- **Data Management** - Import/export, backup/restore capabilities
-- **Notifications** - Intelligent deadline reminders and alerts
-
-### 🤖 Smart Features
-
-- **Automatic School Categorization** - Based on acceptance rates and your profile
-- **List Balance Recommendations** - Follows proven 3-5-2 rule
-- **EFC & Net Price Calculations** - Federal Methodology with profile adjustments
-- **Recommendation Email Templates** - Request, reminder, and thank you emails
-- **Application Pipeline Tracking** - Kanban-style progress visualization
-- **Progress Analytics** - Comprehensive insights and statistics
+Architectural decisions (why the system is shaped this way) live in **[docs/ARCHITECTURE_DECISIONS.md](docs/ARCHITECTURE_DECISIONS.md)**. Older markdown in the repo root is historical and often stale; trust this README, the ADR doc, and the code.
 
 ---
 
-## 🚀 Quick Start
+## What it does
 
-### Prerequisites
+- **School matching** — 6-dimension fit scores (academic, financial, program, campus, outcomes, activity) plus an Enhanced V2 scorer that uses College Scorecard / IPEDS fields.
+- **Classification** — Reach / Match / Safety / Possible, separate from the fit score.
+- **Cross-referenced recommendations** — school fit + scholarship fit + list balance in one recommendation. This is the product moat: “apply here, and these scholarships make net cost X.”
+- **Scholarships and grants** — eligibility matching against the Supabase scholarship catalog.
+- **Vid AI counselor** — grade-aware chat. PathWiz assembles student context; Vidya (the model backend) never talks to the database.
+- **Essay coaching** — Socratic feedback through the same Vidya proxy (premium).
+- **Application tracking** — lists, deadlines, essays, recommendations, goals, underclassmen assessments.
+- **US and India** — one codebase, `VITE_MARKET=us|india`. India adds visa/TOEFL/parent-counselor surfaces.
+- **Web + native** — Netlify SPA for web; Capacitor wrapper (`com.mypathwiz.app`) for iOS/Android.
 
-- Node.js 18+ installed
-- Supabase account (free tier works!)
-- Git installed
+### Pricing (as implemented)
 
-### Installation
+| Plan | Price | Limits |
+|------|-------|--------|
+| Free | $0 | 5 schools, 5 scholarships, essays view-only, 5 counselor messages/day |
+| Premium monthly | $5/mo | Unlimited lists, full AI essay + coaching, comparison, 30 counselor messages/day |
+| Premium annual | $50/yr | Same as monthly; early-adopter cap of 500 |
 
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/pathwise-app.git
-cd pathwise-app
+Checkout is **web-only** (Stripe via Supabase Edge Functions). Native builds send users to mypathwiz.com rather than in-app purchase.
 
-# Install dependencies
-npm install
+---
 
-# Configure environment
-cp .env.example .env
-# Edit .env with your Supabase credentials
+## Architecture (current)
 
-# Run database migrations
-# Go to Supabase Dashboard → SQL Editor
-# Run all .sql files in docs/ folder
-
-# Start development server
-npm run dev
-
-# Open browser to http://localhost:5173
+```
+                    ┌─────────────────────────────────────┐
+                    │  React SPA (Vite + Tailwind)        │
+                    │  Web: Netlify  ·  Native: Capacitor │
+                    └─────────────────┬───────────────────┘
+                                      │
+              ┌───────────────────────┼───────────────────────┐
+              ▼                       ▼                       ▼
+     AuthContext              Service layer              storageAdapter
+     (Supabase Auth,          matching, counselor,       web: localStorage
+      email/password +         scholarships, stripe,      native: Preferences
+      Google OAuth)            essays, schools
+                                      │
+                    ┌─────────────────┴─────────────────┐
+                    ▼                                   ▼
+            Supabase Postgres                    Edge Functions
+            + RLS                                vidya-proxy
+            schools, users,                      create-checkout-session
+            scholarships, lists,                 stripe-webhook
+            essays, goals                        delete-account
+                    │                                   │
+                    └───────────────┬───────────────────┘
+                                    ▼
+                              Vidya API (server-side only)
 ```
 
-## 📁 Project Structure
+**Auth-required shell.** Protected routes need a real Supabase session. Guest mode is leftover UI, not a supported product path.
+
+**AI boundary.** The browser never holds a Vidya API key. `CounselorService` and `VidyaService` call `VidyaProxyClient` → `supabase.functions.invoke('vidya-proxy')` with contract version `2026-03-02`.
+
+---
+
+## Repository layout
 
 ```
 pathwise-app/
 ├── src/
-│   ├── components/           # React components (50+)
-│   │   ├── applications/    # Application tracking
-│   │   ├── college-lists/   # List management
-│   │   ├── data/            # Data import/export
-│   │   ├── financial/       # Financial aid tools
-│   │   ├── notifications/   # Notification center
-│   │   ├── recommendations/ # Rec management
-│   │   ├── scholarships/    # Scholarship search
-│   │   ├── schools/         # School database
-│   │   └── settings/        # User settings
-│   │
-│   ├── services/            # Business logic (10+ services)
-│   │   ├── college-lists/   # CollegeListsService
-│   │   ├── data/            # DataManagementService
-│   │   ├── financial/       # FinancialAidService
-│   │   ├── notifications/   # NotificationsService
-│   │   ├── recommendations/ # RecommendationsService
-│   │   ├── scholarships/    # ScholarshipService
-│   │   ├── schools/         # SchoolService
-│   │   └── settings/        # SettingsService
-│   │
-│   ├── types/               # TypeScript definitions
-│   ├── hooks/               # Custom React hooks
-│   ├── lib/                 # Utilities & configs
-│   └── tests/               # Test suites
-│
-├── docs/                    # Documentation
-│   ├── DEPLOYMENT.md       # Deployment guide
-│   ├── INTEGRATION_CHECKLIST.md
-│   └── *.sql               # Database schemas
-│
-└── package.json            # Dependencies & scripts
+│   ├── pages/                 # Route screens
+│   ├── components/            # UI by domain (auth, essay, vid, layout, …)
+│   ├── services/              # Business logic
+│   │   ├── matching/          # 6D fit + Enhanced V2
+│   │   ├── classification/    # Reach / Match / Safety
+│   │   ├── recommendations/   # Cross-referenced engine
+│   │   ├── scholarships/
+│   │   ├── schools/           # Supabase school catalog
+│   │   ├── counselor/         # Vid client + context assembly
+│   │   ├── essays/vidya/      # Essay coaching client
+│   │   ├── intelligence/      # Adapters (NoOp today) + circuit breaker
+│   │   ├── india/             # India-market services
+│   │   └── stripeService.ts
+│   ├── contexts/AuthContext.jsx
+│   ├── config/                # pricing.ts, market.ts
+│   ├── lib/                   # supabase, storage, circuitBreaker
+│   └── hooks/                 # useFeatureGate, useSubscription, …
+├── supabase/
+│   ├── migrations/            # Source of truth for schema
+│   └── functions/             # Edge Functions (Deno)
+├── ios/  android/             # Capacitor native projects
+├── e2e/                       # Playwright
+├── tests/synthetic/           # Scenario replay harness
+└── docs/ARCHITECTURE_DECISIONS.md
 ```
-
-## 🧪 Testing
-
-```bash
-# Run all tests
-npm test
-
-# Run with coverage
-npm run test:coverage
-
-# Run specific test
-npm test -- SchoolService.test.ts
-
-# Run in watch mode
-npm test -- --watch
-```
-
-## 📈 Performance
-
-- **Lighthouse Score**: 95+
-- **First Contentful Paint**: < 1.5s
-- **Time to Interactive**: < 3s
-- **Bundle Size**: < 200KB (gzipped)
-
-## 🔒 Security
-
-- HTTPS Only
-- Row Level Security (RLS)
-- Environment Variables for secrets
-- Input Sanitization
-- SQL Injection Prevention
-
-## 📖 Documentation
-
-- **[Integration Checklist](docs/INTEGRATION_CHECKLIST.md)** - Pre-launch checklist
-- **[Deployment Guide](docs/DEPLOYMENT.md)** - Production deployment
-- **[Component Docs](docs/)** - Individual component guides
-
-## 🎯 Usage Examples
-
-### Managing College Lists
-
-```typescript
-import CollegeListsService from '@/services/college-lists';
-
-// Create a list
-const list = await CollegeListsService.createList(
-  userId,
-  'My Dream Schools',
-  'preferred'
-);
-
-// Add a school with smart categorization
-const school = await CollegeListsService.addSchoolToList(
-  userId,
-  listId,
-  'stanford-id',
-  'Stanford University',
-  {
-    category: 'reach',
-    priority: 5,
-    tags: ['computer_science', 'early_action']
-  }
-);
-```
-
-### Calculating Financial Aid
-
-```typescript
-import FinancialAidService from '@/services/financial';
-
-// Calculate EFC
-const efc = FinancialAidService.calculateEFC({
-  parentIncome: 75000,
-  studentIncome: 0,
-  parentAssets: 50000,
-  studentAssets: 0,
-  householdSize: 4,
-  numInCollege: 1
-});
-
-// Estimate net price
-const estimate = FinancialAidService.estimateNetPrice(
-  schoolId,
-  70000,
-  efc.estimatedEFC,
-  { gpa: 3.8, satScore: 1450 }
-);
-```
-
-## 🤝 Contributing
-
-Contributions welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
-
-### Development Workflow
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Write/update tests
-5. Run linter and tests
-6. Commit changes
-7. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 👥 Support
-
-- **Documentation**: [https://docs.pathwise.app](https://docs.pathwise.app)
-- **Issues**: [GitHub Issues](https://github.com/yourusername/pathwise-app/issues)
-- **Email**: [support@pathwise.app](mailto:support@pathwise.app)
-
-## 📊 Project Stats
-
-- **Total Components**: 50
-- **Lines of Code**: ~10,000+
-- **Database Tables**: 17
-- **Services**: 10+
-- **TypeScript Interfaces**: 100+
-- **Test Coverage**: 80%+
-- **Development Time**: ~40 hours
-
-## 🎉 Success!
-
-You've successfully built PathWise - a comprehensive college application management platform!
-
-**PathWise Status: 50/50 Components (100% COMPLETE!)** 🎉
 
 ---
 
-<div align="center">
+## Quick start
 
-**Built with ❤️ for students planning their college journey**
+**Prerequisites:** Node.js 18+, a Supabase project, Stripe keys if you need checkout.
 
-[Website](https://pathwise.app) • [Docs](https://docs.pathwise.app) • [GitHub](https://github.com/yourusername/pathwise-app)
+```bash
+git clone https://github.com/vinaysflow/pathwise-app-live.git
+cd pathwise-app-live
+git checkout feature/capacitor-mobile
 
-</div>
+npm install
+cp .env.example .env
+# Fill VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY at minimum.
+
+npm run dev          # http://localhost:5173
+```
+
+Apply schema from `supabase/migrations/` in the Supabase SQL editor (or CLI), oldest to newest. Do **not** run random `.sql` files from `docs/`.
+
+| Script | What it does |
+|--------|----------------|
+| `npm run dev` | Vite dev server |
+| `npm run build` | Production bundle (obfuscated) |
+| `npm test` | Vitest |
+| `npm run test:synthetic` | Counselor/essay/onboarding scenario harness |
+| `npm run test:e2e` | Playwright |
+| `npm run cap:build` | Web build + Capacitor sync |
+
+Set `VITE_DEV_BYPASS_GATES=true` in `.env.development` only if you need all premium features unlocked locally. That flag is not present in production builds.
+
+---
+
+## Matching engine
+
+Two scoring systems run together (`calculateEnhancedMatchWithV2` in `src/services/matching/MatchingService.ts`):
+
+**Traditional (0–100, then quality-adjusted and capped)**
+
+| Dimension | Max |
+|-----------|-----|
+| Academic | 30 |
+| Financial | 25 |
+| Program | 20 |
+| Campus | 15 |
+| Outcomes | 10 |
+| Activity | 10 |
+
+**Enhanced V2 (0–60 → letter grade)** — Program 20, Financial 20, Outcomes 10, Diversity 10, using Scorecard/IPEDS fields (income-bracket net price, program earnings, demographics).
+
+Classification (reach/match/safety) is a separate admission-probability pass in `src/services/classification/`. The cross-referenced engine in `src/services/recommendations/` is what turns those scores into “this school + these scholarships.”
+
+---
+
+## Data
+
+| Source | Role |
+|--------|------|
+| Supabase `schools` | Production catalog (College Scorecard–derived; on the order of 1,000+ rows) |
+| Supabase `scholarships` | Scholarship/grant catalog |
+| `src/data/schools/schoolDatabase.ts` | Tiny local fallback (~10 schools). Dev can force it with `VITE_USE_LOCAL_SCHOOLS=true` |
+| `public.users` | Profile + subscription columns; RLS on user-owned tables |
+
+---
+
+## Mobile
+
+Capacitor app id `com.mypathwiz.app`. Native differs from web in a few places:
+
+- Cold start hydrates Capacitor Preferences before React mounts (`src/lib/storage.ts`).
+- `/` is a mobile welcome screen, not the marketing landing page.
+- Google OAuth uses the deep link `com.mypathwiz.app://auth/callback`.
+- iOS App Tracking Transparency gates Google Analytics (`src/lib/appTracking.ts`).
+- Payments stay on the website.
+
+---
+
+## Environment
+
+See `.env.example`. Required for a usable app:
+
+```
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
+```
+
+Optional but used in production: Stripe publishable key + price IDs, Mixpanel, `VITE_MARKET`, `VITE_VID_V2_ENABLED`, `VITE_VID_PROMPT_VERSION`.
+
+Never commit `.env`, `.env.local`, or `.env.*.local`.
+
+---
+
+## Deploy
+
+Web ships through **Netlify** (`npm run build` → `dist/`). Production hosts: `mypathwiz.com`, `www.mypathwiz.com`. The `india-staging` Netlify context sets `VITE_MARKET=india`.
+
+Supabase Edge Functions that must be deployed with the frontend:
+
+- `vidya-proxy`
+- `create-checkout-session` / `create-portal-session` / `stripe-webhook`
+- `delete-account`
+- `process-deadline-notifications` / `send-admin-notification`
+
+---
+
+## Documentation map
+
+| Doc | Use |
+|-----|-----|
+| [docs/ARCHITECTURE_DECISIONS.md](docs/ARCHITECTURE_DECISIONS.md) | Why these shapes (ADRs) |
+| [src/services/matching/README.md](src/services/matching/README.md) | Matching internals |
+| `.env.example` | Env contract |
+| `docs/IOS_ANDROID_APP_STORE_AND_TESTFLIGHT.md` | Store / TestFlight |
+
+Treat `PRODUCT_ARCHITECTURE.md`, `CAPABILITY_STACK.md`, and most root-level `*_COMPLETE.md` files as snapshots from earlier phases. They disagree with the current code on guest mode, dimension counts, test totals, and branding.
+
+---
+
+## License and support
+
+No `LICENSE` file is in this repository yet. Product support: the live site at [mypathwiz.com](https://mypathwiz.com). Issues: [GitHub Issues](https://github.com/vinaysflow/pathwise-app-live/issues).
